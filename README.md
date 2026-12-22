@@ -3,7 +3,9 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
 
-本仓库是学生自发维护的非官方仓库，不代表暨南大学或相关课程教师立场。本仓库由2026级计科/软工学生发起，面向暨南大学计科/软工学生，集中分享原创课程笔记、复习提纲和经验总结。
+> **许可**：本仓库原创文字内容采用[CC BY-NC-SA 4.0](LICENSE)许可。转载、改编和再发布请遵守署名、非商业性使用和相同方式共享。
+
+本仓库是学生自发维护的非官方仓库，不代表暨南大学或相关课程教师立场。本仓库由2026级计科/软工学生发起，面向暨南大学计科/软工学生，集中分享原创课程笔记、复习提纲、经验总结和模拟题。
 
 ## 目录
 
@@ -11,6 +13,8 @@
   - [目录](#目录)
   - [收录边界](#收录边界)
   - [内容组织](#内容组织)
+    - [文件命名规范](#文件命名规范)
+    - [大文件规则](#大文件规则)
   - [使用方式](#使用方式)
   - [贡献方式](#贡献方式)
     - [零基础最短路径](#零基础最短路径)
@@ -18,7 +22,10 @@
     - [方式一：网页端提交详细步骤](#方式一网页端提交详细步骤)
     - [方式二：GitHub Desktop提交（图形界面）](#方式二github-desktop提交图形界面)
     - [方式三：本地Git提交（可选）](#方式三本地git提交可选)
+    - [方式四：Issue代传](#方式四issue代传)
+    - [Fork同步说明](#fork同步说明)
     - [Pull Request填写说明](#pull-request填写说明)
+    - [提交标题规范](#提交标题规范)
     - [反馈与纠错](#反馈与纠错)
     - [审核流程](#审核流程)
   - [想成为维护者？](#想成为维护者)
@@ -26,7 +33,11 @@
     - [申请方式](#申请方式)
     - [权限说明](#权限说明)
   - [贡献者](#贡献者)
+    - [贡献者展示](#贡献者展示)
+  - [课程级README模板](#课程级readme模板)
   - [免责声明](#免责声明)
+  - [学术诚信](#学术诚信)
+  - [侵权处理](#侵权处理)
   - [许可证](#许可证)
   - [相关项目](#相关项目)
 
@@ -50,6 +61,8 @@
 - 可直接照抄提交的作业/实验报告原件
 - 教材电子版、教材扫描件
 - 付费课件、商业教辅扫描件
+- 公众号关注、转发、付费入群等引流材料
+- 付费资料包、倒卖资料和打包售卖资料
 - 任何违反学校规定或侵犯版权的材料
 
 发现违规内容请通过Issue反馈。模拟题需注明题目来源和答案来源，不收考试真题或未授权试题库。
@@ -77,6 +90,22 @@ experience/exam-preparation/<github-username>/
 7. 文件名体现内容类型和主题，避免“新建文档”“最终版”。
 8. Markdown（`.md`）优先。PDF仅用于不便转换为文本的材料，单个文件尽量不超过10 MB。
 
+### 文件命名规范
+
+1. 课程资料：`课程名_内容类型_主题_年份.ext`
+2. 复习提纲：`课程名_复习提纲_主题.ext`
+3. 模拟题：`课程名_模拟题_主题_来源.ext`
+4. 避免“新建文档”“最终版”“副本”等模糊名称
+5. 同一课程内命名风格保持一致
+
+### 大文件规则
+
+1. 单个文件不超过10 MB时，优先直接上传
+2. 10-100 MB的文件，建议压缩为纯文本或拆分为多个文件后再上传
+3. 超过100 MB的文件，不直接提交，改为在课程README中贴网盘链接
+4. 网盘链接需注明提取方式、文件大小和失效风险
+5. 二进制文件只在必要时上传，避免重复和冗余
+
 ## 使用方式
 
 1. 按课程或主题浏览，进入贡献者目录查看内容
@@ -84,10 +113,11 @@ experience/exam-preparation/<github-username>/
 3. 用仓库内搜索按课程名、用户名或关键词查找
 4. 问题通过Issue反馈
 5. 补充内容通过Pull Request提交
+6. 不会Pull Request可用Issue代传
 
 ## 贡献方式
 
-贡献者无需会写代码或本地部署。推荐网页端或GitHub Desktop，批量整理可用本地Git。
+贡献者无需会写代码或本地部署。推荐网页端或GitHub Desktop，批量整理可用本地Git，不会上传可用Issue代传。
 
 ### 零基础最短路径
 
@@ -111,8 +141,10 @@ experience/exam-preparation/<github-username>/
 - [ ] 文件命名清晰，放入合适位置
 - [ ] 已隐去姓名、学号、头像等个人信息
 - [ ] 不收录可直接照抄的作业/实验报告原件
+- [ ] 不包含公众号引流、付费入群、倒卖资料或打包售卖资料
 - [ ] 模拟题已注明题目来源和答案来源
 - [ ] 提交内容按CC BY-NC-SA 4.0许可发布
+- [ ] 已阅读并同意学术诚信声明
 
 ### 方式一：网页端提交详细步骤
 
@@ -157,6 +189,32 @@ git push origin add-your-topic
 
 推送后，在网页打开Pull Request。
 
+### 方式四：Issue代传
+
+适合不方便Fork或上传文件的同学。
+
+1. 打开[资料投稿Issue](https://github.com/1267816/jnu-cs2026-reviewhub/issues/new?template=contribute.md)
+2. 按模板填写课程、内容类型、来源、是否原创等信息
+3. 上传文件或贴出网盘链接和提取方式
+4. 维护者检查后代为提交
+5. 审核结果会在Issue中回复
+
+### Fork同步说明
+
+Fork落后主分支时：
+
+1. 不熟悉Git：备份自己的文件，删除旧Fork后重新Fork
+2. 熟悉Git：执行以下命令同步主分支
+3. 同步后再新建分支，避免把旧历史带入Pull Request
+
+```bash
+git remote add upstream https://github.com/1267816/jnu-cs2026-reviewhub.git
+git fetch upstream
+git checkout main
+git pull --rebase upstream main
+git push origin main
+```
+
 ### Pull Request填写说明
 
 提交时写清楚：
@@ -175,6 +233,14 @@ git push origin add-your-topic
 - `补充：操作系统进程管理笔记`
 - `修正：计算机网络笔记第3节错误`
 
+### 提交标题规范
+
+1. 新增资料：`新增：课程名 内容类型`
+2. 补充资料：`补充：课程名 主题`
+3. 修正资料：`修正：课程名 问题`
+4. 删除或移动：`删除：课程名 文件名`或`移动：课程名 文件名`
+5. 一次提交只做一件事
+
 ### 反馈与纠错
 
 - 发现错误、过期或违规内容，请提Issue，写明位置和问题。
@@ -188,7 +254,7 @@ Issue标题示例：
 
 ### 审核流程
 
-1. 维护者检查内容范围、目录路径、文件命名、来源标注和PR说明。
+1. 维护者检查内容范围、目录路径、文件命名、来源标注、隐私处理、学术诚信声明、商业引流、重复文件和PR说明。
 2. 符合要求则合并，否则留言说明原因。
 3. 合并后按CC BY-NC-SA 4.0发布。
 
@@ -226,17 +292,83 @@ Issue标题示例：
 
 [![贡献者](https://contrib.rocks/image?repo=1267816/jnu-cs2026-reviewhub)](https://github.com/1267816/jnu-cs2026-reviewhub/graphs/contributors)
 
+### 贡献者展示
+
+头像墙按GitHub提交记录自动生成。Pull Request合并后会自动出现。
+
+如需展示真实姓名或项目角色，可在个人GitHub资料中补充，或通过Issue告知维护者。
+
+## 课程级README模板
+
+每门课程目录建议放一个README.md。单独下载目录时也能看到来源和免责声明。
+
+```markdown
+# 课程名
+
+## 基本信息
+
+- 课程代码：
+- 适用学期：
+- 任课教师：
+- 资料来源：
+
+## 资料说明
+
+- 内容类型：
+- 作者或贡献者：
+- 是否原创或个人整理：
+- 引用来源：
+- 是否包含个人信息：否
+- 是否可直接照抄提交：否
+
+## 免责声明
+
+本目录资料仅供学习参考，不代表暨南大学或任课教师立场，不构成作业、实验报告、课程论文或考试作答的替代方案。不得直接抄袭或用于学术不端行为。第三方材料版权归原权利人所有。若涉嫌侵权或违反学校规定，请通过Issue联系维护者，核实后删除。
+```
+
+模板文件：[templates/course-readme-template.md](templates/course-readme-template.md)
+
 ## 免责声明
 
 本项目为学生自发维护的非官方仓库，不使用校徽或官方标识，不代表暨南大学或相关课程教师立场。
 
-贡献者应确保提交内容符合学校规定、平台条款和版权要求。提交内容应隐去姓名、学号、头像等个人信息。作业/实验报告原件不作为可照抄材料收录。模拟题仅供自测，不代表官方考试范围。
+贡献者应确保提交内容符合学校规定、平台条款和版权要求。提交内容应隐去姓名、学号、头像等个人信息。作业/实验报告原件不作为可照抄材料收录。模拟题仅供自测，不代表官方考试范围。本项目不接受公众号关注、转发、付费入群等商业引流，也不接受付费资料包和倒卖资料。
 
 若任何内容涉嫌侵权、泄露考试内容或违反学校规定，请通过Issue联系我们，维护者核实后将尽快删除。
 
+## 学术诚信
+
+本仓库资料仅供学习参考，不构成作业、实验报告、课程论文或考试作答的替代方案。
+
+1. 不得直接复制他人作业、实验报告、课程论文或考试答案提交
+2. 不得将仓库内容用于作弊、抄袭或其他学术不端行为
+3. 引用他人资料时应标明来源，并按课程要求独立完成任务
+4. 因直接抄袭或不当使用造成的学术不端后果由使用者自行承担
+
+如有疑问，请先通过Issue讨论，再决定是否提交。
+
+## 侵权处理
+
+若你认为仓库中某些内容侵犯权益，请通过[侵权下架Issue](https://github.com/1267816/jnu-cs2026-reviewhub/issues/new?template=takedown.md)提交，或在普通Issue中写明：
+
+1. 你的姓名或名称
+2. 联系方式
+3. 涉嫌侵权作品名称
+4. 作品在仓库中的路径或链接
+5. 初步权利证明
+6. 需要处理的方式
+
+维护者核实后尽快处理。GitHub平台侧也提供DMCA下架通道。
+
 ## 许可证
 
-本仓库文字内容采用CC BY-NC-SA 4.0许可。
+本仓库中由贡献者原创的文字内容采用CC BY-NC-SA 4.0许可。该许可的核心是：
+
+1. 署名：使用或改编时标明作者和来源
+2. 非商业性使用：不得用于商业目的
+3. 相同方式共享：改编作品需按相同许可发布
+
+第三方材料、教师课件、试题、教材和平台内容版权归原权利人，不在本仓库许可范围内。
 
 | 项目 | 内容 |
 |---|---|
@@ -259,3 +391,15 @@ Issue标题示例：
 - [Charles-Ziang/JNU-CPP-Review](https://github.com/Charles-Ziang/JNU-CPP-Review)
 - [zhanjuex/JNU_848](https://github.com/zhanjuex/JNU_848)
 - [yuanduobin/university-sources](https://github.com/yuanduobin/university-sources)
+- [QSCTech/zju-icicles](https://github.com/QSCTech/zju-icicles)
+- [lib-pku/libpku](https://github.com/lib-pku/libpku)
+- [PKUanonym/REKCARC-TSC-UHT](https://github.com/PKUanonym/REKCARC-TSC-UHT)
+- [USTC-Resource/USTC-Course](https://github.com/USTC-Resource/USTC-Course)
+- [idealclover/NJU-Review-Materials](https://github.com/idealclover/NJU-Review-Materials)
+- [c-hj/SJTU-Courses](https://github.com/c-hj/SJTU-Courses)
+- [SEU-Share/SEU-Share](https://github.com/SEU-Share/SEU-Share)
+- [ZZU-Share/ZZU-Courses](https://github.com/ZZU-Share/ZZU-Courses)
+- [xjtu-share/xjtu-share](https://github.com/xjtu-share/xjtu-share)
+- [openwhu/OpenWHU](https://github.com/openwhu/OpenWHU)
+- [bjut-swift/BJUT-Helper](https://github.com/bjut-swift/BJUT-Helper)
+- [CQUT-OpenProject/Archive-Program](https://github.com/CQUT-OpenProject/Archive-Program)
