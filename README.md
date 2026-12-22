@@ -154,6 +154,12 @@ Issue 标题示例：
 2. 符合要求则合并；不符合则留言说明原因。
 3. 合并后的内容按 CC BY-NC-SA 4.0 许可发布。
 
+## 贡献者
+
+感谢所有参与贡献的同学。头像来自仓库提交记录，会随新贡献自动更新。
+
+[![贡献者](https://contrib.rocks/image?repo=1267816/jnu-cs2026-reviewhub)](https://github.com/1267816/jnu-cs2026-reviewhub/graphs/contributors)
+
 ## 许可证
 
 本仓库中的笔记、复习提纲、经验总结等文字内容采用 **CC BY-NC-SA 4.0** 许可。
