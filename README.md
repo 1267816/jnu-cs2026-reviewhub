@@ -1,13 +1,13 @@
-# 暨南大学2026级计科/软工复习笔记与经验共享库
+# 暨南大学计科/软工复习笔记与经验共享库
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
 
-本仓库是学生自发维护的非官方仓库，不代表暨南大学或相关课程教师立场。本仓库面向暨南大学2026级计科/软工学生，集中分享原创课程笔记、复习提纲、课程经验、选课经验与备考经验。
+本仓库是学生自发维护的非官方仓库，不代表暨南大学或相关课程教师立场。本仓库由2026级计科/软工学生发起，面向暨南大学计科/软工学生，集中分享原创课程笔记、复习提纲和经验总结。
 
 ## 目录
 
-- [暨南大学2026级计科/软工复习笔记与经验共享库](#暨南大学2026级计科软工复习笔记与经验共享库)
+- [暨南大学计科/软工复习笔记与经验共享库](#暨南大学计科软工复习笔记与经验共享库)
   - [目录](#目录)
   - [收录边界](#收录边界)
   - [内容组织](#内容组织)
@@ -249,7 +249,7 @@ Issue标题示例：
 
 ## 相关项目
 
-本项目不替代以下项目，而是在已有实践基础上，面向2026级计科/软工复习场景的补充型共享库，内容边界更明确。
+本项目不替代以下项目，而是在已有实践基础上，面向暨南大学计科/软工复习场景的补充型共享库，内容边界更明确。
 
 - [H3Art-q/JNU-IS-CST-Courses](https://github.com/H3Art-q/JNU-IS-CST-Courses)
 - [peanutzhen/JnuCS](https://github.com/peanutzhen/JnuCS)
