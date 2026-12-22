@@ -13,8 +13,9 @@
   - [内容组织](#内容组织)
   - [使用方式](#使用方式)
   - [贡献方式](#贡献方式)
+    - [零基础最短路径](#零基础最短路径)
     - [贡献前确认](#贡献前确认)
-    - [方式一：网页端提交（推荐）](#方式一网页端提交推荐)
+    - [方式一：网页端提交详细步骤](#方式一网页端提交详细步骤)
     - [方式二：GitHub Desktop提交（图形界面）](#方式二github-desktop提交图形界面)
     - [方式三：本地Git提交（可选）](#方式三本地git提交可选)
     - [Pull Request填写说明](#pull-request填写说明)
@@ -86,6 +87,19 @@ experience/exam-preparation/<github-username>/
 
 贡献者无需会写代码或本地部署。推荐网页端或GitHub Desktop，批量整理可用本地Git。
 
+### 零基础最短路径
+
+适合只会用浏览器的同学。不用安装Git，也不用命令行。
+
+1. 点[Fork仓库](https://github.com/1267816/jnu-cs2026-reviewhub/fork)创建你的副本
+2. 在副本里进入课程目录，点击**Add file**→**Upload files**上传文件
+3. 填一句提交说明，例如`新增：数据结构笔记`
+4. 点**Commit changes**
+5. 点**Contribute**→**Open pull request**
+6. 按模板填写课程、文件名和内容类型，提交
+
+卡住时提Issue，写“我想上传什么，卡在哪一步”，维护者会帮你。
+
 ### 贡献前确认
 
 - 内容属于原创笔记、个人整理或经验总结。
@@ -95,7 +109,7 @@ experience/exam-preparation/<github-username>/
 - 文件命名清晰，放入合适位置。
 - 提交内容按CC BY-NC-SA 4.0许可发布。
 
-### 方式一：网页端提交（推荐）
+### 方式一：网页端提交详细步骤
 
 适合新增、修改、上传文件，无需Git基础。
 
@@ -140,7 +154,7 @@ git push origin add-your-topic
 
 ### Pull Request填写说明
 
-提交时，请写清楚：
+提交时写清楚：
 
 1. 课程或主题
 2. 你的GitHub用户名/所在目录
