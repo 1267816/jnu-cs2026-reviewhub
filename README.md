@@ -2,6 +2,9 @@
 
 > 仓库：`jnu-cs2026-reviewhub` · 公开仓库 · 初始化阶段
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
+
 本仓库面向暨南大学 2026 级计算机科学与技术专业学生，用于集中分享**原创课程笔记、复习提纲、课程经验、选课经验与备考经验**。目标是让资料可检索、可协作、可长期维护，避免散落在 QQ 群和网盘中过期失效。
 
 ## 收录边界
