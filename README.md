@@ -1,11 +1,9 @@
 # 暨南大学2026级计科/软工复习笔记与经验共享库
 
-> 仓库：`jnu-cs2026-reviewhub`，公开仓库，当前为初始化阶段。
-
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
 
-本仓库面向暨南大学2026级计科/软工学生，集中分享原创课程笔记、复习提纲、课程经验、选课经验与备考经验。目标是让资料可检索、可协作、可长期维护，避免散落在QQ群和网盘中过期失效。
+本仓库面向暨南大学2026级计科/软工学生，集中分享原创课程笔记、复习提纲、课程经验、选课经验与备考经验。
 
 ## 目录
 
@@ -112,7 +110,7 @@ experience/exam-preparation/<github-username>/
 
 ### 方式二：GitHub Desktop提交（图形界面）
 
-适合不熟悉命令行但需在本地编辑Markdown的贡献者。
+适合不熟悉命令行，但需在本地编辑Markdown的贡献者。
 
 1. 安装并登录GitHub Desktop。
 2. 添加仓库：
@@ -123,8 +121,6 @@ experience/exam-preparation/<github-username>/
 5. 点击`Commit to main`。
 6. 点击右上角`Push origin`推送。
 7. 仓库所有者改动直接进入`main`。其他贡献者先Fork再克隆自己的Fork，推送后点击`Create Pull Request`提交审核。
-
-> 一次提交只做一件事，方便审核和回退。
 
 ### 方式三：本地Git提交（可选）
 
@@ -140,19 +136,19 @@ git commit -m "新增：数据结构复习提纲"
 git push origin add-your-topic
 ```
 
-推送后在网页打开Pull Request。
+推送后，在网页打开Pull Request。
 
 ### Pull Request填写说明
 
-提交时写清：
+提交时，请写清楚：
 
-- 课程或主题
-- 你的GitHub用户名/所在目录
-- 内容类型：笔记/复习提纲/经验总结/勘误
-- 是否为原创或个人整理
-- 是否确认不含试卷、课件原件、教材扫描件、考试内容及答案
-- 引用外部资料时列出来源
-- 变更摘要
+1. 课程或主题
+2. 你的GitHub用户名/所在目录
+3. 内容类型：笔记/复习提纲/经验总结/勘误或其他
+4. 是否为原创或个人整理
+5. 是否确认不含试卷、课件原件、教材扫描件、考试内容及答案
+6. 引用外部资料时列出来源
+7. 变更摘要
 
 示例标题：
 
@@ -162,9 +158,9 @@ git push origin add-your-topic
 
 ### 反馈与纠错
 
-- 发现错误、过期或违规内容：提Issue，写明位置和问题。
-- 补充内容走Pull Request，不在Issue粘贴大段资料。
-- 对收录边界有疑问：先提Issue讨论。
+- 发现错误、过期或违规内容，请提Issue，写明位置和问题。
+- 补充内容请走Pull Request，不要在Issue粘贴大段资料。
+- 对收录边界有疑问，请先提Issue讨论。
 
 Issue标题示例：
 
@@ -179,7 +175,8 @@ Issue标题示例：
 
 ## 想成为维护者？
 
-项目规模扩大后，维护不应只由仓库所有者承担。欢迎持续贡献、熟悉内容边界并愿意参与审核的同学成为维护者。
+项目规模扩大后，仓库所有者难以承担所有维护工作。
+欢迎持续贡献、熟悉内容边界并愿意参与审核的同学成为维护者。
 
 ### 维护者职责
 
