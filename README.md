@@ -63,7 +63,7 @@ experience/exam-preparation/<github-username>/
 
 ## 贡献方式
 
-贡献者不需要会写代码，也不需要本地部署。推荐用网页端完成；批量整理或需要本地工具处理时，可用本地 Git。
+贡献者不需要会写代码，也不需要本地部署。推荐用网页端或 GitHub Desktop 完成；需要批量整理或本地工具处理时，可用本地 Git。
 
 ### 贡献前确认
 
@@ -87,12 +87,28 @@ experience/exam-preparation/<github-username>/
 7. 在 Pull Request 中填写变更说明（模板见下节），确认无误后提交。
 8. 等待维护者审核。如需修改，继续在你的 Fork 中编辑并推送，Pull Request 会自动更新。
 
-### 方式二：本地 Git 提交（可选）
+### 方式二：GitHub Desktop 提交（图形界面）
+
+适合不熟悉命令行、但想在本地编辑 Markdown 文件的贡献者。
+
+1. 安装并登录 GitHub Desktop。
+2. 添加仓库：
+   - 已克隆：`File` → `Add Local Repository`，选择仓库目录（例如 `D:\github_repo\jnu-cs2026-reviewhub`）。
+   - 未克隆：`File` → `Clone repository`，选择 `1267816/jnu-cs2026-reviewhub`，或粘贴仓库地址。
+3. 在本地编辑文件，GitHub Desktop 左侧会列出变更。
+4. 在左下角 `Summary` 填写提交说明，例如 `新增：数据结构复习提纲`；`Description` 可补充变更细节。
+5. 点击 `Commit to main`。
+6. 点击右上角 `Push origin` 推送到 GitHub。
+7. 若你是仓库所有者，改动会直接进入 `main`；若你是其他贡献者，请先 Fork 再克隆你的 Fork，推送后点击 `Create Pull Request`，按“Pull Request 填写说明”提交审核。
+
+> 建议一次提交只做一件事，方便审核和回退。
+
+### 方式三：本地 Git 提交（可选）
 
 适合批量整理、调整目录或使用本地工具处理文件。
 
 ```bash
-git clone git@github.com:1267816/jnu-cs2026-reviewhub.git
+git clone https://github.com/1267816/jnu-cs2026-reviewhub.git
 cd jnu-cs2026-reviewhub
 git checkout -b add-your-topic
 # 添加或修改文件
