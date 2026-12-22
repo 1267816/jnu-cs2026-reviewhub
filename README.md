@@ -156,9 +156,12 @@ Issue 标题示例：
 
 ## 贡献者
 
-感谢所有参与贡献的同学。头像来自仓库提交记录，会随新贡献自动更新。
+感谢所有参与贡献的同学。下方列表由 GitHub Action 自动生成，随新提交更新。
 
-[![贡献者](https://contrib.rocks/image?repo=1267816/jnu-cs2026-reviewhub)](https://github.com/1267816/jnu-cs2026-reviewhub/graphs/contributors)
+<!-- readme: contributors -start -->
+<!-- readme: contributors -end -->
+
+完整统计见 [GitHub 贡献者页](https://github.com/1267816/jnu-cs2026-reviewhub/graphs/contributors)。
 
 ## 许可证
 

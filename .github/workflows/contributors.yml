@@ -1,0 +1,26 @@
+name: 更新贡献者列表
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  contrib-readme-job:
+    runs-on: ubuntu-latest
+    name: 自动生成贡献者表格
+    steps:
+      - name: 生成贡献者列表
+        uses: akhilmhdh/contributors-readme-action@v2.3.11
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          image_size: 80
+          columns_per_row: 6
+          use_username: true
+          commit_message: "docs: 自动更新贡献者列表"
