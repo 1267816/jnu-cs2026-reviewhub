@@ -1,6 +1,6 @@
 # 暨南大学 2026 级计科复习笔记与经验共享库
 
-> 仓库：`jnu-cs2026-reviewhub` · 公开仓库 · 初始化阶段
+> 仓库：`jnu-cs2026-reviewhub`，公开仓库，当前为初始化阶段。
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
