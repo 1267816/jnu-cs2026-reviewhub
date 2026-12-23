@@ -1,1 +1,232 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C语言期末冲刺题库</title><meta http-equiv="refresh" content="0; url=./C语言/woteteow/期末刷题网站/"><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#07090d;color:#78859a;font-family:-apple-system,"PingFang SC",sans-serif;font-size:15px}a{color:#79a6d8}</style></head><body>正在进入题库… <a href="./C语言/woteteow/期末刷题网站/">点这里</a></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暨南大学计科/软工复习资料导航</title>
+<meta name="description" content="暨南大学计科/软工学生自发维护的非官方复习资料导航：在线刷题站与复习资料入口。">
+<script>
+/* 主题：优先本地记忆，其次跟随系统；在样式前执行，避免闪烁 */
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('reviewhub.nav.theme'); } catch (e) {}
+  var theme = (saved === 'light' || saved === 'dark')
+    ? saved
+    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --panel:#ffffff;
+    --panel-2:#f8fafc;
+    --text:#17212f;
+    --muted:#5b6b7f;
+    --line:#dfe6ee;
+    --accent:#1f6feb;
+    --accent-hover:#1a5fd0;
+    --accent-soft:rgba(31,111,235,.1);
+    --tag-bg:#eef3f9;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px -18px rgba(15,23,42,.25);
+    --radius:14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0b1016;
+    --panel:#111821;
+    --panel-2:#0e151d;
+    --text:#e7eef7;
+    --muted:#93a3b5;
+    --line:#22303f;
+    --accent:#5aa9ff;
+    --accent-hover:#7bb9ff;
+    --accent-soft:rgba(90,169,255,.14);
+    --tag-bg:#172331;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -20px rgba(0,0,0,.8);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .logo{
+    width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;
+  }
+  .theme-btn{
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+  main{padding:44px 0 56px}
+  h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 10px}
+  .lead{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .group{margin-top:30px}
+  .group-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  .group-head h2{font-size:17px;margin:0}
+  .group-head span{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{
+    display:flex;flex-direction:column;gap:10px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .card h3{font-size:16px;margin:0;line-height:1.4}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-size:12px;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:2px 9px;white-space:nowrap;
+  }
+  .desc{margin:0;color:var(--muted);font-size:14px;flex:1}
+  .meta{margin:0;color:var(--muted);font-size:12.5px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--accent);color:#fff;border-radius:9px;padding:8px 14px;
+    font-size:14px;font-weight:600;text-decoration:none;
+  }
+  html[data-theme="dark"] .btn{color:#08111b}
+  .btn:hover{background:var(--accent-hover);text-decoration:none}
+  .btn-ghost{
+    background:var(--panel-2);color:var(--text);border:1px solid var(--line);font-weight:500;
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--panel-2)}
+  .empty{
+    border:1px dashed var(--line);border-radius:var(--radius);padding:22px;
+    color:var(--muted);font-size:14px;background:var(--panel-2);
+  }
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:24px 0 32px;color:var(--muted);font-size:13px}
+  footer p{margin:0 0 8px}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="logo" aria-hidden="true">J</span><span>暨南大学计科/软工复习资料导航</span></div>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="切换浅色或深色模式">切换主题</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>复习资料导航</h1>
+  <p class="lead">学生自发维护的复习网站入口，非官方页面，不代表暨南大学或相关课程教师立场。</p>
+  <div id="sites"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/1267816/jnu-cs2026-reviewhub" target="_blank" rel="noopener">GitHub仓库</a>
+      <a href="https://github.com/1267816/jnu-cs2026-reviewhub/blob/main/README.md" target="_blank" rel="noopener">投稿与收录规则</a>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+    </div>
+    <p>原创内容按CC BY-NC-SA 4.0许可，侵权请通过仓库Issue联系。导航页由AI辅助编写。</p>
+  </div>
+</footer>
+
+<script>
+/* ========== 站点数据（扩展入口） ==========
+   新增一个网站：在SITES数组里追加一个对象即可。
+   必填：group（分组名，如「课程」「经验」）、title、desc、href
+   选填：contributor（贡献者）、tags（标签数组）、links（附加链接数组，每项 {label, href}）
+   href使用相对路径，如 './C语言/woteteow/期末刷题网站/quiz/'，不要写死域名。
+*/
+var SITES = [
+  {
+    group: '课程',
+    title: 'C语言期末刷题网站',
+    desc: '高级语言程序设计期末复习：150道课程练习题、3套整卷、按题型专项、模拟考试、错题本与收藏。',
+    contributor: 'woteteow',
+    tags: ['在线刷题', '自测'],
+    href: './C语言/woteteow/期末刷题网站/quiz/',
+    links: []
+  }
+];
+/* ========== 数据结束 ========== */
+
+(function () {
+  var root = document.getElementById('sites');
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function card(site) {
+    var tags = (site.tags || []).map(function (t) {
+      return '<span class="tag">' + esc(t) + '</span>';
+    }).join('');
+    var extra = (site.links || []).map(function (l) {
+      return '<a class="btn btn-ghost" href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
+    }).join('');
+    return '' +
+      '<article class="card">' +
+        '<div class="card-top">' +
+          '<h3>' + esc(site.title) + '</h3>' +
+          (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '</div>' +
+        '<p class="desc">' + esc(site.desc) + '</p>' +
+        (site.contributor ? '<p class="meta">贡献者：' + esc(site.contributor) + '</p>' : '') +
+        '<div class="btn-row">' +
+          '<a class="btn" href="' + esc(site.href) + '">进入网站</a>' +
+          extra +
+        '</div>' +
+      '</article>';
+  }
+
+  if (!SITES.length) {
+    root.innerHTML = '<div class="empty">暂时还没有上线的网站，欢迎通过GitHub Issue投稿。</div>';
+    return;
+  }
+
+  var groups = [];
+  var map = {};
+  SITES.forEach(function (site) {
+    var g = site.group || '其他';
+    if (!map[g]) { map[g] = []; groups.push(g); }
+    map[g].push(site);
+  });
+
+  root.innerHTML = groups.map(function (g) {
+    return '' +
+      '<section class="group">' +
+        '<div class="group-head"><h2>' + esc(g) + '</h2><span>' + map[g].length + '个站点</span></div>' +
+        '<div class="grid">' + map[g].map(card).join('') + '</div>' +
+      '</section>';
+  }).join('');
+
+  var btn = document.getElementById('themeBtn');
+  function label() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    btn.textContent = dark ? '切换到浅色' : '切换到深色';
+    btn.setAttribute('aria-label', btn.textContent);
+  }
+  btn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('reviewhub.nav.theme', next); } catch (e) {}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>
