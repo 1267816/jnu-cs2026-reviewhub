@@ -150,6 +150,7 @@ function viewHome(){
 
       <footer>
         <p>快捷键：<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
+        <p class="credit">当前网站主要创作者为 woteteow，配合室友与 AI 共建所成</p>
       </footer>
     </div>
   </div>`;
@@ -157,4 +158,3 @@ function viewHome(){
 }
 
 export { viewHome };
-//（注：内容由AI生成）

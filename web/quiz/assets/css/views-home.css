@@ -106,3 +106,4 @@
 .mine .count{margin-left:auto;font-family:var(--mono);font-size:24px;font-weight:600}
 footer{padding:56px 0 40px;text-align:center;color:var(--dim);font-size:12px}
 footer .kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px}
+footer .credit{margin-top:10px}
