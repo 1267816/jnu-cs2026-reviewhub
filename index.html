@@ -49,6 +49,9 @@
   html[data-theme="dark"]{color-scheme:dark}
   body{
     margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
     background:var(--bg);
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -61,23 +64,19 @@
   .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
   .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-  .logo{
-    width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
-    background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;
-  }
   .theme-btn{
     border:1px solid var(--line);background:var(--panel);color:var(--text);
     border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;
   }
   .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
-  main{padding:44px 0 56px}
+  main.wrap{flex:1;width:100%;padding-top:64px;padding-bottom:56px}
   h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 10px}
   .lead{margin:0;color:var(--muted);font-size:15px;max-width:680px}
   .group{margin-top:30px}
   .group-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
   .group-head h2{font-size:17px;margin:0}
   .group-head span{color:var(--muted);font-size:13px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
   .card{
     display:flex;flex-direction:column;gap:10px;
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
@@ -98,7 +97,7 @@
     background:var(--accent);color:#fff;border-radius:9px;padding:8px 14px;
     font-size:14px;font-weight:600;text-decoration:none;
   }
-  html[data-theme="dark"] .btn{color:#08111b}
+  html[data-theme="dark"] .btn:not(.btn-ghost){color:#08111b}
   .btn:hover{background:var(--accent-hover);text-decoration:none}
   .btn-ghost{
     background:var(--panel-2);color:var(--text);border:1px solid var(--line);font-weight:500;
@@ -112,12 +111,26 @@
   footer p{margin:0 0 8px}
   footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  @media (max-width:600px){
+    .wrap{padding:0 16px}
+    .topbar-in{min-height:54px;gap:10px}
+    .brand{font-size:14px;line-height:1.35}
+    .theme-btn{flex:none;margin-left:auto;padding:6px 10px}
+    main.wrap{padding-top:36px;padding-bottom:40px}
+    h1{font-size:26px;margin-bottom:8px}
+    .lead{font-size:14px}
+    .group{margin-top:24px}
+    .card{padding:16px}
+    .btn-row{flex-direction:column}
+    .btn-row .btn{width:100%}
+    footer{padding:20px 0 26px}
+  }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand"><span class="logo" aria-hidden="true">J</span><span>暨南大学计科/软工复习资料导航</span></div>
+    <div class="brand"><span>暨南大学计科/软工复习资料导航</span></div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="切换浅色或深色模式">切换主题</button>
   </div>
 </header>
@@ -143,15 +156,17 @@
 /* ========== 站点数据（扩展入口） ==========
    新增一个网站：在SITES数组里追加一个对象即可。
    必填：group（分组名，如「课程」「经验」）、title、desc、href
-   选填：contributor（贡献者）、tags（标签数组）、links（附加链接数组，每项 {label, href}）
+   选填：contributor（贡献者）、repo（仓库内相对路径，生成「查看GitHub目录」按钮）、tags（标签数组）、links（附加链接数组，每项 {label, href}）
    href使用相对路径，如 './C语言/woteteow/期末刷题网站/quiz/'，不要写死域名。
 */
+var REPO_URL = 'https://github.com/1267816/jnu-cs2026-reviewhub';
 var SITES = [
   {
     group: '课程',
     title: 'C语言期末刷题网站',
     desc: '高级语言程序设计期末复习：150道课程练习题、3套整卷、按题型专项、模拟考试、错题本与收藏。',
     contributor: 'woteteow',
+    repo: 'C语言/woteteow',
     tags: ['在线刷题', '自测'],
     href: './C语言/woteteow/期末刷题网站/quiz/',
     links: []
@@ -170,10 +185,18 @@ var SITES = [
       .replace(/"/g, '&quot;');
   }
 
+  function repoHref(path) {
+    var segs = String(path).replace(/^\/+|\/+$/g, '').split('/').map(encodeURIComponent);
+    return REPO_URL + '/tree/main/' + segs.join('/');
+  }
+
   function card(site) {
     var tags = (site.tags || []).map(function (t) {
       return '<span class="tag">' + esc(t) + '</span>';
     }).join('');
+    var repoBtn = site.repo
+      ? '<a class="btn btn-ghost" href="' + esc(repoHref(site.repo)) + '" target="_blank" rel="noopener">查看GitHub目录</a>'
+      : '';
     var extra = (site.links || []).map(function (l) {
       return '<a class="btn btn-ghost" href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
     }).join('');
@@ -187,6 +210,7 @@ var SITES = [
         (site.contributor ? '<p class="meta">贡献者：' + esc(site.contributor) + '</p>' : '') +
         '<div class="btn-row">' +
           '<a class="btn" href="' + esc(site.href) + '">进入网站</a>' +
+          repoBtn +
           extra +
         '</div>' +
       '</article>';
