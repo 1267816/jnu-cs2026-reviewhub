@@ -1,5 +1,8 @@
 # 暨南大学计科/软工复习笔记与经验共享库
 
+> 🔗 **在线官方站点（Main）**：(https://woteteow.github.io/CMain-ThubE/quiz/)
+
+
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#贡献方式)
 
