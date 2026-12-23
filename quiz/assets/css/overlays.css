@@ -1,0 +1,35 @@
+/* 7. 浮层：toast 与弹窗遮罩。 */
+/* ============ toast ============ */
+#toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:#101A2C;color:#E9EEF9;border:1px solid rgba(62,233,255,.35);
+  padding:11px 20px;border-radius:12px;font-size:13.5px;z-index:200;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:0 20px 40px -20px #000;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+html[data-theme="light"] #toast{background:#101A2C}
+
+
+/* ============ 弹窗 ============ */
+.modal-mask{
+  position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;
+  background:rgba(3,7,15,.7);backdrop-filter:blur(6px);animation:fadeUp .22s ease both;
+}
+.modal{
+  width:min(580px,100%);background:var(--bg-soft);border:1px solid var(--line-strong);
+  border-radius:var(--r-lg);padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);
+  animation:fadeUp .28s cubic-bezier(.2,.9,.2,1) both;
+}
+.modal h3{font-size:17px;margin-bottom:6px}
+.modal p{font-size:13px;color:var(--dim);line-height:1.8}
+.modal textarea{
+  width:100%;height:132px;margin-top:14px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--panel-2);color:var(--txt);
+  font-family:var(--mono);font-size:11.5px;line-height:1.6;resize:vertical;outline:none;
+}
+.modal textarea:focus{border-color:var(--cyan)}
+.modal-actions{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.modal-actions .btn.ghost{margin-right:auto}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view{animation:fadeUp .4s ease both}
