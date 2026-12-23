@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C语言期末冲刺题库</title>
+<meta name="description" content="高级语言程序设计期末刷题站：150 道课程练习题，三套整卷、按题型专项、模拟考试与错题本，纯静态、免登录。">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1000px 560px at 16% -10%, rgba(62,233,255,.26), transparent 64%),
+      radial-gradient(900px 560px at 90% 8%, rgba(160,140,255,.24), transparent 66%),
+      radial-gradient(760px 520px at 50% 116%, rgba(62,233,255,.10), transparent 72%),
+      #07090d;
+    color:#e8eef7;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:56px 24px;
+  }
+  /* 细网格，增加质感 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+    background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(900px 700px at 50% 18%,#000 24%,transparent 80%);
+    -webkit-mask-image:radial-gradient(900px 700px at 50% 18%,#000 24%,transparent 80%);
+  }
+  main{position:relative;width:100%;max-width:760px;text-align:center}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.1em;color:#8fe9ff;
+    border:1px solid rgba(143,233,255,.28);
+    background:rgba(143,233,255,.06);
+    border-radius:999px;padding:6px 14px;margin-bottom:26px;
+    box-shadow:0 0 0 1px rgba(143,233,255,.04), 0 6px 24px -12px rgba(143,233,255,.5);
+  }
+  .badge i{
+    width:6px;height:6px;border-radius:50%;background:#8fe9ff;
+    box-shadow:0 0 10px 2px rgba(143,233,255,.75);
+  }
+
+  h1{
+    margin:0 0 18px;font-size:clamp(32px,6vw,54px);line-height:1.16;
+    font-weight:800;letter-spacing:-.02em;
+  }
+  h1 .grad{
+    background:linear-gradient(112deg,#ffffff 8%,#9beeff 42%,#b9a8ff 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{
+    margin:0 auto 34px;max-width:520px;font-size:16px;color:#8b98ab;
+  }
+  .lead b{color:#cfd9e6;font-weight:600}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-size:17px;font-weight:700;
+    color:#04121a;padding:16px 40px;border-radius:14px;
+    background:linear-gradient(112deg,#3EE9FF 0%,#8FB4FF 52%,#A08CFF 100%);
+    box-shadow:0 14px 44px -14px rgba(90,190,255,.75), inset 0 1px 0 rgba(255,255,255,.42);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 20px 56px -14px rgba(120,200,255,.85), inset 0 1px 0 rgba(255,255,255,.5)}
+  .cta:active{transform:translateY(0)}
+  .cta .arw{transition:transform .18s ease}
+  .cta:hover .arw{transform:translateX(4px)}
+
+  .stats{
+    display:flex;justify-content:center;gap:0;
+    margin:40px auto 0;max-width:520px;
+    border-top:1px solid rgba(255,255,255,.07);
+    border-bottom:1px solid rgba(255,255,255,.07);
+    padding:20px 0;
+  }
+  .stats div{flex:1;position:relative}
+  .stats div+div::before{
+    content:"";position:absolute;left:0;top:14%;height:72%;width:1px;
+    background:linear-gradient(transparent,rgba(255,255,255,.12),transparent);
+  }
+  .stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(112deg,#dff6ff,#9beeff 60%,#b9a8ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stats span{font-size:12.5px;color:#6f7c8f;letter-spacing:.06em}
+
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:30px 0 0}
+  .chip{
+    font-size:13px;color:#aab6c6;
+    border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.028);
+    border-radius:8px;padding:7px 12px;
+    transition:border-color .18s,color .18s,background .18s;
+  }
+  .chip:hover{border-color:rgba(143,233,255,.32);color:#d6e9f5;background:rgba(143,233,255,.06)}
+
+  .note{
+    margin:34px auto 0;max-width:540px;font-size:13px;color:#78859a;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:12px;padding:14px 18px;text-align:left;
+  }
+  .note b{color:#9fb0c4;font-weight:600}
+
+  footer{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .links{display:flex;gap:22px;font-size:13px}
+  .links a{color:#79a6d8;text-decoration:none;transition:color .15s}
+  .links a:hover{color:#a9d1f7}
+  .copy{font-size:12px;color:#5b6675}
+
+  /* 入场动效 */
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .badge,h1,.lead,.cta,.stats,.chips,.note,footer{animation:rise .62s cubic-bezier(.22,.68,.3,1) both}
+  .badge{animation-delay:.02s}
+  h1{animation-delay:.08s}
+  .lead{animation-delay:.14s}
+  .cta{animation-delay:.2s}
+  .stats{animation-delay:.26s}
+  .chips{animation-delay:.32s}
+  .note{animation-delay:.38s}
+  footer{animation-delay:.44s}
+
+  @media (max-width:520px){
+    body{padding:40px 20px}
+    h1{font-size:30px}
+    .lead{font-size:15px;margin-bottom:28px}
+    .cta{width:100%;justify-content:center;padding:15px 20px;font-size:16px}
+    .stats b{font-size:22px}
+    .stats span{font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge"><i></i>JNU · 计算机科学 / 软件工程</span>
+
+  <h1>把 150 道题<br><span class="grad">练成肌肉记忆</span></h1>
+
+  <p class="lead">
+    高级语言程序设计期末复习。三套整卷、<b>五种题型</b>、边练边看解析，
+    进度只存在你自己的浏览器里。
+  </p>
+
+  <a class="cta" href="./quiz/">开始刷题<span class="arw">→</span></a>
+
+  <div class="stats">
+    <div><b>150</b><span>道题目</span></div>
+    <div><b>3</b><span>套整卷</span></div>
+    <div><b>5</b><span>种题型</span></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">按题型专项</span>
+    <span class="chip">随机 20 题</span>
+    <span class="chip">模拟考试 30 分钟</span>
+    <span class="chip">错题本</span>
+    <span class="chip">收藏夹</span>
+    <span class="chip">跨设备同步</span>
+  </div>
+
+  <p class="note">
+    <b>不用注册，也不会收集任何数据。</b>换设备时，在题库里点「同步到其它设备」复制一条链接，另一台打开就能把进度接上。
+  </p>
+
+  <footer>
+    <div class="links">
+      <a href="https://github.com/woteteow/CMain-ThubE">源码仓库</a>
+      <a href="https://github.com/woteteow/CMain-ThubE/blob/main/README.md">项目说明</a>
+      <a href="./quiz/">直接进题库</a>
+    </div>
+    <div class="copy">题目为课程练习题整理，非历年真题、非试卷原件 · 原创内容 CC BY-NC-SA 4.0</div>
+  </footer>
+</main>
+</body>
+</html>
