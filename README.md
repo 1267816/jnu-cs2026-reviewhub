@@ -1,6 +1,6 @@
 # 暨南大学计科/软工复习笔记与经验共享库
 
-> 🔗 **在线官方站点（Main）**：(https://woteteow.github.io/CMain-ThubE/web/quiz/)
+> **在线刷题站**：[C语言期末冲刺题库](https://1267816.github.io/jnu-cs2026-reviewhub/C语言/woteteow/期末刷题网站/quiz/)（校内非官方，由贡献者维护）
 
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
