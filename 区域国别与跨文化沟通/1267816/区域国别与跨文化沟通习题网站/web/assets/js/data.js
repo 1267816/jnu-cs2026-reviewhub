@@ -100,7 +100,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "The UK \"consists of England, Scotland, Wales, and Northern Ireland.\" The Republic of Ireland is an independent country.",
-   "source": "学习通Unit 1选择题第1题"
+   "source": "学习通Unit 1选择题第1题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-choice-u1-02",
@@ -117,7 +118,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "The monarch is only the ceremonial head of state; political power is exercised by the elected government led by the Prime Minister.",
-   "source": "学习通Unit 1选择题第2题"
+   "source": "学习通Unit 1选择题第2题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-choice-u1-03",
@@ -134,7 +136,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "After a referendum in 2016, the UK formally withdrew from the EU in 2020. (B is the referendum year, not the withdrawal.)",
-   "source": "学习通Unit 1选择题第3题"
+   "source": "学习通Unit 1选择题第3题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-choice-u1-04",
@@ -151,7 +154,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "Germany is a federal parliamentary republic that emphasizes democracy, federalism, and cooperation among its states.",
-   "source": "学习通Unit 1选择题第4题"
+   "source": "学习通Unit 1选择题第4题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-05",
@@ -168,7 +172,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "Germany was unified in 1871 and divided after WWII; it was reunified in 1990. (A is the year of unification, not reunification.)",
-   "source": "学习通Unit 1选择题第5题"
+   "source": "学习通Unit 1选择题第5题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-06",
@@ -185,7 +190,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "The Mittelstand refers to highly specialized small and medium-sized enterprises, often global leaders in niche markets.",
-   "source": "学习通Unit 1选择题第6题"
+   "source": "学习通Unit 1选择题第6题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-07",
@@ -202,7 +208,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "Germany's dual system \"combines classroom learning with practical workplace experience\" to develop a highly skilled workforce.",
-   "source": "学习通Unit 1选择题第7题"
+   "source": "学习通Unit 1选择题第7题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-08",
@@ -219,7 +226,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "France is \"the largest country in the European Union by land area.\"",
-   "source": "学习通Unit 1选择题第8题"
+   "source": "学习通Unit 1选择题第8题",
+   "point": "法国政治与历史"
   },
   {
    "id": "lt-choice-u1-09",
@@ -236,7 +244,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "France was the birthplace of the French Revolution in 1789, which profoundly influenced modern ideas of liberty, equality, and democracy.",
-   "source": "学习通Unit 1选择题第9题"
+   "source": "学习通Unit 1选择题第9题",
+   "point": "法国政治与历史"
   },
   {
    "id": "lt-choice-u1-10",
@@ -253,7 +262,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "France is a semi-presidential republic: power is shared between a directly elected president and a prime minister responsible to parliament.",
-   "source": "学习通Unit 1选择题第10题"
+   "source": "学习通Unit 1选择题第10题",
+   "point": "法国政治与历史"
   },
   {
    "id": "lt-choice-u1-11",
@@ -270,7 +280,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "Spain joined the European Union in 1986, after returning to democracy in the late 1970s.",
-   "source": "学习通Unit 1选择题第11题"
+   "source": "学习通Unit 1选择题第11题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "lt-choice-u1-12",
@@ -287,7 +298,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "The Port of Rotterdam, \"Europe's largest seaport,\" is in the Netherlands. (Antwerp-Bruges in Belgium is \"one of Europe's busiest ports,\" not the largest.)",
-   "source": "学习通Unit 1选择题第12题"
+   "source": "学习通Unit 1选择题第12题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "lt-choice-u1-13",
@@ -304,7 +316,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "The University of Bologna in Italy is widely regarded as the oldest continuously operating university in the world.",
-   "source": "学习通Unit 1选择题第13题"
+   "source": "学习通Unit 1选择题第13题",
+   "point": "英国名校与文化地标"
   },
   {
    "id": "lt-choice-u1-14",
@@ -321,7 +334,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "The Renaissance began in the 14th century in Italian city-states, especially Florence.",
-   "source": "学习通Unit 1选择题第14题"
+   "source": "学习通Unit 1选择题第14题",
+   "point": "欧洲思想文化与历史"
   },
   {
    "id": "lt-choice-u1-15",
@@ -339,7 +353,8 @@ export const BANK = {
    ],
    "ans": "ACD",
    "exp": "The UK, Spain, Belgium, and the Netherlands are constitutional monarchies. Germany and Italy are parliamentary republics; France is semi-presidential.",
-   "source": "学习通Unit 1选择题第15题"
+   "source": "学习通Unit 1选择题第15题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-choice-u1-16",
@@ -356,7 +371,8 @@ export const BANK = {
    ],
    "ans": "AD",
    "exp": "Western Europe \"typically includes\" Germany and Switzerland. Italy and Greece belong to Southern Europe.",
-   "source": "学习通Unit 1选择题第16题"
+   "source": "学习通Unit 1选择题第16题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-17",
@@ -374,7 +390,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "The Single Market \"ensures the free movement of goods, services, capital, and people.\"",
-   "source": "学习通Unit 1选择题第17题"
+   "source": "学习通Unit 1选择题第17题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "lt-choice-u1-18",
@@ -391,7 +408,8 @@ export const BANK = {
    ],
    "ans": "ABD",
    "exp": "Socrates, Plato, and Aristotle were Greek philosophers. Petrarch was a Renaissance scholar.",
-   "source": "学习通Unit 1选择题第18题"
+   "source": "学习通Unit 1选择题第18题",
+   "point": "欧洲思想文化与历史"
   },
   {
    "id": "lt-choice-u1-19",
@@ -408,7 +426,8 @@ export const BANK = {
    ],
    "ans": "ACD",
    "exp": "BMW, Siemens, and Bosch are German. Airbus is French.",
-   "source": "学习通Unit 1选择题第19题"
+   "source": "学习通Unit 1选择题第19题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-choice-u1-20",
@@ -425,7 +444,8 @@ export const BANK = {
    ],
    "ans": "ABD",
    "exp": "The Rhine, Seine, and Thames are listed as navigable rivers of Western Europe. The Nile is in Africa.",
-   "source": "学习通Unit 1选择题第20题"
+   "source": "学习通Unit 1选择题第20题",
+   "point": "欧洲地理与河流"
   },
   {
    "id": "lt-choice-u2-01",
@@ -442,7 +462,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文写道“Norway is famous for its fjords and mountains”(挪威以峡湾和山脉闻名)，这是挪威最具辨识度的地貌特征。芬兰以千湖闻名，冰岛以火山和地热活动闻名，故A、B不符。",
-   "source": "学习通Unit 2选择题第1题"
+   "source": "学习通Unit 2选择题第1题",
+   "point": "北欧地理与自然"
   },
   {
    "id": "lt-choice-u2-02",
@@ -459,7 +480,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "北欧四国语言均“developed from Old Norse, the language spoken by Vikings”(源自古诺尔斯语，即维京人使用的语言)，其中冰岛语保留了最多古诺尔斯语特征，体现了北欧共同的维京文化渊源。",
-   "source": "学习通Unit 2选择题第2题"
+   "source": "学习通Unit 2选择题第2题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-choice-u2-03",
@@ -476,7 +498,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "“北欧模式”是“combines free-market economies with extensive social welfare systems”，反映了北欧社会对公平、社会责任与生活质量的重视。A描述的是东欧计划经济特征，方向相反。",
-   "source": "学习通Unit 2选择题第3题"
+   "source": "学习通Unit 2选择题第3题",
+   "point": "北欧模式与政治安全"
   },
   {
    "id": "lt-choice-u2-04",
@@ -493,7 +516,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文指出“Sweden remained officially neutral during both World Wars”(瑞典在两次世界大战中均保持官方中立)，这也是瑞典以政治中立、社会安定、和平发展著称的典型体现。",
-   "source": "学习通Unit 2选择题第4题"
+   "source": "学习通Unit 2选择题第4题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "lt-choice-u2-05",
@@ -510,7 +534,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文指出北欧国家以英语水平高而著称，“partly because of strong education systems and widespread exposure to English-language media”(部分原因是完善的教育体系和广泛接触英语媒体)，体现了北欧教育发达、与外部世界沟通紧密的特点。",
-   "source": "学习通Unit 2选择题第5题"
+   "source": "学习通Unit 2选择题第5题",
+   "point": "北欧模式与政治安全"
   },
   {
    "id": "lt-choice-u2-06",
@@ -527,7 +552,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "萨米人是分布在挪威、瑞典、芬兰、俄罗斯北部地区的原住民族，使用萨米语群，是北欧重要的少数民族与土著文化代表。",
-   "source": "学习通Unit 2选择题第6题"
+   "source": "学习通Unit 2选择题第6题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-choice-u2-07",
@@ -544,7 +570,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "lagom意为“not too much, not too little”，是瑞典文化中“适度、克制与平衡”价值观的典型体现，也是理解瑞典社会的重要文化概念。",
-   "source": "学习通Unit 2选择题第7题"
+   "source": "学习通Unit 2选择题第7题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-choice-u2-08",
@@ -561,7 +588,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "fika是瑞典社会生活的核心社交仪式，指与朋友、家人或同事一起喝咖啡休息，兼具放松与社交功能，不仅是喝咖啡本身。",
-   "source": "学习通Unit 2选择题第8题"
+   "source": "学习通Unit 2选择题第8题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-choice-u2-09",
@@ -578,7 +606,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文指出罗马天主教“has historically influenced Polish social values, traditions”(历史上深刻影响了波兰的社会价值观与传统)，是波兰民族认同的重要组成部分，与捷克等相对世俗化的社会形成鲜明对比。",
-   "source": "学习通Unit 2选择题第9题"
+   "source": "学习通Unit 2选择题第9题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "lt-choice-u2-10",
@@ -595,7 +624,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文写道“Composer Frédéric Chopin is one of the country's most famous cultural figures”(作曲家肖邦是该国最著名的文化人物之一)，是波兰文化走向世界的标志性符号。A、C为捷克人物，D为挪威剧作家。",
-   "source": "学习通Unit 2选择题第10题"
+   "source": "学习通Unit 2选择题第10题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "lt-choice-u2-11",
@@ -612,7 +642,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "波兰曾被邻国瓜分，“disappeared from the map for more than 100 years”(从地图上消失100多年)，后来重新赢得独立，体现了波兰民族坚韧不拔的文化精神。",
-   "source": "学习通Unit 2选择题第11题"
+   "source": "学习通Unit 2选择题第11题",
+   "point": "东欧历史与宗教"
   },
   {
    "id": "lt-choice-u2-12",
@@ -629,7 +660,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文指出与一些邻国相比，捷克社会“relatively secular, meaning religion has a less significant influence on everyday life”(相对世俗化，宗教对日常生活影响较小)，与波兰等天主教传统深厚的国家形成文化对比。",
-   "source": "学习通Unit 2选择题第12题"
+   "source": "学习通Unit 2选择题第12题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "lt-choice-u2-13",
@@ -646,7 +678,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文说明捷克“is known for both high-quality beer production and high levels of beer consumption”(以高品质的啤酒生产和很高的啤酒消费量闻名)，啤酒是其重要的文化与社交传统。",
-   "source": "学习通Unit 2选择题第13题"
+   "source": "学习通Unit 2选择题第13题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "lt-choice-u2-14",
@@ -663,7 +696,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "原文写道“in 1993 the country separated peacefully into the Czech Republic and Slovakia”(1993年该国和平分裂为捷克共和国与斯洛伐克)，延续了捷克和平变革的历史传统。",
-   "source": "学习通Unit 2选择题第14题"
+   "source": "学习通Unit 2选择题第14题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "lt-choice-u2-15",
@@ -680,7 +714,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "1989年“the peaceful Velvet Revolution brought an end to Communist Party rule”(和平的天鹅绒革命结束了捷共统治)，成为非暴力政治变革的文化象征。",
-   "source": "学习通Unit 2选择题第15题"
+   "source": "学习通Unit 2选择题第15题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "lt-choice-u2-16",
@@ -697,7 +732,8 @@ export const BANK = {
    ],
    "ans": "ABC",
    "exp": "lagom(“不多不少”)、friluftsliv(“露天生活”)、fika(咖啡休息传统)均为原文提到的瑞典特色文化概念;siesta(午睡)属于西班牙语文化，与瑞典无关，故不选D。",
-   "source": "学习通Unit 2选择题第16题"
+   "source": "学习通Unit 2选择题第16题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-choice-u2-17",
@@ -715,7 +751,8 @@ export const BANK = {
    ],
    "ans": "ABDE",
    "exp": "原文列举的影响世界文学的作家为“Czesław Miłosz, Milan Kundera, Henrik Ibsen, and Astrid Lindgren”。Imre Kertész和Fyodor Dostoevsky(陀思妥耶夫斯基)原文未提及，故不选。",
-   "source": "学习通Unit 2选择题第17题"
+   "source": "学习通Unit 2选择题第17题",
+   "point": "东欧与北欧文学"
   },
   {
    "id": "lt-choice-u2-18",
@@ -732,7 +769,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "北欧模式中政府提供“public healthcare, education, unemployment support, and parental leave”(公共医疗、教育、失业保障和育儿假)，四项均在列，体现了北欧的高福利社会理念。",
-   "source": "学习通Unit 2选择题第18题"
+   "source": "学习通Unit 2选择题第18题",
+   "point": "北欧模式与政治安全"
   },
   {
    "id": "lt-choice-u2-19",
@@ -750,7 +788,8 @@ export const BANK = {
    ],
    "ans": "ABCDE",
    "exp": "原文明确列出北欧五国为“the Nordic countries—Denmark, Norway, Sweden, Finland, and Iceland”。Estonia(爱沙尼亚)是波罗的海国家，不属于北欧五国，故不选F。",
-   "source": "学习通Unit 2选择题第19题"
+   "source": "学习通Unit 2选择题第19题",
+   "point": "北欧区域概况"
   },
   {
    "id": "lt-choice-u2-20",
@@ -767,7 +806,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文列举“International companies such as IKEA, Volvo, Ericsson, and Spotify reflect Sweden's global economic influence”(宜家、沃尔沃、爱立信、Spotify等国际企业体现了瑞典的全球影响力)。",
-   "source": "学习通Unit 2选择题第20题"
+   "source": "学习通Unit 2选择题第20题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "lt-choice-u3-01",
@@ -784,7 +824,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“typically referring to the United States and Canada in regional studies”。",
-   "source": "学习通Unit 3选择题第1题"
+   "source": "学习通Unit 3选择题第1题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-choice-u3-02",
@@ -801,7 +842,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "原文：“the world's largest group of freshwater lakes by area”。",
-   "source": "学习通Unit 3选择题第2题"
+   "source": "学习通Unit 3选择题第2题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "lt-choice-u3-03",
@@ -818,7 +860,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“The Seven Years' War (1756-1763) marked a critical turning point, leading to British dominance”。",
-   "source": "学习通Unit 3选择题第3题"
+   "source": "学习通Unit 3选择题第3题",
+   "point": "北美殖民史与早期发展"
   },
   {
    "id": "lt-choice-u3-04",
@@ -835,7 +878,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：革命“led to the independence of the United States”；自治领成立于 1867 年。",
-   "source": "学习通Unit 3选择题第4题"
+   "source": "学习通Unit 3选择题第4题",
+   "point": "北美殖民史与早期发展"
   },
   {
    "id": "lt-choice-u3-05",
@@ -852,7 +896,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：加拿大“rather than... violent revolution... through constitutional evolution and political negotiation”。",
-   "source": "学习通Unit 3选择题第5题"
+   "source": "学习通Unit 3选择题第5题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "lt-choice-u3-06",
@@ -869,7 +914,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“The British North America Act of 1867 established the Dominion of Canada”。",
-   "source": "学习通Unit 3选择题第6题"
+   "source": "学习通Unit 3选择题第6题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "lt-choice-u3-07",
@@ -886,7 +932,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文：“more than three-quarters of GDP”。",
-   "source": "学习通Unit 3选择题第7题"
+   "source": "学习通Unit 3选择题第7题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-choice-u3-08",
@@ -903,7 +950,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：Silicon Valley 属创新中心；Hollywood 是文化中心。",
-   "source": "学习通Unit 3选择题第8题"
+   "source": "学习通Unit 3选择题第8题",
+   "point": "北美经济与科技创新"
   },
   {
    "id": "lt-choice-u3-09",
@@ -920,7 +968,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "原文：“The United States is a federal presidential republic founded on the Constitution of 1787”。",
-   "source": "学习通Unit 3选择题第9题"
+   "source": "学习通Unit 3选择题第9题",
+   "point": "美国政治与历史"
   },
   {
    "id": "lt-choice-u3-10",
@@ -937,7 +986,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“a federal parliamentary democracy and constitutional monarchy”。",
-   "source": "学习通Unit 3选择题第10题"
+   "source": "学习通Unit 3选择题第10题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "lt-choice-u3-11",
@@ -954,7 +1004,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "原文：“the British monarch is head of state”。",
-   "source": "学习通Unit 3选择题第11题"
+   "source": "学习通Unit 3选择题第11题",
+   "point": "美加政治制度比较"
   },
   {
    "id": "lt-choice-u3-12",
@@ -971,7 +1022,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“The United States is dominated by the Democratic and Republican parties”。",
-   "source": "学习通Unit 3选择题第12题"
+   "source": "学习通Unit 3选择题第12题",
+   "point": "北美城市与行政区划"
   },
   {
    "id": "lt-choice-u3-13",
@@ -988,7 +1040,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：加拿大“led by the Liberal and Conservative parties”。",
-   "source": "学习通Unit 3选择题第13题"
+   "source": "学习通Unit 3选择题第13题",
+   "point": "美加政治制度比较"
   },
   {
    "id": "lt-choice-u3-14",
@@ -1005,7 +1058,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“English and French are official languages”。",
-   "source": "学习通Unit 3选择题第14题"
+   "source": "学习通Unit 3选择题第14题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "lt-choice-u3-15",
@@ -1022,7 +1076,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "原文：“emphasizing opportunity, personal achievement, and social mobility”。",
-   "source": "学习通Unit 3选择题第15题"
+   "source": "学习通Unit 3选择题第15题",
+   "point": "美国政治与历史"
   },
   {
    "id": "lt-choice-u3-16",
@@ -1040,7 +1095,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文列举 nickel, uranium, copper, lithium；gold 未提及。",
-   "source": "学习通Unit 3选择题第16题"
+   "source": "学习通Unit 3选择题第16题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-choice-u3-17",
@@ -1058,7 +1114,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文：“the American Civil War, the Great Depression, the two World Wars, the Cold War, and the Civil Rights Movements”。",
-   "source": "学习通Unit 3选择题第17题"
+   "source": "学习通Unit 3选择题第17题",
+   "point": "北美社会与多元文化"
   },
   {
    "id": "lt-choice-u3-18",
@@ -1076,7 +1133,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文列举 Harvard, MIT, Stanford, University of Toronto；Oxford 未提及。",
-   "source": "学习通Unit 3选择题第18题"
+   "source": "学习通Unit 3选择题第18题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-choice-u3-19",
@@ -1094,7 +1152,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文：两国同为 “the United Nations, G7, NATO, OECD, APEC, and the World Bank system” 成员；欧盟不是。",
-   "source": "学习通Unit 3选择题第19题"
+   "source": "学习通Unit 3选择题第19题",
+   "point": "北美贸易与国际组织"
   },
   {
    "id": "lt-choice-u3-20",
@@ -1112,7 +1171,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "原文列举 Hollywood films, jazz, hip-hop, fast food, professional sports, social media；opera 未提及。",
-   "source": "学习通Unit 3选择题第20题"
+   "source": "学习通Unit 3选择题第20题",
+   "point": "北美社会与多元文化"
   },
   {
    "id": "lt-choice-u5-01",
@@ -1129,7 +1189,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"Russia is the world's largest transcontinental country, spanning Eastern Europe and Northern Asia.\"",
-   "source": "学习通Unit 5选择题第1题"
+   "source": "学习通Unit 5选择题第1题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "lt-choice-u5-02",
@@ -1146,7 +1207,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"a region comprising five landlocked states: Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan, and Turkmenistan.\"",
-   "source": "学习通Unit 5选择题第2题"
+   "source": "学习通Unit 5选择题第2题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-03",
@@ -1163,7 +1225,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：中亚在古代是 \"a major corridor of the Silk Road, facilitating trade and cultural exchanges between East and West.\"",
-   "source": "学习通Unit 5选择题第3题"
+   "source": "学习通Unit 5选择题第3题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-04",
@@ -1180,7 +1243,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"Following the collapse of the Soviet Union in 1991, all five countries gained independence.\"",
-   "source": "学习通Unit 5选择题第4题"
+   "source": "学习通Unit 5选择题第4题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-05",
@@ -1197,7 +1261,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：\"Kazakhstan is the region's largest economy, relying on oil, gas, and mineral exports.\"",
-   "source": "学习通Unit 5选择题第5题"
+   "source": "学习通Unit 5选择题第5题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-choice-u5-06",
@@ -1214,7 +1279,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"China has long been Kazakhstan's largest trading partner, with bilateral trade hitting record highs in recent years.\"",
-   "source": "学习通Unit 5选择题第6题"
+   "source": "学习通Unit 5选择题第6题",
+   "point": "中国与中亚合作"
   },
   {
    "id": "lt-choice-u5-07",
@@ -1231,7 +1297,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"The Russian Federation operates a federal political system, with a strong presidency at the center of national governance.\"",
-   "source": "学习通Unit 5选择题第7题"
+   "source": "学习通Unit 5选择题第7题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "lt-choice-u5-08",
@@ -1248,7 +1315,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"Its permanent seat on the UN Security Council gives it an important role in global diplomacy.\"",
-   "source": "学习通Unit 5选择题第8题"
+   "source": "学习通Unit 5选择题第8题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "lt-choice-u5-09",
@@ -1265,7 +1333,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"All five Central Asian states participate in the SCO.\"",
-   "source": "学习通Unit 5选择题第9题"
+   "source": "学习通Unit 5选择题第9题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-10",
@@ -1282,7 +1351,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"Smiling randomly at unknown people is regarded as insincere and shallow.\"（A 项是西方国家习惯，文中作为对比提出。）",
-   "source": "学习通Unit 5选择题第10题"
+   "source": "学习通Unit 5选择题第10题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "lt-choice-u5-11",
@@ -1299,7 +1369,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"Russia's dual identity as both European and Eurasian shapes its unique communication culture.\"",
-   "source": "学习通Unit 5选择题第11题"
+   "source": "学习通Unit 5选择题第11题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "lt-choice-u5-12",
@@ -1316,7 +1387,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：\"Kazakh is the state language, and Russian is widely used for cross-ethnic daily communication and official affairs.\"（俄语虽广泛使用，但不是国语。）",
-   "source": "学习通Unit 5选择题第12题"
+   "source": "学习通Unit 5选择题第12题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-choice-u5-13",
@@ -1333,7 +1405,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：\"Besides Islamic belief followed by most Kazakhs, Orthodox Christianity and primitive steppe worship coexist peacefully.\"",
-   "source": "学习通Unit 5选择题第13题"
+   "source": "学习通Unit 5选择题第13题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-choice-u5-14",
@@ -1350,7 +1423,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：\"Positioned at the intersection of Russia, China, and South Asia, the region has long served as an important geopolitical and economic corridor.\"",
-   "source": "学习通Unit 5选择题第14题"
+   "source": "学习通Unit 5选择题第14题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-15",
@@ -1367,7 +1441,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：\"Russians value personal trust more than rigid written rules; they prefer building steady personal bonds before formal cooperation.\"",
-   "source": "学习通Unit 5选择题第15题"
+   "source": "学习通Unit 5选择题第15题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "lt-choice-u5-16",
@@ -1385,7 +1460,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "ABCD。原文：中亚拥有 \"significant deposits of uranium, natural gas, oil, gold, and other rare minerals\"；timber（木材）是俄罗斯的资源。",
-   "source": "学习通Unit 5选择题第16题"
+   "source": "学习通Unit 5选择题第16题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-17",
@@ -1402,7 +1478,8 @@ export const BANK = {
    ],
    "ans": "BCD",
    "exp": "BCD。原文：核心产业为 \"energy exports, heavy industry, and aerospace manufacturing\"；轻工业恰是文中指出的薄弱环节。",
-   "source": "学习通Unit 5选择题第17题"
+   "source": "学习通Unit 5选择题第17题",
+   "point": "俄罗斯经济与能源"
   },
   {
    "id": "lt-choice-u5-18",
@@ -1420,7 +1497,8 @@ export const BANK = {
    ],
    "ans": "CDE",
    "exp": "CDE。原文：\"In private settings, however, Russians are notably warm, open, and generous.\"（A、B 是外人对公共场合俄罗斯人的印象。）",
-   "source": "学习通Unit 5选择题第18题"
+   "source": "学习通Unit 5选择题第18题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "lt-choice-u5-19",
@@ -1438,7 +1516,8 @@ export const BANK = {
    ],
    "ans": "ABC",
    "exp": "ABC。原文：\"Traditional values such as hospitality, family and clan unity, and respect for elders continue to play an important role in social life.\"",
-   "source": "学习通Unit 5选择题第19题"
+   "source": "学习通Unit 5选择题第19题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-choice-u5-20",
@@ -1456,7 +1535,8 @@ export const BANK = {
    ],
    "ans": "ABC",
    "exp": "ABC。原文：俄罗斯参与 \"the Commonwealth of Independent States (CIS), Shanghai Cooperation Organization (SCO), and BRICS\"；与北约和欧盟的关系则日益紧张。",
-   "source": "学习通Unit 5选择题第20题"
+   "source": "学习通Unit 5选择题第20题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "lt-choice-u6-01",
@@ -1473,7 +1553,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"Northeast Asia generally comprises China, Japan, the Republic of Korea, the Democratic People's Republic of Korea, and Mongolia.\"（俄罗斯远东地区只是“按领土定义时也可计入”。）",
-   "source": "学习通Unit 6选择题第1题"
+   "source": "学习通Unit 6选择题第1题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "lt-choice-u6-02",
@@ -1490,7 +1571,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：东南亚 \"conventionally divided into a mainland zone—Myanmar, Thailand, Laos, Cambodia, Vietnam, and Peninsular Malaysia—... and a maritime zone of Indonesia, the Philippines, Brunei, Singapore, Timor-Leste, and insular Malaysia.\"",
-   "source": "学习通Unit 6选择题第2题"
+   "source": "学习通Unit 6选择题第2题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "lt-choice-u6-03",
@@ -1507,7 +1589,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：东北亚传统秩序由 \"a Sino-centric tributary system (朝贡体系)\" 维系，持续数世纪的文化与思想交流。",
-   "source": "学习通Unit 6选择题第3题"
+   "source": "学习通Unit 6选择题第3题",
+   "point": "东北亚区域概况"
   },
   {
    "id": "lt-choice-u6-04",
@@ -1524,7 +1607,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：\"Chinese characters (Hanzi/Hanja/Kanji), Confucian values, and shared models of governance formed the foundation of a common regional identity\"（东北亚）。",
-   "source": "学习通Unit 6选择题第4题"
+   "source": "学习通Unit 6选择题第4题",
+   "point": "东亚汉字文化圈与儒家文化"
   },
   {
    "id": "lt-choice-u6-05",
@@ -1541,7 +1625,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：\"Japan industrialized first, becoming the world's second-largest economy in the capitalist world by 1968.\"",
-   "source": "学习通Unit 6选择题第5题"
+   "source": "学习通Unit 6选择题第5题",
+   "point": "日本经济与企业"
   },
   {
    "id": "lt-choice-u6-06",
@@ -1558,7 +1643,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：韩国自 1960 年代起的工业化与经济增长常被称为 \"the 'Miracle on the Han River'\"（汉江奇迹）。",
-   "source": "学习通Unit 6选择题第6题"
+   "source": "学习通Unit 6选择题第6题",
+   "point": "韩国经济与财阀"
   },
   {
    "id": "lt-choice-u6-07",
@@ -1575,7 +1661,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"the Republic of Korea is a democratic republic with a presidential system.\"（A 是新加坡、B 是日本、D 是越南的政体。）",
-   "source": "学习通Unit 6选择题第7题"
+   "source": "学习通Unit 6选择题第7题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "lt-choice-u6-08",
@@ -1592,7 +1679,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：\"Large family-controlled business groups known as chaebols, such as Samsung, Hyundai, SK, and LG.\"",
-   "source": "学习通Unit 6选择题第8题"
+   "source": "学习通Unit 6选择题第8题",
+   "point": "韩国经济与财阀"
   },
   {
    "id": "lt-choice-u6-09",
@@ -1609,7 +1697,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：\"Japan adopted a new constitution in 1947 and rebuilt itself as a peaceful democratic state with a parliamentary system and a constitutional monarchy.\"",
-   "source": "学习通Unit 6选择题第9题"
+   "source": "学习通Unit 6选择题第9题",
+   "point": "日本政治与宪法"
   },
   {
    "id": "lt-choice-u6-10",
@@ -1626,7 +1715,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：日本沟通是 \"high-context\"，人们依靠共同理解、沉默、间接表达和非语言线索，而非把一切说透。",
-   "source": "学习通Unit 6选择题第10题"
+   "source": "学习通Unit 6选择题第10题",
+   "point": "高低语境沟通"
   },
   {
    "id": "lt-choice-u6-11",
@@ -1643,7 +1733,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "B。原文：新加坡 \"Located at the southern tip of the Malay Peninsula, near the entrance to the Strait of Malacca.\"",
-   "source": "学习通Unit 6选择题第11题"
+   "source": "学习通Unit 6选择题第11题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "lt-choice-u6-12",
@@ -1660,7 +1751,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "C。原文：\"Ethnic Chinese form the majority of the resident population (around 74%), while ethnic Malays, Indians, Eurasians, and other communities also contribute to national life.\"",
-   "source": "学习通Unit 6选择题第12题"
+   "source": "学习通Unit 6选择题第12题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "lt-choice-u6-13",
@@ -1677,7 +1769,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "D。原文：\"Singapore is a parliamentary republic, with the president as head of state and the prime minister as head of government.\"（A 是韩国、B 是日本、C 是越南的政体。）",
-   "source": "学习通Unit 6选择题第13题"
+   "source": "学习通Unit 6选择题第13题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "lt-choice-u6-14",
@@ -1694,7 +1787,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：越南 \"Located on the eastern side of the Indochinese Peninsula, it borders China to the north and Laos and Cambodia to the west and has a long coastline along the South China Sea.\"",
-   "source": "学习通Unit 6选择题第14题"
+   "source": "学习通Unit 6选择题第14题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "lt-choice-u6-15",
@@ -1711,7 +1805,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "A。原文：\"Politically, Vietnam is a socialist republic under the leadership of the Communist Party of Vietnam.\"（D 是韩国的政体。）",
-   "source": "学习通Unit 6选择题第15题"
+   "source": "学习通Unit 6选择题第15题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "lt-choice-u6-16",
@@ -1729,7 +1824,8 @@ export const BANK = {
    ],
    "ans": "ABDE",
    "exp": "ABDE。原文列举 \"Toyota, Sony, Panasonic, Nintendo, and Hitachi\"；Samsung 是韩国财阀企业。",
-   "source": "学习通Unit 6选择题第16题"
+   "source": "学习通Unit 6选择题第16题",
+   "point": "日本经济与企业"
   },
   {
    "id": "lt-choice-u6-17",
@@ -1747,7 +1843,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "ABCD。原文列举了英国（缅甸、马来亚）、法国（印度支那）、荷兰（印尼）、西班牙及后来的美国（菲律宾）、葡萄牙（东帝汶）；未提及德国。",
-   "source": "学习通Unit 6选择题第17题"
+   "source": "学习通Unit 6选择题第17题",
+   "point": "东南亚殖民史与民族独立"
   },
   {
    "id": "lt-choice-u6-18",
@@ -1765,7 +1862,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "ABCD。原文：东盟外交文化强调 \"consensus, non-interference, mutual respect, and peaceful settlement of disputes\"；军事干预不在其列。",
-   "source": "学习通Unit 6选择题第18题"
+   "source": "学习通Unit 6选择题第18题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "lt-choice-u6-19",
@@ -1783,7 +1881,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "ABCD。原文：官方语言为 \"Malay, English, Mandarin Chinese, and Tamil\"；日语不是。",
-   "source": "学习通Unit 6选择题第19题"
+   "source": "学习通Unit 6选择题第19题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "lt-choice-u6-20",
@@ -1801,7 +1900,8 @@ export const BANK = {
    ],
    "ans": "ABCD",
    "exp": "ABCD。原文：\"China, the United States, ASEAN, Japan, the European Union, and the Republic of Korea are among its major economic partners.\"；俄罗斯未列入。",
-   "source": "学习通Unit 6选择题第20题"
+   "source": "学习通Unit 6选择题第20题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "mock-choice-u1-01",
@@ -1818,7 +1918,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "英国议会下院是House of Commons，由民选议员组成；上院House of Lords不是民选机构。",
-   "source": "原创模拟题Unit 1选择题第1题"
+   "source": "原创模拟题Unit 1选择题第1题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "mock-choice-u1-02",
@@ -1835,7 +1936,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "英国于1973年加入欧洲经济共同体，1993年欧盟成立时成为欧盟成员。",
-   "source": "原创模拟题Unit 1选择题第2题"
+   "source": "原创模拟题Unit 1选择题第2题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "mock-choice-u1-03",
@@ -1852,7 +1954,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "冷战时期西德首都是波恩；德国统一后首都在柏林。",
-   "source": "原创模拟题Unit 1选择题第3题"
+   "source": "原创模拟题Unit 1选择题第3题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-choice-u1-04",
@@ -1869,7 +1972,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "德国总统是国家元首，联邦总理（Chancellor）领导联邦政府。",
-   "source": "原创模拟题Unit 1选择题第4题"
+   "source": "原创模拟题Unit 1选择题第4题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-choice-u1-05",
@@ -1886,7 +1990,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "西班牙实行议会制君主立宪，国王为国家元首；意大利、希腊、葡萄牙为共和国。",
-   "source": "原创模拟题Unit 1选择题第5题"
+   "source": "原创模拟题Unit 1选择题第5题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "mock-choice-u1-06",
@@ -1902,8 +2007,9 @@ export const BANK = {
     "Vasco da Gama"
    ],
    "ans": "D",
-   "exp": "达·伽马绕过好望角抵达印度，开辟了欧洲通往印度的海上航线。",
-   "source": "原创模拟题Unit 1选择题第6题"
+   "exp": "达伽马绕过好望角抵达印度，开辟了欧洲通往印度的海上航线。",
+   "source": "原创模拟题Unit 1选择题第6题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "mock-choice-u1-07",
@@ -1920,7 +2026,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "阿尔卑斯山脉位于意大利北部，是意大利与欧洲其他地区的天然边界；比利牛斯山在法国与西班牙之间。",
-   "source": "原创模拟题Unit 1选择题第7题"
+   "source": "原创模拟题Unit 1选择题第7题",
+   "point": "欧洲地理与河流"
   },
   {
    "id": "mock-choice-u1-08",
@@ -1937,7 +2044,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "荷兰首都是阿姆斯特丹；海牙是政府所在地和王室居住地。",
-   "source": "原创模拟题Unit 1选择题第8题"
+   "source": "原创模拟题Unit 1选择题第8题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "mock-choice-u1-09",
@@ -1954,7 +2062,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "雅典被视为古代民主政治的发源地。",
-   "source": "原创模拟题Unit 1选择题第9题"
+   "source": "原创模拟题Unit 1选择题第9题",
+   "point": "欧洲思想文化与历史"
   },
   {
    "id": "mock-choice-u1-10",
@@ -1971,7 +2080,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "瑞士不是欧盟成员国；虽未加入欧盟，但属于申根区。",
-   "source": "原创模拟题Unit 1选择题第10题"
+   "source": "原创模拟题Unit 1选择题第10题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "mock-choice-u1-11",
@@ -1988,7 +2098,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "德国使用欧元；英国、丹麦、瑞典均未加入欧元区。",
-   "source": "原创模拟题Unit 1选择题第11题"
+   "source": "原创模拟题Unit 1选择题第11题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "mock-choice-u1-12",
@@ -2005,7 +2116,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "莱茵河流经德国西部，是德国重要的航运水道；塞纳河在法国，泰晤士河在英国。",
-   "source": "原创模拟题Unit 1选择题第12题"
+   "source": "原创模拟题Unit 1选择题第12题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-choice-u1-13",
@@ -2022,7 +2134,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "博德利图书馆位于牛津大学，是牛津的重要地标。",
-   "source": "原创模拟题Unit 1选择题第13题"
+   "source": "原创模拟题Unit 1选择题第13题",
+   "point": "英国名校与文化地标"
   },
   {
    "id": "mock-choice-u1-14",
@@ -2039,7 +2152,8 @@ export const BANK = {
    ],
    "ans": "BCA",
    "exp": "德国、法国、西班牙使用欧元；瑞典保留瑞典克朗。",
-   "source": "原创模拟题Unit 1选择题第14题"
+   "source": "原创模拟题Unit 1选择题第14题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "mock-choice-u1-15",
@@ -2056,7 +2170,8 @@ export const BANK = {
    ],
    "ans": "BCA",
    "exp": "西班牙、意大利、希腊属于南欧；德国属于西欧/中欧。",
-   "source": "原创模拟题Unit 1选择题第15题"
+   "source": "原创模拟题Unit 1选择题第15题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-choice-u1-16",
@@ -2073,7 +2188,8 @@ export const BANK = {
    ],
    "ans": "ACD",
    "exp": "法国、德国、意大利是欧盟成员国；瑞士不是。",
-   "source": "原创模拟题Unit 1选择题第16题"
+   "source": "原创模拟题Unit 1选择题第16题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "mock-choice-u1-17",
@@ -2089,8 +2205,9 @@ export const BANK = {
     "Leonardo da Vinci"
    ],
    "ans": "DCA",
-   "exp": "达·芬奇、米开朗基罗、拉斐尔是文艺复兴代表人物；达尔文是19世纪进化论学者。",
-   "source": "原创模拟题Unit 1选择题第17题"
+   "exp": "达芬奇、米开朗基罗、拉斐尔是文艺复兴代表人物；达尔文是19世纪进化论学者。",
+   "source": "原创模拟题Unit 1选择题第17题",
+   "point": "欧洲思想文化与历史"
   },
   {
    "id": "mock-choice-u2-01",
@@ -2107,7 +2224,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "芬兰湖泊众多，素称“千湖之国”。",
-   "source": "原创模拟题Unit 2选择题第1题"
+   "source": "原创模拟题Unit 2选择题第1题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-02",
@@ -2124,7 +2242,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "挪威首都是奥斯陆；卑尔根是其重要港口城市。",
-   "source": "原创模拟题Unit 2选择题第2题"
+   "source": "原创模拟题Unit 2选择题第2题",
+   "point": "北欧地理与自然"
   },
   {
    "id": "mock-choice-u2-03",
@@ -2141,7 +2260,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "芬兰是北欧国家中使用欧元的国家；瑞典、挪威、丹麦保留本国货币。",
-   "source": "原创模拟题Unit 2选择题第3题"
+   "source": "原创模拟题Unit 2选择题第3题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-04",
@@ -2158,7 +2278,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "波兰不属于北欧国家，而是中东欧国家。",
-   "source": "原创模拟题Unit 2选择题第4题"
+   "source": "原创模拟题Unit 2选择题第4题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-05",
@@ -2175,7 +2296,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "芬兰是北欧共和国，设总统；瑞典、挪威、丹麦是君主立宪制国家。",
-   "source": "原创模拟题Unit 2选择题第5题"
+   "source": "原创模拟题Unit 2选择题第5题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-06",
@@ -2192,7 +2314,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "诺贝尔奖颁奖仪式每年在瑞典斯德哥尔摩举行；和平奖在挪威奥斯陆颁发。",
-   "source": "原创模拟题Unit 2选择题第6题"
+   "source": "原创模拟题Unit 2选择题第6题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "mock-choice-u2-07",
@@ -2209,7 +2332,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "小美人鱼雕像位于丹麦哥本哈根。",
-   "source": "原创模拟题Unit 2选择题第7题"
+   "source": "原创模拟题Unit 2选择题第7题",
+   "point": "波罗的海与芬兰"
   },
   {
    "id": "mock-choice-u2-08",
@@ -2226,7 +2350,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "冰岛位于火山带上，地热和冰川资源丰富。",
-   "source": "原创模拟题Unit 2选择题第8题"
+   "source": "原创模拟题Unit 2选择题第8题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-09",
@@ -2243,7 +2368,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "波兰首都是华沙；克拉科夫是历史名城。",
-   "source": "原创模拟题Unit 2选择题第9题"
+   "source": "原创模拟题Unit 2选择题第9题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "mock-choice-u2-10",
@@ -2260,7 +2386,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "瑞典与波兰之间是波罗的海。",
-   "source": "原创模拟题Unit 2选择题第10题"
+   "source": "原创模拟题Unit 2选择题第10题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "mock-choice-u2-11",
@@ -2277,7 +2404,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "捷克首都是布拉格；布拉迪斯拉发是斯洛伐克首都。",
-   "source": "原创模拟题Unit 2选择题第11题"
+   "source": "原创模拟题Unit 2选择题第11题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "mock-choice-u2-12",
@@ -2294,7 +2422,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "1993年捷克斯洛伐克和平分离为捷克共和国和斯洛伐克。",
-   "source": "原创模拟题Unit 2选择题第12题"
+   "source": "原创模拟题Unit 2选择题第12题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "mock-choice-u2-13",
@@ -2311,7 +2440,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "肖邦（Frédéric Chopin）是波兰著名作曲家；李斯特与匈牙利相关，格里格与挪威相关。",
-   "source": "原创模拟题Unit 2选择题第13题"
+   "source": "原创模拟题Unit 2选择题第13题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "mock-choice-u2-14",
@@ -2329,7 +2459,8 @@ export const BANK = {
    ],
    "ans": "BDEC",
    "exp": "北欧国家包括瑞典、挪威、丹麦、芬兰和冰岛；荷兰不属于北欧。",
-   "source": "原创模拟题Unit 2选择题第14题"
+   "source": "原创模拟题Unit 2选择题第14题",
+   "point": "北欧区域概况"
   },
   {
    "id": "mock-choice-u2-15",
@@ -2346,7 +2477,8 @@ export const BANK = {
    ],
    "ans": "ACB",
    "exp": "瑞典、波兰、芬兰都濒临波罗的海；捷克是内陆国。",
-   "source": "原创模拟题Unit 2选择题第15题"
+   "source": "原创模拟题Unit 2选择题第15题",
+   "point": "波罗的海与芬兰"
   },
   {
    "id": "mock-choice-u2-16",
@@ -2363,7 +2495,8 @@ export const BANK = {
    ],
    "ans": "DAC",
    "exp": "波兰、捷克斯洛伐克、立陶宛曾属苏联主导的东欧阵营；瑞典保持中立。",
-   "source": "原创模拟题Unit 2选择题第16题"
+   "source": "原创模拟题Unit 2选择题第16题",
+   "point": "东欧历史与宗教"
   },
   {
    "id": "mock-choice-u2-17",
@@ -2380,7 +2513,8 @@ export const BANK = {
    ],
    "ans": "DCB",
    "exp": "丹麦语、挪威语、瑞典语属北日耳曼语支；芬兰语属乌拉尔语系。",
-   "source": "原创模拟题Unit 2选择题第17题"
+   "source": "原创模拟题Unit 2选择题第17题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "mock-choice-u3-01",
@@ -2397,7 +2531,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "加拿大首都是渥太华；多伦多、温哥华、蒙特利尔是主要城市。",
-   "source": "原创模拟题Unit 3选择题第1题"
+   "source": "原创模拟题Unit 3选择题第1题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "mock-choice-u3-02",
@@ -2414,7 +2549,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "美国首都是华盛顿哥伦比亚特区；纽约是美国最大城市。",
-   "source": "原创模拟题Unit 3选择题第2题"
+   "source": "原创模拟题Unit 3选择题第2题",
+   "point": "美国政治与历史"
   },
   {
    "id": "mock-choice-u3-03",
@@ -2431,7 +2567,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "加拿大位于美国北部，墨西哥位于美国南部。",
-   "source": "原创模拟题Unit 3选择题第3题"
+   "source": "原创模拟题Unit 3选择题第3题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-choice-u3-04",
@@ -2448,7 +2585,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "密西西比河纵贯美国中部，是该国重要的水系。",
-   "source": "原创模拟题Unit 3选择题第4题"
+   "source": "原创模拟题Unit 3选择题第4题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-choice-u3-05",
@@ -2465,7 +2603,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "加拿大总理由议会多数党领袖担任，掌握行政权；总督代表国家元首。",
-   "source": "原创模拟题Unit 3选择题第5题"
+   "source": "原创模拟题Unit 3选择题第5题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "mock-choice-u3-06",
@@ -2482,7 +2621,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "美国国会由参议院（Senate）和众议院（House of Representatives）组成。",
-   "source": "原创模拟题Unit 3选择题第6题"
+   "source": "原创模拟题Unit 3选择题第6题",
+   "point": "美国政治与历史"
   },
   {
    "id": "mock-choice-u3-07",
@@ -2499,7 +2639,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "美国总统每届任期四年，最多可连任一次。",
-   "source": "原创模拟题Unit 3选择题第7题"
+   "source": "原创模拟题Unit 3选择题第7题",
+   "point": "美国政治与历史"
   },
   {
    "id": "mock-choice-u3-08",
@@ -2516,7 +2657,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "加利福尼亚州位于美国西海岸南部，不与加拿大接壤。",
-   "source": "原创模拟题Unit 3选择题第8题"
+   "source": "原创模拟题Unit 3选择题第8题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-choice-u3-09",
@@ -2533,7 +2675,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "多伦多位于加拿大安大略省；西雅图、底特律、波士顿为美国城市。",
-   "source": "原创模拟题Unit 3选择题第9题"
+   "source": "原创模拟题Unit 3选择题第9题",
+   "point": "北美城市与行政区划"
   },
   {
    "id": "mock-choice-u3-10",
@@ -2550,7 +2693,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "美国由50个州和1个联邦特区组成。",
-   "source": "原创模拟题Unit 3选择题第10题"
+   "source": "原创模拟题Unit 3选择题第10题",
+   "point": "美国政治与历史"
   },
   {
    "id": "mock-choice-u3-11",
@@ -2567,7 +2711,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "USMCA（美墨加协定）取代NAFTA，是三国间的自由贸易协定。",
-   "source": "原创模拟题Unit 3选择题第11题"
+   "source": "原创模拟题Unit 3选择题第11题",
+   "point": "北美贸易与国际组织"
   },
   {
    "id": "mock-choice-u3-12",
@@ -2584,7 +2729,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "北美经济以服务业为主，服务业在GDP中占比最大。",
-   "source": "原创模拟题Unit 3选择题第12题"
+   "source": "原创模拟题Unit 3选择题第12题",
+   "point": "北美经济与科技创新"
   },
   {
    "id": "mock-choice-u3-13",
@@ -2601,7 +2747,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "五大湖为苏必利尔湖、密歇根湖、休伦湖、伊利湖和安大略湖，共五个。",
-   "source": "原创模拟题Unit 3选择题第13题"
+   "source": "原创模拟题Unit 3选择题第13题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-choice-u3-14",
@@ -2618,7 +2765,8 @@ export const BANK = {
    ],
    "ans": "CBA",
    "exp": "多伦多、温哥华、蒙特利尔在加拿大；芝加哥在美国。",
-   "source": "原创模拟题Unit 3选择题第14题"
+   "source": "原创模拟题Unit 3选择题第14题",
+   "point": "北美城市与行政区划"
   },
   {
    "id": "mock-choice-u3-15",
@@ -2635,7 +2783,8 @@ export const BANK = {
    ],
    "ans": "ACB",
    "exp": "加利福尼亚、得克萨斯、佛罗里达是美国州；安大略是加拿大省。",
-   "source": "原创模拟题Unit 3选择题第15题"
+   "source": "原创模拟题Unit 3选择题第15题",
+   "point": "北美城市与行政区划"
   },
   {
    "id": "mock-choice-u3-16",
@@ -2652,7 +2801,8 @@ export const BANK = {
    ],
    "ans": "BAC",
    "exp": "安大略、魁北克、艾伯塔是加拿大省；俄亥俄是美国州。",
-   "source": "原创模拟题Unit 3选择题第16题"
+   "source": "原创模拟题Unit 3选择题第16题",
+   "point": "北美城市与行政区划"
   },
   {
    "id": "mock-choice-u3-17",
@@ -2669,7 +2819,8 @@ export const BANK = {
    ],
    "ans": "DAC",
    "exp": "USMCA成员为美国、加拿大、墨西哥；巴西不是成员。",
-   "source": "原创模拟题Unit 3选择题第17题"
+   "source": "原创模拟题Unit 3选择题第17题",
+   "point": "北美贸易与国际组织"
   },
   {
    "id": "mock-choice-u5-01",
@@ -2686,7 +2837,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "俄罗斯首都是莫斯科；圣彼得堡是第二大城市。",
-   "source": "原创模拟题Unit 5选择题第1题"
+   "source": "原创模拟题Unit 5选择题第1题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-choice-u5-02",
@@ -2703,7 +2855,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "俄罗斯货币是卢布；坚戈是哈萨克斯坦货币。",
-   "source": "原创模拟题Unit 5选择题第2题"
+   "source": "原创模拟题Unit 5选择题第2题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-choice-u5-03",
@@ -2720,7 +2873,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "乌拉尔山脉是欧俄与西伯利亚的传统分界。",
-   "source": "原创模拟题Unit 5选择题第3题"
+   "source": "原创模拟题Unit 5选择题第3题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-choice-u5-04",
@@ -2737,7 +2891,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "贝加尔湖位于西伯利亚，是世界最深的淡水湖。",
-   "source": "原创模拟题Unit 5选择题第4题"
+   "source": "原创模拟题Unit 5选择题第4题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-choice-u5-05",
@@ -2754,7 +2909,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "俄罗斯总统是国家元首；总理领导政府。",
-   "source": "原创模拟题Unit 5选择题第5题"
+   "source": "原创模拟题Unit 5选择题第5题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "mock-choice-u5-06",
@@ -2771,7 +2927,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "乌兹别克斯坦首都是塔什干；阿拉木图曾为哈萨克斯坦首都。",
-   "source": "原创模拟题Unit 5选择题第6题"
+   "source": "原创模拟题Unit 5选择题第6题",
+   "point": "乌兹别克斯坦与土库曼斯坦"
   },
   {
    "id": "mock-choice-u5-07",
@@ -2788,7 +2945,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "咸海因过度引水灌溉而严重萎缩，是著名的生态危机案例。",
-   "source": "原创模拟题Unit 5选择题第7题"
+   "source": "原创模拟题Unit 5选择题第7题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "mock-choice-u5-08",
@@ -2805,7 +2963,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "哈萨克斯坦首都是阿斯塔纳（曾名努尔苏丹）；阿拉木图不是首都。",
-   "source": "原创模拟题Unit 5选择题第8题"
+   "source": "原创模拟题Unit 5选择题第8题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "mock-choice-u5-09",
@@ -2822,7 +2981,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "乌兹别克斯坦是中亚重要棉花生产国，素有“白金”产业之称。",
-   "source": "原创模拟题Unit 5选择题第9题"
+   "source": "原创模拟题Unit 5选择题第9题",
+   "point": "乌兹别克斯坦与土库曼斯坦"
   },
   {
    "id": "mock-choice-u5-10",
@@ -2839,7 +2999,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "土库曼斯坦把永久中立作为其外交政策的重要原则。",
-   "source": "原创模拟题Unit 5选择题第10题"
+   "source": "原创模拟题Unit 5选择题第10题",
+   "point": "乌兹别克斯坦与土库曼斯坦"
   },
   {
    "id": "mock-choice-u5-11",
@@ -2856,7 +3017,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "吉尔吉斯斯坦首都是比什凯克；杜尚别是塔吉克斯坦首都。",
-   "source": "原创模拟题Unit 5选择题第11题"
+   "source": "原创模拟题Unit 5选择题第11题",
+   "point": "吉尔吉斯斯坦与塔吉克斯坦"
   },
   {
    "id": "mock-choice-u5-12",
@@ -2873,7 +3035,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "俄罗斯传统上以东正教为主。",
-   "source": "原创模拟题Unit 5选择题第12题"
+   "source": "原创模拟题Unit 5选择题第12题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "mock-choice-u5-13",
@@ -2890,7 +3053,8 @@ export const BANK = {
    ],
    "ans": "BCD",
    "exp": "哈萨克斯坦、乌兹别克斯坦、吉尔吉斯斯坦属于中亚；阿塞拜疆属于南高加索。",
-   "source": "原创模拟题Unit 5选择题第13题"
+   "source": "原创模拟题Unit 5选择题第13题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "mock-choice-u5-14",
@@ -2907,7 +3071,8 @@ export const BANK = {
    ],
    "ans": "DAB",
    "exp": "伏尔加河、鄂毕河、叶尼塞河都是俄罗斯重要河流；莱茵河在德国。",
-   "source": "原创模拟题Unit 5选择题第14题"
+   "source": "原创模拟题Unit 5选择题第14题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-choice-u5-15",
@@ -2924,7 +3089,8 @@ export const BANK = {
    ],
    "ans": "DBC",
    "exp": "俄罗斯、哈萨克斯坦、乌兹别克斯坦曾是苏联加盟共和国；波兰不是。",
-   "source": "原创模拟题Unit 5选择题第15题"
+   "source": "原创模拟题Unit 5选择题第15题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "mock-choice-u5-16",
@@ -2941,7 +3107,8 @@ export const BANK = {
    ],
    "ans": "ACD",
    "exp": "谢肉节、新年、胜利日是俄罗斯重要节日传统；感恩节源于北美。",
-   "source": "原创模拟题Unit 5选择题第16题"
+   "source": "原创模拟题Unit 5选择题第16题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "mock-choice-u5-17",
@@ -2958,7 +3125,8 @@ export const BANK = {
    ],
    "ans": "BDC",
    "exp": "教材指出俄罗斯人重视先建立信任、握手有力得体、对长辈用名字加父称；不会对陌生人迅速热络。",
-   "source": "原创模拟题Unit 5选择题第17题"
+   "source": "原创模拟题Unit 5选择题第17题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "mock-choice-u6-01",
@@ -2975,7 +3143,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "日本首都是东京；大阪、京都、名古屋是主要城市。",
-   "source": "原创模拟题Unit 6选择题第1题"
+   "source": "原创模拟题Unit 6选择题第1题",
+   "point": "日本地理与城市"
   },
   {
    "id": "mock-choice-u6-02",
@@ -2992,7 +3161,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "韩国首都是首尔；釜山是最大港口城市。",
-   "source": "原创模拟题Unit 6选择题第2题"
+   "source": "原创模拟题Unit 6选择题第2题",
+   "point": "韩国地理与城市"
   },
   {
    "id": "mock-choice-u6-03",
@@ -3009,7 +3179,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "越南首都是河内（北部）；胡志明市是最大城市和经济中心。",
-   "source": "原创模拟题Unit 6选择题第3题"
+   "source": "原创模拟题Unit 6选择题第3题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "mock-choice-u6-04",
@@ -3026,7 +3197,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "新加坡位于马来半岛南端，是城市国家。",
-   "source": "原创模拟题Unit 6选择题第4题"
+   "source": "原创模拟题Unit 6选择题第4题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "mock-choice-u6-05",
@@ -3043,7 +3215,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "日本国会称Diet，由众议院和参议院组成。",
-   "source": "原创模拟题Unit 6选择题第5题"
+   "source": "原创模拟题Unit 6选择题第5题",
+   "point": "日本政治与宪法"
   },
   {
    "id": "mock-choice-u6-06",
@@ -3060,7 +3233,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "东盟（ASEAN）秘书处设在印度尼西亚雅加达。",
-   "source": "原创模拟题Unit 6选择题第6题"
+   "source": "原创模拟题Unit 6选择题第6题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-07",
@@ -3077,7 +3251,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "泰国（暹罗）在殖民时代保持独立，未被欧洲列强殖民。",
-   "source": "原创模拟题Unit 6选择题第7题"
+   "source": "原创模拟题Unit 6选择题第7题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-08",
@@ -3094,7 +3269,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "印度尼西亚是东盟经济总量最大的经济体。",
-   "source": "原创模拟题Unit 6选择题第8题"
+   "source": "原创模拟题Unit 6选择题第8题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-09",
@@ -3111,7 +3287,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "越南1986年启动的革新开放政策称Đổi Mới（Doi Moi）。",
-   "source": "原创模拟题Unit 6选择题第9题"
+   "source": "原创模拟题Unit 6选择题第9题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "mock-choice-u6-10",
@@ -3128,7 +3305,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "李光耀（Lee Kuan Yew）是新加坡首任总理，被视为建国之父。",
-   "source": "原创模拟题Unit 6选择题第10题"
+   "source": "原创模拟题Unit 6选择题第10题",
+   "point": "日本政治与宪法"
   },
   {
    "id": "mock-choice-u6-11",
@@ -3145,7 +3323,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "印度尼西亚由上万座岛屿组成，是东南亚最大群岛国家。",
-   "source": "原创模拟题Unit 6选择题第11题"
+   "source": "原创模拟题Unit 6选择题第11题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-12",
@@ -3162,7 +3341,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "朝鲜半岛南部是大韩民国（韩国），北部是朝鲜。",
-   "source": "原创模拟题Unit 6选择题第12题"
+   "source": "原创模拟题Unit 6选择题第12题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "mock-choice-u6-13",
@@ -3179,7 +3359,8 @@ export const BANK = {
    ],
    "ans": "CBA",
    "exp": "越南、泰国、印度尼西亚是东盟成员国；韩国不是。",
-   "source": "原创模拟题Unit 6选择题第13题"
+   "source": "原创模拟题Unit 6选择题第13题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-14",
@@ -3196,7 +3377,8 @@ export const BANK = {
    ],
    "ans": "ADB",
    "exp": "印度尼西亚、菲律宾、缅甸属东南亚；日本属东北亚。",
-   "source": "原创模拟题Unit 6选择题第14题"
+   "source": "原创模拟题Unit 6选择题第14题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-choice-u6-15",
@@ -3213,7 +3395,8 @@ export const BANK = {
    ],
    "ans": "DAC",
    "exp": "丰田、索尼、本田是日本企业；现代（Hyundai）是韩国企业。",
-   "source": "原创模拟题Unit 6选择题第15题"
+   "source": "原创模拟题Unit 6选择题第15题",
+   "point": "日本经济与企业"
   },
   {
    "id": "mock-choice-u6-16",
@@ -3230,7 +3413,8 @@ export const BANK = {
    ],
    "ans": "DBC",
    "exp": "高语境沟通含义含蓄、拒绝委婉、重视非语言线索；逐项明说更接近低语境沟通。",
-   "source": "原创模拟题Unit 6选择题第16题"
+   "source": "原创模拟题Unit 6选择题第16题",
+   "point": "高低语境沟通"
   },
   {
    "id": "mock-choice-u9-01",
@@ -3247,7 +3431,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "澳大利亚首都是堪培拉；悉尼和墨尔本是最大城市和文化经济中心。",
-   "source": "原创模拟题Unit 9选择题第1题"
+   "source": "原创模拟题Unit 9选择题第1题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-choice-u9-02",
@@ -3264,7 +3449,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "新西兰首都是惠灵顿；奥克兰是最大城市。",
-   "source": "原创模拟题Unit 9选择题第2题"
+   "source": "原创模拟题Unit 9选择题第2题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-choice-u9-03",
@@ -3281,7 +3467,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "澳大利亚是君主立宪制国家，英国君主为国家元首，由总督代表。",
-   "source": "原创模拟题Unit 9选择题第3题"
+   "source": "原创模拟题Unit 9选择题第3题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-choice-u9-04",
@@ -3298,7 +3485,8 @@ export const BANK = {
    ],
    "ans": "B",
    "exp": "新西兰原住民族是毛利人（Maori）。",
-   "source": "原创模拟题Unit 9选择题第4题"
+   "source": "原创模拟题Unit 9选择题第4题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-choice-u9-05",
@@ -3315,7 +3503,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "澳大利亚原住民包括大陆的Aboriginal人和托雷斯海峡岛民。",
-   "source": "原创模拟题Unit 9选择题第5题"
+   "source": "原创模拟题Unit 9选择题第5题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-choice-u9-06",
@@ -3332,7 +3521,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "大洋洲横跨太平洋，太平洋是该地区最主要的水域。",
-   "source": "原创模拟题Unit 9选择题第6题"
+   "source": "原创模拟题Unit 9选择题第6题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-choice-u9-07",
@@ -3349,7 +3539,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "大堡礁位于澳大利亚东北海岸，是世界上最大的珊瑚礁生态系统。",
-   "source": "原创模拟题Unit 9选择题第7题"
+   "source": "原创模拟题Unit 9选择题第7题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-choice-u9-08",
@@ -3366,7 +3557,8 @@ export const BANK = {
    ],
    "ans": "C",
    "exp": "哈卡（haka）是毛利人的传统战舞和仪式性表演，已成为新西兰文化象征。",
-   "source": "原创模拟题Unit 9选择题第8题"
+   "source": "原创模拟题Unit 9选择题第8题",
+   "point": "毛利文化"
   },
   {
    "id": "mock-choice-u9-09",
@@ -3383,7 +3575,8 @@ export const BANK = {
    ],
    "ans": "D",
    "exp": "1840年《怀唐伊条约》是英国王室与毛利酋长签订的建国文件。",
-   "source": "原创模拟题Unit 9选择题第9题"
+   "source": "原创模拟题Unit 9选择题第9题",
+   "point": "毛利文化"
   },
   {
    "id": "mock-choice-u9-10",
@@ -3400,7 +3593,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "基里巴斯、图瓦卢等低海拔珊瑚环礁国家受海平面上升威胁最严重。",
-   "source": "原创模拟题Unit 9选择题第10题"
+   "source": "原创模拟题Unit 9选择题第10题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-choice-u9-11",
@@ -3417,7 +3611,8 @@ export const BANK = {
    ],
    "ans": "A",
    "exp": "新西兰官方语言为英语、毛利语和新西兰手语。",
-   "source": "原创模拟题Unit 9选择题第11题"
+   "source": "原创模拟题Unit 9选择题第11题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-choice-u9-12",
@@ -3434,7 +3629,8 @@ export const BANK = {
    ],
    "ans": "BCA",
    "exp": "澳大利亚、新西兰、斐济属于大洋洲；印度尼西亚主权上属东南亚。",
-   "source": "原创模拟题Unit 9选择题第12题"
+   "source": "原创模拟题Unit 9选择题第12题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-choice-u9-13",
@@ -3451,7 +3647,8 @@ export const BANK = {
    ],
    "ans": "ADC",
    "exp": "大洋洲次区域包括澳大拉西亚、美拉尼西亚、密克罗尼西亚和波利尼西亚；斯堪的纳维亚在欧洲。",
-   "source": "原创模拟题Unit 9选择题第13题"
+   "source": "原创模拟题Unit 9选择题第13题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-choice-u9-14",
@@ -3468,7 +3665,8 @@ export const BANK = {
    ],
    "ans": "DCA",
    "exp": "澳大利亚、新西兰、加拿大是英联邦王国；斐济是共和国。",
-   "source": "原创模拟题Unit 9选择题第14题"
+   "source": "原创模拟题Unit 9选择题第14题",
+   "point": "大洋洲经济与对外关系"
   },
   {
    "id": "mock-choice-u9-15",
@@ -3485,7 +3683,8 @@ export const BANK = {
    ],
    "ans": "CAD",
    "exp": "海平面上升、珊瑚白化、更强气旋是教材提到的环境威胁。",
-   "source": "原创模拟题Unit 9选择题第15题"
+   "source": "原创模拟题Unit 9选择题第15题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-choice-u9-16",
@@ -3502,7 +3701,8 @@ export const BANK = {
    ],
    "ans": "ACD",
    "exp": "哈卡、iwi/hapu部落组织、tangata whenua（土地之人）都是毛利文化概念。",
-   "source": "原创模拟题Unit 9选择题第16题"
+   "source": "原创模拟题Unit 9选择题第16题",
+   "point": "毛利文化"
   }
  ],
  "tfs": [
@@ -3515,7 +3715,8 @@ export const BANK = {
    "q": "Europe is bordered by the Arctic Ocean to the north, the Atlantic Ocean to the west, and the Mediterranean Sea to the south.",
    "ans": "对",
    "exp": "Europe lies on the western edge of the Eurasian continent, with these three bodies of water on its northern, western, and southern sides.",
-   "source": "学习通Unit 1判断题第1题"
+   "source": "学习通Unit 1判断题第1题",
+   "point": "欧洲地理与河流"
   },
   {
    "id": "lt-tf-u1-02",
@@ -3526,7 +3727,8 @@ export const BANK = {
    "q": "The Port of Rotterdam, Europe's largest seaport, is located in Belgium.",
    "ans": "错",
    "exp": "Rotterdam is in the Netherlands. Belgium is known for the Port of Antwerp-Bruges.",
-   "source": "学习通Unit 1判断题第2题"
+   "source": "学习通Unit 1判断题第2题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "lt-tf-u1-03",
@@ -3537,7 +3739,8 @@ export const BANK = {
    "q": "Western Europe took the lead in regional integration after the two World Wars, beginning with the European Coal and Steel Community in 1951.",
    "ans": "对",
    "exp": "The Community later became the European Economic Community, which eventually developed into today's European Union.",
-   "source": "学习通Unit 1判断题第3题"
+   "source": "学习通Unit 1判断题第3题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "lt-tf-u1-04",
@@ -3548,7 +3751,8 @@ export const BANK = {
    "q": "Germany and Italy are constitutional monarchies, while the United Kingdom, Spain, Belgium, and the Netherlands are parliamentary republics.",
    "ans": "错",
    "exp": "The two groups are reversed. Germany and Italy are parliamentary republics. The UK, Spain, Belgium, and the Netherlands are constitutional monarchies.",
-   "source": "学习通Unit 1判断题第4题"
+   "source": "学习通Unit 1判断题第4题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-tf-u1-05",
@@ -3559,7 +3763,8 @@ export const BANK = {
    "q": "Portugal is a global leader in shipping and maritime services, supported by one of the world's largest merchant fleets.",
    "ans": "错",
    "exp": "This describes Greece. Portugal is known for renewable energy, cork production, and tourism.",
-   "source": "学习通Unit 1判断题第5题"
+   "source": "学习通Unit 1判断题第5题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "lt-tf-u1-06",
@@ -3570,7 +3775,8 @@ export const BANK = {
    "q": "Germany was unified as a nation-state in 1871, and it was reunified in 1990 after the Cold War division into East and West Germany.",
    "ans": "对",
    "exp": "1871 was the original unification. The 1990 event was reunification after the post-WWII division.",
-   "source": "学习通Unit 1判断题第6题"
+   "source": "学习通Unit 1判断题第6题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-tf-u1-07",
@@ -3581,7 +3787,8 @@ export const BANK = {
    "q": "Germany's Mittelstand consists mainly of small firms that serve local markets and make general consumer goods.",
    "ans": "错",
    "exp": "Mittelstand firms are highly specialized and often global leaders in niche markets. They make precision machinery, industrial equipment, and advanced components, with Festo and Kärcher as examples.",
-   "source": "学习通Unit 1判断题第7题"
+   "source": "学习通Unit 1判断题第7题",
+   "point": "德国政治与经济"
   },
   {
    "id": "lt-tf-u1-08",
@@ -3592,7 +3799,8 @@ export const BANK = {
    "q": "France is a semi-presidential republic in which executive authority is shared between a directly elected president and a prime minister responsible to parliament.",
    "ans": "对",
    "exp": "The president has real executive power, and the prime minister answers to parliament.",
-   "source": "学习通Unit 1判断题第8题"
+   "source": "学习通Unit 1判断题第8题",
+   "point": "法国政治与历史"
   },
   {
    "id": "lt-tf-u1-09",
@@ -3603,7 +3811,8 @@ export const BANK = {
    "q": "The United Kingdom joined the European Economic Community in 1973 and formally withdrew from the European Union in 2016.",
    "ans": "错",
    "exp": "The referendum was held in 2016, but the formal withdrawal took place in 2020.",
-   "source": "学习通Unit 1判断题第9题"
+   "source": "学习通Unit 1判断题第9题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "lt-tf-u1-10",
@@ -3614,7 +3823,8 @@ export const BANK = {
    "q": "Spain returned to democracy in the late 1970s and joined the European Union in 1986.",
    "ans": "对",
    "exp": "Spain experienced the Civil War and decades of authoritarian rule before returning to democracy. It has been an active participant in European integration since joining the EU.",
-   "source": "学习通Unit 1判断题第10题"
+   "source": "学习通Unit 1判断题第10题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "lt-tf-u2-01",
@@ -3625,7 +3835,8 @@ export const BANK = {
    "q": "Finland joined NATO in 2023, one year before Sweden did.",
    "ans": "对",
    "exp": "Finland joined NATO in 2023 because regional security conditions had changed. Sweden joined in 2024.",
-   "source": "学习通Unit 2判断题第1题"
+   "source": "学习通Unit 2判断题第1题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "lt-tf-u2-02",
@@ -3636,7 +3847,8 @@ export const BANK = {
    "q": "During the Middle Ages, Northern Europe was mainly influenced by Eastern Orthodox Christianity.",
    "ans": "错",
    "exp": "Northern Europe was mainly influenced by Roman Catholicism and later by Protestantism after the Reformation. In Eastern Europe, Catholic and Orthodox traditions were both present.",
-   "source": "学习通Unit 2判断题第2题"
+   "source": "学习通Unit 2判断题第2题",
+   "point": "北欧地理与自然"
   },
   {
    "id": "lt-tf-u2-03",
@@ -3647,7 +3859,8 @@ export const BANK = {
    "q": "Estonia is best known for its large oil and natural gas reserves in the North Sea.",
    "ans": "错",
    "exp": "Estonia is known for digital innovation and e-government. It is Norway that benefits from North Sea oil and gas.",
-   "source": "学习通Unit 2判断题第3题"
+   "source": "学习通Unit 2判断题第3题",
+   "point": "波罗的海与芬兰"
   },
   {
    "id": "lt-tf-u2-04",
@@ -3658,7 +3871,8 @@ export const BANK = {
    "q": "Major rivers such as the Danube, Volga, and Dnieper have supported trade, transportation, and settlement in Eastern Europe for centuries.",
    "ans": "对",
    "exp": "These rivers have played a key role in trade, transportation, and settlement throughout history.",
-   "source": "学习通Unit 2判断题第4题"
+   "source": "学习通Unit 2判断题第4题",
+   "point": "北欧东欧地理"
   },
   {
    "id": "lt-tf-u2-05",
@@ -3669,7 +3883,8 @@ export const BANK = {
    "q": "Under the Nordic model, taxes are generally low because welfare services are mainly provided by private companies.",
    "ans": "错",
    "exp": "Taxes under the Nordic model are comparatively high. Governments provide public healthcare, education, unemployment support, and parental leave.",
-   "source": "学习通Unit 2判断题第5题"
+   "source": "学习通Unit 2判断题第5题",
+   "point": "北欧模式与政治安全"
   },
   {
    "id": "lt-tf-u2-06",
@@ -3680,7 +3895,8 @@ export const BANK = {
    "q": "Sweden borders Norway and Finland and is linked to Denmark by the Öresund Bridge.",
    "ans": "对",
    "exp": "This describes Sweden's location and its connection to Denmark.",
-   "source": "学习通Unit 2判断题第6题"
+   "source": "学习通Unit 2判断题第6题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "lt-tf-u2-07",
@@ -3691,7 +3907,8 @@ export const BANK = {
    "q": "Poland stayed an independent state throughout the 19th century, even though neighboring empires threatened it.",
    "ans": "错",
    "exp": "Poland disappeared from the map for more than 100 years after neighboring empires divided it. It regained independence after World War I.",
-   "source": "学习通Unit 2判断题第7题"
+   "source": "学习通Unit 2判断题第7题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "lt-tf-u2-08",
@@ -3702,7 +3919,8 @@ export const BANK = {
    "q": "The Swedish concept of lagom reflects a cultural preference for moderation and social harmony.",
    "ans": "对",
    "exp": "Lagom means \"not too much, not too little.\"",
-   "source": "学习通Unit 2判断题第8题"
+   "source": "学习通Unit 2判断题第8题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "lt-tf-u2-09",
@@ -3713,7 +3931,8 @@ export const BANK = {
    "q": "Frédéric Chopin is one of Poland's most famous cultural figures.",
    "ans": "对",
    "exp": "Chopin is one of Poland's best-known cultural figures, and its literature, film, and theater are also recognized internationally.",
-   "source": "学习通Unit 2判断题第9题"
+   "source": "学习通Unit 2判断题第9题",
+   "point": "波兰历史与文化"
   },
   {
    "id": "lt-tf-u3-01",
@@ -3724,7 +3943,8 @@ export const BANK = {
    "q": "The Great Lakes system in Northern America is the largest freshwater lake system in the world by total surface area.",
    "ans": "对",
    "exp": "The Great Lakes system is a major geographical feature of Northern America and holds the largest total surface area of any freshwater lake system globally.",
-   "source": "学习通Unit 3判断题第1题"
+   "source": "学习通Unit 3判断题第1题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-tf-u3-02",
@@ -3735,7 +3955,8 @@ export const BANK = {
    "q": "Like the United States, Canada achieved its independence from Britain through a violent revolution in the late 18th century.",
    "ans": "错",
    "exp": "Unlike the United States, which gained independence through the American Revolution (1775–1783), Canada gradually achieved self-governance and legislative independence through peaceful constitutional evolution and political negotiation, marked by milestones in 1867, 1931, and 1982.",
-   "source": "学习通Unit 3判断题第2题"
+   "source": "学习通Unit 3判断题第2题",
+   "point": "美国政治与历史"
   },
   {
    "id": "lt-tf-u3-03",
@@ -3746,7 +3967,8 @@ export const BANK = {
    "q": "Heavy manufacturing and agricultural exports account for more than three-quarters of Northern America's GDP.",
    "ans": "错",
    "exp": "The service sector—including finance, information technology, healthcare, education, and cultural industries—accounts for more than three-quarters of the region's GDP.",
-   "source": "学习通Unit 3判断题第3题"
+   "source": "学习通Unit 3判断题第3题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-tf-u3-04",
@@ -3757,7 +3979,8 @@ export const BANK = {
    "q": "The United States is a federal presidential republic, whereas Canada is a federal parliamentary democracy and constitutional monarchy.",
    "ans": "对",
    "exp": "The U.S. divides power among the executive, legislative, and judicial branches under a presidential system, while Canada recognizes the British monarch as head of state with executive authority exercised by the prime minister and parliament.",
-   "source": "学习通Unit 3判断题第4题"
+   "source": "学习通Unit 3判断题第4题",
+   "point": "美加政治制度比较"
   },
   {
    "id": "lt-tf-u3-05",
@@ -3768,7 +3991,8 @@ export const BANK = {
    "q": "Due to high-tech trade tensions, economic interdependence between China and Northern America has largely disappeared in manufacturing and agriculture.",
    "ans": "错",
    "exp": "Despite trade tensions and strategic competition in certain high-technology sectors, China remains a leading trading partner for both the U.S. 【补全】and Canada, and the two sides remain deeply interdependent in manufacturing and agriculture.",
-   "source": "学习通Unit 3判断题第5题"
+   "source": "学习通Unit 3判断题第5题",
+   "point": "北美区域概况"
   },
   {
    "id": "lt-tf-u3-06",
@@ -3779,7 +4003,8 @@ export const BANK = {
    "q": "According to 2024 U.S. Census estimates, non-Hispanic Whites still make up more than half of the total U.S. population.",
    "ans": "对",
    "exp": "Non-Hispanic Whites account for approximately 57.8% of the U.S. population, alongside diverse Hispanic, African American, Asian American, Indigenous, and multiracial communities.",
-   "source": "学习通Unit 3判断题第6题"
+   "source": "学习通Unit 3判断题第6题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "lt-tf-u3-07",
@@ -3790,7 +4015,8 @@ export const BANK = {
    "q": "In the United States, technological innovation is driven primarily by state-owned enterprises rather than private companies and universities.",
    "ans": "错",
    "exp": "The U.S. innovation ecosystem is powered by close collaboration among research institutions, universities, private enterprises, and venture capital networks.",
-   "source": "学习通Unit 3判断题第7题"
+   "source": "学习通Unit 3判断题第7题",
+   "point": "北美经济与科技创新"
   },
   {
    "id": "lt-tf-u3-08",
@@ -3801,7 +4027,8 @@ export const BANK = {
    "q": "Although Canada is the world's second-largest country by land area, the majority of its population lives near the U.S. border.",
    "ans": "对",
    "exp": "Canada covers nearly 10 million square kilometers in northernmost North America, but most Canadians are concentrated near the southern border with the United States, which shapes its urban and economic development.",
-   "source": "学习通Unit 3判断题第8题"
+   "source": "学习通Unit 3判断题第8题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "lt-tf-u3-09",
@@ -3812,7 +4039,8 @@ export const BANK = {
    "q": "Canada promotes a single dominant Anglo-Canadian culture and designates English as its sole official language.",
    "ans": "错",
    "exp": "Rather than promoting a single dominant culture, Canada embraces multiculturalism and bilingualism as defining national values, with both English and French serving as official languages.",
-   "source": "学习通Unit 3判断题第9题"
+   "source": "学习通Unit 3判断题第9题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "lt-tf-u3-10",
@@ -3823,7 +4051,8 @@ export const BANK = {
    "q": "Indigenous peoples in Canada, including First Nations, Inuit, and Métis, account for about 5% of the country's population.",
    "ans": "对",
    "exp": "First Nations, Inuit, and Métis peoples make up roughly 5% of Canada's population, and recent reconciliation efforts have increasingly focused on their education, land rights, and cultural preservation.",
-   "source": "学习通Unit 3判断题第10题"
+   "source": "学习通Unit 3判断题第10题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "lt-tf-u5-01",
@@ -3834,7 +4063,8 @@ export const BANK = {
    "q": "Russia shares land borders with 14 countries and has coastlines on the Arctic and Pacific oceans as well as the Baltic, Black, and Caspian seas.",
    "ans": "对",
    "exp": "Russia has 14 land neighbors and coastlines on all of these bodies of water, which supports its position between Europe and Asia.",
-   "source": "学习通Unit 5判断题第1题"
+   "source": "学习通Unit 5判断题第1题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "lt-tf-u5-02",
@@ -3845,7 +4075,8 @@ export const BANK = {
    "q": "All five Central Asian countries are members of both the SCO and the CIS.",
    "ans": "错",
    "exp": "All five belong to the SCO. Only Kazakhstan, Kyrgyzstan, and Tajikistan are CIS members.",
-   "source": "学习通Unit 5判断题第2题"
+   "source": "学习通Unit 5判断题第2题",
+   "point": "俄罗斯政治与外交"
   },
   {
    "id": "lt-tf-u5-03",
@@ -3856,7 +4087,8 @@ export const BANK = {
    "q": "Central Asian khanates remained independent for centuries before being gradually incorporated into the Russian Empire in the 19th century.",
    "ans": "对",
    "exp": "Independent khanate regimes lasted for centuries until Russian expansion in the 19th century absorbed them.",
-   "source": "学习通Unit 5判断题第3题"
+   "source": "学习通Unit 5判断题第3题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "lt-tf-u5-04",
@@ -3867,7 +4099,8 @@ export const BANK = {
    "q": "Russia's eastern territories are densely populated and economically developed, while its European west is sparsely settled.",
    "ans": "错",
    "exp": "The reverse is true. The European west is densely populated and developed, while the east is sparsely settled but rich in natural resources.",
-   "source": "学习通Unit 5判断题第4题"
+   "source": "学习通Unit 5判断题第4题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "lt-tf-u5-05",
@@ -3878,7 +4111,8 @@ export const BANK = {
    "q": "Uzbekistan's economy relies mainly on natural gas, while Turkmenistan has traditionally relied on cotton and textiles.",
    "ans": "错",
    "exp": "The two are swapped. Turkmenistan has abundant natural gas reserves, and Uzbekistan has traditionally relied on cotton planting, textiles, and basic processing.",
-   "source": "学习通Unit 5判断题第5题"
+   "source": "学习通Unit 5判断题第5题",
+   "point": "乌兹别克斯坦与土库曼斯坦"
   },
   {
    "id": "lt-tf-u5-06",
@@ -3889,7 +4123,8 @@ export const BANK = {
    "q": "Kazakhstan is the world's largest landlocked country.",
    "ans": "对",
    "exp": "It covers about 2.73 million square kilometers in the center of Eurasia, with no ocean access.",
-   "source": "学习通Unit 5判断题第6题"
+   "source": "学习通Unit 5判断题第6题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-tf-u5-07",
@@ -3900,7 +4135,8 @@ export const BANK = {
    "q": "Almaty is the capital of Kazakhstan.",
    "ans": "错",
    "exp": "Astana is the capital. Almaty is the country's largest economic and cultural center.",
-   "source": "学习通Unit 5判断题第7题"
+   "source": "学习通Unit 5判断题第7题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-tf-u5-08",
@@ -3911,7 +4147,8 @@ export const BANK = {
    "q": "Ethnic Russians make up the majority of Kazakhstan's population.",
    "ans": "错",
    "exp": "Ethnic Kazakhs account for about 71%, and Russians for nearly 15%.",
-   "source": "学习通Unit 5判断题第8题"
+   "source": "学习通Unit 5判断题第8题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "lt-tf-u5-09",
@@ -3922,7 +4159,8 @@ export const BANK = {
    "q": "In Russia, adding a patronymic after the given name is the standard respectful way to address seniors in daily and business settings.",
    "ans": "对",
    "exp": "Each Russian name has a first name, patronymic, and family name. Using the first name and patronymic together shows respect, and switching to informal address too early can seem impolite.",
-   "source": "学习通Unit 5判断题第9题"
+   "source": "学习通Unit 5判断题第9题",
+   "point": "俄罗斯社会文化与沟通礼仪"
   },
   {
    "id": "lt-tf-u5-10",
@@ -3933,7 +4171,8 @@ export const BANK = {
    "q": "Russians generally prefer to build personal trust before formal cooperation, unlike the task-first approach common in many Western business contexts.",
    "ans": "对",
    "exp": "Russians value personal trust over rigid written rules and tend to build steady personal bonds before formal business begins.",
-   "source": "学习通Unit 5判断题第10题"
+   "source": "学习通Unit 5判断题第10题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "lt-tf-u6-01",
@@ -3944,7 +4183,8 @@ export const BANK = {
    "q": "Southeast Asia consists of eleven states, and all of them are members of ASEAN.",
    "ans": "对",
    "exp": "Southeast Asia has eleven states, including Timor-Leste. All eleven belong to ASEAN, which makes the sub-region institutionally cohesive.",
-   "source": "学习通Unit 6判断题第1题"
+   "source": "学习通Unit 6判断题第1题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "lt-tf-u6-02",
@@ -3955,7 +4195,8 @@ export const BANK = {
    "q": "Like Europe, Northeast Asia has a region-wide union comparable to the European Union.",
    "ans": "错",
    "exp": "Northeast Asia has no such union. The main reasons are different political systems, uneven development and lingering distrust. Cooperation is limited to specific areas, for example through the China–Japan–ROK Trilateral Cooperation Secretariat.",
-   "source": "学习通Unit 6判断题第2题"
+   "source": "学习通Unit 6判断题第2题",
+   "point": "东北亚区域概况"
   },
   {
    "id": "lt-tf-u6-03",
@@ -3966,7 +4207,8 @@ export const BANK = {
    "q": "Islam spread to Southeast Asia mainly through overland conquest and became dominant in Thailand and Vietnam.",
    "ans": "错",
    "exp": "Islam spread mainly through maritime trade. It became dominant in Indonesia, Malaysia and Brunei, not in Thailand or Vietnam.",
-   "source": "学习通Unit 6判断题第3题"
+   "source": "学习通Unit 6判断题第3题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "lt-tf-u6-04",
@@ -3977,7 +4219,8 @@ export const BANK = {
    "q": "The \"Asian Paradox\" describes how Northeast Asia combines deep economic integration with weak political trust.",
    "ans": "对",
    "exp": "The economies of Northeast Asia are closely linked, but political trust is weak. Historical disputes, such as those between Japan and the ROK, and the stalled denuclearization of the Korean Peninsula keep straining relations.",
-   "source": "学习通Unit 6判断题第4题"
+   "source": "学习通Unit 6判断题第4题",
+   "point": "东北亚区域概况"
   },
   {
    "id": "lt-tf-u6-05",
@@ -3988,7 +4231,8 @@ export const BANK = {
    "q": "During the colonial era, the Netherlands ruled the Philippines, while Spain controlled Indonesia.",
    "ans": "错",
    "exp": "These two are reversed. The Netherlands ruled Indonesia and parts of Malaysia. Spain, and later the United States, ruled the Philippines.",
-   "source": "学习通Unit 6判断题第5题"
+   "source": "学习通Unit 6判断题第5题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "lt-tf-u6-06",
@@ -3999,7 +4243,8 @@ export const BANK = {
    "q": "Hangul, the Korean alphabet created in the fifteenth century, remains an important symbol of national culture and literacy in the Republic of Korea.",
    "ans": "对",
    "exp": "Hangul was created in the 15th century. It is still a core symbol of Korean cultural identity and literacy.",
-   "source": "学习通Unit 6判断题第6题"
+   "source": "学习通Unit 6判断题第6题",
+   "point": "东亚汉字文化圈与儒家文化"
   },
   {
    "id": "lt-tf-u6-07",
@@ -4010,7 +4255,8 @@ export const BANK = {
    "q": "After liberation from Japanese colonial rule in 1945, the Korean Peninsula was divided in 1948, and the Korean War lasted from 1950 to 1953.",
    "ans": "对",
    "exp": "The peninsula was liberated in 1945 and divided in 1948. The Korean War (1950–1953) left it split along the Demilitarized Zone.",
-   "source": "学习通Unit 6判断题第7题"
+   "source": "学习通Unit 6判断题第7题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "lt-tf-u6-08",
@@ -4021,7 +4267,8 @@ export const BANK = {
    "q": "In Singapore, Malay is the national language, while English is the main working language of government, education, and business.",
    "ans": "对",
    "exp": "Singapore has four official languages: Malay, English, Mandarin Chinese and Tamil. Malay is the national language, and English is the main working language.",
-   "source": "学习通Unit 6判断题第8题"
+   "source": "学习通Unit 6判断题第8题",
+   "point": "韩国社会与文化"
   },
   {
    "id": "lt-tf-u6-09",
@@ -4032,7 +4279,8 @@ export const BANK = {
    "q": "After joining Malaysia in 1963, Singapore remained part of the federation for more than two decades.",
    "ans": "错",
    "exp": "Singapore left Malaysia on August 9, 1965, only about two years after joining. It then became an independent republic.",
-   "source": "学习通Unit 6判断题第9题"
+   "source": "学习通Unit 6判断题第9题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "lt-tf-u6-10",
@@ -4043,7 +4291,8 @@ export const BANK = {
    "q": "Ho Chi Minh City is both the capital and the political center of Vietnam.",
    "ans": "错",
    "exp": "Hanoi is the capital and the political and cultural center. Ho Chi Minh City is Vietnam's largest economic hub.",
-   "source": "学习通Unit 6判断题第10题"
+   "source": "学习通Unit 6判断题第10题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "mock-tf-u1-01",
@@ -4054,7 +4303,8 @@ export const BANK = {
    "q": "The United Kingdom is a constitutional monarchy with the monarch as ceremonial head of state.",
    "ans": "对",
    "exp": "英国是君主立宪制国家，君主为国家元首，政治权力由民选政府行使。",
-   "source": "原创模拟题Unit 1判断题第1题"
+   "source": "原创模拟题Unit 1判断题第1题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "mock-tf-u1-02",
@@ -4065,7 +4315,8 @@ export const BANK = {
    "q": "Germany is a federal parliamentary republic.",
    "ans": "对",
    "exp": "德国实行联邦议会共和制，联邦总理领导政府。",
-   "source": "原创模拟题Unit 1判断题第2题"
+   "source": "原创模拟题Unit 1判断题第2题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-tf-u1-03",
@@ -4076,7 +4327,8 @@ export const BANK = {
    "q": "France's president is directly elected by voters.",
    "ans": "对",
    "exp": "法国总统由选民直接选举产生，与总理共同行使行政权。",
-   "source": "原创模拟题Unit 1判断题第3题"
+   "source": "原创模拟题Unit 1判断题第3题",
+   "point": "法国政治与历史"
   },
   {
    "id": "mock-tf-u1-04",
@@ -4087,7 +4339,8 @@ export const BANK = {
    "q": "Portugal and Spain are both located on the Iberian Peninsula.",
    "ans": "对",
    "exp": "葡萄牙和西班牙共同位于伊比利亚半岛。",
-   "source": "原创模拟题Unit 1判断题第4题"
+   "source": "原创模拟题Unit 1判断题第4题",
+   "point": "伊比利亚与低地国家"
   },
   {
    "id": "mock-tf-u1-05",
@@ -4098,7 +4351,8 @@ export const BANK = {
    "q": "Switzerland is a member state of the European Union.",
    "ans": "错",
    "exp": "瑞士不是欧盟成员国，但属于申根区。",
-   "source": "原创模拟题Unit 1判断题第5题"
+   "source": "原创模拟题Unit 1判断题第5题",
+   "point": "欧盟与欧洲一体化"
   },
   {
    "id": "mock-tf-u1-06",
@@ -4109,7 +4363,8 @@ export const BANK = {
    "q": "The Renaissance first emerged in France.",
    "ans": "错",
    "exp": "文艺复兴最早发源于意大利，后来扩展到欧洲其他国家。",
-   "source": "原创模拟题Unit 1判断题第6题"
+   "source": "原创模拟题Unit 1判断题第6题",
+   "point": "法国政治与历史"
   },
   {
    "id": "mock-tf-u1-07",
@@ -4120,7 +4375,8 @@ export const BANK = {
    "q": "In the United Kingdom, the House of Lords is an elected chamber.",
    "ans": "错",
    "exp": "英国上院（House of Lords）不是民选机构，下院才是民选议院。",
-   "source": "原创模拟题Unit 1判断题第7题"
+   "source": "原创模拟题Unit 1判断题第7题",
+   "point": "英国政治与欧盟关系"
   },
   {
    "id": "mock-tf-u1-08",
@@ -4131,7 +4387,8 @@ export const BANK = {
    "q": "Greece is often regarded as the birthplace of Western democracy.",
    "ans": "对",
    "exp": "古希腊雅典的民主政治被视为西方民主的重要源头。",
-   "source": "原创模拟题Unit 1判断题第8题"
+   "source": "原创模拟题Unit 1判断题第8题",
+   "point": "欧洲思想文化与历史"
   },
   {
    "id": "mock-tf-u1-09",
@@ -4142,7 +4399,8 @@ export const BANK = {
    "q": "The Rhine is a major river flowing through Germany.",
    "ans": "对",
    "exp": "莱茵河流经德国西部，是欧洲重要航运河流。",
-   "source": "原创模拟题Unit 1判断题第9题"
+   "source": "原创模拟题Unit 1判断题第9题",
+   "point": "德国政治与经济"
   },
   {
    "id": "mock-tf-u2-01",
@@ -4153,7 +4411,8 @@ export const BANK = {
    "q": "Sweden, Norway and Denmark are all constitutional monarchies.",
    "ans": "对",
    "exp": "瑞典、挪威、丹麦均为君主立宪制国家。",
-   "source": "原创模拟题Unit 2判断题第1题"
+   "source": "原创模拟题Unit 2判断题第1题",
+   "point": "瑞典社会与文化"
   },
   {
    "id": "mock-tf-u2-02",
@@ -4164,7 +4423,8 @@ export const BANK = {
    "q": "Finland uses the euro as its currency.",
    "ans": "对",
    "exp": "芬兰属于欧元区，使用欧元。",
-   "source": "原创模拟题Unit 2判断题第2题"
+   "source": "原创模拟题Unit 2判断题第2题",
+   "point": "波罗的海与芬兰"
   },
   {
    "id": "mock-tf-u2-03",
@@ -4175,7 +4435,8 @@ export const BANK = {
    "q": "Iceland is a member state of the European Union.",
    "ans": "错",
    "exp": "冰岛不是欧盟成员国，但属于欧洲经济区和申根区。",
-   "source": "原创模拟题Unit 2判断题第3题"
+   "source": "原创模拟题Unit 2判断题第3题",
+   "point": "北欧地理与自然"
   },
   {
    "id": "mock-tf-u2-04",
@@ -4186,7 +4447,8 @@ export const BANK = {
    "q": "The Baltic states lie on the eastern coast of the Baltic Sea.",
    "ans": "对",
    "exp": "爱沙尼亚、拉脱维亚、立陶宛三国位于波罗的海东岸，合称波罗的海三国。",
-   "source": "原创模拟题Unit 2判断题第4题"
+   "source": "原创模拟题Unit 2判断题第4题",
+   "point": "波罗的海与芬兰"
   },
   {
    "id": "mock-tf-u2-05",
@@ -4197,7 +4459,8 @@ export const BANK = {
    "q": "Finnish belongs to the North Germanic language family.",
    "ans": "错",
    "exp": "芬兰语属于乌拉尔语系，与瑞典语、挪威语等北日耳曼语言不同。",
-   "source": "原创模拟题Unit 2判断题第5题"
+   "source": "原创模拟题Unit 2判断题第5题",
+   "point": "北欧语言与民族"
   },
   {
    "id": "mock-tf-u2-06",
@@ -4208,7 +4471,8 @@ export const BANK = {
    "q": "Prague is the capital of Slovakia.",
    "ans": "错",
    "exp": "布拉格是捷克共和国首都；斯洛伐克首都是布拉迪斯拉发。",
-   "source": "原创模拟题Unit 2判断题第6题"
+   "source": "原创模拟题Unit 2判断题第6题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "mock-tf-u2-07",
@@ -4219,7 +4483,8 @@ export const BANK = {
    "q": "The Velvet Revolution took place in Czechoslovakia in 1989.",
    "ans": "对",
    "exp": "1989年捷克斯洛伐克爆发天鹅绒革命，和平结束共产党统治。",
-   "source": "原创模拟题Unit 2判断题第7题"
+   "source": "原创模拟题Unit 2判断题第7题",
+   "point": "捷克与斯洛伐克"
   },
   {
    "id": "mock-tf-u2-08",
@@ -4230,7 +4495,8 @@ export const BANK = {
    "q": "Norway is famous for its fjords and mountainous coastline.",
    "ans": "对",
    "exp": "挪威以峡湾地貌和山地海岸闻名，是其标志性景观。",
-   "source": "原创模拟题Unit 2判断题第8题"
+   "source": "原创模拟题Unit 2判断题第8题",
+   "point": "北欧地理与自然"
   },
   {
    "id": "mock-tf-u3-01",
@@ -4241,7 +4507,8 @@ export const BANK = {
    "q": "Ottawa is the capital of Canada.",
    "ans": "对",
    "exp": "加拿大首都是渥太华，位于安大略省。",
-   "source": "原创模拟题Unit 3判断题第1题"
+   "source": "原创模拟题Unit 3判断题第1题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "mock-tf-u3-02",
@@ -4252,7 +4519,8 @@ export const BANK = {
    "q": "The United States has a parliamentary system of government.",
    "ans": "错",
    "exp": "美国实行总统制联邦共和制，不是议会制。",
-   "source": "原创模拟题Unit 3判断题第2题"
+   "source": "原创模拟题Unit 3判断题第2题",
+   "point": "美加政治制度比较"
   },
   {
    "id": "mock-tf-u3-03",
@@ -4263,7 +4531,8 @@ export const BANK = {
    "q": "Canada has two official languages: English and French.",
    "ans": "对",
    "exp": "加拿大官方语言为英语和法语。",
-   "source": "原创模拟题Unit 3判断题第3题"
+   "source": "原创模拟题Unit 3判断题第3题",
+   "point": "加拿大政治与历史"
   },
   {
    "id": "mock-tf-u3-04",
@@ -4274,7 +4543,8 @@ export const BANK = {
    "q": "The Mississippi River flows through the central United States.",
    "ans": "对",
    "exp": "密西西比河纵贯美国中部，是北美重要水系。",
-   "source": "原创模拟题Unit 3判断题第4题"
+   "source": "原创模拟题Unit 3判断题第4题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-tf-u3-05",
@@ -4285,7 +4555,8 @@ export const BANK = {
    "q": "Mexico borders the United States to the north.",
    "ans": "错",
    "exp": "墨西哥位于美国南部，加拿大位于美国北部。",
-   "source": "原创模拟题Unit 3判断题第5题"
+   "source": "原创模拟题Unit 3判断题第5题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-tf-u3-06",
@@ -4296,7 +4567,8 @@ export const BANK = {
    "q": "California shares a land border with Canada.",
    "ans": "错",
    "exp": "加利福尼亚位于美国西南部，与墨西哥接壤，不与加拿大接壤。",
-   "source": "原创模拟题Unit 3判断题第6题"
+   "source": "原创模拟题Unit 3判断题第6题",
+   "point": "北美地理与自然资源"
   },
   {
    "id": "mock-tf-u3-07",
@@ -4307,7 +4579,8 @@ export const BANK = {
    "q": "USMCA is a free trade agreement among the United States, Canada and Mexico.",
    "ans": "对",
    "exp": "USMCA（美墨加协定）取代NAFTA，由三国共同签署。",
-   "source": "原创模拟题Unit 3判断题第7题"
+   "source": "原创模拟题Unit 3判断题第7题",
+   "point": "北美贸易与国际组织"
   },
   {
    "id": "mock-tf-u3-08",
@@ -4318,7 +4591,8 @@ export const BANK = {
    "q": "Washington, D.C. is the capital of the United States.",
    "ans": "对",
    "exp": "华盛顿哥伦比亚特区是美国首都，不属于任何州。",
-   "source": "原创模拟题Unit 3判断题第8题"
+   "source": "原创模拟题Unit 3判断题第8题",
+   "point": "美国政治与历史"
   },
   {
    "id": "mock-tf-u5-01",
@@ -4329,7 +4603,8 @@ export const BANK = {
    "q": "Moscow is the capital of Russia.",
    "ans": "对",
    "exp": "莫斯科是俄罗斯联邦首都。",
-   "source": "原创模拟题Unit 5判断题第1题"
+   "source": "原创模拟题Unit 5判断题第1题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-tf-u5-02",
@@ -4340,7 +4615,8 @@ export const BANK = {
    "q": "The Ural Mountains separate European Russia from Siberia.",
    "ans": "对",
    "exp": "乌拉尔山脉是欧俄与西伯利亚的传统地理分界。",
-   "source": "原创模拟题Unit 5判断题第2题"
+   "source": "原创模拟题Unit 5判断题第2题",
+   "point": "俄罗斯地理与城市"
   },
   {
    "id": "mock-tf-u5-03",
@@ -4351,7 +4627,8 @@ export const BANK = {
    "q": "Lake Baikal is located in Kazakhstan.",
    "ans": "错",
    "exp": "贝加尔湖位于俄罗斯西伯利亚，是世界最深的淡水湖。",
-   "source": "原创模拟题Unit 5判断题第3题"
+   "source": "原创模拟题Unit 5判断题第3题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "mock-tf-u5-04",
@@ -4362,7 +4639,8 @@ export const BANK = {
    "q": "Kazakhstan is the world's largest landlocked country.",
    "ans": "对",
    "exp": "哈萨克斯坦是世界上面积最大的内陆国家。",
-   "source": "原创模拟题Unit 5判断题第4题"
+   "source": "原创模拟题Unit 5判断题第4题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "mock-tf-u5-05",
@@ -4373,7 +4651,8 @@ export const BANK = {
    "q": "Tashkent is the capital of Kazakhstan.",
    "ans": "错",
    "exp": "塔什干是乌兹别克斯坦首都；哈萨克斯坦首都是阿斯塔纳。",
-   "source": "原创模拟题Unit 5判断题第5题"
+   "source": "原创模拟题Unit 5判断题第5题",
+   "point": "哈萨克斯坦"
   },
   {
    "id": "mock-tf-u5-06",
@@ -4384,7 +4663,8 @@ export const BANK = {
    "q": "Russian is widely used as a lingua franca in Central Asia.",
    "ans": "对",
    "exp": "俄语在中亚地区仍广泛用于跨民族交流。",
-   "source": "原创模拟题Unit 5判断题第6题"
+   "source": "原创模拟题Unit 5判断题第6题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "mock-tf-u5-07",
@@ -4395,7 +4675,8 @@ export const BANK = {
    "q": "The Aral Sea has expanded rapidly in recent decades.",
    "ans": "错",
    "exp": "咸海因灌溉过度引水而持续萎缩，而非扩张。",
-   "source": "原创模拟题Unit 5判断题第7题"
+   "source": "原创模拟题Unit 5判断题第7题",
+   "point": "中亚地理历史与传统社会"
   },
   {
    "id": "mock-tf-u5-08",
@@ -4406,7 +4687,8 @@ export const BANK = {
    "q": "Turkmenistan is known for its policy of permanent neutrality.",
    "ans": "对",
    "exp": "土库曼斯坦将永久中立作为外交政策原则。",
-   "source": "原创模拟题Unit 5判断题第8题"
+   "source": "原创模拟题Unit 5判断题第8题",
+   "point": "乌兹别克斯坦与土库曼斯坦"
   },
   {
    "id": "mock-tf-u6-01",
@@ -4417,7 +4699,8 @@ export const BANK = {
    "q": "Tokyo is the capital of Japan.",
    "ans": "对",
    "exp": "东京是日本首都和最大城市。",
-   "source": "原创模拟题Unit 6判断题第1题"
+   "source": "原创模拟题Unit 6判断题第1题",
+   "point": "日本地理与城市"
   },
   {
    "id": "mock-tf-u6-02",
@@ -4428,7 +4711,8 @@ export const BANK = {
    "q": "Seoul is the capital of the Republic of Korea.",
    "ans": "对",
    "exp": "首尔是大韩民国首都。",
-   "source": "原创模拟题Unit 6判断题第2题"
+   "source": "原创模拟题Unit 6判断题第2题",
+   "point": "韩国地理与城市"
   },
   {
    "id": "mock-tf-u6-03",
@@ -4439,7 +4723,8 @@ export const BANK = {
    "q": "Singapore is a member state of ASEAN.",
    "ans": "对",
    "exp": "新加坡是东盟创始成员国之一。",
-   "source": "原创模拟题Unit 6判断题第3题"
+   "source": "原创模拟题Unit 6判断题第3题",
+   "point": "新加坡语言与社会"
   },
   {
    "id": "mock-tf-u6-04",
@@ -4450,7 +4735,8 @@ export const BANK = {
    "q": "Thailand was colonized by France in the 19th century.",
    "ans": "错",
    "exp": "泰国在殖民时代保持独立，未被欧洲列强殖民。",
-   "source": "原创模拟题Unit 6判断题第4题"
+   "source": "原创模拟题Unit 6判断题第4题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-tf-u6-05",
@@ -4461,7 +4747,8 @@ export const BANK = {
    "q": "Hanoi is the capital of Vietnam.",
    "ans": "对",
    "exp": "河内是越南首都，位于越南北部。",
-   "source": "原创模拟题Unit 6判断题第5题"
+   "source": "原创模拟题Unit 6判断题第5题",
+   "point": "越南与中南半岛"
   },
   {
    "id": "mock-tf-u6-06",
@@ -4472,7 +4759,8 @@ export const BANK = {
    "q": "The Japanese national legislature is called the Diet.",
    "ans": "对",
    "exp": "日本国会称Diet，由众议院和参议院组成。",
-   "source": "原创模拟题Unit 6判断题第6题"
+   "source": "原创模拟题Unit 6判断题第6题",
+   "point": "日本政治与宪法"
   },
   {
    "id": "mock-tf-u6-07",
@@ -4483,7 +4771,8 @@ export const BANK = {
    "q": "Indonesia is the largest economy in ASEAN.",
    "ans": "对",
    "exp": "印度尼西亚是东盟经济总量最大的成员国。",
-   "source": "原创模拟题Unit 6判断题第7题"
+   "source": "原创模拟题Unit 6判断题第7题",
+   "point": "东南亚区域与东盟"
   },
   {
    "id": "mock-tf-u6-08",
@@ -4494,7 +4783,8 @@ export const BANK = {
    "q": "In high-context cultures, meaning is usually stated explicitly and directly.",
    "ans": "错",
    "exp": "高语境文化中意义多依赖语境和关系含蓄表达；低语境文化更倾向明说。",
-   "source": "原创模拟题Unit 6判断题第8题"
+   "source": "原创模拟题Unit 6判断题第8题",
+   "point": "高低语境沟通"
   },
   {
    "id": "mock-tf-u9-01",
@@ -4505,7 +4795,8 @@ export const BANK = {
    "q": "Canberra is the capital of Australia.",
    "ans": "对",
    "exp": "堪培拉是澳大利亚首都，位于悉尼和墨尔本之间。",
-   "source": "原创模拟题Unit 9判断题第1题"
+   "source": "原创模拟题Unit 9判断题第1题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-tf-u9-02",
@@ -4516,7 +4807,8 @@ export const BANK = {
    "q": "Wellington is the capital of New Zealand.",
    "ans": "对",
    "exp": "惠灵顿是新西兰首都，位于北岛南端。",
-   "source": "原创模拟题Unit 9判断题第2题"
+   "source": "原创模拟题Unit 9判断题第2题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-tf-u9-03",
@@ -4527,7 +4819,8 @@ export const BANK = {
    "q": "The Maori are the indigenous people of Australia.",
    "ans": "错",
    "exp": "毛利人是新西兰原住民族；澳大利亚原住民为Aboriginal和托雷斯海峡岛民。",
-   "source": "原创模拟题Unit 9判断题第3题"
+   "source": "原创模拟题Unit 9判断题第3题",
+   "point": "毛利文化"
   },
   {
    "id": "mock-tf-u9-04",
@@ -4538,7 +4831,8 @@ export const BANK = {
    "q": "The Great Barrier Reef lies off the northeastern coast of Australia.",
    "ans": "对",
    "exp": "大堡礁位于澳大利亚东北海岸，是世界最大珊瑚礁生态系统。",
-   "source": "原创模拟题Unit 9判断题第4题"
+   "source": "原创模拟题Unit 9判断题第4题",
+   "point": "澳大利亚地理与政治"
   },
   {
    "id": "mock-tf-u9-05",
@@ -4549,7 +4843,8 @@ export const BANK = {
    "q": "The Treaty of Waitangi was signed in 1840.",
    "ans": "对",
    "exp": "1840年英国王室与毛利酋长签订《怀唐伊条约》。",
-   "source": "原创模拟题Unit 9判断题第5题"
+   "source": "原创模拟题Unit 9判断题第5题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-tf-u9-06",
@@ -4560,7 +4855,8 @@ export const BANK = {
    "q": "Australia and New Zealand are both constitutional monarchies.",
    "ans": "对",
    "exp": "两国均为君主立宪制，英国君主为国家元首，由总督代表。",
-   "source": "原创模拟题Unit 9判断题第6题"
+   "source": "原创模拟题Unit 9判断题第6题",
+   "point": "新西兰地理与政治"
   },
   {
    "id": "mock-tf-u9-07",
@@ -4571,7 +4867,8 @@ export const BANK = {
    "q": "Tuvalu is a large continental country with high elevation.",
    "ans": "错",
    "exp": "图瓦卢是低海拔珊瑚环礁岛国，最高点海拔很低，易受海平面上升威胁。",
-   "source": "原创模拟题Unit 9判断题第7题"
+   "source": "原创模拟题Unit 9判断题第7题",
+   "point": "太平洋岛国与气候变化"
   },
   {
    "id": "mock-tf-u9-08",
@@ -4582,7 +4879,8 @@ export const BANK = {
    "q": "Haka is a traditional Maori dance.",
    "ans": "对",
    "exp": "哈卡是毛利传统舞蹈和仪式表演，已成为新西兰文化象征。",
-   "source": "原创模拟题Unit 9判断题第8题"
+   "source": "原创模拟题Unit 9判断题第8题",
+   "point": "毛利文化"
   }
  ],
  "readings": [
@@ -5068,7 +5366,8 @@ export const BANK = {
    "ans": "B",
    "exp": "全文以牛津和剑桥两座大学城的历史为主线，说明它们如何长期塑造英国教育与文化。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text A Reading Comprehension第1题"
+   "source": "教材Unit 1 Text A Reading Comprehension第1题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u1a-02",
@@ -5087,7 +5386,8 @@ export const BANK = {
    "ans": "C",
    "exp": "1209年一批牛津学者与当地居民发生纠纷后离开牛津，在剑桥建立新的学习中心。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text A Reading Comprehension第2题"
+   "source": "教材Unit 1 Text A Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u1a-03",
@@ -5106,7 +5406,8 @@ export const BANK = {
    "ans": "C",
    "exp": "剑桥培养了牛顿、达尔文、图灵；牛津的弗洛里和钱恩把青霉素变成可用药物，体现科研贡献。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text A Reading Comprehension第3题"
+   "source": "教材Unit 1 Text A Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1a-04",
@@ -5125,7 +5426,8 @@ export const BANK = {
    "ans": "B",
    "exp": "英国内战期间牛津成为保皇派首都，剑桥支持议会，两校政治立场不同。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text A Reading Comprehension第4题"
+   "source": "教材Unit 1 Text A Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1a-05",
@@ -5144,7 +5446,8 @@ export const BANK = {
    "ans": "C",
    "exp": "作者既写两校悠久传统，也写其持续创新与适应，态度是欣赏的。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text A Reading Comprehension第5题"
+   "source": "教材Unit 1 Text A Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u1a-06",
@@ -5163,7 +5466,8 @@ export const BANK = {
    "ans": "C",
    "exp": "作者称两校是“living records”，强调历史不是静态遗存，而是不断被重新诠释并启发后人。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 1 Text A第1题"
+   "source": "原创模拟题Unit 1 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u1a-07",
@@ -5182,7 +5486,8 @@ export const BANK = {
    "ans": "B",
    "exp": "resilience意为“韧性、恢复能力”，指两校经历历史动荡后仍保持活力。",
    "paragraph": "第9段",
-   "source": "原创模拟题Unit 1 Text A第2题"
+   "source": "原创模拟题Unit 1 Text A第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u1a-08",
@@ -5201,7 +5506,8 @@ export const BANK = {
    "ans": "A",
    "exp": "16世纪宗教改革中剑桥成为新教改革的重要摇篮，宗教与学术变革交织。",
    "paragraph": "第4段",
-   "source": "原创模拟题Unit 1 Text A第3题"
+   "source": "原创模拟题Unit 1 Text A第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-01",
@@ -5220,7 +5526,8 @@ export const BANK = {
    "ans": "B",
    "exp": "大众汽车最初目标是生产普通家庭买得起的实用“人民汽车”，B项最准确。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text B Reading Comprehension第1题"
+   "source": "教材Unit 1 Text B Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-02",
@@ -5239,7 +5546,8 @@ export const BANK = {
    "ans": "C",
    "exp": "二战期间沃尔夫斯堡工厂由民用汽车转向军用车辆生产。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text B Reading Comprehension第2题"
+   "source": "教材Unit 1 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-03",
@@ -5256,9 +5564,10 @@ export const BANK = {
     "He created the famous \"Think Small\" advertising campaign."
    ],
    "ans": "B",
-   "exp": "战后伊万·赫斯特帮助重启生产，使工厂和甲壳虫得以延续。",
+   "exp": "战后伊万赫斯特帮助重启生产，使工厂和甲壳虫得以延续。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text B Reading Comprehension第3题"
+   "source": "教材Unit 1 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-04",
@@ -5277,7 +5586,8 @@ export const BANK = {
    "ans": "B",
    "exp": "诺德霍夫坚持在保持甲壳虫基本特征的前提下持续改进，而非频繁重新设计。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text B Reading Comprehension第4题"
+   "source": "教材Unit 1 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-05",
@@ -5296,7 +5606,8 @@ export const BANK = {
    "ans": "C",
    "exp": "甲壳虫成为全球文化符号，是实用设计、持续改进与创意营销共同作用的结果。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 1 Text B Reading Comprehension第5题"
+   "source": "教材Unit 1 Text B Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u1b-06",
@@ -5315,7 +5626,8 @@ export const BANK = {
    "ans": "C",
    "exp": "durability意为“耐久性、耐用程度”，对应甲壳虫多年使用仍可靠的描述。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 1 Text B第1题"
+   "source": "原创模拟题Unit 1 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u1b-07",
@@ -5334,7 +5646,8 @@ export const BANK = {
    "ans": "D",
    "exp": "原文说1959年“Think Small”广告以简洁诚实的风格改变了现代广告，选址美国。",
    "paragraph": "Cultural Notes",
-   "source": "原创模拟题Unit 1 Text B第2题"
+   "source": "原创模拟题Unit 1 Text B第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u1b-08",
@@ -5353,7 +5666,8 @@ export const BANK = {
    "ans": "B",
    "exp": "1972年甲壳虫产量超过福特T型车，成为当时历史上产量最高的车型。",
    "paragraph": "Cultural Notes",
-   "source": "原创模拟题Unit 1 Text B第3题"
+   "source": "原创模拟题Unit 1 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u2a-01",
@@ -5372,7 +5686,8 @@ export const BANK = {
    "ans": "D",
    "exp": "第一段以“两个母亲”揭示Elżbieta身份真相的冲击，引出全文对隐匿身份的叙述。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text A Reading Comprehension第1题"
+   "source": "教材Unit 2 Text A Reading Comprehension第1题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u2a-02",
@@ -5391,7 +5706,8 @@ export const BANK = {
    "ans": "C",
    "exp": "婴儿被镇静后放入打了孔的小木箱，藏在砖块中偷偷运出犹太隔离区。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text A Reading Comprehension第2题"
+   "source": "教材Unit 2 Text A Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u2a-03",
@@ -5410,7 +5726,8 @@ export const BANK = {
    "ans": "A",
    "exp": "原计划未能实现后，Stanislawa决定继续抚养并保护这个孩子。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text A Reading Comprehension第3题"
+   "source": "教材Unit 2 Text A Reading Comprehension第3题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u2a-04",
@@ -5429,7 +5746,8 @@ export const BANK = {
    "ans": "C",
    "exp": "周围人长期刻意隐瞒和保护，使她多年不知道真实身世。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text A Reading Comprehension第4题"
+   "source": "教材Unit 2 Text A Reading Comprehension第4题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u2a-05",
@@ -5448,7 +5766,8 @@ export const BANK = {
    "ans": "D",
    "exp": "17岁时学校朋友一句无心评论引发她怀疑，最终促使真相揭开。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text A Reading Comprehension第5题"
+   "source": "教材Unit 2 Text A Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u2a-06",
@@ -5467,7 +5786,8 @@ export const BANK = {
    "ans": "A",
    "exp": "poignant意为“令人心酸的、深切触动的”，形容两个母亲的故事带来的情感冲击。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 2 Text A第1题"
+   "source": "原创模拟题Unit 2 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u2a-07",
@@ -5486,7 +5806,8 @@ export const BANK = {
    "ans": "C",
    "exp": "discrepancy意为“差异、不一致”，指她记忆中零碎线索之间的不合。",
    "paragraph": "第3段",
-   "source": "原创模拟题Unit 2 Text A第2题"
+   "source": "原创模拟题Unit 2 Text A第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u2a-08",
@@ -5505,7 +5826,8 @@ export const BANK = {
    "ans": "B",
    "exp": "标题“以两个母亲的名义”强调生母与养母共同构成她的身份来源，而非对立。",
    "paragraph": "标题",
-   "source": "原创模拟题Unit 2 Text A第3题"
+   "source": "原创模拟题Unit 2 Text A第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u2b-01",
@@ -5524,7 +5846,8 @@ export const BANK = {
    "ans": "B",
    "exp": "第一段写Nils终年辛苦烧炭却收入微薄、生活贫寒且默默无闻。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text B Reading Comprehension第1题"
+   "source": "教材Unit 2 Text B Reading Comprehension第1题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u2b-02",
@@ -5543,7 +5866,8 @@ export const BANK = {
    "ans": "B",
    "exp": "听牧师讲道后，他对照自身反常的好运，开始怀疑妻子并非人类。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text B Reading Comprehension第2题"
+   "source": "教材Unit 2 Text B Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u2b-03",
@@ -5562,7 +5886,8 @@ export const BANK = {
    "ans": "A",
    "exp": "他忘记用斧头在松树上敲三下这一关键信号，导致未能及时识破巨魔。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text B Reading Comprehension第3题"
+   "source": "教材Unit 2 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u2b-04",
@@ -5581,7 +5906,8 @@ export const BANK = {
    "ans": "C",
    "exp": "stranded意为“被困住、束手无策”，与C项trapped and helpless对应。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text B Reading Comprehension第4题"
+   "source": "教材Unit 2 Text B Reading Comprehension第4题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u2b-05",
@@ -5600,7 +5926,8 @@ export const BANK = {
    "ans": "C",
    "exp": "全文写凡人误入巨魔世界、险遭伤害并侥幸逃生的经历，主题是危险遭遇与脱险。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 2 Text B Reading Comprehension第5题"
+   "source": "教材Unit 2 Text B Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u2b-06",
@@ -5619,7 +5946,8 @@ export const BANK = {
    "ans": "A",
    "exp": "童话中反复出现的“三”次敲门/敲树规则是识别超自然存在的民俗母题。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 2 Text B第1题"
+   "source": "原创模拟题Unit 2 Text B第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u2b-07",
@@ -5638,7 +5966,8 @@ export const BANK = {
    "ans": "D",
    "exp": "民间故事常以“破戒—遇险—脱险”结构警示听者遵守传统禁忌，D项最符合。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 2 Text B第2题"
+   "source": "原创模拟题Unit 2 Text B第2题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u2b-08",
@@ -5657,7 +5986,8 @@ export const BANK = {
    "ans": "B",
    "exp": "标题“烧炭人与巨魔”点明故事围绕普通人误入超自然世界展开，而非道德说教或爱情悲剧。",
    "paragraph": "标题",
-   "source": "原创模拟题Unit 2 Text B第3题"
+   "source": "原创模拟题Unit 2 Text B第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3a-01",
@@ -5676,7 +6006,8 @@ export const BANK = {
    "ans": "B",
    "exp": "“pluralism dividend”指多元文化带来的社会、民主与经济综合红利。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text A Reading Comprehension第1题"
+   "source": "教材Unit 3 Text A Reading Comprehension第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3a-02",
@@ -5695,7 +6026,8 @@ export const BANK = {
    "ans": "C",
    "exp": "卡尔加里相对可负担的住房和生活成本，为新人提供别处难寻的机会。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text A Reading Comprehension第2题"
+   "source": "教材Unit 3 Text A Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u3a-03",
@@ -5714,7 +6046,8 @@ export const BANK = {
    "ans": "C",
    "exp": "移民既补充劳动力，也促进创业，扩大城市经济活力。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text A Reading Comprehension第3题"
+   "source": "教材Unit 3 Text A Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u3a-04",
@@ -5733,7 +6066,8 @@ export const BANK = {
    "ans": "B",
    "exp": "大学与研究机构帮助城市吸引并留住知识经济所需人才。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text A Reading Comprehension第4题"
+   "source": "教材Unit 3 Text A Reading Comprehension第4题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u3a-05",
@@ -5752,7 +6086,8 @@ export const BANK = {
    "ans": "C",
    "exp": "作者担心城市增长快于住房、基础设施和公共服务建设，导致宜居性下降。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text A Reading Comprehension第5题"
+   "source": "教材Unit 3 Text A Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u3a-06",
@@ -5771,7 +6106,8 @@ export const BANK = {
    "ans": "A",
    "exp": "affordability意为“可负担性”，指卡尔加里生活成本相对较低。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 3 Text A第1题"
+   "source": "原创模拟题Unit 3 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3a-07",
@@ -5790,7 +6126,8 @@ export const BANK = {
    "ans": "C",
    "exp": "precarious意为“不稳定的、岌岌可危的”，形容缺乏保障的处境。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 3 Text A第2题"
+   "source": "原创模拟题Unit 3 Text A第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3a-08",
@@ -5809,7 +6146,8 @@ export const BANK = {
    "ans": "D",
    "exp": "作者主张通过规划和公共投资管理增长，使多元红利持续而非被增长反噬。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 3 Text A第3题"
+   "source": "原创模拟题Unit 3 Text A第3题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u3b-01",
@@ -5828,7 +6166,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Hal Wallace认为爱迪生的贡献不只是灯泡，而是建立了使照明实用的完整电力系统。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text B Reading Comprehension第1题"
+   "source": "教材Unit 3 Text B Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u3b-02",
@@ -5847,7 +6186,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Steven Johnson指出“孤独天才灵光一现”的创新观常不准确，创新多来自协作与长期积累。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text B Reading Comprehension第2题"
+   "source": "教材Unit 3 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u3b-03",
@@ -5866,7 +6206,8 @@ export const BANK = {
    "ans": "B",
    "exp": "《创智赢家》创业者认为美国创新精神来自敢于冒险、创业和从失败中学习的文化。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text B Reading Comprehension第3题"
+   "source": "教材Unit 3 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u3b-04",
@@ -5885,7 +6226,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Daniel Lubetzky认为风险投资等金融体系帮助好想法变成企业。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text B Reading Comprehension第4题"
+   "source": "教材Unit 3 Text B Reading Comprehension第4题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u3b-05",
@@ -5904,7 +6246,8 @@ export const BANK = {
    "ans": "D",
    "exp": "全文从文化、制度和支持系统解释美国创新精神如何形成。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 3 Text B Reading Comprehension第5题"
+   "source": "教材Unit 3 Text B Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u3b-06",
@@ -5923,7 +6266,8 @@ export const BANK = {
    "ans": "A",
    "exp": "incremental意为“渐进的、逐步的”，对应创新往往靠长期小幅改进而非一次爆发。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 3 Text B第1题"
+   "source": "原创模拟题Unit 3 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3b-07",
@@ -5942,7 +6286,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文中“lone genius”指孤军奋战的天才，与团队协作的创新观形成对比。",
    "paragraph": "第3段",
-   "source": "原创模拟题Unit 3 Text B第2题"
+   "source": "原创模拟题Unit 3 Text B第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u3b-08",
@@ -5961,7 +6306,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Shark Tank是创业者向投资人路演的节目，体现创业融资文化，而非政府项目。",
    "paragraph": "第5段",
-   "source": "原创模拟题Unit 3 Text B第3题"
+   "source": "原创模拟题Unit 3 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4a-01",
@@ -5980,7 +6326,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Raul Montalvo说普普萨让他感觉“最接近回到家乡”，是情感与乡愁的载体。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text A Reading Comprehension第1题"
+   "source": "教材Unit 4 Text A Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4a-02",
@@ -5999,7 +6346,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Evelyn Figueroa到美国后曾长期刻意疏远萨尔瓦多文化，后来才重新拥抱。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text A Reading Comprehension第2题"
+   "source": "教材Unit 4 Text A Reading Comprehension第2题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u4a-03",
@@ -6018,7 +6366,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Gonzalez最初把普普萨加入菜单，是因为萨尔瓦多朋友想念家乡的安慰食物。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text A Reading Comprehension第3题"
+   "source": "教材Unit 4 Text A Reading Comprehension第3题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u4a-04",
@@ -6037,7 +6386,8 @@ export const BANK = {
    "ans": "C",
    "exp": "从萨尔瓦多进口loroco时，只要一批中有一朵坏了，美国海关就会整批丢弃。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text A Reading Comprehension第4题"
+   "source": "教材Unit 4 Text A Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4a-05",
@@ -6056,7 +6406,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Balompié Cafe不仅是餐厅，也是Mission District居民聚会交流的社区空间。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text A Reading Comprehension第5题"
+   "source": "教材Unit 4 Text A Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4a-06",
@@ -6075,7 +6426,8 @@ export const BANK = {
    "ans": "B",
    "exp": "concoct意为“调制、配制”，文中指制作食物或配方。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 4 Text A第1题"
+   "source": "原创模拟题Unit 4 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u4a-07",
@@ -6094,7 +6446,8 @@ export const BANK = {
    "ans": "D",
    "exp": "普普萨的意义超越食物本身，承载移民的家乡记忆、身份认同与社区联结。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 4 Text A第2题"
+   "source": "原创模拟题Unit 4 Text A第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u4a-08",
@@ -6113,7 +6466,8 @@ export const BANK = {
    "ans": "A",
    "exp": "emerald意为“翠绿色”，文中用于形容loroco等食材颜色。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 4 Text A第3题"
+   "source": "原创模拟题Unit 4 Text A第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u4b-01",
@@ -6132,7 +6486,8 @@ export const BANK = {
    "ans": "C",
    "exp": "全文讨论拉丁音乐当下的状态、面临的挑战与未来走向。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text B Reading Comprehension第1题"
+   "source": "教材Unit 4 Text B Reading Comprehension第1题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u4b-02",
@@ -6151,7 +6506,8 @@ export const BANK = {
    "ans": "B",
    "exp": "作者担心“拉丁热潮”可能把拉丁音乐简化为刻板印象或陈词滥调。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text B Reading Comprehension第2题"
+   "source": "教材Unit 4 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4b-03",
@@ -6170,7 +6526,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Mon Laferte认为墨西哥音乐精神最接近摇滚和朋克的内核。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text B Reading Comprehension第3题"
+   "source": "教材Unit 4 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u4b-04",
@@ -6189,7 +6546,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Juanes认为在技术时代，人类歌唱和弹吉他的价值反而更加珍贵。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text B Reading Comprehension第4题"
+   "source": "教材Unit 4 Text B Reading Comprehension第4题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u4b-05",
@@ -6208,7 +6566,8 @@ export const BANK = {
    "ans": "B",
    "exp": "“accessorized with current trends”指旧曲风加入现代元素进行更新，而非被抛弃。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 4 Text B Reading Comprehension第5题"
+   "source": "教材Unit 4 Text B Reading Comprehension第5题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u4b-06",
@@ -6227,7 +6586,8 @@ export const BANK = {
    "ans": "A",
    "exp": "cliché意为“陈词滥调、刻板套路”，指拉丁音乐可能被标签化、模式化。",
    "paragraph": "第3段",
-   "source": "原创模拟题Unit 4 Text B第1题"
+   "source": "原创模拟题Unit 4 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u4b-07",
@@ -6246,7 +6606,8 @@ export const BANK = {
    "ans": "D",
    "exp": "文章整体对拉丁音乐既肯定其活力，也提醒避免商业标签化，态度是辩证的。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 4 Text B第2题"
+   "source": "原创模拟题Unit 4 Text B第2题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u4b-08",
@@ -6265,7 +6626,8 @@ export const BANK = {
    "ans": "C",
    "exp": "多位音乐人强调保持文化根基与创新之间的平衡，C项最符合全文主旨。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 4 Text B第3题"
+   "source": "原创模拟题Unit 4 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-01",
@@ -6284,7 +6646,8 @@ export const BANK = {
    "ans": "C",
    "exp": "俄罗斯送礼忌讳送刀等尖锐物品，认为会带来冲突或切断关系。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text A Reading Comprehension第1题"
+   "source": "教材Unit 5 Text A Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-02",
@@ -6303,7 +6666,8 @@ export const BANK = {
    "ans": "A",
    "exp": "日常会面迟到20分钟以上被视为不尊重，故可接受的迟到应少于15分钟。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text A Reading Comprehension第2题"
+   "source": "教材Unit 5 Text A Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-03",
@@ -6322,7 +6686,8 @@ export const BANK = {
    "ans": "B",
    "exp": "俄罗斯人偏爱适度有力、正式的握手，既非软弱也非过度用力。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text A Reading Comprehension第3题"
+   "source": "教材Unit 5 Text A Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-04",
@@ -6341,7 +6706,8 @@ export const BANK = {
    "ans": "C",
    "exp": "俄罗斯人在公园等户外场所更可能大声交谈和表达情绪，室内公共场所则较克制。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text A Reading Comprehension第4题"
+   "source": "教材Unit 5 Text A Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-05",
@@ -6360,7 +6726,8 @@ export const BANK = {
    "ans": "B",
    "exp": "俄罗斯人对外人开放是渐进的，先观察再逐步建立信任，形成亲密圈子。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text A Reading Comprehension第5题"
+   "source": "教材Unit 5 Text A Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u5a-06",
@@ -6379,7 +6746,8 @@ export const BANK = {
    "ans": "A",
    "exp": "hierarchy意为“等级制度”，指俄罗斯社会关系中的上下尊卑秩序。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 5 Text A第1题"
+   "source": "原创模拟题Unit 5 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u5a-07",
@@ -6398,7 +6766,8 @@ export const BANK = {
    "ans": "D",
    "exp": "俄罗斯人重视真诚关系和内在信任，而非表面热情或轻浮奉承。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 5 Text A第2题"
+   "source": "原创模拟题Unit 5 Text A第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5a-08",
@@ -6417,7 +6786,8 @@ export const BANK = {
    "ans": "A",
    "exp": "文章以“送礼、守时、握手、交谈音量、交友方式”等规范指导跨文化沟通，A项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 5 Text A第3题"
+   "source": "原创模拟题Unit 5 Text A第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-01",
@@ -6436,7 +6806,8 @@ export const BANK = {
    "ans": "B",
    "exp": "哈萨克传统文化根植于游牧畜牧生活，B项正确。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text B Reading Comprehension第1题"
+   "source": "教材Unit 5 Text B Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-02",
@@ -6455,7 +6826,8 @@ export const BANK = {
    "ans": "A",
    "exp": "冬不拉（dombra）是哈萨克民族乐器，被视为民族身份象征。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text B Reading Comprehension第2题"
+   "source": "教材Unit 5 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-03",
@@ -6474,7 +6846,8 @@ export const BANK = {
    "ans": "C",
    "exp": "konakasy指哈萨克人真诚待客的传统，是文化中最受珍视的礼俗之一。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text B Reading Comprehension第3题"
+   "source": "教材Unit 5 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-04",
@@ -6493,7 +6866,8 @@ export const BANK = {
    "ans": "B",
    "exp": "哈萨克文化中忌用左手递接物品，认为左手不洁或不礼貌。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text B Reading Comprehension第4题"
+   "source": "教材Unit 5 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-05",
@@ -6512,7 +6886,8 @@ export const BANK = {
    "ans": "B",
    "exp": "现代哈萨克斯坦既保留传统习俗，又推进现代化，B项正确。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 5 Text B Reading Comprehension第5题"
+   "source": "教材Unit 5 Text B Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-06",
@@ -6531,7 +6906,8 @@ export const BANK = {
    "ans": "A",
    "exp": "dombra意为“冬不拉”，是哈萨克传统弹拨乐器。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 5 Text B第1题"
+   "source": "原创模拟题Unit 5 Text B第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-07",
@@ -6550,7 +6926,8 @@ export const BANK = {
    "ans": "D",
    "exp": "文章强调传统与现代并存，D项“完全抛弃传统”与文意相反。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 5 Text B第2题"
+   "source": "原创模拟题Unit 5 Text B第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u5b-08",
@@ -6569,7 +6946,8 @@ export const BANK = {
    "ans": "C",
    "exp": "全文介绍哈萨克文化的游牧根源、待客礼俗、禁忌与现代变迁，C项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 5 Text B第3题"
+   "source": "原创模拟题Unit 5 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u6a-01",
@@ -6588,7 +6966,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Joel Bennett对年长者用了随意形式的“谢谢”，在重视年龄等级的韩国语境中失礼。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text A Reading Comprehension第1题"
+   "source": "教材Unit 6 Text A Reading Comprehension第1题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u6a-02",
@@ -6607,7 +6986,8 @@ export const BANK = {
    "ans": "C",
    "exp": "韩国人初次见面问年龄，是为了选择恰当的语体和称呼，而非窥探隐私。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text A Reading Comprehension第2题"
+   "source": "教材Unit 6 Text A Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u6a-03",
@@ -6626,7 +7006,8 @@ export const BANK = {
    "ans": "B",
    "exp": "新儒家思想仍影响韩国人对社会秩序、长幼尊重与礼仪的理解。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text A Reading Comprehension第3题"
+   "source": "教材Unit 6 Text A Reading Comprehension第3题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u6a-04",
@@ -6645,7 +7026,8 @@ export const BANK = {
    "ans": "A",
    "exp": "banmal是随意/非敬语，jondaemal是正式敬语，A项正确。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text A Reading Comprehension第4题"
+   "source": "教材Unit 6 Text A Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u6a-05",
@@ -6664,7 +7046,8 @@ export const BANK = {
    "ans": "C",
    "exp": "末段指出语体选择受多种因素影响，甚至连母语者也常感困惑。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text A Reading Comprehension第5题"
+   "source": "教材Unit 6 Text A Reading Comprehension第5题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u6a-06",
@@ -6683,7 +7066,8 @@ export const BANK = {
    "ans": "A",
    "exp": "deference意为“尊重、敬重”，指语体中体现的对长辈或听者的敬意。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 6 Text A第1题"
+   "source": "原创模拟题Unit 6 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u6a-07",
@@ -6702,7 +7086,8 @@ export const BANK = {
    "ans": "B",
    "exp": "honorific意为“敬语的、表示尊敬的”，如韩语敬语系统。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 6 Text A第2题"
+   "source": "原创模拟题Unit 6 Text A第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u6a-08",
@@ -6721,7 +7106,8 @@ export const BANK = {
    "ans": "A",
    "exp": "文章以“问年龄不算失礼”切入，解释韩国语体与年龄秩序，A项最恰当。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 6 Text A第3题"
+   "source": "原创模拟题Unit 6 Text A第3题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u6b-01",
@@ -6740,7 +7126,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文章提到Kameron Saunders和纽约鸡尾酒吧，是为了说明非新加坡人也开始使用Singlish。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text B Reading Comprehension第1题"
+   "source": "教材Unit 6 Text B Reading Comprehension第1题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u6b-02",
@@ -6759,7 +7146,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Singlish是不同语言使用者长期互动中形成的接触语（contact language）。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text B Reading Comprehension第2题"
+   "source": "教材Unit 6 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u6b-03",
@@ -6778,7 +7166,8 @@ export const BANK = {
    "ans": "B",
    "exp": "作者把Singlish称为“play language”，强调它是新加坡人共享的熟悉语码和身份标志。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text B Reading Comprehension第3题"
+   "source": "教材Unit 6 Text B Reading Comprehension第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u6b-04",
@@ -6797,7 +7186,8 @@ export const BANK = {
    "ans": "C",
    "exp": "印有Singlish词句的商品是语言商品化的例子。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text B Reading Comprehension第4题"
+   "source": "教材Unit 6 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u6b-05",
@@ -6816,7 +7206,8 @@ export const BANK = {
    "ans": "B",
    "exp": "作者认为外国艺人使用Singlish主要是娱乐和拉近与本地观众距离的策略。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 6 Text B Reading Comprehension第5题"
+   "source": "教材Unit 6 Text B Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u6b-06",
@@ -6835,7 +7226,8 @@ export const BANK = {
    "ans": "B",
    "exp": "commodification意为“商品化”，指语言被包装成商品售卖。",
    "paragraph": "第5段",
-   "source": "原创模拟题Unit 6 Text B第1题"
+   "source": "原创模拟题Unit 6 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u6b-07",
@@ -6854,7 +7246,8 @@ export const BANK = {
    "ans": "A",
    "exp": "Singlish混合英语、华语、马来语等成分，是多元语言环境长期接触的产物。",
    "paragraph": "第2段",
-   "source": "原创模拟题Unit 6 Text B第2题"
+   "source": "原创模拟题Unit 6 Text B第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u6b-08",
@@ -6873,7 +7266,8 @@ export const BANK = {
    "ans": "D",
    "exp": "文章对Singlish走向全球持审慎乐观：既看到传播，也强调其本地社群属性，D项最符合。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 6 Text B第3题"
+   "source": "原创模拟题Unit 6 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7a-01",
@@ -6892,7 +7286,8 @@ export const BANK = {
    "ans": "B",
    "exp": "阿布扎比卢浮宫以艺术促进不同文明之间的对话与交流，B项概括最准确。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text A Reading Comprehension第1题"
+   "source": "教材Unit 7 Text A Reading Comprehension第1题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u7a-02",
@@ -6909,9 +7304,10 @@ export const BANK = {
     "The historic scripts used in Jenny Holzer's artwork."
    ],
    "ans": "A",
-   "exp": "让·努维尔的设计灵感来自阿拉伯传统建筑、麦地那和低矮沙漠聚落。",
+   "exp": "让努维尔的设计灵感来自阿拉伯传统建筑、麦地那和低矮沙漠聚落。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text A Reading Comprehension第2题"
+   "source": "教材Unit 7 Text A Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7a-03",
@@ -6930,7 +7326,8 @@ export const BANK = {
    "ans": "B",
    "exp": "法国与阿联酋的协议是阿联酋付费使用卢浮宫品牌，并获得法国专业支持、展览和藏品借展。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text A Reading Comprehension第3题"
+   "source": "教材Unit 7 Text A Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7a-04",
@@ -6949,7 +7346,8 @@ export const BANK = {
    "ans": "C",
    "exp": "博物馆把不同地区作品并置，是让观众同时看到差异与联系。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text A Reading Comprehension第4题"
+   "source": "教材Unit 7 Text A Reading Comprehension第4题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u7a-05",
@@ -6968,7 +7366,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文章强调文化交流是双向的，会影响并改变双方。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text A Reading Comprehension第5题"
+   "source": "教材Unit 7 Text A Reading Comprehension第5题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u7a-06",
@@ -6987,7 +7386,8 @@ export const BANK = {
    "ans": "B",
    "exp": "flagship意为“旗舰（项目/机构）”，指代表性的重要文化机构。",
    "paragraph": "Words and Expressions",
-   "source": "原创模拟题Unit 7 Text A第1题"
+   "source": "原创模拟题Unit 7 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u7a-07",
@@ -7004,9 +7404,10 @@ export const BANK = {
     "a large dome with layered reflections of sunlight"
    ],
    "ans": "D",
-   "exp": "雨穹（rain dome）与光影效果是让·努维尔设计的标志性特征，D项正确。",
+   "exp": "雨穹（rain dome）与光影效果是让努维尔设计的标志性特征，D项正确。",
    "paragraph": "第3段",
-   "source": "原创模拟题Unit 7 Text A第2题"
+   "source": "原创模拟题Unit 7 Text A第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7a-08",
@@ -7025,7 +7426,8 @@ export const BANK = {
    "ans": "A",
    "exp": "文章既写建筑与展陈，也写合作机制，核心是艺术促进跨文化对话，A项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 7 Text A第3题"
+   "source": "原创模拟题Unit 7 Text A第3题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u7b-01",
@@ -7044,7 +7446,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文章认为印度联合家庭仍常见，是人口、社会与经济多重因素支持的结果。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text B Reading Comprehension第1题"
+   "source": "教材Unit 7 Text B Reading Comprehension第1题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u7b-02",
@@ -7063,7 +7466,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Breton的数据表明印度核心家庭比例变化是渐进的，而非剧变。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text B Reading Comprehension第2题"
+   "source": "教材Unit 7 Text B Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u7b-03",
@@ -7082,7 +7486,8 @@ export const BANK = {
    "ans": "A",
    "exp": "寿命延长使父母更可能活到子女成年，增加代际同住可能。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text B Reading Comprehension第3题"
+   "source": "教材Unit 7 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7b-04",
@@ -7101,7 +7506,8 @@ export const BANK = {
    "ans": "D",
    "exp": "家庭成员在家族企业外就业、城乡迁移和女性更多参与有偿工作，推动东亚核心家庭增加。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text B Reading Comprehension第4题"
+   "source": "教材Unit 7 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7b-05",
@@ -7120,7 +7526,8 @@ export const BANK = {
    "ans": "C",
    "exp": "较贫困印度人中核心家庭比例更高，说明经济压力可能促使家庭分开居住。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 7 Text B Reading Comprehension第5题"
+   "source": "教材Unit 7 Text B Reading Comprehension第5题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u7b-06",
@@ -7139,7 +7546,8 @@ export const BANK = {
    "ans": "C",
    "exp": "co-residence意为“共同居住”，指代际同住。",
    "paragraph": "第2段",
-   "source": "原创模拟题Unit 7 Text B第1题"
+   "source": "原创模拟题Unit 7 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u7b-07",
@@ -7158,7 +7566,8 @@ export const BANK = {
    "ans": "D",
    "exp": "文章反对“核心家庭=现代化必然结果”的单线解释，强调多因素作用。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 7 Text B第2题"
+   "source": "原创模拟题Unit 7 Text B第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u7b-08",
@@ -7177,7 +7586,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文章结合人口、经济、文化与政策多因素解释家庭结构变化，B项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 7 Text B第3题"
+   "source": "原创模拟题Unit 7 Text B第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8a-01",
@@ -7196,7 +7606,8 @@ export const BANK = {
    "ans": "D",
    "exp": "作者先以为篮子出自贫穷的“难民营”，得知是Fide哥哥所做后震惊并羞愧于自己的刻板印象。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text A Reading Comprehension第1题"
+   "source": "教材Unit 8 Text A Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8a-02",
@@ -7215,7 +7626,8 @@ export const BANK = {
    "ans": "B",
    "exp": "美国室友惊讶于作者会讲英语，反映她对尼日利亚及非洲的单一想象。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text A Reading Comprehension第2题"
+   "source": "教材Unit 8 Text A Reading Comprehension第2题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u8a-03",
@@ -7234,7 +7646,8 @@ export const BANK = {
    "ans": "B",
    "exp": "“single story”指把某群体简化为一种形象的反复叙事。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text A Reading Comprehension第3题"
+   "source": "教材Unit 8 Text A Reading Comprehension第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u8a-04",
@@ -7253,7 +7666,8 @@ export const BANK = {
    "ans": "B",
    "exp": "作者到墨西哥后意识到自己也曾受媒体影响，把墨西哥人只看作“卑微移民”。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text A Reading Comprehension第4题"
+   "source": "教材Unit 8 Text A Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8a-05",
@@ -7272,7 +7686,8 @@ export const BANK = {
    "ans": "C",
    "exp": "作者认为单一故事剥夺人的尊严，使平等相待变得困难。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text A Reading Comprehension第5题"
+   "source": "教材Unit 8 Text A Reading Comprehension第5题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u8a-06",
@@ -7291,7 +7706,8 @@ export const BANK = {
    "ans": "A",
    "exp": "abject意为“悲惨的、卑微的”，文中“abject immigrants”指被贬低的移民形象。",
    "paragraph": "第8段",
-   "source": "原创模拟题Unit 8 Text A第1题"
+   "source": "原创模拟题Unit 8 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u8a-07",
@@ -7310,7 +7726,8 @@ export const BANK = {
    "ans": "D",
    "exp": "作者强调了解一个人或地方需要多种故事，而不是用单一叙事概括。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 8 Text A第2题"
+   "source": "原创模拟题Unit 8 Text A第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8a-08",
@@ -7329,7 +7746,8 @@ export const BANK = {
    "ans": "C",
    "exp": "文章结构是先讲个人经历，再提炼“单一故事”概念并呼吁多元叙事，C项正确。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 8 Text A第3题"
+   "source": "原创模拟题Unit 8 Text A第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-01",
@@ -7348,7 +7766,8 @@ export const BANK = {
    "ans": "B",
    "exp": "传统非洲口述故事的功能包括教育、保存价值观和强化社会规范。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text B Reading Comprehension第1题"
+   "source": "教材Unit 8 Text B Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-02",
@@ -7367,7 +7786,8 @@ export const BANK = {
    "ans": "A",
    "exp": "西非Griot（吟游诗人/史官）体现非洲口述传统的集体性及专门历史讲述者的角色。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text B Reading Comprehension第2题"
+   "source": "教材Unit 8 Text B Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-03",
@@ -7386,7 +7806,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文字出现使故事消费从集体共享转向更个体化的阅读。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text B Reading Comprehension第3题"
+   "source": "教材Unit 8 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-04",
@@ -7405,7 +7826,8 @@ export const BANK = {
    "ans": "C",
    "exp": "作者认为数字平台使叙事民主化，但也可能削弱口述传统的集体性。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text B Reading Comprehension第4题"
+   "source": "教材Unit 8 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-05",
@@ -7424,7 +7846,8 @@ export const BANK = {
    "ans": "B",
    "exp": "Storymoja和African Storybook用本地语言数字化故事，是数字平台与传统口述结合的例证。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 8 Text B Reading Comprehension第5题"
+   "source": "教材Unit 8 Text B Reading Comprehension第5题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-06",
@@ -7443,7 +7866,8 @@ export const BANK = {
    "ans": "A",
    "exp": "Griot意为西非口述传统中的吟游诗人/史官，兼具讲述、传承和记录功能。",
    "paragraph": "第3段",
-   "source": "原创模拟题Unit 8 Text B第1题"
+   "source": "原创模拟题Unit 8 Text B第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u8b-07",
@@ -7462,7 +7886,8 @@ export const BANK = {
    "ans": "D",
    "exp": "文章肯定数字技术带来传播机会，同时提醒保护口述传统的集体性，态度辩证。",
    "paragraph": "末段",
-   "source": "原创模拟题Unit 8 Text B第2题"
+   "source": "原创模拟题Unit 8 Text B第2题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u8b-08",
@@ -7481,7 +7906,8 @@ export const BANK = {
    "ans": "C",
    "exp": "全文按“口述传统—文字—数字平台”脉络讨论非洲故事讲述的演变，C项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 8 Text B第3题"
+   "source": "原创模拟题Unit 8 Text B第3题",
+   "point": "阅读理解：主旨与态度"
   },
   {
    "id": "read-u9a-01",
@@ -7500,7 +7926,8 @@ export const BANK = {
    "ans": "C",
    "exp": "Nanny将脐带埋在会堂前、雕刻祖先像注视的位置，象征与祖先和部落的联系。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text A Reading Comprehension第1题"
+   "source": "教材Unit 9 Text A Reading Comprehension第1题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u9a-02",
@@ -7519,7 +7946,8 @@ export const BANK = {
    "ans": "D",
    "exp": "最后一支长矛不肯离手，鲸骑士祈祷它留待后人需要时“开花”，即D项。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text A Reading Comprehension第2题"
+   "source": "教材Unit 9 Text A Reading Comprehension第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u9a-03",
@@ -7538,7 +7966,8 @@ export const BANK = {
    "ans": "A",
    "exp": "鲸在文中连接祖先、族人、土地与海洋，是这种纽带的象征。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text A Reading Comprehension第3题"
+   "source": "教材Unit 9 Text A Reading Comprehension第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9a-04",
@@ -7557,7 +7986,8 @@ export const BANK = {
    "ans": "B",
    "exp": "最后一支长矛象征祖先的庇护可能在未来族人最需要时回归。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text A Reading Comprehension第4题"
+   "source": "教材Unit 9 Text A Reading Comprehension第4题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u9a-05",
@@ -7576,7 +8006,8 @@ export const BANK = {
    "ans": "C",
    "exp": "毛利传统把脐带埋于祖先土地，使孩子与whenua（土地）、whakapapa（谱系）和社区相连。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text A Reading Comprehension第5题"
+   "source": "教材Unit 9 Text A Reading Comprehension第5题",
+   "point": "阅读理解：推理判断"
   },
   {
    "id": "read-u9a-06",
@@ -7595,7 +8026,8 @@ export const BANK = {
    "ans": "B",
    "exp": "guardian意为“守护者”，Nanny让男孩们知道脐带位置，使他们成为Kahu的守护者。",
    "paragraph": "第2段",
-   "source": "原创模拟题Unit 9 Text A第1题"
+   "source": "原创模拟题Unit 9 Text A第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9a-07",
@@ -7614,7 +8046,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文本以神话叙事和祖先记忆开头结尾，强调血脉、土地与海洋的延续，B项正确。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 9 Text A第2题"
+   "source": "原创模拟题Unit 9 Text A第2题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u9a-08",
@@ -7633,7 +8066,8 @@ export const BANK = {
    "ans": "A",
    "exp": "“Tangata Whenua”意为“土地之人”，强调身份与土地、环境紧密相连，A项正确。",
    "paragraph": "Intercultural Lens",
-   "source": "原创模拟题Unit 9 Text A第3题"
+   "source": "原创模拟题Unit 9 Text A第3题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-01",
@@ -7652,7 +8086,8 @@ export const BANK = {
    "ans": "B",
    "exp": "“坐在两把椅子之间”比喻移民在旧日过去与新生活之间难以抉择、两边都不完全归属。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text B Reading Comprehension第1题"
+   "source": "教材Unit 9 Text B Reading Comprehension第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-02",
@@ -7671,7 +8106,8 @@ export const BANK = {
    "ans": "A",
    "exp": "父亲画作被取走后“裸露的墙”象征父亲与旧日幸福记忆的丧失。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text B Reading Comprehension第2题"
+   "source": "教材Unit 9 Text B Reading Comprehension第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-03",
@@ -7690,7 +8126,8 @@ export const BANK = {
    "ans": "C",
    "exp": "无法忍受城市孤独时，叙述者去了乡下，在奶牛场等地方工作。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text B Reading Comprehension第3题"
+   "source": "教材Unit 9 Text B Reading Comprehension第3题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u9b-04",
@@ -7709,7 +8146,8 @@ export const BANK = {
    "ans": "D",
    "exp": "在乡下买相机拍照谋生，但一年后大洪水冲走了相机。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text B Reading Comprehension第4题"
+   "source": "教材Unit 9 Text B Reading Comprehension第4题",
+   "point": "阅读理解：细节理解"
   },
   {
    "id": "read-u9b-05",
@@ -7728,7 +8166,8 @@ export const BANK = {
    "ans": "C",
    "exp": "结尾点明“裸露的墙”象征故国根源与澳大利亚现实之间的隔阂。",
    "paragraph": "教材A部分Reading Comprehension原题",
-   "source": "教材Unit 9 Text B Reading Comprehension第5题"
+   "source": "教材Unit 9 Text B Reading Comprehension第5题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-06",
@@ -7747,7 +8186,8 @@ export const BANK = {
    "ans": "A",
    "exp": "sitting between two chairs是欧洲习语，指处于两种选择之间、两边都不属于的处境。",
    "paragraph": "Cultural Notes",
-   "source": "原创模拟题Unit 9 Text B第1题"
+   "source": "原创模拟题Unit 9 Text B第1题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-07",
@@ -7766,7 +8206,8 @@ export const BANK = {
    "ans": "C",
    "exp": "“naked walls”既指父亲画作被取下后的墙，也指移民当下记忆空洞与身份断裂。",
    "paragraph": "第10段",
-   "source": "原创模拟题Unit 9 Text B第2题"
+   "source": "原创模拟题Unit 9 Text B第2题",
+   "point": "阅读理解：词义与指代"
   },
   {
    "id": "read-u9b-08",
@@ -7785,7 +8226,8 @@ export const BANK = {
    "ans": "B",
    "exp": "文章通过父亲房屋、城市孤独、乡下流浪和记忆之墙，表达移民建构“过去”的艰难，B项最全面。",
    "paragraph": "全文",
-   "source": "原创模拟题Unit 9 Text B第3题"
+   "source": "原创模拟题Unit 9 Text B第3题",
+   "point": "阅读理解：主旨与态度"
   }
  ],
  "cases": [
@@ -7801,6 +8243,7 @@ export const BANK = {
    "theory": "单元理论：Hall单时制与多时制时间观（monochronic/polychronic time）。西班牙商务文化偏多时制，重视关系建立、非正式交谈与弹性议程；陈明以单时制任务优先、按日程推进的预期判断对方，属于以自身文化标准误解他者行为。可结合Tool 1“Reading the Local Clock”：先观察当地守时、会议节奏、任务与关系侧重，再调整预期；不应把关系性交谈简单视为浪费时间。",
    "requirements": "请以跨文化沟通顾问身份分析：1. 指出陈明与西班牙总监各自的时间观表现，并说明其文化逻辑；2. 分析误解如何产生、造成何种后果；3. 依据Tool 1的行动地图提出至少三条可操作的沟通策略；4. 说明对“效率”与“关系”的不同理解如何影响跨文化商务合作。",
    "source": "教材Unit 1 Blind Box Case Analysis A",
+   "point": "时间观：单时制与多时制",
    "score": 20,
    "rubric": [
     {
@@ -7837,6 +8280,7 @@ export const BANK = {
    "theory": "单元理论：Hall时间观与会议节奏差异；法国商务文化处于单时制与多时制之间的“中间地带”：会议通常准时开始，但讨论、辩论和达成共识的过程可能较长。刘燕以“会议必须当场形成决定”的任务型预期评价会议，忽视了辩论在法国团队中作为澄清方案、建立共识的功能。可结合Tool 2“Clarifying Expectations Early”：会前明确会议目的、决策方式和时间安排，减少对“效率”的误判。",
    "requirements": "请分析：1. 刘燕与法国同事对会议目的和时间使用的不同预期；2. 从单时制/多时制及决策文化角度解释冲突成因；3. 设计会前沟通问题和会后跟进表达，帮助刘燕澄清会议功能而不显得急躁；4. 提出跨文化团队提高会议效率同时保留讨论价值的方案。",
    "source": "教材Unit 1 Blind Box Case Analysis B",
+   "point": "会议节奏与预期澄清",
    "score": 20,
    "rubric": [
     {
@@ -7873,6 +8317,7 @@ export const BANK = {
    "theory": "单元理论：Hall单时制时间观；在德国等北欧、中欧职业语境中，守时是可靠性、专业性与尊重他人时间的信号，而不是单纯效率问题。德国同事不当场批评，不等于问题已被遗忘；沉默可能只是避免公开冲突，但信任已经受损。可结合Tool 3“Respecting the Schedule”的行动地图：守时即尊重，延误应尽早告知并说明补救措施。",
    "requirements": "请分析：1. 王浩为何误以为迟到一事已经过去；2. 分析德国语境中守时与职业信誉的关系，以及“未公开批评”的可能含义；3. 以王浩身份写一段向团队说明并修复信任的英文跟进信息要点；4. 结合Tool 3提出个人时间管理和跨文化职场沟通建议。",
    "source": "教材Unit 1 Blind Box Case Analysis C",
+   "point": "守时与职业信誉",
    "score": 20,
    "rubric": [
     {
@@ -7909,6 +8354,7 @@ export const BANK = {
    "theory": "单元理论：文化身份与历史记忆；Tool 1“Navigating Boundaries and Gradual Trust Building”。波兰社会受历史记忆、宗教传统和家庭私密性影响，重视清晰边界、规则与逐步建立的信任。Amir以“热情即友善、关系即家庭”的高语境关系预期解读Marta，Marta则以书面规则界定房东与租客边界。双方并非冷漠或失礼，而是对亲密距离、信任建立速度和契约边界理解不同。",
    "requirements": "请分析：1. 从文化身份、历史记忆和关系边界角度解释Amir与Marta的冲突；2. 指出双方各自的沟通预期及误解点；3. 依据Tool 1提出逐步建立信任、尊重规则与边界的策略；4. 写一段Amir与Marta沟通租房规则的英文对话要点。",
    "source": "教材Unit 2 Blind Box Case Analysis A",
+   "point": "文化身份与关系边界",
    "score": 20,
    "rubric": [
     {
@@ -7945,6 +8391,7 @@ export const BANK = {
    "theory": "单元理论：文化身份与历史记忆；Tool 2“Embracing Directness for Professional Respect”。立陶宛等北欧、东欧学术文化中，直接、简短的批评常被理解为对学术标准的坚持和对学生能力的尊重，而非人身否定；越南文化更重视含蓄、保全面子与关系维护，Hoa容易把直接批评解读为敌意。可结合高低语境与面子理论：直接反馈需放在学术关系语境中理解。",
    "requirements": "请分析：1. 解释Hoa为何产生“导师讨厌我”的判断；2. 比较直接反馈与含蓄反馈的文化逻辑及面子影响；3. 为导师提出兼顾清晰与尊重的反馈改写建议；4. 为Hoa写一封回应邮件要点，主动澄清修改期待。",
    "source": "教材Unit 2 Blind Box Case Analysis B",
+   "point": "直接反馈与面子",
    "score": 20,
    "rubric": [
     {
@@ -7981,6 +8428,7 @@ export const BANK = {
    "theory": "单元理论：文化身份与历史记忆；Tool 3“Persuading with Evidence and Reserved Communication”。芬兰等北欧商务文化偏低语境、重事实证据、数据与克制表达；韩国商务沟通更重视热情、关系愿景和情感承诺。Park以关系性、愿景式话语推进签约，Elina则以证据与具体性作为合作前提。冲突源于说服方式与信任基础不同，而非合作意愿不足。",
    "requirements": "请分析：1. 比较两位管理者的说服方式、语境依赖和信任来源；2. 解释“情感化表达”与“证据化表达”在各自文化中的功能；3. 为双方提出兼顾关系与证据的合作沟通方案；4. 帮助Park重写一段包含关系意愿、具体数据和下一步安排的英文提案摘要。",
    "source": "教材Unit 2 Blind Box Case Analysis C",
+   "point": "证据说服与克制沟通",
    "score": 20,
    "rubric": [
     {
@@ -8017,6 +8465,7 @@ export const BANK = {
    "theory": "单元理论：Hofstede个人主义与集体主义维度；Tool 1“Making Your Contribution Visible”。个人主义文化强调个人成就、可见贡献与自我表达；集体主义文化更重视团队和谐、谦逊和共享荣誉。Andy以集体归功回应个人陈述，可能被个人主义语境误读为缺乏贡献或回避责任，但其表达本身体现集体主义面子与和谐逻辑。",
    "requirements": "请分析：1. 用个人主义/集体主义分析Andy与团队成员的归因差异；2. 讨论两种表达在加拿大语境中的可能误读；3. 依据Tool 1提出既体现团队精神又让个人贡献可见的表达策略；4. 写一段Andy在颁奖会上介绍团队与自己分工的英文发言。",
    "source": "教材Unit 3 Blind Box Case Analysis A",
+   "point": "个人主义与集体主义：荣誉归属",
    "score": 20,
    "rubric": [
     {
@@ -8053,6 +8502,7 @@ export const BANK = {
    "theory": "单元理论：个人主义与集体主义；Tool 2“Voicing Your Ideas with Confidence”。美国课堂文化鼓励个人主动表达、即时互动和“边说边想”，参与本身被视为学习与能力展示；Maria成长语境更重视充分准备、谨慎发言和避免出错。其沉默不是不投入，而是对“有把握再表达”的尊重，但在美国课堂被误读为参与不足。",
    "requirements": "请分析：1. 分析Maria的沉默与教授期待之间的文化差异；2. 讨论课堂参与规范如何体现个人主义与集体主义；3. 依据Tool 2为Maria提出低风险的课堂参与步骤；4. 写一段Maria在研讨会中表达一个谨慎观点的英文开场与衔接语。",
    "source": "教材Unit 3 Blind Box Case Analysis B",
+   "point": "课堂参与与自我表达",
    "score": 20,
    "rubric": [
     {
@@ -8089,6 +8539,7 @@ export const BANK = {
    "theory": "单元理论：个人主义与集体主义；Tool 3“Respecting Space and Autonomy”。美国职场文化强调个人自主、自我决策和主动担当，管理者让员工自选项目既是尊重也是期待；墨西哥文化更重视关系和谐、尊重上级意见和集体协商，Juana询问经理建议并非缺乏主见，而是表达尊重与寻求指导。双方对“自主”和“请示”的理解不同。",
    "requirements": "请分析：1. 解释Juana询问经理意见与经理期待自主决策之间的文化差异；2. 讨论个人主义与集体主义在职场授权中的表现；3. 依据Tool 3为双方提出兼顾自主与尊重关系的沟通策略；4. 写一段Juana向经理确认项目选择的英文回应，体现主动性与协作意愿。",
    "source": "教材Unit 3 Blind Box Case Analysis C",
+   "point": "自主决策与上级尊重",
    "score": 20,
    "rubric": [
     {
@@ -8125,6 +8576,7 @@ export const BANK = {
    "theory": "单元理论：空间关系学（proxemics）与非语言沟通；Tool 1“Understanding Proxemics and Nonverbal Communication”。不同文化的“个人空间”距离不同：墨西哥等拉美文化工作交谈距离较近、身体接触较多，表达亲近与友好；中国文化对上下级和普通同事的面向距离相对更保守。张伟后退是本能不适，Manuel可能解读为冷淡或拒绝，导致关系疏远。",
    "requirements": "请分析：1. 用空间关系学解释张伟与Manuel的非语言误解；2. 分析距离、触碰等非语言行为的文化差异及误读后果；3. 依据Tool 1提出调整空间预期与表达边界的策略；4. 写一段张伟用英文向Manuel澄清尊重与友好意图的对话。",
    "source": "教材Unit 4 Blind Box Case Analysis A",
+   "point": "空间关系与非语言沟通",
    "score": 20,
    "rubric": [
     {
@@ -8161,6 +8613,7 @@ export const BANK = {
    "theory": "单元理论：空间/时间观与关系建立；Tool 2“The Relational Investment Schedule”。阿根廷等拉美商务文化常投入较多时间建立个人关系与信任，关系是合作和效率的前提；李伟以任务优先、压缩寒暄的方式推进议程，在卡洛斯看来可能缺乏尊重与诚意。冲突体现“先关系后任务”与“先任务后关系”的节奏差异。",
    "requirements": "请分析：1. 解释李伟与卡洛斯对会议开场和关系投入的不同预期；2. 用关系投入与时间观理论分析信任建立节奏；3. 依据Tool 2设计会前关系维护、会中议程平衡的可操作方案；4. 重写李伟的会议开场白要点，使其兼顾关系与效率。",
    "source": "教材Unit 4 Blind Box Case Analysis B",
+   "point": "关系投入与时间节奏",
    "score": 20,
    "rubric": [
     {
@@ -8197,6 +8650,7 @@ export const BANK = {
    "theory": "单元理论：非语言沟通与情绪表达差异；Tool 3“Emotional Translation Guide (Decoding Expressive Behaviors)”。拉美文化中较高情绪表达、手势、打断和音量变化常表示投入、热情与重视；中国沟通风格更强调克制、顺序发言和情绪稳定。陈杰把打断解读为不尊重，Alejandro把克制解读为冷漠。需把情绪表达当作文化语码而非人格判断。",
    "requirements": "请分析：1. 用非语言沟通和情绪表达理论解释双方误读；2. 分析打断、音量、手势在不同文化中的意义；3. 依据Tool 3为双方制定“情绪翻译”与会议规则；4. 写一段陈杰与Alejandro约定会议发言规则的英文对话要点。",
    "source": "教材Unit 4 Blind Box Case Analysis C",
+   "point": "情绪表达与非语言解码",
    "score": 20,
    "rubric": [
     {
@@ -8233,6 +8687,7 @@ export const BANK = {
    "theory": "单元理论：Hofstede权力距离、高语境沟通与关系信任；Tool 1“Trust-Building and Relational Prioritization”。俄罗斯商务文化权力距离较高、重视层级和正式礼仪，同时强调先建立个人信任与关系再进入实质合作。我方以高效率、任务导向、数据说服快速推进签约，可能被解读为急躁、缺乏诚意或忽视关系与层级。",
    "requirements": "请分析：1. 从权力距离、高语境和关系信任解释俄方反应；2. 评价中方“效率优先”策略的适用边界；3. 依据Tool 1提出分阶段建立信任、尊重层级和节奏的谈判方案；4. 写一段中方经理调整后的英文开场与推进表述。",
    "source": "教材Unit 5 Blind Box Case Analysis A",
+   "point": "权力距离与关系信任",
    "score": 20,
    "rubric": [
     {
@@ -8269,6 +8724,7 @@ export const BANK = {
    "theory": "单元理论：高语境沟通、权力距离与面子；Tool 2“Staying Formal, Modest and Non-Confrontational”。哈萨克斯坦等中亚文化受高语境、关系导向和面子观念影响，公开直接否定他人、打断发言和自夸方法容易被视为不尊重、攻击面子；日本学生关注学术观点本身，却忽视表达方式、场合与关系维护。",
    "requirements": "请分析：1. 分析该学生表达为何在中亚学术语境中失礼；2. 用高语境、面子和权力距离解释冲突；3. 依据Tool 2提供保全面子、非对抗的表达改写；4. 写一段该学生以英文提出学术质疑的委婉版本。",
    "source": "教材Unit 5 Blind Box Case Analysis B",
+   "point": "高语境与面子：学术质疑",
    "score": 20,
    "rubric": [
     {
@@ -8305,6 +8761,7 @@ export const BANK = {
    "theory": "单元理论：权力距离、高语境沟通与本地制度规范；Tool 3“Respecting Hierarchy, State Stability, and Local Institutions”。土库曼斯坦重视国家主权、永久中立、制度稳定与权威；在非正式交流中公开评价当地制度“低效”，即便出于善意也可能触碰政治敏感、面子和层级尊重。跨文化沟通需区分私人意见与公共表达边界。",
    "requirements": "请分析：1. 解释学生“客观评论”为何引起当地教师不悦；2. 用权力距离、高语境和制度尊重分析冲突；3. 依据Tool 3提出海外交流中讨论敏感议题的边界与替代话题；4. 写一段学生缓和气氛并表达尊重当地制度的英文补救表达。",
    "source": "教材Unit 5 Blind Box Case Analysis C",
+   "point": "制度尊重与公共表达边界",
    "score": 20,
    "rubric": [
     {
@@ -8341,6 +8798,7 @@ export const BANK = {
    "theory": "单元理论：Hall高低语境理论、和谐与面子；Tool 1“Hearing the Message Behind the Words”。韩国沟通属高语境，点头和“ne”常表示“我在听/我理解”，不等于同意或承诺；间接回应“再研究细节”可能是礼貌保留。Ryan以低语境、明确口头承诺理解信号，忽视非语言变化和委婉拒绝，造成误判。",
    "requirements": "请分析：1. 解释Ryan如何误读“ne”和点头；2. 用高低语境、面子与和谐理论分析Mr. Han的沟通策略；3. 依据Tool 1提出确认对方真实意图的提问策略；4. 写一段Ryan在会后确认合作状态的英文邮件要点。",
    "source": "教材Unit 6 Blind Box Case Analysis A",
+   "point": "高语境：点头与委婉同意",
    "score": 20,
    "rubric": [
     {
@@ -8377,6 +8835,7 @@ export const BANK = {
    "theory": "单元理论：高低语境、和谐与面子；Tool 2“Protecting Face and Dignity”。越南团队倾向以委婉提问、有限试点建议表达保留，避免直接否定上级方案、维持和谐与面子；陈经理把“感兴趣”“先试点”理解为全面同意，忽略话语中的风险提示。跨文化管理需听懂“表面同意”背后的条件与顾虑。",
    "requirements": "请分析：1. 分析Anh的提问和“先试点”建议传递的真实含义；2. 用高语境、面子与和谐解释其表达策略；3. 依据Tool 2提出陈经理回应顾虑、保全面子的决策沟通步骤；4. 写一段陈经理总结Anh意见并确认下一步试点的英文表述。",
    "source": "教材Unit 6 Blind Box Case Analysis B",
+   "point": "和谐与面子：试点建议",
    "score": 20,
    "rubric": [
     {
@@ -8413,6 +8872,7 @@ export const BANK = {
    "theory": "单元理论：高低语境、和谐与面子；Tool 3“Building Trust and Expressing Disagreement Constructively”（礼俗与关系维护）。日本送礼礼仪中当众立即拆开礼物可能显得急切或让赠礼者尴尬，通常先郑重致谢、稍后再拆，以维护双方体面与礼仪；印度文化中当场拆礼并表达惊喜是热情反馈。Priya把“不拆”误读为拒绝，体现礼俗与非语言信号的文化差异。",
    "requirements": "请分析：1. 解释Priya与田中太太对“拆礼物”的不同礼俗预期；2. 用高语境、面子和礼仪理论分析双方感受；3. 依据Tool 3提出跨文化送礼与收礼的沟通策略；4. 写一段Priya向田中太太澄清感受、表达感谢的英文对话。",
    "source": "教材Unit 6 Blind Box Case Analysis C",
+   "point": "送礼礼仪与关系维护",
    "score": 20,
    "rubric": [
     {
@@ -8449,6 +8909,7 @@ export const BANK = {
    "theory": "单元理论：非语言沟通与语境中的关系传播（kinesics）；Tool 1“Reading Meaning in Context”。印度文化中左右轻摆头可表示“明白/我在听/好的”，并不总等于明确承诺或同意；其含义依赖情境、关系和后续行为。林以中国语境把点头/摇头动作直接对应“同意/不同意”，忽视非语言符号的多义性与语境。",
    "requirements": "请分析：1. 分析林如何误读Arjun的头部动作；2. 用非语言沟通与语境理论解释该误解；3. 依据Tool 1提出确认任务与截止时间的沟通策略；4. 写一段林与Arjun在分工时确认交付时间的英文对话。",
    "source": "教材Unit 7 Blind Box Case Analysis A",
+   "point": "语境中的非语言意义",
    "score": 20,
    "rubric": [
     {
@@ -8485,6 +8946,7 @@ export const BANK = {
    "theory": "单元理论：关系传播、面子与身份；Tool 2“Raising Concerns with Respect”。阿联酋等海湾文化重视公开场合的尊严、面子和关系维护，尤其在有重要客户在场时；李雯关注事实纠错本身，却在公开场合直接打断并指出错误，使Mariam丢面子。并非不能纠错，而是需要选择场合、措辞与私下沟通方式。",
    "requirements": "请分析：1. 解释李雯的直接纠错为何让Mariam难堪；2. 用面子、关系与语境理论分析冲突；3. 依据Tool 2提出保全面子的纠错与异议表达策略；4. 写一段李雯在会后向Mariam说明并修复关系的英文对话。",
    "source": "教材Unit 7 Blind Box Case Analysis B",
+   "point": "公开纠错与面子",
    "score": 20,
    "rubric": [
     {
@@ -8521,6 +8983,7 @@ export const BANK = {
    "theory": "单元理论：高语境关系传播与礼貌策略；Tool 3“Making Offers and Boundaries”。沙特待客文化中多次邀请、坚持款待表达真诚与尊重，第一次拒绝常被视为客套；中国传统待客之道也有“再三推让”的礼貌脚本，但王梅已吃饱，把第一次拒绝当作最终边界。双方使用的礼貌规则相似却对“拒绝次数”理解不同，需明确表达边界与感谢。",
    "requirements": "请分析：1. 比较Noura的反复邀请与王梅的拒绝各自遵循的礼貌逻辑；2. 用高语境、关系与面子理论解释误会；3. 依据Tool 3提出在待客场景中表达感谢、接受或拒绝边界的策略；4. 写一段王梅向Noura说明已饱并仍表感激的英文对话。",
    "source": "教材Unit 7 Blind Box Case Analysis C",
+   "point": "待客礼俗与拒绝边界",
    "score": 20,
    "rubric": [
     {
@@ -8557,6 +9020,7 @@ export const BANK = {
    "theory": "单元理论：Ubuntu共同体伦理（“I am because we are”“umuntu ngumuntu ngabantu”）；Tool 1“Community First”。Ubuntu强调人的价值在共同体关系中实现，帮助应尊重关系、参与和集体尊严，而非以个人能力凌驾他人。小陈说“我更强”并抢着搬箱，可能被理解为否定当地员工的贡献、制造等级和旁观者姿态；其善意因忽视共同体伦理而受伤。",
    "requirements": "请分析：1. 用Ubuntu伦理与Tool 1解释当地员工疏远小陈的原因；2. 分析个人主义式“帮助”与共同体式“参与”的差异；3. 提出在非洲社区开展志愿服务的尊重性合作策略；4. 写一段小陈向当地员工解释并邀请共同合作的英文对话。",
    "source": "教材Unit 8 Blind Box Case Analysis A",
+   "point": "Ubuntu与共同体伦理",
    "score": 20,
    "rubric": [
     {
@@ -8593,6 +9057,7 @@ export const BANK = {
    "theory": "单元理论：多时制/事件时间（event time）与单时制时间观差异；Tool 2“Event Time”。肯尼亚等非洲语境中，时间安排常围绕事件、关系和人的到场展开，问候、家庭寒暄、共饮茶是建立关系的一部分；李先生以单时制“9:00准时开会、迟到即不尊重”的标准公开斥责，损害同事面子并破坏关系。需先理解事件时间逻辑，再协商会议规则。",
    "requirements": "请分析：1. 比较李先生与肯尼亚同事的时间观与会议行为；2. 用单时制/事件时间、面子理论解释冲突；3. 依据Tool 2提出兼顾关系与效率的会议时间管理方案；4. 写一段李先生向团队重新说明会议安排的英文表达。",
    "source": "教材Unit 8 Blind Box Case Analysis B",
+   "point": "事件时间与单时制",
    "score": 20,
    "rubric": [
     {
@@ -8629,6 +9094,7 @@ export const BANK = {
    "theory": "单元理论：沉默文化与面子；Ubuntu/社区导向的沟通；Tool 1“Community First”与Tool 3“Understanding Silence”。在西非课堂语境中，公开提问可能意味着质疑教师权威、让同伴显得落后或破坏集体和谐；沉默可能是尊重、谨慎或集体思考，不等于不理解。王教授把沉默解读为没听懂，并点名迫使学生发言，使课堂气氛更紧张。",
    "requirements": "请分析：1. 解释王教授为何误读课堂沉默；2. 用沉默理论、面子与共同体导向分析学生反应；3. 依据Tool 3提出促进参与而不威胁面子的课堂互动方式；4. 写一段王教授调整提问方式、鼓励匿名或小组提问的英文说明。",
    "source": "教材Unit 8 Blind Box Case Analysis C",
+   "point": "沉默文化与面子",
    "score": 20,
    "rubric": [
     {
@@ -8665,6 +9131,7 @@ export const BANK = {
    "theory": "单元理论：Berry文化适应策略（integration整合、assimilation同化、separation分离、marginalisation边缘化）；Tool 1“Slowing Down to Build Rapport”。林的技术能力很强，但将生活封闭在华人小圈子，接近“分离”策略，虽能保持原有文化，却减少与主流社会的互动与归属感；当地社会历史上对华人的“不可知”刻板印象也增加了隔阂。整合策略更有利于心理与社会适应。",
    "requirements": "请分析：1. 用Berry文化适应模型分析林中“隐形帐篷”现象；2. 结合历史记忆说明刻板印象与自我隔离的互动；3. 依据Tool 1提出逐步参与本地社群、建立关系的可行计划；4. 写一段林参加本地社区活动时的英文破冰与介绍。",
    "source": "教材Unit 9 Blind Box Case Analysis A",
+   "point": "文化适应：整合与分离",
    "score": 20,
    "rubric": [
     {
@@ -8701,6 +9168,7 @@ export const BANK = {
    "theory": "单元理论：关系建立与土地观；Tool 3“Understanding Land as More Than a Physical Location”。新西兰农业社群重视土地、家庭、社区与长期关系，决策偏共识式、节奏较慢；赵女士以高效、数据驱动、尽快签约的方式推进，忽视了参观农场、了解团队与建立信任的仪式。James的犹豫不是否定，而是提醒合作需嵌入当地关系与价值观。",
    "requirements": "请分析：1. 比较赵女士与James对合作节奏和信任基础的预期；2. 用关系建立、土地观与高低语境解释James的回应；3. 依据Tool 3提出放慢节奏、建立长期伙伴关系的行动方案；4. 写一段赵女士回应James并安排参观农场的英文邮件要点。",
    "source": "教材Unit 9 Blind Box Case Analysis B",
+   "point": "关系建立与土地观",
    "score": 20,
    "rubric": [
     {
@@ -8737,6 +9205,7 @@ export const BANK = {
    "theory": "单元理论：平等主义、面子与团队沟通；Tool 2“Staying Competent Without Coming Across as Superior”。澳大利亚职场文化强调平等、谦逊、同事间平辈讨论和“不要自高”（tall poppy syndrome）；王瑞以中国式“展示能力、给出定论”争取认可，却被读作强势、自夸、不给他人空间。能力展示需兼顾谦逊、征询和团队共识。",
    "requirements": "请分析：1. 解释王瑞的方案为何造成团队气氛变冷；2. 用平等主义、面子与高低语境分析“competence trap”；3. 依据Tool 2提出在澳大利亚职场展示能力而不显得优越的表达策略；4. 重写王瑞的发言，保留方案内容但增加征询与团队协作语气。",
    "source": "教材Unit 9 Blind Box Case Analysis C",
+   "point": "能力展示与平等谦逊",
    "score": 20,
    "rubric": [
     {

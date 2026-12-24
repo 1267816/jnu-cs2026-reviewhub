@@ -38,7 +38,8 @@ const unitName = u => `Unit ${u}`;
 const typeLabel = q => q.type === 'choice' ? '单选' : q.type === 'multi' ? '多选' : q.type === 'tf' ? '判断' : q.type === 'read' ? '阅读' : '案例';
 
 function badges(q, showPriority = true) {
-  let h = `<span class="chip">${esc(unitName(q.unit))}</span>`;
+  let h = `<button class="chip link" data-act="unit" data-u="${q.unit}">${esc(unitName(q.unit))}</button>`;
+  if (q.point) h += `<button class="chip link" data-act="point" data-p="${esc(q.point)}">考点：${esc(q.point)}</button>`;
   if (showPriority) h += `<span class="badge ${pClass(q.priority)}">${esc(q.priority)}</span>`;
   h += `<span class="badge origin">${esc(q.origin)}</span>`;
   if (q.type !== 'case') h += `<span class="chip">${esc(typeLabel(q))}</span>`;
@@ -101,6 +102,8 @@ function buildList(scope, val, filter) {
     list = ids.map(id => QMAP[id]);
   } else if (scope === 'fav') {
     list = Object.keys(store.fav).filter(id => store.fav[id] && QMAP[id]).map(id => QMAP[id]);
+  } else if (scope === 'point') {
+    list = ALL.filter(q => q.point === val);
   } else if (scope === 'single') {
     list = QMAP[val] ? [QMAP[val]] : [];
   }
@@ -148,7 +151,6 @@ function renderPassage(rid) {
     <div class="passage-head">
       <div><span class="badge aware">${esc(r.label)}</span> <h3 style="display:inline;margin-left:6px">${esc(r.title)}</h3></div>
       <div class="passage-tools">
-        <span>${r.kind === 'A' ? 'Text A 命题重点' : 'Text B 拓展阅读'}</span>
         <button data-act="font-minus" title="缩小字号">A-</button>
         <button data-act="font-plus" title="放大字号">A+</button>
         <button data-act="toggle-passage" title="收起/展开原文" style="width:auto;padding:0 8px">${passageOpen ? '收起' : '展开'}</button>
@@ -173,25 +175,23 @@ function homeHTML() {
   return `
   <section class="card hero">
     <h1>区域国别与跨文化沟通<br><span>期末题库与模拟考试</span></h1>
-    <p>覆盖全9单元Cultural Reading Text A/B、学习通题库与原创模拟题、Blind Box案例分析。按标签优先级练习：必背→重点→冲高分→了解。</p>
     <div class="legend">
-      <span class="badge must">必背 · 学习通选择判断</span>
-      <span class="badge key">重点 · 阅读模拟题/案例Blind Box</span>
-      <span class="badge stretch">冲高分 · 原创选择判断</span>
-      <span class="badge aware">了解 · 阅读课文题</span>
+      <span class="badge must">必背：学习通选择判断</span>
+      <span class="badge key">重点：阅读模拟题与案例Blind Box</span>
+      <span class="badge stretch">冲高分：原创选择判断</span>
+      <span class="badge aware">了解：阅读课文题</span>
     </div>
     <div class="grid g4" style="margin-top:18px">
-      <div class="card stat"><b>${CHOICES.length}</b><span>选择题（学习通100+模拟100）</span></div>
-      <div class="card stat"><b>${TFS.length}</b><span>判断题（学习通49+模拟49）</span></div>
-      <div class="card stat"><b>${RQS.length}</b><span>阅读理解（18篇×8题，全单选）</span></div>
-      <div class="card stat"><b>${CASES.length}</b><span>案例分析（9单元×Blind Box A/B/C）</span></div>
+      <div class="card stat"><b>${CHOICES.length}</b><span>选择题</span></div>
+      <div class="card stat"><b>${TFS.length}</b><span>判断题</span></div>
+      <div class="card stat"><b>${RQS.length}</b><span>阅读理解</span></div>
+      <div class="card stat"><b>${CASES.length}</b><span>案例分析</span></div>
     </div>
     <div class="grid g3" style="margin-top:14px">
       <button class="card entry" data-act="go" data-v="units"><h3>章节专项</h3><p>按Unit 1–9练习选择、判断、阅读与案例。</p></button>
       <button class="card entry" data-act="go" data-v="types"><h3>题型专项</h3><p>按选择、判断、阅读、案例分题型练习。</p></button>
-      <button class="card entry" data-act="go" data-v="exam"><h3>期末模拟考试</h3><p>选择30+判断10+阅读15+案例二选一，110分钟。</p></button>
+      <button class="card entry" data-act="go" data-v="exam"><h3>期末模拟考试</h3><p>选择30+判断10+阅读15+案例2选1</p></button>
     </div>
-    <p style="margin-top:14px;color:var(--txt-2);font-size:13.5px">默认组卷范围Unit 1、2、3、5、6、9；Unit 4、7、8本学期不学；Unit 9学习通题库待补。</p>
   </section>
   <div class="section">
     <div class="sec-head"><h2>按单元入口</h2></div>
@@ -201,7 +201,7 @@ function homeHTML() {
 
 function unitCard(u) {
   const ch = byUnit(CHOICES, u.id), tf = byUnit(TFS, u.id), rd = byUnit(RQS, u.id), cs = byUnit(CASES, u.id);
-  const note = !u.hasQuestbank ? (u.exam ? '学习通题库待补' : '本学期不学 · 学习通暂无题库') : '';
+  const note = !u.hasQuestbank ? (u.exam ? '学习通题库待补' : '本学期不学，学习通暂无题库') : '';
   return `<button class="card unit-card" data-act="unit" data-u="${u.id}" style="text-align:left">
     <h3>Unit ${u.id} ${u.exam ? '' : '<span class="chip">本学期不学</span>'}</h3>
     <div class="u-title">${esc(u.title)}</div>
@@ -245,7 +245,7 @@ function unitHTML(uId) {
     <div class="sec-head"><h2>本单元阅读篇目</h2></div>
     <div class="grid g2">${readings.map(r => readingCard(r)).join('')}</div>
   </div>
-  ${cs.length ? `<div class="section"><div class="sec-head"><h2>本单元案例分析</h2><p>教材Blind Box A/B/C，共20分评分表</p></div><div class="grid g3">${cs.map(c => `<button class="card unit-card" data-act="start" data-scope="single" data-val="${c.id}" style="text-align:left"><h3>${esc(c.title)}</h3><div class="u-title">${esc(c.theory.slice(0, 70))}…</div><div class="counts"><span class="badge key">重点</span><span class="chip">20分</span></div></button>`).join('')}</div></div>` : ''}`;
+  ${cs.length ? `<div class="section"><div class="sec-head"><h2>本单元案例分析</h2></div><div class="grid g3">${cs.map(c => `<div class="card unit-card"><h3>${esc(c.title)}</h3><div class="q-meta">${badges(c)}</div><div class="q-actions" style="margin-top:auto"><button class="btn sm primary" data-act="start" data-scope="single" data-val="${c.id}">打开案例</button></div></div>`).join('')}</div></div>` : ''}`;
 }
 
 function readingCard(r) {
@@ -254,7 +254,7 @@ function readingCard(r) {
   return `<div class="card unit-card">
     <div><span class="badge ${r.kind === 'A' ? 'key' : 'aware'}">${esc(r.label)}</span> ${r.kind === 'A' ? '<span class="badge key">重点</span>' : ''}</div>
     <h3>${esc(r.title)}</h3>
-    <div class="u-title">${n}题 · 课文题${tb} · 模拟题${n - tb}</div>
+    <div class="u-title">${n}题，课文题${tb}，模拟题${n - tb}</div>
     <div class="q-actions" style="margin-top:4px">
       <button class="btn primary sm" data-act="start" data-scope="reading" data-val="${r.id}" data-filter="all">练本篇（${n}）</button>
       <button class="btn sm" data-act="start" data-scope="reading" data-val="${r.id}" data-filter="textbook">课文题</button>
@@ -268,15 +268,15 @@ function typesHTML() {
   <div class="grid g2">
     <div class="card entry"><h3>选择题</h3><p>学习通题库100题（74单选+26多选）与原创模拟题100题（74单选+26多选）。</p>
       <div class="q-actions">
-        <button class="btn primary sm" data-act="start" data-scope="type" data-val="choice" data-filter="learning">学习通题库·必背（100）</button>
-        <button class="btn sm" data-act="start" data-scope="type" data-val="choice" data-filter="mock">模拟题·冲高分（100）</button>
+        <button class="btn primary sm" data-act="start" data-scope="type" data-val="choice" data-filter="learning">学习通题库必背（100）</button>
+        <button class="btn sm" data-act="start" data-scope="type" data-val="choice" data-filter="mock">模拟题冲高分（100）</button>
         <button class="btn sm" data-act="start" data-scope="type" data-val="choice" data-filter="single">只练单选（148）</button>
         <button class="btn sm" data-act="start" data-scope="type" data-val="choice" data-filter="multi">只练多选（52）</button>
       </div></div>
     <div class="card entry"><h3>判断题</h3><p>学习通题库49题与原创模拟题49题。</p>
       <div class="q-actions">
-        <button class="btn primary sm" data-act="start" data-scope="type" data-val="tf" data-filter="learning">学习通题库·必背（49）</button>
-        <button class="btn sm" data-act="start" data-scope="type" data-val="tf" data-filter="mock">模拟题·冲高分（49）</button>
+        <button class="btn primary sm" data-act="start" data-scope="type" data-val="tf" data-filter="learning">学习通题库必背（49）</button>
+        <button class="btn sm" data-act="start" data-scope="type" data-val="tf" data-filter="mock">模拟题冲高分（49）</button>
       </div></div>
     <div class="card entry"><h3>阅读理解</h3><p>Unit1至Unit9 Text A/Text B共18篇，每篇8道单选：5题课文题（了解）+3题模拟题（重点）。</p>
       <div class="q-actions"><button class="btn primary sm" data-act="start" data-scope="type" data-val="read" data-filter="all">练全部阅读（144）</button></div></div>
@@ -319,7 +319,7 @@ function practiceHTML() {
       body += `<div class="opts">${q.opts.map((o, i) => optBtn(q, String.fromCharCode(65 + i), o, sel, submitted, ok)).join('')}</div>`;
     }
     if (submitted) {
-      body += `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? '回答正确' : '回答错误'} · 正确答案：${esc(q.ans)}</b><div class="exp">${esc(q.exp)}</div><div class="exp">来源：${esc(q.source)}${q.paragraph ? ' · 定位：' + esc(q.paragraph) : ''}</div></div>`;
+      body += `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? '回答正确' : '回答错误'}，正确答案：${esc(q.ans)}</b><div class="exp">${esc(q.exp)}</div><div class="exp">来源：${esc(q.source)}${q.paragraph ? '，定位：' + esc(q.paragraph) : ''}</div></div>`;
     }
   }
   return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="home">← 退出练习</button><span class="chip">${esc(session.title)}</span>${q.type !== 'case' ? `<button class="btn sm ghost" data-act="toggle-fav">${store.fav[q.id] ? '★ 已收藏' : '☆ 收藏'}</button>` : ''}</div>
@@ -363,7 +363,7 @@ function casePracticeHTML(q) {
   const sum = scores.reduce((a, b) => a + Number(b || 0), 0);
   return `<div class="q-meta">${badges(q)}<span class="chip">20分</span></div>
     <h2 style="font-size:19px;margin:6px 0 4px">${esc(q.title)}</h2>
-    <div class="q-meta"><span class="badge key">重点 · 教材Blind Box原题方向</span></div>
+    <div class="q-meta"><span class="badge key">重点：教材Blind Box原题方向</span></div>
     <div class="case-block"><h4>Background</h4><div class="case-bg">${esc(q.background)}</div></div>
     <div class="case-block"><h4>写作要求</h4><div class="case-text">${esc(q.requirements)}</div></div>
     <div class="case-block"><h4>你的作答</h4><textarea data-input="case-practice" data-id="${q.id}" placeholder="在此写案例分析要点...">${esc(ans)}</textarea></div>
@@ -373,7 +373,7 @@ function casePracticeHTML(q) {
       <table class="rubric"><thead><tr><th>评分项</th><th>说明</th><th>得分</th></tr></thead><tbody>
       ${q.rubric.map((it, i) => `<tr><td>${esc(it.name)}<br><span class="hint">满分${it.max}分</span></td><td>${esc(it.desc)}</td><td><input type="number" min="0" max="${it.max}" step="0.5" value="${Number(scores[i] || 0)}" data-input="case-score" data-id="${q.id}" data-i="${i}" data-max="${it.max}"></td></tr>`).join('')}
       </tbody></table><div class="total-row">自评合计：<span id="caseTotal" data-id="${q.id}">${sum} / 20</span></div></div>` : ''}
-    <div class="case-block"><h4>来源</h4><div class="case-text">${esc(q.source)} · ${esc(q.origin)}</div></div>`;
+    <div class="case-block"><h4>来源</h4><div class="case-text">${esc(q.source)}，${esc(q.origin)}</div></div>`;
 }
 
 /* ---------------- Exam ---------------- */
@@ -484,13 +484,14 @@ function examHTML() {
     if (q.type === 'tf') body += `<div class="tf-row">${['对', '错'].map(k => examOptBtn(q, k, k, sel)).join('')}</div>`;
     else body += `<div class="opts">${q.opts.map((o, i) => examOptBtn(q, String.fromCharCode(65 + i), o, sel)).join('')}</div>`;
   } else {
-    body += `<div class="q-meta"><span class="badge key">案例分析 · 二选一</span><span class="chip">第${exam.idx + 1}屏 / 共${total}屏</span></div>
+    body += `<div class="q-meta"><span class="badge key">案例分析，二选一</span><span class="chip">第${exam.idx + 1}屏 / 共${total}屏</span></div>
       <h2 style="font-size:20px;margin:8px 0 10px">任选1题作答（20分）</h2>
       <div class="case-pick">${sc.cases.map(id => {
         const c = QMAP[id];
         const chosen = exam.chosenCase === id;
         return `<div class="case-option ${chosen ? 'sel' : ''}" data-act="choose-case" data-id="${id}">
           <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>${esc(c.title)}</b><span class="badge ${chosen ? 'ok' : 'origin'}">${chosen ? '已选作答' : '选择'}</span></div>
+          <div class="q-meta" style="margin-top:8px">${badges(c)}</div>
           <div class="case-bg" style="margin-top:8px">${esc(c.background)}</div>
           <div class="case-text" style="margin-top:6px"><b>写作要求：</b>${esc(c.requirements)}</div>
           ${chosen ? `<textarea style="margin-top:10px" data-input="exam-case" data-id="${id}" placeholder="写出你的案例分析...">${esc(exam.answers['case:' + id] || '')}</textarea>` : ''}
@@ -504,7 +505,7 @@ function examHTML() {
     ['案例分析', exam.screens.map((s, i) => ({ s, i })).filter(x => x.s.kind === 'case')],
   ];
   const side = `<aside class="card exam-side">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:12px;color:var(--dim)">剩余时间</span><span class="timer" id="timer">${mm}:${ss}</span></div>
+    <div class="side-head">答题卡<button class="btn sm primary" data-act="exam-submit">交卷</button></div>
     ${groups.map(([name, arr]) => `<div class="side-sec"><h4>${name}</h4><div class="nav-grid">${arr.map(x => {
       const isCur = x.i === exam.idx;
       let done = false;
@@ -512,10 +513,14 @@ function examHTML() {
       else done = !!exam.chosenCase && !!exam.answers['case:' + exam.chosenCase];
       return `<button class="${isCur ? 'cur' : ''} ${done ? 'done' : ''}" data-act="exam-jump" data-i="${x.i}">${x.i + 1}</button>`;
     }).join('')}</div></div>`).join('')}
-    <button class="btn primary" style="width:100%" data-act="exam-submit">交卷</button>
   </aside>`;
-  return `<div class="exam-layout"><div>
-    <div class="toolbar"><span class="chip">模拟考试 · ${exam.mode === 'A' ? '仅Text A' : exam.mode === 'B' ? '仅Text B' : 'Text A+B混合'}</span><span class="chip">共${total}屏</span><button class="btn sm ghost" data-act="exam-submit">提前交卷</button></div>
+  return `<div class="exam-layout"><div class="exam-main">
+    <div class="toolbar exam-toolbar">
+      <span class="chip">${exam.mode === 'A' ? '仅Text A' : exam.mode === 'B' ? '仅Text B' : 'Text A与Text B混合'}</span>
+      <span class="chip">共${total}屏</span>
+      <span class="timer" id="timer">${mm}:${ss}</span>
+      <button class="btn sm ghost" data-act="exam-submit">提前交卷</button>
+    </div>
     <section class="card q-card">${body}
       <div class="q-nav">
         <button class="btn sm ghost" data-act="exam-prev" ${exam.idx === 0 ? 'disabled' : ''}>← 上一题</button>
@@ -597,7 +602,7 @@ function resultHTML() {
     <div class="q-actions"><button class="btn primary" data-act="go" data-v="home">回首页</button><button class="btn" data-act="reset-exam">再考一次</button></div>
   </section>
   ${c ? `<section class="card q-card">
-    <div class="q-meta"><span class="badge key">案例分析 · 已选作答</span><span class="chip">20分</span></div>
+    <div class="q-meta">${badges(c)}<span class="chip">20分</span></div>
     <h2 style="font-size:19px;margin:8px 0">${esc(c.title)}</h2>
     <div class="case-block"><h4>你的作答</h4><div class="case-text">${esc(exam.answers['case:' + c.id] || '（未作答）')}</div></div>
     <div class="case-block"><h4>跨文化理论分析要点</h4><div class="case-text">${esc(c.theory)}</div></div>
@@ -612,7 +617,7 @@ function resultHTML() {
       const q = QMAP[d.qid];
       return `<div class="card list-item"><div class="q-meta">${badges(q)}<span class="chip">${d.sec.startsWith('read') ? '阅读' : d.sec === 'choice' ? '选择' : '判断'}</span><span class="badge ${d.ok ? 'ok' : 'bad'}">${d.ok ? '答对' : (d.user ? '答错' : '未答')}</span></div>
         <div class="q-stem">${esc(q.q)}</div>
-        <div class="hint">你的答案：${esc(d.user || '未作答')} · 正确答案：${esc(q.ans)}</div>
+        <div class="hint">你的答案：${esc(d.user || '未作答')}，正确答案：${esc(q.ans)}</div>
         <div class="hint">${esc(q.exp)}</div></div>`;
     }).join('')}
   </section>`;
@@ -624,7 +629,19 @@ function listViewHTML(title, list, emptyText) {
   ${list.length ? `<div class="toolbar"><button class="btn primary sm" data-act="start" data-scope="${view === 'wrong' ? 'wrong' : 'fav'}" data-val="" data-filter="all">开始练${title}</button></div>` : `<div class="card empty">${esc(emptyText)}</div>`}
   ${list.map(q => `<div class="card list-item"><div class="q-meta">${badges(q)}<span class="badge ${q.type === 'case' ? 'key' : 'origin'}">${q.type === 'case' ? '案例' : ''}</span></div>
     <div class="q-stem">${esc(q.type === 'case' ? q.title : q.q)}</div>
-    ${q.type === 'case' ? `<div class="hint">${esc(q.requirements)}</div>` : `<div class="hint">答案：${esc(q.ans)} · ${esc(q.source)}</div>`}
+    ${q.type === 'case' ? `<div class="hint">${esc(q.requirements)}</div>` : `<div class="hint">答案：${esc(q.ans)}，${esc(q.source)}</div>`}
+    <div class="q-actions"><button class="btn sm" data-act="start" data-scope="single" data-val="${q.id}" data-filter="all">单题查看</button><button class="btn sm ghost" data-act="toggle-fav" data-id="${q.id}">${store.fav[q.id] ? '★ 取消收藏' : '☆ 收藏'}</button></div></div>`).join('')}`;
+}
+
+function pointHTML(p) {
+  const list = ALL.filter(q => q.point === p);
+  const units = Array.from(new Set(list.map(q => q.unit))).sort((a, b) => a - b);
+  return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="units">← 返回章节</button><span class="chip">考点：${esc(p)}</span><span class="chip">${list.length}题</span></div>
+  <div class="sec-head"><h2>${esc(p)}</h2></div>
+  <div class="toolbar"><button class="btn primary sm" data-act="start" data-scope="point" data-val="${esc(p)}" data-filter="all">练该考点（${list.length}）</button>${units.map(u => `<button class="btn sm ghost" data-act="unit" data-u="${u}">Unit ${u}</button>`).join('')}</div>
+  ${list.map(q => `<div class="card list-item"><div class="q-meta">${badges(q)}</div>
+    <div class="q-stem">${esc(q.type === 'case' ? q.title : q.q)}</div>
+    ${q.type === 'case' ? `<div class="text-c" style="font-size:13.5px;color:var(--txt-2)">${esc(q.requirements)}</div>` : `<div class="text-c" style="font-size:13.5px;color:var(--txt-2)">答案：${esc(q.ans)}，${esc(q.source)}</div>`}
     <div class="q-actions"><button class="btn sm" data-act="start" data-scope="single" data-val="${q.id}" data-filter="all">单题查看</button><button class="btn sm ghost" data-act="toggle-fav" data-id="${q.id}">${store.fav[q.id] ? '★ 取消收藏' : '☆ 收藏'}</button></div></div>`).join('')}`;
 }
 
@@ -632,7 +649,7 @@ function searchHTML() {
   const term = searchTerm.trim().toLowerCase();
   let results = [];
   if (term) results = ALL.filter(q => {
-    const hay = [q.q, q.title, q.background, q.theory, q.requirements, q.source, ...(q.opts || [])].filter(Boolean).join(' ').toLowerCase();
+    const hay = [q.q, q.title, q.background, q.theory, q.requirements, q.source, q.point, ...(q.opts || [])].filter(Boolean).join(' ').toLowerCase();
     return hay.includes(term);
   }).slice(0, 80);
   return `<div class="sec-head"><h2>搜索题库</h2><p>搜索题干、选项、案例标题与理论关键词</p></div>
@@ -648,6 +665,7 @@ function render() {
   if (view === 'home') html = homeHTML();
   else if (view === 'units') html = unitsHTML();
   else if (view === 'unit') html = unitHTML(Number(viewArg));
+  else if (view === 'point') html = pointHTML(viewArg);
   else if (view === 'types') html = typesHTML();
   else if (view === 'practice') html = practiceHTML();
   else if (view === 'exam') html = examHTML();
@@ -656,7 +674,7 @@ function render() {
   else if (view === 'fav') html = listViewHTML('收藏', buildList('fav', '', 'all'), '暂无收藏。练习题右上角可收藏题目。');
   else if (view === 'search') html = searchHTML();
   else html = homeHTML();
-  app.innerHTML = html + `<div class="footer"><span>区域国别与跨文化沟通期末题库 · 1267816</span></div>`;
+  app.innerHTML = `<main class="wrap">${html}<div class="footer"><span>区域国别与跨文化沟通期末题库</span></div></main>`;
 }
 
 /* ---------------- Events ---------------- */
@@ -676,15 +694,24 @@ document.addEventListener('click', e => {
     render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
   }
   if (act === 'theme') { toggleTheme(); return; }
-  if (act === 'unit') { view = 'unit'; viewArg = Number(btn.dataset.u); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (act === 'unit' || act === 'point') {
+    if (view === 'exam' && exam && !exam.result) {
+      if (!confirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return;
+      exam = null; stopTimer();
+    }
+    if (act === 'unit') { view = 'unit'; viewArg = Number(btn.dataset.u); }
+    else { view = 'point'; viewArg = btn.dataset.p; }
+    render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
   if (act === 'start') {
     const scope = btn.dataset.scope, val = btn.dataset.val || '', filter = btn.dataset.filter || 'all';
     const list = buildList(scope, val, filter);
     if (!list.length) { toast('当前筛选下没有题目'); return; }
     let title = '练习';
-    if (scope === 'unit') title = `Unit ${val} · ${filter === 'all' ? '全部' : filter === 'must' ? '学习通必背' : filter === 'choice' ? '选择题' : filter === 'tf' ? '判断题' : filter === 'read' ? '阅读理解' : filter === 'case' ? '案例分析' : filter === 'mock' ? '模拟题' : filter === 'textbook' ? '阅读课文题' : '阅读模拟题'}`;
-    else if (scope === 'type') title = `${val === 'choice' ? '选择题' : val === 'tf' ? '判断题' : val === 'read' ? '阅读理解' : '案例分析'} · ${filter === 'learning' ? '学习通必背' : filter === 'mock' ? '模拟题' : filter === 'single' ? '单选' : filter === 'multi' ? '多选' : '全部'}`;
+    if (scope === 'unit') title = `Unit ${val}，${filter === 'all' ? '全部' : filter === 'must' ? '学习通必背' : filter === 'choice' ? '选择题' : filter === 'tf' ? '判断题' : filter === 'read' ? '阅读理解' : filter === 'case' ? '案例分析' : filter === 'mock' ? '模拟题' : filter === 'textbook' ? '阅读课文题' : '阅读模拟题'}`;
+    else if (scope === 'type') title = `${val === 'choice' ? '选择题' : val === 'tf' ? '判断题' : val === 'read' ? '阅读理解' : '案例分析'}，${filter === 'learning' ? '学习通必背' : filter === 'mock' ? '模拟题' : filter === 'single' ? '单选' : filter === 'multi' ? '多选' : '全部'}`;
     else if (scope === 'reading') title = RMAP[val].label + ' ' + RMAP[val].title;
+    else if (scope === 'point') title = `考点：${val}`;
     else if (scope === 'wrong') title = '错题本';
     else if (scope === 'fav') title = '收藏';
     startSession(list, title);
@@ -746,6 +773,7 @@ document.addEventListener('click', e => {
   }
   if (act === 'choose-case') {
     if (!exam || exam.result) return;
+    if (e.target.closest('textarea, input, select')) return;
     exam.chosenCase = btn.dataset.id; render(); return;
   }
   if (act === 'exam-jump') { if (exam) { exam.idx = Number(btn.dataset.i); passageOpen = true; render(); window.scrollTo({ top: 0 }); } return; }
