@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-8-q1',
+      point: ['第1章 函数与极限', '由图像识别间断点与可去间断点'],
       type: 'calc',
       score: 6,
       fig: 'assets/img/ch1-fig1-11.png',
@@ -24,6 +25,7 @@ $x=2$ 处，$\lim\limits_{x\to2}f(x)=0$，而 $f(2)$ 无定义，是可去间断
     },
     {
       id: 'ch1-8-q2',
+      point: ['第1章 函数与极限', '分段函数的连续性'],
       type: 'calc',
       score: 6,
       q: String.raw`2. 研究下列函数的连续性，并画出函数的图形：
@@ -47,6 +49,7 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
     },
     {
       id: 'ch1-8-q3',
+      point: ['第1章 函数与极限', '间断点分类与可去间断点补充定义'],
       type: 'calc',
       score: 8,
       q: String.raw`3. 下列函数在指出的点处间断，说明这些间断点属于哪一类。如果是可去间断点，那么补充或改变函数的定义使它连续：
@@ -71,6 +74,7 @@ $x=k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$ 处，$\tan x\to\infty$，$\lim\limits
     },
     {
       id: 'ch1-8-q4',
+      point: ['第1章 函数与极限', '含极限的分段函数连续性'],
       type: 'calc',
       score: 5,
       q: String.raw`4. 讨论函数 $f(x)=\lim\limits_{n\to\infty}\dfrac{1-x^{2n}}{1+x^{2n}}x$ 的连续性，若有间断点，则判别其类型。`,
@@ -92,6 +96,7 @@ $$f(x)=\begin{cases}-x,&|x|>1,\\0,&|x|=1,\\x,&|x|<1.\end{cases}$$
     },
     {
       id: 'ch1-8-q5',
+      point: ['第1章 函数与极限', '连续函数性质的辨析'],
       type: 'calc',
       score: 4,
       q: String.raw`5. 下列陈述中，哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
@@ -109,6 +114,7 @@ $$f(x)=\begin{cases}1,&x\ge0,\\-1,&x<0,\end{cases}$$
     },
     {
       id: 'ch1-8-q6',
+      point: ['第1章 函数与极限', '连续函数的局部保号性'],
       type: 'calc',
       score: 4,
       q: String.raw`*6. 证明：若函数 $f(x)$ 在点 $x_0$ 连续且 $f(x_0)\ne0$，则存在 $x_0$ 的某一邻域 $U(x_0)$，当 $x\in U(x_0)$ 时，$f(x)\ne0$。`,
@@ -125,6 +131,7 @@ $$f(x)>f(x_0)-\frac{1}{2}f(x_0)=\frac{1}{2}f(x_0)>0.$$
     },
     {
       id: 'ch1-8-q7',
+      point: ['第1章 函数与极限', '狄利克雷型函数的连续性'],
       type: 'calc',
       score: 5,
       q: String.raw`*7. 设
@@ -144,6 +151,7 @@ $$|f(x)-f(0)|=|f(x)|\le|x|<\varepsilon,$$
     },
     {
       id: 'ch1-8-q8',
+      point: ['第1章 函数与极限', '构造无穷间断点函数'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 试举出具有以下性质的函数 $f(x)$ 的例子：

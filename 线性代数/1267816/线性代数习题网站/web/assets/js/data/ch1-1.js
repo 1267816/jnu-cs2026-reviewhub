@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-1-q1',
+      point: ['第1章 行列式', '三阶行列式的对角线法则'],
       type: 'calc',
       score: 8,
       q: String.raw`1. 利用对角线法则计算下列三阶行列式：
@@ -33,6 +34,7 @@ $$=3xy(x+y)-(x^3+3x^2y+3xy^2+y^3)-x^3-y^3=-2(x^3+y^3).$$`,
     },
     {
       id: 'ch1-1-q2',
+      point: ['第1章 行列式', '排列的逆序数'],
       type: 'calc',
       score: 6,
       q: String.raw`2. 按自然数从小到大为标准次序，求下列各排列的逆序数：
@@ -62,6 +64,7 @@ $$2+4+\cdots+2(n-1)=n(n-1).$$`,
     },
     {
       id: 'ch1-1-q3',
+      point: ['第1章 行列式', '四阶行列式的项与排列符号'],
       type: 'calc',
       score: 4,
       q: String.raw`3. 写出四阶行列式中含有因子 $a_{11}a_{23}$ 的项。`,
@@ -77,6 +80,7 @@ $$2+4+\cdots+2(n-1)=n(n-1).$$`,
     },
     {
       id: 'ch1-1-q4',
+      point: ['第1章 行列式', '用行列式性质化简计算'],
       type: 'calc',
       score: 12,
       q: String.raw`4. 计算下列各行列式：
@@ -111,6 +115,7 @@ $$D=\begin{vmatrix}1&1&-3\\2&-2&-2\\-1&-1&-1\end{vmatrix}=1\cdot(2-2)-1\cdot(-2-
     },
     {
       id: 'ch1-1-q5',
+      point: ['第1章 行列式', '行列式方程与范德蒙德行列式'],
       type: 'calc',
       score: 8,
       q: String.raw`5. 求解下列方程：
@@ -134,6 +139,7 @@ $$(x-a)(x-b)(x-c)(a-b)(a-c)(b-c).$$
     },
     {
       id: 'ch1-1-q6',
+      point: ['第1章 行列式', '行列式恒等式的证明'],
       type: 'calc',
       score: 15,
       q: String.raw`6. 证明：
@@ -170,6 +176,7 @@ $$D=(b-a)(c-a)(d-a)(c-b)(d-b)(d-c)(a+b+c+d),$$
     },
     {
       id: 'ch1-1-q7',
+      point: ['第1章 行列式', '行列式翻转与旋转的符号规律'],
       type: 'calc',
       score: 8,
       q: String.raw`7. 设 $n$ 阶行列式 $D=\det(a_{ij})$，把 $D$ 上下翻转、或逆时针旋转 $90^\circ$、或依副对角线翻转，依次得
@@ -188,6 +195,7 @@ $D_3$ 是把 $D$ 的行序与列序同时颠倒（相当于旋转 $180^\circ$）
     },
     {
       id: 'ch1-1-q8',
+      point: ['第1章 行列式', '递推法与加边法计算n阶行列式'],
       type: 'calc',
       score: 21,
       q: String.raw`8. 计算下列各行列式（$D_k$ 为 $k$ 阶行列式）：
@@ -238,6 +246,7 @@ $$D_n=ba_2\cdots a_n=a_1a_2\cdots a_n\left(1+\sum_{i=1}^{n}\frac{1}{a_i}\right).
     },
     {
       id: 'ch1-1-q9',
+      point: ['第1章 行列式', '代数余子式的线性组合'],
       type: 'calc',
       score: 5,
       q: String.raw`9. 设 $D=\begin{vmatrix}3&1&-1&2\\-5&1&3&-4\\2&0&1&-1\\1&-5&3&-3\end{vmatrix}$，$D$ 的 $(i,j)$ 元的代数余子式记作 $A_{ij}$，求

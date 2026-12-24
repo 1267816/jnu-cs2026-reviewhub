@@ -18,6 +18,7 @@ RAW_SETS.forEach((raw, si) => {
       set: no,
       setLabel: name,
       type,
+      point: Array.isArray(item.point) ? item.point : [],
       num: qi + 1,
       q: item.q || '',
       opts: item.opts || [],

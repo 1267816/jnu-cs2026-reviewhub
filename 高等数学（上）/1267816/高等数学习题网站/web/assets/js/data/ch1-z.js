@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-z-q1',
+      point: ['第1章 函数与极限', '充分必要条件（极限与有界）'],
       type: 'calc',
       score: 8,
       q: String.raw`*1. 在“充分”“必要”和“充分必要”三者中选择一个正确的填入下列空格内：
@@ -26,6 +27,7 @@ export default {
     },
     {
       id: 'ch1-z-q2',
+      point: ['第1章 函数与极限', '连续函数求参数与重要极限'],
       type: 'calc',
       score: 4,
       q: String.raw`*2. 已知函数
@@ -45,6 +47,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q3a',
+      point: ['第1章 函数与极限', '无穷小阶的比较'],
       type: 'choice',
       score: 4,
       q: String.raw`*3(1). 设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有（　）。`,
@@ -56,10 +59,13 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
       ],
       ans: 'B',
       exp: String.raw`$\lim\limits_{x\to0}\dfrac{2^x+3^x-2}{x}=\lim\limits_{x\to0}\dfrac{2^x-1}{x}+\lim\limits_{x\to0}\dfrac{3^x-1}{x}=\ln2+\ln3=\ln6\ne1$，是非零常数，所以同阶但非等价。`,
-      rubric: []
+      rubric: [
+        {text: '选出正确选项得4分，错选、多选、不选不得分', score: 4}
+      ]
     },
     {
       id: 'ch1-z-q3b',
+      point: ['第1章 函数与极限', '间断点类型的判定'],
       type: 'choice',
       score: 4,
       q: String.raw`*3(2). 设 $f(x)=\dfrac{e^{\frac{1}{x}}-1}{e^{\frac{1}{x}}+1}$，则 $x=0$ 是 $f(x)$ 的（　）。`,
@@ -71,10 +77,13 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
       ],
       ans: 'B',
       exp: String.raw`$x\to0^+$ 时 $e^{\frac{1}{x}}\to+\infty$，$f(x)\to1$；$x\to0^-$ 时 $e^{\frac{1}{x}}\to0$，$f(x)\to-1$。左右极限存在但不相等，是跳跃间断点。`,
-      rubric: []
+      rubric: [
+        {text: '选出正确选项得4分，错选、多选、不选不得分', score: 4}
+      ]
     },
     {
       id: 'ch1-z-q4',
+      point: ['第1章 函数与极限', '抽象函数定义域（指数、对数、反三角、三角）'],
       type: 'calc',
       score: 6,
       q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
@@ -96,6 +105,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q5',
+      point: ['第1章 函数与极限', '分段函数的复合'],
       type: 'calc',
       score: 6,
       q: String.raw`*5. 设
@@ -116,6 +126,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
     },
     {
       id: 'ch1-z-q6',
+      point: ['第1章 函数与极限', '三角函数图像变换'],
       type: 'calc',
       score: 6,
       q: String.raw`*6. 利用 $y=\sin x$ 的图形作出下列函数的图形：
@@ -134,6 +145,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
     },
     {
       id: 'ch1-z-q7',
+      point: ['第1章 函数与极限', '函数建模：圆锥体积'],
       type: 'calc',
       score: 6,
       q: String.raw`7. 把半径为 $R$ 的一圆形铁片，自圆心处剪去圆心角为 $\alpha$ 的一扇形后围成一无底圆锥。试建立这圆锥的体积 $V$ 与角 $\alpha$ 间的函数关系。`,
@@ -153,6 +165,7 @@ $$V=\frac{1}{3}\pi r^2h=\frac{1}{3}\pi\cdot\frac{(2\pi-\alpha)^2R^2}{4\pi^2}\cdo
     },
     {
       id: 'ch1-z-q8',
+      point: ['第1章 函数与极限', '用ε-δ定义证明函数极限'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 根据函数极限的定义证明 $\lim\limits_{x\to3}\dfrac{x^2-x-6}{x-3}=5$。`,
@@ -167,6 +180,7 @@ $$\left|\frac{x^2-x-6}{x-3}-5\right|=\left|\frac{(x-3)(x+2)}{x-3}-5\right|=|x+2-
     },
     {
       id: 'ch1-z-q9',
+      point: ['第1章 函数与极限', '极限综合计算（有理化、重要极限、无穷小替换）'],
       type: 'calc',
       score: 10,
       q: String.raw`9. 求下列极限：
@@ -205,6 +219,7 @@ $$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\
     },
     {
       id: 'ch1-z-q10',
+      point: ['第1章 函数与极限', '分段函数连续性求参数'],
       type: 'calc',
       score: 4,
       q: String.raw`10. 设
@@ -222,6 +237,7 @@ $$\lim_{x\to0^+}f(x)=\lim_{x\to0^+}x\sin\frac{1}{x}=0,\quad \lim_{x\to0^-}f(x)=\
     },
     {
       id: 'ch1-z-q11',
+      point: ['第1章 函数与极限', '含极限的函数间断点分类'],
       type: 'calc',
       score: 5,
       q: String.raw`11. 设
@@ -244,6 +260,7 @@ $x=1$ 处：左极限 $\lim\limits_{x\to1^-}(1+x)=2$，右极限 $0$，左右极
     },
     {
       id: 'ch1-z-q12',
+      point: ['第1章 函数与极限', '夹逼准则证明n项和极限'],
       type: 'calc',
       score: 4,
       q: String.raw`12. 证明
@@ -261,6 +278,7 @@ $$\lim_{n\to\infty}\frac{n}{\sqrt{n^2+n}}=\lim_{n\to\infty}\frac{1}{\sqrt{1+\fra
     },
     {
       id: 'ch1-z-q13',
+      point: ['第1章 函数与极限', '零点定理证明方程有根'],
       type: 'calc',
       score: 4,
       q: String.raw`13. 证明方程 $\sin x+x+1=0$ 在开区间 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 内至少有一个根。`,
@@ -276,6 +294,7 @@ $$f\left(-\frac{\pi}{2}\right)=-1-\frac{\pi}{2}+1=-\frac{\pi}{2}<0,\quad f\left(
     },
     {
       id: 'ch1-z-q14',
+      point: ['第1章 函数与极限', '斜渐近线的求法与证明'],
       type: 'calc',
       score: 8,
       q: String.raw`14. 如果存在直线 $L:y=kx+b$，使得当 $x\to\infty$（或 $x\to+\infty$，$x\to-\infty$）时，曲线 $y=f(x)$ 上的动点 $M(x,y)$ 到直线 $L$ 的距离 $d(M,L)\to0$，则称 $L$ 为曲线 $y=f(x)$ 的渐近线。当直线 $L$ 的斜率 $k\ne0$ 时，称 $L$ 为斜渐近线。

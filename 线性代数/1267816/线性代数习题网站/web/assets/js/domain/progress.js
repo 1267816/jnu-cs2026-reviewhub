@@ -9,10 +9,10 @@ function normStatus(v) {
   return 'no';
 }
 
-function scoreOf(q, status) {
-  const full = Number(q && q.score) || 0;
-  if (status === 'ok') return full;
-  if (status === 'partial') return Math.round(full * 0.5);
+function scoreOf(q, status, full) {
+  const max = full != null ? Number(full) : (Number(q && q.score) || 0);
+  if (status === 'ok') return max;
+  if (status === 'partial') return Math.round(max * 0.5);
   return 0;
 }
 

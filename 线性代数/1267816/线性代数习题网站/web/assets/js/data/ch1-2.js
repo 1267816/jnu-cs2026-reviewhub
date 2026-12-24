@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-2-q1',
+      point: ['第1章 行列式', '列差提出公因子计算行列式'],
       type: 'calc',
       score: 6,
       q: String.raw`1.1　计算行列式
@@ -25,6 +26,7 @@ $$-3(6-12)-1(-6-4)+6(-6-2)=18+10-48=-20.$$
     },
     {
       id: 'ch1-2-q2',
+      point: ['第1章 行列式', '列变换与降阶计算行列式'],
       type: 'calc',
       score: 6,
       q: String.raw`1.2　计算四阶行列式
@@ -45,6 +47,7 @@ $$D=ab\begin{vmatrix}a&1&0&0\\0&1&0&0\\1&0&b&1\\1&0&0&1\end{vmatrix}.$$
     },
     {
       id: 'ch1-2-q3',
+      point: ['第1章 行列式', '按行展开解行列式方程'],
       type: 'calc',
       score: 5,
       q: String.raw`1.3　求满足下列方程的实数 $x,y,z$：
@@ -60,6 +63,7 @@ $$D=1\cdot1-x\cdot x+y\cdot(-y)-z\cdot z=1-x^2-y^2-z^2.$$
     },
     {
       id: 'ch1-2-q4',
+      point: ['第1章 行列式', '按最后一行展开与递推公式'],
       type: 'calc',
       score: 7,
       q: String.raw`1.4　计算 $n$ 阶行列式
@@ -78,6 +82,7 @@ $$D_n=a_{n-1}(a_{n-2}D_{n-2}+b_{n-2})+b_{n-1}=\cdots=a_0a_1\cdots a_{n-1}+b_1a_2
     },
     {
       id: 'ch1-2-q5',
+      point: ['第1章 行列式', '加边法计算n阶行列式'],
       type: 'calc',
       score: 7,
       q: String.raw`1.5　计算 $n$ 阶行列式
@@ -98,6 +103,7 @@ $$D_n=1+\sum_{i=1}^{n}a_i^2.$$`,
     },
     {
       id: 'ch1-2-q6',
+      point: ['第1章 行列式', '行列式定义与最高次项'],
       type: 'calc',
       score: 6,
       q: String.raw`1.6　已知多项式

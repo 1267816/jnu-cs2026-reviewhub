@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-1-q1',
+      point: ['第1章 函数与极限', '函数自然定义域'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的自然定义域：
@@ -36,6 +37,7 @@ export default {
     },
     {
       id: 'ch1-1-q2',
+      point: ['第1章 函数与极限', '函数相同判定（定义域与对应法则）'],
       type: 'calc',
       score: 8,
       q: String.raw`下列各题中，函数 $f(x)$ 和 $g(x)$ 是否相同？为什么？
@@ -57,6 +59,7 @@ export default {
     },
     {
       id: 'ch1-1-q3',
+      point: ['第1章 函数与极限', '分段函数求值与作图'],
       type: 'calc',
       score: 6,
       q: String.raw`设
@@ -78,6 +81,7 @@ $$\varphi\left(-\frac{\pi}{4}\right)=\left|\sin\left(-\frac{\pi}{4}\right)\right
     },
     {
       id: 'ch1-1-q4',
+      point: ['第1章 函数与极限', '单调性定义证明'],
       type: 'calc',
       score: 6,
       q: String.raw`试证下列函数在指定区间内的单调性：
@@ -97,6 +101,7 @@ $$f(x_2)-f(x_1)=(x_2-x_1)+(\ln x_2-\ln x_1)=(x_2-x_1)+\ln\frac{x_2}{x_1}>0,$$
     },
     {
       id: 'ch1-1-q5',
+      point: ['第1章 函数与极限', '奇函数的单调性'],
       type: 'calc',
       score: 5,
       q: String.raw`设 $f(x)$ 为定义在 $(-l,l)$ 内的奇函数，若 $f(x)$ 在 $(0,l)$ 内单调增加，证明 $f(x)$ 在 $(-l,0)$ 内也单调增加。`,
@@ -114,6 +119,7 @@ $$-f(x_2)<-f(x_1),\quad\text{即}\quad f(x_2)>f(x_1).$$
     },
     {
       id: 'ch1-1-q6',
+      point: ['第1章 函数与极限', '奇偶函数的运算性质'],
       type: 'calc',
       score: 6,
       q: String.raw`设下面所考虑的函数都是定义在区间 $(-l,l)$ 上的。证明：
@@ -134,6 +140,7 @@ $$G(-x)=g_1(-x)+g_2(-x)=-g_1(x)-g_2(x)=-G(x),$$
     },
     {
       id: 'ch1-1-q7',
+      point: ['第1章 函数与极限', '函数奇偶性判定'],
       type: 'calc',
       score: 6,
       q: String.raw`下列函数中哪些是偶函数，哪些是奇函数，哪些既非偶函数又非奇函数？
@@ -158,6 +165,7 @@ $$G(-x)=g_1(-x)+g_2(-x)=-g_1(x)-g_2(x)=-G(x),$$
     },
     {
       id: 'ch1-1-q8',
+      point: ['第1章 函数与极限', '函数周期性判定'],
       type: 'calc',
       score: 5,
       q: String.raw`下列各函数中哪些是周期函数？对于周期函数，指出其周期：
@@ -179,6 +187,7 @@ $$G(-x)=g_1(-x)+g_2(-x)=-g_1(x)-g_2(x)=-G(x),$$
     },
     {
       id: 'ch1-1-q9',
+      point: ['第1章 函数与极限', '反函数求法与定义域'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列函数的反函数：
@@ -204,6 +213,7 @@ $$G(-x)=g_1(-x)+g_2(-x)=-g_1(x)-g_2(x)=-G(x),$$
     },
     {
       id: 'ch1-1-q10',
+      point: ['第1章 函数与极限', '函数有界性的充要条件'],
       type: 'calc',
       score: 5,
       q: String.raw`设函数 $f(x)$ 在数集 $X$ 上有定义，试证：函数 $f(x)$ 在 $X$ 上有界的充分必要条件是它在 $X$ 上既有上界又有下界。`,
@@ -220,6 +230,7 @@ $$-M\le f(x)\le M\quad(x\in X),$$
     },
     {
       id: 'ch1-1-q11',
+      point: ['第1章 函数与极限', '复合函数求值与定义域'],
       type: 'calc',
       score: 5,
       q: String.raw`在下列各题中，求由所给函数构成的复合函数，并求这函数分别对应于给定自变量值 $x_1$ 和 $x_2$ 的函数值：
@@ -241,6 +252,7 @@ $$-M\le f(x)\le M\quad(x\in X),$$
     },
     {
       id: 'ch1-1-q12',
+      point: ['第1章 函数与极限', '抽象函数定义域'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 的定义域 $D=[0,1]$，求下列各函数的定义域：
@@ -262,6 +274,7 @@ $$-M\le f(x)\le M\quad(x\in X),$$
     },
     {
       id: 'ch1-1-q13',
+      point: ['第1章 函数与极限', '分段函数的复合与作图'],
       type: 'calc',
       score: 6,
       q: String.raw`设
@@ -281,6 +294,7 @@ $$g[f(x)]=e^{f(x)}=\begin{cases}e, & |x|<1,\\ 1, & |x|=1,\\ e^{-1}, & |x|>1.\end
     },
     {
       id: 'ch1-1-q14',
+      point: ['第1章 函数与极限', '函数建模：几何量函数关系与定义域'],
       type: 'calc',
       score: 6,
       fig: 'assets/img/ch1-fig1-4.png',
@@ -305,6 +319,7 @@ $$L=AB+BC+CD=\frac{2h}{\sin40^\circ}+\frac{S_0}{h}-\frac{\cos40^\circ}{\sin40^\c
     },
     {
       id: 'ch1-1-q15',
+      point: ['第1章 函数与极限', '分段函数建模：面积函数'],
       type: 'calc',
       score: 6,
       q: String.raw`设 $xOy$ 平面上有正方形 $D=\{(x,y)\mid 0\le x\le1,\ 0\le y\le1\}$ 及直线 $l:x+y=t\ (t\ge0)$。若 $S(t)$ 表示正方形 $D$ 位于直线 $l$ 左下方部分的面积，试求 $S(t)$ 与 $t$ 之间的函数关系。`,
@@ -326,6 +341,7 @@ $$S(t)=\begin{cases}\dfrac{1}{2}t^2, & 0\le t\le1,\\ -\dfrac{1}{2}t^2+2t-1, & 1<
     },
     {
       id: 'ch1-1-q16',
+      point: ['第1章 函数与极限', '一次函数建模：温度换算'],
       type: 'calc',
       score: 5,
       q: String.raw`求联系华氏温度（用 $F$ 表示）和摄氏温度（用 $C$ 表示）的转换公式，并求
@@ -344,6 +360,7 @@ $$S(t)=\begin{cases}\dfrac{1}{2}t^2, & 0\le t\le1,\\ -\dfrac{1}{2}t^2+2t-1, & 1<
     },
     {
       id: 'ch1-1-q17',
+      point: ['第1章 函数与极限', '分段函数建模：动点路程'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $\mathrm{Rt}\triangle ABC$ 中，直角边 $AC,BC$ 的长度分别为 $20,15$，动点 $P$ 从 $C$ 出发，沿三角形边界按 $C\to B\to A$ 方向移动；动点 $Q$ 从 $C$ 出发，沿三角形边界按 $C\to A\to B$ 方向移动，移动到两动点相遇时为止，且点 $Q$ 移动的速度是点 $P$ 移动的速度的 $2$ 倍。设动点 $P$ 移动的距离为 $x$，$\triangle CPQ$ 的面积为 $y$，试求 $y$ 与 $x$ 之间的函数关系。`,
@@ -367,6 +384,7 @@ $$y=\begin{cases}x^2, & 0<x<10,\\ -\dfrac{4}{5}x^2+18x, & 10\le x\le15,\\ 360-18
     },
     {
       id: 'ch1-1-q18',
+      point: ['第1章 函数与极限', '指数模型与数据拟合'],
       type: 'calc',
       score: 4,
       q: String.raw`利用以下美国人口普查局提供的世界人口数据以及指数模型来推测 2020 年的世界人口。

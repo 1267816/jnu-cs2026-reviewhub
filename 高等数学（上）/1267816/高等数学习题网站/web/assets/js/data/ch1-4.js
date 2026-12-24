@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-4-q1',
+      point: ['第1章 函数与极限', '两个无穷小之商'],
       type: 'calc',
       score: 4,
       q: String.raw`*1. 两个无穷小的商是否一定是无穷小？举例说明之。`,
@@ -20,6 +21,7 @@ $$\frac{\alpha(x)}{\beta(x)}=\frac{2}{3},$$
     },
     {
       id: 'ch1-4-q2',
+      point: ['第1章 函数与极限', '用定义证明无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`*2. 根据定义证明：
@@ -35,6 +37,7 @@ $$\frac{\alpha(x)}{\beta(x)}=\frac{2}{3},$$
     },
     {
       id: 'ch1-4-q3',
+      point: ['第1章 函数与极限', '用定义证明无穷大'],
       type: 'calc',
       score: 4,
       q: String.raw`*3. 根据定义证明：函数 $y=\dfrac{1+2x}{x}$ 为当 $x\to0$ 时的无穷大。问 $x$ 应满足什么条件，能使 $|y|>10^4$？`,
@@ -51,6 +54,7 @@ $$\left|\frac{1+2x}{x}\right|=\left|\frac{1}{x}+2\right|\ge\frac{1}{|x|}-2,$$
     },
     {
       id: 'ch1-4-q4',
+      point: ['第1章 函数与极限', '极限运算法则求有理式极限'],
       type: 'calc',
       score: 4,
       q: String.raw`4. 求下列极限并说明理由：
@@ -66,6 +70,7 @@ $$\left|\frac{1+2x}{x}\right|=\left|\frac{1}{x}+2\right|\ge\frac{1}{|x|}-2,$$
     },
     {
       id: 'ch1-4-q5',
+      point: ['第1章 函数与极限', '函数极限与无穷大的定义表'],
       type: 'calc',
       score: 8,
       q: String.raw`*5. 根据函数极限或无穷大定义，填写下表：行依次为 $x\to x_0$、$x\to x_0^+$、$x\to x_0^-$、$x\to\infty$、$x\to+\infty$、$x\to-\infty$，列依次为 $f(x)\to A$、$f(x)\to\infty$、$f(x)\to+\infty$、$f(x)\to-\infty$，共 6 行 4 列 24 格。`,
@@ -92,6 +97,7 @@ $x\to-\infty$：$\exists X>0$，$x<-X$。
     },
     {
       id: 'ch1-4-q6',
+      point: ['第1章 函数与极限', '函数无界与无穷大的区别'],
       type: 'calc',
       score: 4,
       q: String.raw`*6. 函数 $y=x\cos x$ 在 $(-\infty,+\infty)$ 内是否有界？这个函数是否为 $x\to+\infty$ 时的无穷大？为什么？`,
@@ -105,6 +111,7 @@ $x\to-\infty$：$\exists X>0$，$x<-X$。
     },
     {
       id: 'ch1-4-q7',
+      point: ['第1章 函数与极限', '无界但非无穷大的函数'],
       type: 'calc',
       score: 4,
       q: String.raw`*7. 证明：函数 $y=\dfrac{1}{x}\sin\dfrac{1}{x}$ 在区间 $(0,1]$ 内无界，但这个函数不是 $x\to0^+$ 时的无穷大。`,
@@ -122,6 +129,7 @@ $$y(x_k)=2k\pi\sin2k\pi=0<M,$$
     },
     {
       id: 'ch1-4-q8',
+      point: ['第1章 函数与极限', '曲线的水平渐近线与铅直渐近线'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 求函数 $f(x)=\dfrac{4}{2-x^2}$ 的图形的渐近线。`,

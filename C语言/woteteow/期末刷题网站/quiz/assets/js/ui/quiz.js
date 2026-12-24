@@ -94,6 +94,7 @@ function questionHead(q, s){
   <div class="qhead">
     <span class="badge ${q.type}">${TYPES[q.type].name}</span>
     <span class="idx">${q.setLabel} · 第 ${q.num} 题</span>
+    ${(q.point||[]).map((p,i)=>`<span class="point-tag${i===0?' ch':''}">${esc(p)}</span>`).join('')}
     ${s.mode==='exam' && s.revealed ? '<span class="chip">解析已开放</span>':''}
     <button class="fav ${fav?'on':''}" data-act="fav" title="收藏（F）" aria-label="${fav?'取消收藏':'收藏本题'}" aria-pressed="${fav}">${fav?'★':'☆'}</button>
   </div>`;
@@ -179,6 +180,7 @@ function feedback(q, ans, s){
     : '';
   return `<div class="fb ${ok?'ok':'no'}">
     <div class="fb-head">${ok?'✓ 回答正确':'✗ 回答错误'}${ans.prev?'<span class="fb-tag">历史上已判过</span>':''}</div>
+    ${pointLine(q)}
     ${prevNote}
     ${ansHtml}
     ${q.exp?'<div class="fb-exp"><b style="color:var(--txt)">解析　</b>'+esc(q.exp)+'</div>':''}
@@ -197,4 +199,11 @@ function confirmRow(ans, submitted){
   </div>`;
 }
 
-export { renderQuiz, questionHead, questionBody, feedback, confirmRow };
+
+function pointLine(q){
+  const pts = q.point || [];
+  if(!pts.length) return '';
+  return `<div class="fb-point">考点：${esc(pts.join(' / '))}</div>`;
+}
+
+export { renderQuiz, questionHead, questionBody, feedback, confirmRow, pointLine };

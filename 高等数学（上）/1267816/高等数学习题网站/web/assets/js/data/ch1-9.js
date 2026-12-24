@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-9-q1',
+      point: ['第1章 函数与极限', '有理函数的连续区间与极限'],
       type: 'calc',
       score: 6,
       q: String.raw`1. 求函数 $f(x)=\dfrac{x^3+3x^2-x-3}{x^2+x-6}$ 的连续区间，并求极限 $\lim\limits_{x\to0}f(x)$，$\lim\limits_{x\to-3}f(x)$ 及 $\lim\limits_{x\to2}f(x)$。`,
@@ -25,6 +26,7 @@ $$\lim_{x\to0}f(x)=\frac{0-1}{0-2}=\frac{1}{2},\quad \lim_{x\to-3}f(x)=\frac{9-1
     },
     {
       id: 'ch1-9-q2',
+      point: ['第1章 函数与极限', '连续函数的max/min运算'],
       type: 'calc',
       score: 5,
       q: String.raw`2. 设函数 $f(x)$ 与 $g(x)$ 在点 $x_0$ 连续，证明函数
@@ -43,6 +45,7 @@ $f,g$ 在 $x_0$ 连续，所以 $f+g$ 与 $f-g$ 在 $x_0$ 连续；又 $|f-g|$ �
     },
     {
       id: 'ch1-9-q3',
+      point: ['第1章 函数与极限', '复合函数的极限与连续性'],
       type: 'calc',
       score: 8,
       q: String.raw`3. 求下列极限：
@@ -79,6 +82,7 @@ $$\lim_{x\to+\infty}\frac{(x^2+x)-(x^2-x)}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\lim_{x\to
     },
     {
       id: 'ch1-9-q4',
+      point: ['第1章 函数与极限', '初等函数的极限'],
       type: 'calc',
       score: 8,
       q: String.raw`4. 求下列极限：
@@ -117,6 +121,7 @@ $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\righ
     },
     {
       id: 'ch1-9-q5',
+      point: ['第1章 函数与极限', '连续函数运算性质的辨析'],
       type: 'calc',
       score: 6,
       q: String.raw`5. 设 $f(x)$ 在 $\mathbf{R}$ 上连续，且 $f(x)\ne0$，$\varphi(x)$ 在 $\mathbf{R}$ 上有定义，且有间断点，则下列陈述中，哪些是对的，哪些是错的？如果是对的，试说明理由；如果是错的，试给出一个反例。
@@ -138,6 +143,7 @@ $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\righ
     },
     {
       id: 'ch1-9-q6',
+      point: ['第1章 函数与极限', '分段函数连续性求参数'],
       type: 'calc',
       score: 4,
       q: String.raw`6. 设函数

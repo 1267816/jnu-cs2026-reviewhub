@@ -27,6 +27,7 @@ function viewList(kind){
         <span class="idx">${q.setLabel} · 第 ${q.num} 题</span>
         ${kind==='wrong'&&wrongCount?`<span class="chip">错 ${wrongCount} 次</span>`:''}
       </div>
+      ${(q.point||[]).length?`<div class="point-line">${q.point.map(p=>`<span class="point-tag">${esc(p)}</span>`).join('')}</div>`:''}
       <div class="qstem" style="font-size:15px">${esc(q.q)}</div>
       ${q.code?codeBlock(q.code, q.type==='codefill'):''}
       <div class="fb-line" style="margin-top:14px;font-size:13px;color:var(--txt-2)">

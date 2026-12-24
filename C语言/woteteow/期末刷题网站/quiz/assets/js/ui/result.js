@@ -76,6 +76,7 @@ function viewResult(note){
                 <span class="badge ${q.type}">${TYPES[q.type].name}</span>
                 <span style="font-size:12px;color:var(--dim);font-family:var(--mono)">${q.setLabel} 第 ${q.num} 题</span>
               </div>
+              ${(q.point||[]).length?`<div class="point-line">${q.point.map(p=>`<span class="point-tag">${esc(p)}</span>`).join('')}</div>`:''}
               <div class="q">${esc(q.q.slice(0,120))}${q.q.length>120?'…':''}</div>
               <div class="ans">正确答案：<b>${q.type==='codefill'
                 ? q.blanks.map((b,i)=>'空'+(CIRCLED[i]||(i+1))+' '+esc(b.a[0])).join(' / ')

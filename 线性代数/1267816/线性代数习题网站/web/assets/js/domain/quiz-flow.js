@@ -4,7 +4,7 @@ import { persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
 import { isRight, judgeFill } from '../core/judge.js';
 import { record, normStatus, scoreOf } from './progress.js';
-import { curQ, clearSession, stopTimer, sessionElapsed } from './session.js';
+import { curQ, clearSession, stopTimer, sessionElapsed, scoreFor } from './session.js';
 import { emit } from '../core/bus.js';
 
 function selectAnswer(v) {
@@ -38,12 +38,13 @@ function confirmAnswer() {
   const q = curQ();
   if (!s || !q) return;
   const a = s.answers[q.id];
-  if (!a || a.v == null || a.submitted) return;
+  if (!a || a.v == null) return;
+  if (a.submitted && s.mode === 'practice') return;
   if (Array.isArray(a.v) && !a.v.length) return;
   a.ok = isRight(q, a.v);
   a.status = a.ok ? 'ok' : 'no';
   a.submitted = true;
-  if (s.mode === 'practice') record(q, a.status, a.ok ? q.score : 0);
+  if (s.mode === 'practice') record(q, a.status, a.ok ? scoreFor(q, s) : 0);
   emit('render');
   if (s.mode === 'practice') emit('feedback');
 }
@@ -95,15 +96,20 @@ function selfAssess(v) {
   const s = state.session;
   const q = curQ();
   if (!s || !q || q.type !== 'calc') return;
+  if (s.mode === 'exam' && !s.revealed) return;
   const a = s.answers[q.id] || {};
   const status = normStatus(v);
+  const full = scoreFor(q, s);
   a.revealed = true;
   a.submitted = true;
   a.status = status;
   a.ok = status === 'ok';
-  a.score = scoreOf(q, status);
+  a.score = scoreOf(q, status, full);
   s.answers[q.id] = a;
-  if (s.mode === 'practice') record(q, status, a.score);
+  record(q, status, a.score);
+  if (s.mode === 'exam' && s.finished) {
+    state.lastResult = {session: s, elapsed: Math.round(sessionElapsed(s)), ...sessionStats(s)};
+  }
   emit('render');
   emit('toast', status === 'ok' ? '已记为完全正确' : status === 'partial' ? '已记为部分正确，已放入错题本' : '已记为没答对，已放入错题本');
 }
@@ -116,7 +122,7 @@ function overrideCorrect() {
   if (!a) return;
   a.ok = true;
   a.status = 'ok';
-  a.score = Number(q.score) || 0;
+  a.score = scoreFor(q, s);
   if (q.type === 'fill' && q.blanks && q.blanks.length) a.parts = q.blanks.map(() => true);
   record(q, 'ok', a.score);
   emit('render');
@@ -157,24 +163,31 @@ function jump(i) {
 }
 
 function sessionStats(s) {
-  let ok = 0, partial = 0, no = 0, answered = 0, score = 0, maxScore = 0, totalScore = 0;
+  let ok = 0, partial = 0, no = 0, answered = 0, score = 0, maxScore = 0, totalScore = 0, pendingCalc = 0;
   s.ids.forEach(id => {
     const a = s.answers[id];
     const q = QMAP[id];
     if (!q) return;
-    totalScore += Number(q.score) || 0;
-    if (!a) return;
+    const full = scoreFor(q, s);
+    totalScore += full;
+    if (!a) {
+      if (q.type === 'calc') pendingCalc++;
+      return;
+    }
     const counted = q.type === 'calc' ? !!a.submitted : (a.submitted || (s.mode === 'exam' && a.v != null));
-    if (!counted) return;
+    if (!counted) {
+      if (q.type === 'calc') pendingCalc++;
+      return;
+    }
     answered++;
     const st = a.status || (a.ok === true ? 'ok' : 'no');
     if (st === 'ok') ok++;
     else if (st === 'partial') partial++;
     else no++;
-    score += a.score != null ? Number(a.score) : (st === 'ok' ? (Number(q.score) || 0) : 0);
-    maxScore += Number(q.score) || 0;
+    score += a.score != null ? Number(a.score) : (st === 'ok' ? full : 0);
+    maxScore += full;
   });
-  return {ok, partial, no, answered, score, maxScore, totalScore, total: s.ids.length};
+  return {ok, partial, no, answered, score, maxScore, totalScore, pendingCalc, total: s.ids.length};
 }
 
 function finishPractice() {
@@ -212,7 +225,8 @@ function finishExam(auto) {
       }
       a.status = a.ok ? 'ok' : 'no';
       a.submitted = true;
-      record(q, a.status, a.ok ? q.score : 0, true);
+      a.score = a.ok ? scoreFor(q, s) : 0;
+      record(q, a.status, a.score, true);
     }
   });
   persist();

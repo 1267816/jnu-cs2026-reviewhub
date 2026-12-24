@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-7-q1',
+      point: ['第1章 函数与极限', '无穷小阶的比较'],
       type: 'calc',
       score: 3,
       q: String.raw`1. 当 $x\to0$ 时，$2x-x^2$ 与 $x^2-x^3$ 相比，哪一个是高阶无穷小？`,
@@ -19,6 +20,7 @@ $$\lim_{x\to0}\frac{x^2-x^3}{2x-x^2}=\lim_{x\to0}\frac{x(1-x)}{2-x}=0,$$
     },
     {
       id: 'ch1-7-q2',
+      point: ['第1章 函数与极限', '无穷小阶的比较与等价无穷小'],
       type: 'calc',
       score: 3,
       q: String.raw`2. 当 $x\to0$ 时，$(1-\cos x)^2$ 与 $\sin^2x$ 相比，哪一个是高阶无穷小？`,
@@ -33,6 +35,7 @@ $$\lim_{x\to0}\frac{(1-\cos x)^2}{\sin^2x}=\lim_{x\to0}\frac{\left(\frac{1}{2}x^
     },
     {
       id: 'ch1-7-q3',
+      point: ['第1章 函数与极限', '同阶无穷小与等价无穷小判定'],
       type: 'calc',
       score: 4,
       q: String.raw`3. 当 $x\to1$ 时，无穷小 $1-x$ 和 (1) $1-x^3$，(2) $\dfrac{1}{2}(1-x^2)$ 是否同阶，是否等价？`,
@@ -46,6 +49,7 @@ $$\lim_{x\to0}\frac{(1-\cos x)^2}{\sin^2x}=\lim_{x\to0}\frac{\left(\frac{1}{2}x^
     },
     {
       id: 'ch1-7-q4',
+      point: ['第1章 函数与极限', '等价无穷小的证明'],
       type: 'calc',
       score: 4,
       q: String.raw`4. 证明：当 $x\to0$ 时，有
@@ -67,6 +71,7 @@ $$\lim_{x\to0}\frac{\sec x-1}{\frac{x^2}{2}}=\lim_{x\to0}\frac{1-\cos x}{\frac{x
     },
     {
       id: 'ch1-7-q5',
+      point: ['第1章 函数与极限', '等价无穷小替换求极限'],
       type: 'calc',
       score: 8,
       q: String.raw`5. 利用等价无穷小的性质，求下列极限：
@@ -91,6 +96,7 @@ $$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{ca
     },
     {
       id: 'ch1-7-q6',
+      point: ['第1章 函数与极限', '等价无穷小关系的性质'],
       type: 'calc',
       score: 4,
       q: String.raw`6. 证明无穷小的等价关系具有下列性质：

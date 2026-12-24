@@ -32,6 +32,7 @@ function viewList(kind) {
       <div class="qhead" style="margin-bottom:10px">
         <span class="badge ${q.type}">${TYPES[q.type].name}</span>
         <span class="idx">${esc(q.setLabel)} · 第${q.num}题</span>
+        ${(q.point || []).map((p, i) => `<span class="point-tag${i === 0 ? ' ch' : ''}">${esc(p)}</span>`).join('')}
         ${kind === 'wrong' && wrongCount ? `<span class="chip">错${wrongCount}次</span>` : ''}
       </div>
       <div class="qstem" style="font-size:15px">${rich(q.q)}</div>

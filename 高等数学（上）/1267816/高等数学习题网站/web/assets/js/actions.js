@@ -10,10 +10,12 @@ import { fixSymbols } from './core/judge.js';
 import { curQ, resumeSaved, savedForSet, clearSession, persistSession,
          answeredCount, stopTimer, startTimer, startSession } from './domain/session.js';
 import { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill,
-         revealCalc, selfAssess, overrideCorrect, go, jump, finishExam } from './domain/quiz-flow.js';
+         revealCalc, selfAssess, overrideCorrect, go, jump, finishExam, sessionStats } from './domain/quiz-flow.js';
 import { buildSyncLink, syncSignature } from './domain/sync.js';
+import { planExam, examSessionOpts } from './domain/exam.js';
 import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
+import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
 
 export function bindEvents() {
@@ -128,8 +130,32 @@ export function bindEvents() {
       startSession({ids, mode: 'practice', title: '随机' + ids.length + '题 · 快刷', fresh: true});
       return;
     }
-    if (act === 'start:exam') {
-      toast('首版暂不开放模拟考试');
+    if (act === 'start:exam' || act === 'view:exam') {
+      if (s) persistSession();
+      viewExam();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
+    if (act === 'exam:start') {
+      ensureDraft();
+      const plan = planExam(examDraft);
+      if (!plan.ok) {
+        toast(plan.error || '组卷失败，请调整条件');
+        return;
+      }
+      startSession(examSessionOpts(plan, examDraft.minutes));
+      return;
+    }
+    if (act === 'exam:allpoints') {
+      ensureDraft();
+      const ch = el.dataset.ch;
+      const pts = pointsOfChapters([ch]);
+      if (el.dataset.on === '1') {
+        pts.forEach(p => { if (!examDraft.points.includes(p)) examDraft.points.push(p); });
+      } else {
+        examDraft.points = examDraft.points.filter(p => !pts.includes(p));
+      }
+      viewExam();
       return;
     }
     if (act === 'view:wrong') {
@@ -152,7 +178,8 @@ export function bindEvents() {
         return;
       }
       const a = state.session ? answeredCount(state.session) : 0;
-      if (a > 0) {
+      const progressed = s && (a > 0 || s.idx > 0);
+      if (progressed) {
         persistSession();
         toast('进度已保存，下次进来可以继续');
       } else {
@@ -298,6 +325,14 @@ export function bindEvents() {
       emit('render');
       return;
     }
+    if (act === 'result:back') {
+      if (!state.lastResult) return;
+      stopTimer();
+      state.lastResult = {session: state.lastResult.session, elapsed: Math.round(state.lastResult.elapsed || 0), ...sessionStats(state.lastResult.session)};
+      emit('result');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
     if (act === 'result:retrywrong') {
       if (!s) return;
       const ids = s.ids.filter(id => {
@@ -311,6 +346,55 @@ export function bindEvents() {
     if (act === 'sheet:jump') {
       const side = document.querySelector('.quiz-side');
       if (side) side.scrollIntoView({behavior: 'smooth', block: 'start'});
+      return;
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    const el = e.target.closest('[data-exam-field]');
+    if (!el) return;
+    ensureDraft();
+    const f = el.dataset.examField;
+    if (f === 'mode') { examDraft.mode = el.value; viewExam(); return; }
+    if (f === 'chapter') {
+      const pts = pointsOfChapters([el.value]);
+      if (el.checked) {
+        if (!examDraft.chapters.includes(el.value)) examDraft.chapters.push(el.value);
+        pts.forEach(p => { if (!examDraft.points.includes(p)) examDraft.points.push(p); });
+      } else {
+        examDraft.chapters = examDraft.chapters.filter(x => x !== el.value);
+        examDraft.points = examDraft.points.filter(p => !pts.includes(p));
+      }
+      viewExam();
+      return;
+    }
+    if (f === 'point') {
+      if (el.checked) {
+        if (!examDraft.points.includes(el.value)) examDraft.points.push(el.value);
+      } else {
+        examDraft.points = examDraft.points.filter(x => x !== el.value);
+      }
+      viewExam();
+      return;
+    }
+    if (f === 'template') { examDraft.templateId = el.value; viewExam(); return; }
+    if (f === 'countMode') { examDraft.countMode = el.value; viewExam(); return; }
+    if (f === 'onlyWeak') { examDraft.onlyWeak = el.checked; viewExam(); return; }
+    if (f === 'weightByWeak') { examDraft.weightByWeak = el.checked; viewExam(); return; }
+    if (f === 'count') {
+      const v = Math.max(1, Math.min(selectedPool().length || 99, Math.round(Number(el.value) || 20)));
+      examDraft.count = v;
+      viewExam();
+      return;
+    }
+    if (f === 'totalScore') {
+      examDraft.totalScore = Math.max(5, Math.min(150, Math.round(Number(el.value) || 100)));
+      viewExam();
+      return;
+    }
+    if (f === 'minutes') {
+      examDraft.minutes = Math.max(5, Math.min(240, Math.round(Number(el.value) || 120)));
+      viewExam();
       return;
     }
   });

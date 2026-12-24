@@ -20,6 +20,7 @@ Object.keys(RAW).forEach(k=>{
       set: setNo,
       setLabel: SET_NAMES[setNo],
       type: item.type,
+      point: Array.isArray(item.point) ? item.point : [],
       num: counters[item.type],
       q: item.q,
       code: item.code || '',

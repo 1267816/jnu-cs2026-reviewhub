@@ -5,7 +5,7 @@ import { SITE, TYPES, CIRCLED } from '../config.js';
 import { esc } from '../core/utils.js';
 import { rich } from '../core/format.js';
 import { fmtAns } from '../core/judge.js';
-import { curQ, persistSession, answeredCount } from '../domain/session.js';
+import { curQ, persistSession, answeredCount, scoreFor } from '../domain/session.js';
 import { app } from '../core/dom.js';
 import { viewHome } from './home.js';
 
@@ -20,7 +20,7 @@ function renderQuiz() {
   const submitted = !!ans.submitted;
   const isCalc = q.type === 'calc';
   const showFb = submitted && (s.mode === 'practice' || s.revealed);
-  const showCalc = isCalc && !!ans.revealed;
+  const showCalc = isCalc && (!!ans.revealed || s.revealed);
   const hideJudge = s.mode === 'exam' && !s.revealed;
 
   const sheet = s.ids.map((id, i) => {
@@ -57,7 +57,7 @@ function renderQuiz() {
             <button class="btn" data-act="prev" ${s.idx === 0 ? 'disabled' : ''}>← 上一题</button>
             <div class="spacer"></div>
             <button class="btn primary" data-act="next">
-              ${s.idx === total - 1 ? (s.mode === 'exam' ? '交卷 →' : '查看成绩 →') : '下一题 →'}
+              ${s.idx === total - 1 ? (s.mode === 'exam' && !s.finished ? '交卷 →' : '查看成绩 →') : '下一题 →'}
             </button>
           </div>
         </main>
@@ -78,7 +78,9 @@ function renderQuiz() {
               <div>题量：${total}题</div>
               <div>已答：${answeredCount(s)}题</div>
             </div>
-            ${s.mode === 'exam' ? '<button class="btn sm" style="width:100%;margin-top:12px" data-act="finish">提前交卷</button>' : '<button class="btn sm ghost" style="width:100%;margin-top:12px" data-act="resetrun">↺ 从头再做一遍</button>'}
+            ${s.finished
+              ? '<button class="btn sm primary" style="width:100%;margin-top:12px" data-act="result:back">查看成绩与考点统计</button>'
+              : (s.mode === 'exam' ? '<button class="btn sm" style="width:100%;margin-top:12px" data-act="finish">提前交卷</button>' : '<button class="btn sm ghost" style="width:100%;margin-top:12px" data-act="resetrun">↺ 从头再做一遍</button>')}
           </div>
           <div class="card sheet" style="font-size:12px;color:var(--dim);display:flex;align-items:center;gap:7px">
             <span style="color:var(--green)">●</span> 进度已自动保存，随时退出都能接着做
@@ -96,11 +98,13 @@ function renderQuiz() {
 
 function questionHead(q, s) {
   const fav = !!store.fav[q.id];
+  const full = scoreFor(q, s);
   return `
   <div class="qhead">
     <span class="badge ${q.type}">${TYPES[q.type].name}</span>
     <span class="idx">${esc(q.setLabel)} · 第${q.num}题</span>
-    ${q.score ? `<span class="chip score-chip">满分${q.score}分</span>` : ''}
+    ${(q.point || []).map((p, i) => `<span class="point-tag${i === 0 ? ' ch' : ''}">${esc(p)}</span>`).join('')}
+    ${full ? `<span class="chip score-chip">满分${full}分</span>` : ''}
     ${s.mode === 'exam' && s.revealed ? '<span class="chip">解析已开放</span>' : ''}
     <button class="fav ${fav ? 'on' : ''}" data-act="fav" title="收藏（F）" aria-label="${fav ? '取消收藏' : '收藏本题'}" aria-pressed="${fav}">${fav ? '★' : '☆'}</button>
   </div>`;
@@ -191,7 +195,7 @@ function questionBody(q, ans, showFb, s) {
     </div>`;
   }
   if (q.type === 'calc') {
-    const revealed = !!ans.revealed;
+    const revealed = !!ans.revealed || s.revealed;
     return `<div style="margin-top:18px">
       <textarea class="mono-input" id="calcDraft" rows="4" placeholder="${esc(SITE.placeholders.calc)}" ${revealed ? 'disabled' : ''} spellcheck="false">${esc(ans.v || '')}</textarea>
       ${revealed ? '' : '<div class="answer-row"><button class="btn primary" data-act="revealCalc">查看参考答案</button><span class="hint">先自己作答，再对照评分标准自评</span></div>'}
@@ -236,7 +240,7 @@ function feedback(q, ans, s) {
   </div>`;
 }
 
-function rubricHtml(q) {
+function rubricHtml(q, s) {
   const list = Array.isArray(q.rubric) ? q.rubric : [];
   if (!list.length) return '';
   const items = list.map(r => {
@@ -246,11 +250,12 @@ function rubricHtml(q) {
     }
     return `<li>${rich(r)}</li>`;
   }).join('');
-  return `<div class="rubric"><div class="rubric-title">评分标准（本题满分${q.score || 0}分）</div><ul>${items}</ul></div>`;
+  const full = scoreFor(q, s);
+  return `<div class="rubric"><div class="rubric-title">评分标准（本题满分${full}分）</div><ul>${items}</ul></div>`;
 }
 
 function feedbackCalc(q, ans, s) {
-  const full = Number(q.score) || 0;
+  const full = scoreFor(q, s);
   const half = Math.round(full * 0.5);
   const status = ans.status || (ans.ok === true ? 'ok' : (ans.ok === false ? 'no' : ''));
   const assessed = !!ans.submitted && !!status;
@@ -264,7 +269,7 @@ function feedbackCalc(q, ans, s) {
     <div class="fb-head">${head}</div>
     ${ansText ? `<div class="fb-line">参考答案：</div><div class="calc-ans">${rich(ansText)}</div>` : ''}
     ${q.exp ? '<div class="fb-exp"><b style="color:var(--txt)">思路提示　</b>' + rich(q.exp) + '</div>' : ''}
-    ${rubricHtml(q)}
+    ${rubricHtml(q, s)}
     ${scoreLine}
     <div class="fb-actions calc-assess">
       <button class="btn sm ${status === 'ok' ? 'primary' : ''}" data-act="calc:self" data-v="ok">完全正确（${full}分）</button>

@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-5-q1',
+      point: ['第1章 函数与极限', '极限的四则运算法则'],
       type: 'calc',
       score: 14,
       q: String.raw`*1. 计算下列极限：
@@ -46,6 +47,7 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
     },
     {
       id: 'ch1-5-q2',
+      point: ['第1章 函数与极限', '极限不存在的情形（无穷大）'],
       type: 'calc',
       score: 3,
       q: String.raw`*2. 计算下列极限：
@@ -64,6 +66,7 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
     },
     {
       id: 'ch1-5-q3',
+      point: ['第1章 函数与极限', '有界函数乘无穷小求极限'],
       type: 'calc',
       score: 2,
       q: String.raw`*3. 计算下列极限：
@@ -79,6 +82,7 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
     },
     {
       id: 'ch1-5-q4',
+      point: ['第1章 函数与极限', '数列极限运算与无穷小比较'],
       type: 'calc',
       score: 4,
       q: String.raw`*4. 设 $\{a_n\},\{b_n\},\{c_n\}$ 均为非负数列，且 $\lim\limits_{n\to\infty}a_n=0$，$\lim\limits_{n\to\infty}b_n=1$，$\lim\limits_{n\to\infty}c_n=\infty$。下列陈述中哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
@@ -102,6 +106,7 @@ $$\lim_{n\to\infty}c_n=\lim_{n\to\infty}\frac{b_nc_n}{b_n}=\frac{L}{1}=L,$$
     },
     {
       id: 'ch1-5-q5',
+      point: ['第1章 函数与极限', '极限运算性质的辨析'],
       type: 'calc',
       score: 3,
       q: String.raw`*5. 下列陈述中，哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
@@ -120,6 +125,7 @@ $$\lim_{n\to\infty}c_n=\lim_{n\to\infty}\frac{b_nc_n}{b_n}=\frac{L}{1}=L,$$
     },
     {
       id: 'ch1-5-q6',
+      point: ['第1章 函数与极限', '极限乘法法则的证明'],
       type: 'calc',
       score: 4,
       q: String.raw`*6. 证明本节定理 3 中的(2)：如果 $\lim f(x)=A$，$\lim g(x)=B$，那么

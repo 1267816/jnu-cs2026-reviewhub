@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-3-q1',
+      point: ['第1章 函数与极限', '由函数图像求极限'],
       type: 'calc',
       score: 6,
       fig: 'assets/img/ch1-fig1-8.png',
@@ -24,6 +25,7 @@ export default {
     },
     {
       id: 'ch1-3-q2',
+      point: ['第1章 函数与极限', '由图像判断函数极限不存在'],
       type: 'calc',
       score: 6,
       fig: 'assets/img/ch1-fig1-9.png',
@@ -51,6 +53,7 @@ export default {
     },
     {
       id: 'ch1-3-q3',
+      point: ['第1章 函数与极限', '单侧极限与函数图像'],
       type: 'calc',
       score: 8,
       fig: 'assets/img/ch1-fig1-10.png',
@@ -80,6 +83,7 @@ export default {
     },
     {
       id: 'ch1-3-q4',
+      point: ['第1章 函数与极限', '左极限、右极限与极限存在性'],
       type: 'calc',
       score: 5,
       q: String.raw`求 $f(x)=\dfrac{x}{x}$，$\varphi(x)=\dfrac{|x|}{x}$ 当 $x\to0$ 时的左、右极限，并说明它们在 $x\to0$ 时的极限是否存在。`,
@@ -99,6 +103,7 @@ $$\lim_{x\to0^+}\varphi(x)=1,\quad \lim_{x\to0^-}\varphi(x)=-1.$$
     },
     {
       id: 'ch1-3-q5',
+      point: ['第1章 函数与极限', '用ε-δ定义证明函数极限'],
       type: 'calc',
       score: 8,
       q: String.raw`*5. 根据函数极限的定义证明：
@@ -124,6 +129,7 @@ $$\left|\frac{1-4x^2}{2x+1}-2\right|=|1-2x-2|=2\left|x+\frac{1}{2}\right|.$$
     },
     {
       id: 'ch1-3-q6',
+      point: ['第1章 函数与极限', '用ε-X定义证明函数极限'],
       type: 'calc',
       score: 4,
       q: String.raw`*6. 根据函数极限的定义证明：
@@ -143,6 +149,7 @@ $$\left|\frac{\sin x}{\sqrt{x}}-0\right|\le\frac{1}{\sqrt{x}},$$
     },
     {
       id: 'ch1-3-q7',
+      point: ['第1章 函数与极限', '按ε-δ定义估计δ'],
       type: 'calc',
       score: 4,
       q: String.raw`*7. 当 $x\to2$ 时，$y=x^2\to4$。问 $\delta$ 等于多少，使当 $|x-2|<\delta$ 时，$|y-4|<0.001$？`,
@@ -158,6 +165,7 @@ $$|x^2-4|=|x+2||x-2|<5|x-2|.$$
     },
     {
       id: 'ch1-3-q8',
+      point: ['第1章 函数与极限', '按ε-X定义估计X'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 当 $x\to\infty$ 时，$y=\dfrac{x^2-1}{x^2+3}\to1$。问 $X$ 等于多少，使当 $|x|>X$ 时，$|y-1|<0.01$？`,
@@ -173,6 +181,7 @@ $$\left|\frac{x^2-1}{x^2+3}-1\right|=\frac{4}{x^2+3}<\frac{4}{x^2},$$
     },
     {
       id: 'ch1-3-q9',
+      point: ['第1章 函数与极限', '绝对值函数的极限证明'],
       type: 'calc',
       score: 3,
       q: String.raw`*9. 证明函数 $f(x)=|x|$ 当 $x\to0$ 时极限为零。`,
@@ -187,6 +196,7 @@ $$\big||x|-0\big|=|x|<\varepsilon,$$
     },
     {
       id: 'ch1-3-q10',
+      point: ['第1章 函数与极限', '无穷远处极限与单侧极限的关系'],
       type: 'calc',
       score: 4,
       q: String.raw`*10. 证明：若 $x\to+\infty$ 及 $x\to-\infty$ 时，函数 $f(x)$ 的极限都存在且都等于 $A$，则 $\lim\limits_{x\to\infty}f(x)=A$。`,
@@ -200,6 +210,7 @@ $$\big||x|-0\big|=|x|<\varepsilon,$$
     },
     {
       id: 'ch1-3-q11',
+      point: ['第1章 函数与极限', '左右极限与极限存在的充要条件'],
       type: 'calc',
       score: 6,
       q: String.raw`*11. 根据函数极限的定义证明：函数 $f(x)$ 当 $x\to x_0$ 时极限存在的充分必要条件是左极限、右极限各自存在并且相等。`,
@@ -213,6 +224,7 @@ $$\big||x|-0\big|=|x|<\varepsilon,$$
     },
     {
       id: 'ch1-3-q12',
+      point: ['第1章 函数与极限', '函数极限的局部有界性'],
       type: 'calc',
       score: 5,
       q: String.raw`*12. 试给出 $x\to\infty$ 时函数极限的局部有界性的定理，并加以证明。`,

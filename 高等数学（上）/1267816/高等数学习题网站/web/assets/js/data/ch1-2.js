@@ -5,6 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-2-q1',
+      point: ['第1章 函数与极限', '数列收敛与发散判定'],
       type: 'calc',
       score: 8,
       q: String.raw`下列各题中，哪些数列收敛，哪些数列发散？对收敛数列，通过观察 $\{x_n\}$ 的变化趋势，写出它们的极限：
@@ -33,6 +34,7 @@ export default {
     },
     {
       id: 'ch1-2-q2',
+      point: ['第1章 函数与极限', '收敛数列的有界性'],
       type: 'calc',
       score: 4,
       q: String.raw`(1) 数列的有界性是数列收敛的什么条件？
@@ -50,6 +52,7 @@ export default {
     },
     {
       id: 'ch1-2-q3',
+      point: ['第1章 函数与极限', '数列极限的ε-N定义辨析'],
       type: 'calc',
       score: 8,
       q: String.raw`下列关于数列 $\{x_n\}$ 的极限是 $a$ 的定义，哪些是对的，哪些是错的？如果是对的，试说明理由；如果是错的，试给出一个反例。
@@ -71,6 +74,7 @@ export default {
     },
     {
       id: 'ch1-2-q4',
+      point: ['第1章 函数与极限', '按数列极限定义求N'],
       type: 'calc',
       score: 5,
       q: String.raw`设数列 $\{x_n\}$ 的一般项 $x_n=\dfrac{1}{n}\cos\dfrac{n\pi}{2}$。问 $\lim\limits_{n\to\infty}x_n=$？求出 $N$，使当 $n>N$ 时，$x_n$ 与其极限之差的绝对值小于正数 $\varepsilon$。当 $\varepsilon=0.001$ 时，求出数 $N$。`,
@@ -88,6 +92,7 @@ $$|x_n-0|=\left|\frac{1}{n}\cos\frac{n\pi}{2}\right|\le\frac{1}{n}.$$
     },
     {
       id: 'ch1-2-q5',
+      point: ['第1章 函数与极限', '用ε-N定义证明数列极限'],
       type: 'calc',
       score: 8,
       q: String.raw`根据数列极限的定义证明：
@@ -115,6 +120,7 @@ $$\left|0.\underbrace{999\cdots9}_{n\text{个}}-1\right|=\frac{1}{10^n}.$$
     },
     {
       id: 'ch1-2-q6',
+      point: ['第1章 函数与极限', '绝对值数列的极限'],
       type: 'calc',
       score: 5,
       q: String.raw`*6. 若 $\lim\limits_{n\to\infty}u_n=a$，证明 $\lim\limits_{n\to\infty}|u_n|=|a|$。并举例说明：如果数列 $\{|u_n|\}$ 有极限，但数列 $\{u_n\}$ 未必有极限。`,
@@ -130,6 +136,7 @@ $$\big||u_n|-|a|\big|\le|u_n-a|<\varepsilon,$$
     },
     {
       id: 'ch1-2-q7',
+      point: ['第1章 函数与极限', '有界数列乘无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`*7. 设数列 $\{x_n\}$ 有界，又 $\lim\limits_{n\to\infty}y_n=0$，证明：$\lim\limits_{n\to\infty}x_ny_n=0$。`,
@@ -146,6 +153,7 @@ $$|x_ny_n-0|=|x_n||y_n|<M\cdot\frac{\varepsilon}{M}=\varepsilon,$$
     },
     {
       id: 'ch1-2-q8',
+      point: ['第1章 函数与极限', '奇偶子数列与数列极限'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 对于数列 $\{x_n\}$，若 $x_{2k-1}\to a\ (k\to\infty)$，$x_{2k}\to a\ (k\to\infty)$，证明：$x_n\to a\ (n\to\infty)$。`,

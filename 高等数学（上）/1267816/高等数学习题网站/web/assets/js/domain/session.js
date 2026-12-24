@@ -45,7 +45,7 @@ function seedAnswers(ids, mode) {
   return out;
 }
 
-function makeSession({ids, mode, title, duration, baseElapsed, set, answers, fresh}) {
+function makeSession({ids, mode, title, duration, baseElapsed, set, answers, fresh, meta}) {
   return {
     ids, mode, title, set: set || null,
     idx: 0,
@@ -54,9 +54,16 @@ function makeSession({ids, mode, title, duration, baseElapsed, set, answers, fre
     startAt: Date.now(),
     baseElapsed: baseElapsed || 0,
     duration: duration || 0,
+    meta: meta || null,
     revealed: false,
     finished: false
   };
+}
+
+/* 题目在本次会话中的满分：模板组卷可覆盖单题分值。 */
+function scoreFor(q, s) {
+  if (s && s.meta && s.meta.scores && s.meta.scores[q.id] != null) return Number(s.meta.scores[q.id]) || 0;
+  return Number(q && q.score) || 0;
 }
 
 function startSession(opts) {
@@ -95,6 +102,7 @@ function persistSession() {
     answers: s.answers,
     duration: s.duration || 0,
     fresh: !!s.fresh,
+    meta: s.meta || null,
     elapsed: Math.round(sessionElapsed(s)),
     answered: answeredCount(s),
     savedAt: Date.now()
@@ -128,6 +136,7 @@ function resumeSaved() {
     startAt: Date.now(),
     baseElapsed: sv.elapsed || 0,
     duration: sv.duration || 0,
+    meta: sv.meta || null,
     revealed: !!sv.revealed,
     finished: false
   };
@@ -188,4 +197,4 @@ function tick() {
 }
 
 export {seedAnswers, makeSession, startSession, sessionElapsed, answeredCount,
-        persistSession, clearSession, resumeSaved, savedForSet, curQ, startTimer, stopTimer};
+        persistSession, clearSession, resumeSaved, savedForSet, curQ, startTimer, stopTimer, scoreFor};

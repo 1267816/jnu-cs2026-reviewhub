@@ -73,6 +73,7 @@ function viewHome() {
           <div class="hero-actions">
             <button class="btn primary" data-act="resume">${st.done ? '继续上次进度' : '开始第一章'} →</button>
             <button class="btn" data-act="start:random">随机${RANDOM_COUNT}题</button>
+            <button class="btn" data-act="view:exam">模拟考试</button>
           </div>
           <div class="hero-meta">
             <span>题库<b>${QUESTIONS.length}</b>题</span>
@@ -109,6 +110,16 @@ function viewHome() {
         </div>
       </section>
       ${resumeCard}
+
+      <section class="block">
+        <div class="card exam-entry">
+          <div>
+            <h3>模拟考试</h3>
+            <p>按考试范围、薄弱点或真题题型分值模板组卷，限时答题，交卷后看总分、各考点正确率与错题回看。</p>
+          </div>
+          <button class="btn primary" data-act="view:exam">组一份模拟卷 →</button>
+        </div>
+      </section>
 
       <section class="block">
         <div class="sec-head">
