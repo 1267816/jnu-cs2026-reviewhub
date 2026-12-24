@@ -3,6 +3,7 @@
 import { state } from '../core/state.js';
 import { store, persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
+import { isSelfAssess } from '../core/judge.js';
 import { mmss } from '../core/utils.js';
 import { emit } from '../core/bus.js';
 
@@ -30,13 +31,13 @@ function seedAnswers(ids, mode) {
         }
       } else if (q.type === 'text') {
         a.v = (Array.isArray(q.ans) ? q.ans[0] : q.ans) || '';
-      } else if (q.type === 'calc') {
+      } else if (isSelfAssess(q)) {
         a.v = '';
         a.revealed = true;
       }
     } else if (q.type === 'fill' && q.blanks && q.blanks.length) {
       a.parts = q.blanks.map(() => false);
-    } else if (q.type === 'calc') {
+    } else if (isSelfAssess(q)) {
       a.v = '';
       a.revealed = true;
     }
@@ -84,7 +85,7 @@ function answeredCount(s) {
     const a = s.answers[id];
     const q = QMAP[id];
     if (!a || !q) return false;
-    if (q.type === 'calc') return !!a.submitted;
+    if (isSelfAssess(q)) return !!a.submitted;
     return a.submitted || a.v != null;
   }).length;
 }

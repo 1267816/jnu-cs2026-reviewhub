@@ -6,21 +6,71 @@ import { SITE, TYPES, TYPE_ORDER, EXAM, RANDOM_COUNT } from './config.js';
 import { shuffle } from './core/utils.js';
 import { toast, closeModal, copyText, inputValue, blankValues, syncThemeBtn } from './core/dom.js';
 import { emit } from './core/bus.js';
-import { fixSymbols } from './core/judge.js';
+import { fixSymbols, isSelfAssess } from './core/judge.js';
 import { curQ, resumeSaved, savedForSet, clearSession, persistSession,
          answeredCount, stopTimer, startTimer, startSession } from './domain/session.js';
 import { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill,
          revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, finishExam, sessionStats } from './domain/quiz-flow.js';
 import { buildSyncLink, syncSignature } from './domain/sync.js';
 import { planExam, examSessionOpts } from './domain/exam.js';
+import { chapterOf, pointsOf } from './domain/points.js';
 import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
 import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
-import { openSearch, setFilter } from './ui/search.js';
+import { openSearch, setFilter, moreResults } from './ui/search.js';
 
 export function bindEvents() {
+  /* 记住最后聚焦的填空输入框与光标位置：Tab 到符号键按 Enter 时也能插回原输入框 */
+  let lastInput = null;
+  let lastSel = null;
+  const remember = el => {
+    if (!el || !el.matches || !el.matches('#ansInput,[data-blank]')) return;
+    lastInput = el;
+    const start = el.selectionStart == null ? el.value.length : el.selectionStart;
+    lastSel = {start, end: el.selectionEnd == null ? start : el.selectionEnd};
+  };
+  document.addEventListener('focusin', e => remember(e.target));
+  document.addEventListener('focusout', e => { if (e.target === lastInput) remember(e.target); });
+  document.addEventListener('keyup', e => { if (e.target === lastInput) remember(e.target); });
+  document.addEventListener('mouseup', e => { if (e.target === lastInput) remember(e.target); });
+
+  /* 点符号键时保持输入框焦点与光标位置 */
+  document.addEventListener('mousedown', function (e) {
+    if (e.target.closest('[data-sym]')) e.preventDefault();
+  });
   document.addEventListener('click', function (e) {
+    const key = e.target.closest('[data-sym]');
+    if (key) {
+      const s = state.session;
+      const q = curQ();
+      if (!s || !q || q.type !== 'fill' || q.auto === false) return;
+      const a = s.answers[q.id] || {};
+      if (a.submitted || (s.mode === 'exam' && s.revealed)) return;
+      const active = document.activeElement;
+      let input = active && active.matches && active.matches('#ansInput,[data-blank]') ? active : null;
+      let start, end;
+      if (input) {
+        start = input.selectionStart == null ? input.value.length : input.selectionStart;
+        end = input.selectionEnd == null ? start : input.selectionEnd;
+      } else if (lastInput && document.contains(lastInput) && lastInput.matches('#ansInput,[data-blank]')) {
+        input = lastInput;
+        start = Math.min(lastSel ? lastSel.start : input.value.length, input.value.length);
+        end = Math.min(lastSel ? lastSel.end : start, input.value.length);
+      } else {
+        input = document.querySelector('#ansInput,[data-blank]');
+        if (!input) return;
+        start = input.selectionStart == null ? input.value.length : input.selectionStart;
+        end = input.selectionEnd == null ? start : input.selectionEnd;
+      }
+      const sym = key.dataset.sym;
+      input.value = input.value.slice(0, start) + sym + input.value.slice(end);
+      input.focus();
+      try { input.setSelectionRange(start + sym.length, start + sym.length); } catch (err) {}
+      remember(input);
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      return;
+    }
     const el = e.target.closest('[data-act]');
     if (!el) return;
     if (el.classList.contains('modal-mask') && e.target.closest('.modal')) return;
@@ -33,6 +83,10 @@ export function bindEvents() {
     }
     if (act === 'search:filter') {
       setFilter(el.dataset.v);
+      return;
+    }
+    if (act === 'search:more') {
+      moreResults();
       return;
     }
     if (act === 'search:open') {
@@ -122,6 +176,25 @@ export function bindEvents() {
         return;
       }
       startSession({ids: set.ids, mode: 'practice', title: set.name + ' · 练习模式', set: no});
+      return;
+    }
+    if (act === 'point:chapter') {
+      state.pointChapter = el.dataset.ch || '';
+      viewHome();
+      return;
+    }
+    if (act === 'start:point') {
+      const ch = el.dataset.ch || '';
+      const name = el.dataset.point || '';
+      const ids = QUESTIONS.filter(q => chapterOf(q) === ch && pointsOf(q).includes(name)).map(q => q.id);
+      if (!ids.length) return;
+      const title = name + '，专项练习';
+      const sv = store.session;
+      if (sv && sv.mode === 'practice' && sv.title === title && resumeSaved()) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+        return;
+      }
+      startSession({ids, mode: 'practice', title});
       return;
     }
     if (act === 'start:type') {
@@ -233,6 +306,7 @@ export function bindEvents() {
       if (!s) return;
       const q = curQ();
       if (!q) return;
+      if (q.type === 'fill' && q.auto === false) return;
       if (q.type === 'fill' && q.blanks && q.blanks.length) submitFill(blankValues());
       else submitText(inputValue('ansInput'));
       return;
@@ -425,7 +499,7 @@ export function bindEvents() {
     if (!q) return;
     if (e.target.id === 'ansInput' || e.target.id === 'calcDraft') {
       const a = s.answers[q.id] || {};
-      if (q.type === 'calc') {
+      if (isSelfAssess(q)) {
         if (a.revealed) return;
       } else {
         if (a.submitted && s.mode !== 'exam') return;
@@ -441,6 +515,7 @@ export function bindEvents() {
       }
       a.v = fixed;
       s.answers[q.id] = a;
+      remember(e.target);
     }
     if (e.target.dataset && e.target.dataset.blank != null) {
       const a = s.answers[q.id] || {};
@@ -481,7 +556,7 @@ export function bindEvents() {
 
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
-      if (q.type === 'calc') {
+      if (isSelfAssess(q)) {
         const a = s.answers[q.id];
         if (!a || !a.revealed) revealCalc();
         return;
@@ -521,7 +596,7 @@ export function bindEvents() {
       }
       e.preventDefault();
       const pend = s.answers[q.id];
-      if (pend && pend.v != null && !pend.submitted && q.type !== 'calc') {
+      if (pend && pend.v != null && !pend.submitted && !isSelfAssess(q)) {
         confirmAnswer();
         return;
       }

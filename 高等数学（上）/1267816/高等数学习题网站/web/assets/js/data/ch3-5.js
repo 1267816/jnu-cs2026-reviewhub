@@ -6,61 +6,12 @@ export default {
     {
       id: 'ch3-5-q1',
       point: ['第3章 微分中值定理与导数的应用', '求函数的极值'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`求下列函数的极值：
-(1) $y=2x^3-6x^2-18x+7$；
-(2) $y=x-\ln(1+x)$；
-(3) $y=-x^4+2x^2$；
-(4) $y=x+\sqrt{1-x}$；
-(5) $y=\dfrac{1+3x}{\sqrt{4+5x^2}}$；
-(6) $y=\dfrac{3x^2+4x+4}{x^2+x+1}$；
-(7) $y=\mathrm{e}^x\cos x$；
-(8) $y=x^{\frac{1}{x}}$；
-(9) $y=3-2(x+1)^{\frac{1}{3}}$；
-(10) $y=x+\tan x$.`,
-      ans: String.raw`(1) $y'=6x^2-12x-18,y''=12x-12$.
-令 $y'=0$ 得驻点 $x_1=-1,x_2=3$.
-由 $y''|_{x=-1}=-24<0$ 知 $y|_{x=-1}=17$ 为极大值，由 $y''|_{x=3}=24>0$ 知 $y|_{x=3}=-47$ 为极小值.
-(2) 函数的定义域为 $(-1,+\infty)$，在 $(-1,+\infty)$ 内可导，且
-$$y'=1-\frac{1}{1+x},\quad y''=\frac{1}{(1+x)^2}\quad(x>-1).$$
-令 $y'=0$ 得驻点 $x=0$. 由 $y''|_{x=0}=1>0$ 知 $y|_{x=0}=0$ 为极小值.
-(3) $y'=-4x^3+4x=-4x(x^2-1),y''=-12x^2+4$.
-令 $y'=0$ 得驻点 $x_1=-1,x_2=1,x_3=0$.
-由 $y''|_{x=-1}=-8<0$ 知 $y|_{x=-1}=1$ 为极大值，由 $y''|_{x=1}=-8<0$ 知 $y|_{x=1}=1$ 为极大值，由 $y''|_{x=0}=4>0$ 知 $y|_{x=0}=0$ 为极小值.
-(4) 函数的定义域为 $(-\infty,1]$，在 $(-\infty,-1)$ 内可导，且
-$$y'=1-\frac{1}{2\sqrt{1-x}}=\frac{2\sqrt{1-x}-1}{2\sqrt{1-x}},y''=-\frac{1}{4}\cdot\frac{1}{(1-x)^{3/2}}.$$
-令 $y'=0$ 得驻点 $x=\dfrac{3}{4}$, 由 $y''|_{x=\frac{3}{4}}=-2<0$ 知 $y|_{x=\frac{3}{4}}=\dfrac{5}{4}$ 为极大值.
-(5) $y'=\dfrac{3\sqrt{4+5x^2}-(1+3x)\cdot\dfrac{10x}{2\sqrt{4+5x^2}}}{4+5x^2}=\dfrac{12-5x}{(4+5x^2)^{3/2}}=\dfrac{-5\left(x-\dfrac{12}{5}\right)}{(4+5x^2)^{3/2}}$.
-令 $y'=0$ 得驻点 $x=\dfrac{12}{5}$.
-当 $-\infty<x<\dfrac{12}{5}$ 时，$y'>0$，因此函数在 $\left(-\infty,\dfrac{12}{5}\right]$ 上单调增加；当 $\dfrac{12}{5}<x<+\infty$ 时 $y'<0$，因此函数在 $\left[\dfrac{12}{5},+\infty\right)$ 上单调减少，从而 $y\left(\dfrac{12}{5}\right)=\dfrac{\sqrt{205}}{10}$ 为极大值.
-(6) $y'=\dfrac{(6x+4)(x^2+x+1)-(2x+1)(3x^2+4x+4)}{(x^2+x+1)^2}=\dfrac{-x(x+2)}{(x^2+x+1)^2}$.
-令 $y'=0$ 得驻点 $x_1=-2,x_2=0$.
-当 $-\infty<x<-2$ 时，$y'<0$，因此函数在 $(-\infty,-2]$ 上单调减少；当 $-2<x<0$ 时，$y'>0$，因此函数在 $[-2,0]$ 上单调增加；当 $0<x<+\infty$ 时，$y'<0$，因此函数在
-$[0,+\infty)$ 上单调减少，从而可知 $y(-2)=\dfrac{8}{3}$ 为极小值，$y(0)=4$ 为极大值.
-(7) $y'=\mathrm{e}^x\cos x-\mathrm{e}^x\sin x=\mathrm{e}^x(\cos x-\sin x),y''=-2\mathrm{e}^x\sin x$.
-令 $y'=0$，得驻点 $x_k=2k\pi+\dfrac{\pi}{4},x'_k=2k\pi+\dfrac{5}{4}\pi\ (k=0,\pm1,\pm2,\cdots)$.
-由 $y''|_{x=2k\pi+\frac{\pi}{4}}=-\sqrt2\mathrm{e}^{2k\pi+\frac{\pi}{4}}<0$ 知 $y|_{x=2k\pi+\frac{\pi}{4}}=\dfrac{\sqrt2}{2}\mathrm{e}^{2k\pi+\frac{\pi}{4}}\ (k=0,\pm1,\pm2,\cdots)$ 为极大值.
-由 $y''|_{x=2k\pi+\frac{5\pi}{4}}=\sqrt2\mathrm{e}^{2k\pi+\frac{5\pi}{4}}>0$ 知 $y|_{x=2k\pi+\frac{5\pi}{4}}=\dfrac{-\sqrt2}{2}\mathrm{e}^{2k\pi+\frac{5\pi}{4}}\ (k=0,\pm1,\pm2,\cdots)$ 为极小值.
-(8) 函数的定义域为 $(0,+\infty)$，在 $(0,+\infty)$ 内可导，且
-$$y'=\left(\mathrm{e}^{\frac{1}{x}\ln x}\right)'=\mathrm{e}^{\frac{1}{x}\ln x}\cdot\frac{1-\ln x}{x^2}=x^{\frac{1}{x}-2}(1-\ln x),$$
-令 $y'=0$，得驻点 $x=\mathrm{e}$.
-当 $0<x<\mathrm{e}$ 时，$y'>0$，因此函数在 $(0,\mathrm{e}]$ 上单调增加；当 $\mathrm{e}<x<+\infty$ 时，$y'<0$，因此函数在 $[\mathrm{e},+\infty)$ 上单调减少，从而可知 $y(\mathrm{e})=\mathrm{e}^{\frac{1}{\mathrm{e}}}$ 为极大值.
-(9) 当 $x\neq-1$ 时，$y'=-\dfrac{2}{3}\cdot\dfrac{1}{(x+1)^{2/3}}<0$. 又 $x=-1$ 时函数有定义. 因此可知函数在 $(-\infty,+\infty)$ 内单调减少，从而函数在 $(-\infty,+\infty)$ 内无极值.
-(10) 由 $y'=1+\sec^2x>0$ 知所给函数在 $(-\infty,+\infty)$ 内单调增加，从而函数在 $(-\infty,+\infty)$ 内无极值.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`函数 $y=2x^3-6x^2-18x+7$ 的极大值为______。`,
+      ans: String.raw`$17$`,
       exp: String.raw`求导找驻点与不可导点，用一阶导数变号或二阶导数符号判断极值。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-5-q2',
@@ -151,16 +102,12 @@ $y'=4x^3-16x=4x(x-2)(x+2)$.
     {
       id: 'ch3-5-q7',
       point: ['第3章 微分中值定理与导数的应用', '函数的最大值与最小值'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`问函数 $y=2x^3-6x^2-18x-7\ (1\leqslant x\leqslant4)$ 在何处取得最大值？并求出它的最大值。`,
-      ans: String.raw`函数在 $[1,4]$ 上可导，且 $y'=6x^2-12x-18=6(x+1)(x-3)$.
-令 $y'=0$，得驻点 $x_1=-1$（舍去），$x_2=3$. 比较 $y|_{x=1}=-29,y|_{x=3}=-61$，$y|_{x=4}=-47$，得函数在 $x=1$ 处取得最大值，且最大值为 $y|_{x=1}=-29$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`函数 $y=2x^3-6x^2-18x-7\ (1\leqslant x\leqslant4)$ 在 $[1,4]$ 上的最大值为______。`,
+      ans: String.raw`$-29$`,
       exp: String.raw`求导找驻点及不可导点，算各点函数值与端点值并比较。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-5-q8',
@@ -334,20 +281,12 @@ $$y'=-\frac{x}{100}+72,\quad y''=\frac{-1}{100}.$$
     {
       id: 'ch3-5-q18',
       point: ['第3章 微分中值定理与导数的应用', '经济与利润最优化问题'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`已知制作一个背包的成本为 $40$ 元。如果每一个背包的售出价为 $x$ 元，售出的背包数由
-$$n=\frac{a}{x-40}+b(80-x)$$
-给出，其中 $a,b$ 为正常数。问什么样的售出价格能带来最大利润？`,
-      ans: String.raw`设利润函数为 $p(x)$，则
-$$p(x)=(x-40)n=a+b(x-40)(80-x).$$
-$$p'(x)=b(120-2x),$$
-令 $p'(x)=0$，得 $x=60$（元）. 由 $p''(x)=-2b<0$ 知 $x=60$ 为极大值点，又驻点惟一，这极大值点就是最大值点，即售出价格定在 60 元时能带来最大利润.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`制作一个背包的成本为 $40$ 元，售出价为 $x$ 元时售出数 $n=\dfrac{a}{x-40}+b(80-x)$（$a,b>0$），带来最大利润的售出价为______元。`,
+      ans: String.raw`$60$`,
       exp: String.raw`写出收入或利润函数，求导找驻点并判断最值。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     }
   ]
 };

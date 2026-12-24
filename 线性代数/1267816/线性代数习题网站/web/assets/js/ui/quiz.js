@@ -4,11 +4,19 @@ import { store } from '../core/store.js';
 import { SITE, TYPES, CIRCLED } from '../config.js';
 import { esc } from '../core/utils.js';
 import { rich } from '../core/format.js';
-import { fmtAns } from '../core/judge.js';
+import { fmtAns, isSelfAssess } from '../core/judge.js';
 import { curQ, persistSession, answeredCount, scoreFor } from '../domain/session.js';
 import { rubricScores } from '../domain/progress.js';
 import { app } from '../core/dom.js';
 import { viewHome } from './home.js';
+
+const SYM_KEYS = ['π', '∞', '√', '≤', '≥', '≠', '±', '×', '÷', '→', '^', '_', '(', ')', '|', ';', '/'];
+function symBar() {
+  return `<div class="symbar" aria-label="常用数学符号">
+    ${SYM_KEYS.map(k => `<button type="button" class="sym-key" data-sym="${esc(k)}" title="插入 ${esc(k)}">${esc(k)}</button>`).join('')}
+    <span class="sym-tip">支持 3/4、√2、π/2、e^x；行列式或矩阵用 |1,2;3,4|</span>
+  </div>`;
+}
 
 function renderQuiz() {
   const s = state.session;
@@ -19,9 +27,9 @@ function renderQuiz() {
   const total = s.ids.length;
   const ans = s.answers[q.id] || {};
   const submitted = !!ans.submitted;
-  const isCalc = q.type === 'calc';
+  const selfAssess = isSelfAssess(q);
   const showFb = submitted && (s.mode === 'practice' || s.revealed);
-  const showCalc = isCalc && (!!ans.revealed || s.revealed);
+  const showCalc = selfAssess && (!!ans.revealed || s.revealed);
   const hideJudge = s.mode === 'exam' && !s.revealed;
 
   const sheet = s.ids.map((id, i) => {
@@ -50,7 +58,7 @@ function renderQuiz() {
             ${q.fig ? `<figure class="qfig"><img src="${esc(q.fig)}" alt="题目配图" loading="lazy"></figure>` : ''}
             ${q.code ? '<pre class="code plain">' + esc(q.code) + '</pre>' : ''}
             ${questionBody(q, ans, showFb, s)}
-            ${isCalc
+            ${selfAssess
               ? (showCalc ? feedbackCalc(q, ans, s) : '')
               : (showFb ? feedback(q, ans, s) : (submitted ? '<div class="pending">● 已作答，交卷后查看解析</div>' : ''))}
           </div>
@@ -87,7 +95,7 @@ function renderQuiz() {
             <span style="color:var(--green)">●</span> 进度已自动保存，随时退出都能接着做
           </div>
           ${s.mode === 'practice' ? `<div class="card sheet" style="font-size:12.5px;color:var(--dim);line-height:1.9">
-            小提示：解答题先写草稿，点「查看参考答案」后对照评分标准，逐项勾选你做到的步骤，得分自动累计。
+            小提示：解答题与长答案填空题先写草稿，点「查看参考答案」后对照评分标准或参考答案自评，得分自动累计。
           </div>` : ''}
         </aside>
       </div>
@@ -171,7 +179,15 @@ function questionBody(q, ans, showFb, s) {
       return `<button class="opt ${cls}" data-act="tf" data-v="${o.v}" aria-pressed="${chosen}"><span class="txt">${o.label}</span>${mark}</button>`;
     }).join('') + '</div>' + confirmRow(ans, !!ans.submitted, '选错了可以直接改选，确认后才判分');
   }
+  if (q.type === 'fill' && q.auto === false) {
+    const revealed = !!ans.revealed || s.revealed;
+    return `<div style="margin-top:18px">
+      <textarea class="mono-input" id="calcDraft" rows="4" placeholder="${esc(SITE.placeholders.calc)}" ${revealed ? 'disabled' : ''} spellcheck="false">${esc(ans.v || '')}</textarea>
+      ${revealed ? '' : '<div class="answer-row"><button class="btn primary" data-act="revealCalc">查看参考答案</button><span class="hint">答案较长，对照参考答案后自评对/错</span></div>'}
+    </div>`;
+  }
   if (q.type === 'fill') {
+    const sym = showFb ? '' : symBar();
     if (q.blanks && q.blanks.length) {
       const parts = ans.parts || [];
       return `<div class="blanks">
@@ -182,12 +198,13 @@ function questionBody(q, ans, showFb, s) {
             ${showFb ? `<span class="mark ${parts[i] ? 'ok' : 'no'}">${parts[i] ? '✓' : '✗'}</span>` : ''}
           </div>`).join('')}
       </div>
+      ${sym}
       ${showFb ? '' : '<div class="answer-row"><button class="btn primary" data-act="submit">提交答案</button><span class="hint">回车跳到下一个空 · Ctrl+Enter提交</span></div>'}`;
     }
     return `<div class="answer-row">
       <input class="mono-input" id="ansInput" placeholder="${esc(SITE.placeholders.fill)}" value="${esc(ans.v || '')}" ${showFb ? 'disabled' : ''} autocomplete="off" spellcheck="false">
       ${showFb ? '' : '<button class="btn primary" data-act="submit">提交答案</button>'}
-    </div>`;
+    </div>${sym}`;
   }
   if (q.type === 'text') {
     return `<div style="margin-top:18px">
@@ -253,7 +270,7 @@ function feedbackCalc(q, ans, s) {
   const cls = assessed ? (status === 'ok' ? 'ok' : status === 'partial' ? 'partial' : 'no') : '';
   const head = assessed
     ? (status === 'ok' ? '✓ 已记为完全正确' : status === 'partial' ? '◐ 部分正确' : '✗ 没答对')
-    : '参考答案与评分标准';
+    : (list.length ? '参考答案与评分标准' : '参考答案与自评');
   const statusText = status === 'ok' ? '完全正确' : status === 'partial' ? '部分正确' : '没答对';
   const ansText = fmtAns(q);
   const rubricRows = list.map((r, i) => `

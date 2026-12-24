@@ -25,48 +25,24 @@ $$=\left[\frac14x^4-\frac53x^3+3x^2\right]_0^2-\left[\frac14x^4-\frac53x^3+3x^2\
     {
       id: 'ch6-3-q2',
       point: ['第6章 定积分的应用', '物理应用选择题'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
-(1)设 $x$ 轴上有一长度为 $l$、线密度为常数 $\mu$ 的细棒，在与细棒右端的距离为 $a$ 处有一质量为 $m$ 的质点 $M$（图6-34），已知万有引力常量为 $G$，则质点 $M$ 与细棒之间的引力的大小为（　　）；
-(A) $\displaystyle\int_{-l}^{0}\frac{Gm\mu}{(a-x)^2}\mathrm{d}x$　　(B) $\displaystyle\int_{0}^{l}\frac{Gm\mu}{(a-x)^2}\mathrm{d}x$
-(C) $2\displaystyle\int_{-\frac{l}{2}}^{0}\frac{Gm\mu}{(a+x)^2}\mathrm{d}x$　　(D) $2\displaystyle\int_{0}^{\frac{l}{2}}\frac{Gm\mu}{(a+x)^2}\mathrm{d}x$
-(2)设在区间 $[a,b]$ 上 $f(x)>0,f'(x)>0,f''(x)<0$. 令 $A_1=\displaystyle\int_a^b f(x)\mathrm{d}x,A_2=f(a)(b-a)$，$A_3=\dfrac{1}{2}[f(a)+f(b)](b-a)$，则有（　　）.
-(A) $A_1<A_2<A_3$　　(B) $A_2<A_1<A_3$
-(C) $A_3<A_1<A_2$　　(D) $A_2<A_3<A_1$`,
-      ans: String.raw`(1) 选 (A).
-(2) 解法一　从几何意义判断：因为 $f'(x)>0$，所以 $f(x)$ 在 $[a,b]$ 上单调增加. 又因 $f''(x)<0$，所以曲线 $y=f(x)$ 在 $[a,b]$ 上向上凸，如图6－23所示，矩形面积＜梯形面积＜曲边梯形面积，故选 (D).
-解法二　证 $A_2<A_3$. 因 $f'(x)>0$，故 $f(x)$ 在 $[a,b]$ 上单调增加，得 $f(b)>f(a)$，从而
-$$A_3-A_2=(b-a)\frac{f(b)-f(a)}2>0,$$
-即 $A_3>A_2$.
-证 $A_1>A_3$. 联结点 $(a,f(a))$ 与点 $(b,f(b))$ 的直线方程为
-$y=f(a)+\dfrac{f(b)-f(a)}{b-a}(x-a).$
-因为 $f''(x)<0$，所以曲线 $y=f(x)$ 是向上凸的，从而有
-$$f(x)>f(a)+\frac{f(b)-f(a)}{b-a}(x-a),\quad x\in(a,b).$$
-两边积分，得
-$$\int_a^bf(x)\mathrm{d}x>\frac12[f(a)+f(b)](b-a),$$
-即 $A_1>A_3$.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设在 $[a,b]$ 上 $f(x)>0,\ f'(x)>0,\ f''(x)<0$，记 $A_1=\displaystyle\int_a^b f(x)\mathrm{d}x,\ A_2=f(a)(b-a),\ A_3=\dfrac{1}{2}[f(a)+f(b)](b-a)$，则（　）。`,
+      opts: [String.raw`$A_1<A_2<A_3$`, String.raw`$A_2<A_1<A_3$`, String.raw`$A_3<A_1<A_2$`, String.raw`$A_2<A_3<A_1$`],
+      ans: 'D',
       exp: String.raw`按物理模型写微元积分并比较各选项。`,
       fig: 'assets/img/fig6-34.png',
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-3-q3',
       point: ['第6章 定积分的应用', '变力做功、质量与面积综合'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`一金属棒长 $3\ \mathrm{m}$，离棒左端 $x\ \mathrm{m}$ 处的线密度为 $\rho(x)=\dfrac{1}{\sqrt{x+1}}\ \mathrm{kg/m}$. 问 $x$ 为何值时，$[0,x]$ 一段的质量为全棒质量的一半.`,
-      ans: String.raw`$[0,x]$ 一段的质量为
-$$m(x)=\int_0^x\rho(x)\mathrm{d}x=\int_0^x\frac{1}{\sqrt{1+x}}\mathrm{d}x=2(\sqrt{1+x}-1),$$
-总质量为 $m(3)=2$，要满足 $m(x)=\dfrac12m(3)$，求得 $x=\dfrac54$ (m).`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`一金属棒长 $3\ \mathrm{m}$，离左端 $x\ \mathrm{m}$ 处线密度 $\rho(x)=\dfrac{1}{\sqrt{x+1}}\ \mathrm{kg/m}$，$[0,x]$ 一段质量为全棒一半时 $x=$______。`,
+      ans: String.raw`$\dfrac{5}{4}$`,
       exp: String.raw`由线密度积分求质量，或由面积关系列方程求未知曲线。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-3-q4',
@@ -155,16 +131,12 @@ $$V=V_1-V_2=\frac\pi6(5e^2-12e+3).$$`,
     {
       id: 'ch6-3-q8',
       point: ['第6章 定积分的应用', '旋转体体积（参数、极坐标、绕斜线）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`求由曲线 $y=x^{\frac{3}{2}}$、直线 $x=4$ 及 $x$ 轴所围图形绕 $y$ 轴旋转而成的旋转体的体积.`,
-      ans: String.raw`如图6－26，取 $x$ 为积分变量，则 $x$ 的变化范围为 $[0,4]$，因此体积为
-$$V=\int_0^4 2\pi xf(x)\mathrm{d}x=\int_0^4 2\pi x^{\frac52}\mathrm{d}x=\frac{512}{7}\pi.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`由曲线 $y=x^{\frac32}$、直线 $x=4$ 及 $x$ 轴所围图形绕 $y$ 轴旋转而成的旋转体体积为______。`,
+      ans: String.raw`$\dfrac{512}{7}\pi$`,
       exp: String.raw`参数方程用 $V=\pi\int y^2x'\mathrm{d}t$；绕非坐标轴旋转用微元法或换元。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-3-q9',

@@ -1,10 +1,10 @@
-/* 模拟考试组卷页：按范围、薄弱点或真题题型模板组卷。 */
+/* 模拟考试组卷页：按范围、薄弱点或试卷结构模板组卷。 */
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { QUESTIONS } from '../data/index.js';
 import { CHAPTERS, EXAM, EXAM_TEMPLATES } from '../config.js';
 import { esc } from '../core/utils.js';
-import { catalog, chapterOf, pointsOf, storePointStats } from '../domain/points.js';
+import { catalog, chapterOf, pointsOf, kindOf, storePointStats } from '../domain/points.js';
 import { inScope, isWeakQuestion, templateNeed } from '../domain/exam.js';
 import { markNav } from './nav.js';
 import { app } from '../core/dom.js';
@@ -38,9 +38,7 @@ function pointsOfChapters(chs) {
   const out = [];
   cat.forEach(c => {
     if (!chs.includes(c.chapter)) return;
-    const meta = CHAPTERS.find(x => x.name === c.chapter);
-    const cut = meta && EXAM.cutoff ? EXAM.cutoff[meta.no] : null;
-    c.points.forEach(p => { if (!cut || p === cut) out.push(p); });
+    c.points.forEach(p => out.push(p));
   });
   return out;
 }
@@ -68,11 +66,10 @@ function viewExam() {
     const info = cat.get(c.name);
     const n = info ? info.total : 0;
     const checked = draft.chapters.includes(c.name);
-    const isScope = EXAM.defaultChapters.includes(c.no);
     return `<label class="exam-check${n ? '' : ' disabled'}">
       <input type="checkbox" data-exam-field="chapter" value="${esc(c.name)}" ${checked ? 'checked' : ''} ${n ? '' : 'disabled'}>
       <span>${esc(c.name)}</span>
-      <em>${n ? n + '题' : '暂未上线'}${isScope && n ? ' · 考试范围' : ''}</em>
+      <em>${n ? n + '题' : '暂未上线'}</em>
     </label>`;
   }).join('');
 
@@ -95,6 +92,13 @@ function viewExam() {
     `<span class="weak-tag">${esc(e.name)} <b>${e.acc == null ? '—' : Math.round(e.acc * 100) + '%'}</b></span>`).join('')
     : '<span class="exam-empty">当前范围内还没有错题或部分正确记录。</span>';
 
+  const kindNames = {choice: '选择', fill: '填空', tf: '判断', judge: '判断', proof: '证明', app: '应用', calc: '计算', multi: '多选', text: '文本'};
+  const kindCount = {};
+  pool.forEach(q => { const k = kindOf(q); kindCount[k] = (kindCount[k] || 0) + 1; });
+  const kindText = Object.keys(kindCount).length
+    ? Object.keys(kindCount).map(k => kindNames[k] + kindCount[k] + '题').join('，')
+    : '无题';
+
   const templateRows = EXAM_TEMPLATES.map(t => {
     const need = templateNeed(t);
     const detail = t.sections.map(s => {
@@ -104,7 +108,7 @@ function viewExam() {
     const total = t.sections.reduce((a, s) => a + (Array.isArray(s.scores) ? s.scores.reduce((x, y) => x + y, 0) : s.count * s.score), 0);
     return `<label class="template-card${draft.templateId === t.id ? ' on' : ''}">
       <input type="radio" name="exam-template" data-exam-field="template" value="${t.id}" ${draft.templateId === t.id ? 'checked' : ''}>
-      <div><h4>${esc(t.name)} <span>${esc(t.source)}</span></h4>
+      <div><h4>${esc(t.name)}</h4>
       <p>${esc(detail)}</p>
       <div class="template-meta">${need}题，满分${total}分 · 当前范围${pool.length}题${pool.length < need ? '（题量不足）' : ''}</div></div>
     </label>`;
@@ -122,19 +126,19 @@ function viewExam() {
     <div class="wrap">
       <div class="list-head">
         <h1>模拟考试</h1>
-        <span class="chip">${esc(EXAM.note || '按范围组卷')}</span>
+        <span class="chip">按章节、薄弱点或结构模板组卷</span>
         <div class="spacer"></div>
         <button class="btn ghost" data-act="home">返回题库</button>
       </div>
-      <p class="exam-lead">组卷后可中途退出，进度保存在本机；交卷后选择题自动判分，解答题逐题看参考答案并按评分标准逐项自评，未满分的题进入错题本。</p>
+      <p class="exam-lead">组卷后可中途退出，进度保存在本机；交卷后自动判分题即时判分，解答题与长答案填空题看参考答案后自评，未满分的题进入错题本。模板按分值结构与题量抽题，并均衡覆盖不同考点。</p>
 
       <div class="card exam-builder">
         <section class="exam-step">
           <h3>组卷方式</h3>
           <div class="exam-modes">
-            <label class="exam-mode${draft.mode === 'scope' ? ' on' : ''}"><input type="radio" name="exam-mode" data-exam-field="mode" value="scope" ${draft.mode === 'scope' ? 'checked' : ''}><span>按范围组卷</span><em>勾选章节或具体考点，默认选中今年考试范围</em></label>
+            <label class="exam-mode${draft.mode === 'scope' ? ' on' : ''}"><input type="radio" name="exam-mode" data-exam-field="mode" value="scope" ${draft.mode === 'scope' ? 'checked' : ''}><span>按范围组卷</span><em>勾选章节或具体考点，默认勾选第${EXAM.defaultChapters[0]}–${EXAM.defaultChapters[EXAM.defaultChapters.length - 1]}章，可自行调整</em></label>
             <label class="exam-mode${draft.mode === 'weak' ? ' on' : ''}"><input type="radio" name="exam-mode" data-exam-field="mode" value="weak" ${draft.mode === 'weak' ? 'checked' : ''}><span>按薄弱点组卷</span><em>依据错题本、部分正确与考点得分率加权抽题</em></label>
-            <label class="exam-mode${draft.mode === 'template' ? ' on' : ''}"><input type="radio" name="exam-mode" data-exam-field="mode" value="template" ${draft.mode === 'template' ? 'checked' : ''}><span>按真题题型模板</span><em>按内招/外招题型与分值结构抽题，真题原文不上线</em></label>
+            <label class="exam-mode${draft.mode === 'template' ? ' on' : ''}"><input type="radio" name="exam-mode" data-exam-field="mode" value="template" ${draft.mode === 'template' ? 'checked' : ''}><span>按试卷结构模板</span><em>按题型分值结构与题量抽题，考点均衡覆盖</em></label>
           </div>
         </section>
 
@@ -156,7 +160,7 @@ function viewExam() {
             </div>
             <div class="exam-sub">章节范围</div>
             <div class="exam-grid chapters">${chapterRows}</div>` : ''}
-          ${draft.mode === 'template' ? `<div class="exam-sub">章节范围</div><div class="exam-grid chapters">${chapterRows}</div><div class="exam-sub">模板</div><div class="template-list">${templateRows}</div>` : ''}
+          ${draft.mode === 'template' ? `<div class="exam-sub">章节范围</div><div class="exam-grid chapters">${chapterRows}</div><div class="exam-sub">当前范围题型分布</div><p class="exam-note">${esc(kindText)}，按题干特征归类；短答案客观题自动判分，长答案填空题与解答题看参考答案后自评，单题分值按模板对齐</p><div class="exam-sub">试卷结构模板</div><div class="template-list">${templateRows}</div>` : ''}
         </section>
 
         <section class="exam-step">

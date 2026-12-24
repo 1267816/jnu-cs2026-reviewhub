@@ -77,35 +77,23 @@ $\left.\dfrac{\mathrm{d}\rho}{\mathrm{d}\theta}\right|_{\theta=\frac{\pi}{4}}=\d
     {
       id: 'ch2-2-q4',
       point: ['第2章 导数与微分', '导数在运动学中的应用'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`以初速 $v_0$ 竖直上抛的物体，其上升高度 $s$ 与时间 $t$ 的关系是 $s=v_0t-\dfrac{1}{2}gt^2$. 求：
-(1) 该物体的速度 $v(t)$；(2) 该物体达到最高点的时刻.`,
-      ans: String.raw`(1) $v(t)=\dfrac{\mathrm{d}s}{\mathrm{d}t}=v_0-gt$.
-(2) 物体达到最高点的时刻 $v=0$，即 $v_0-gt=0$，故 $t=\dfrac{v_0}{g}$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`以初速 $v_0$ 竖直上抛的物体，上升高度 $s=v_0t-\dfrac{1}{2}gt^2$，则达到最高点的时刻为______。`,
+      ans: String.raw`$\dfrac{v_0}{g}$`,
       exp: String.raw`对位移函数求导得速度，令速度为零求到达最高点的时刻。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-2-q5',
       point: ['第2章 导数与微分', '切线与法线方程'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求曲线 $y=2\sin x+x^2$ 上横坐标为 $x=0$ 的点处的切线方程和法线方程.`,
-      ans: String.raw`$y'=2\cos x+2x, y'|_{x=0}=2, y|_{x=0}=0$，
-因此曲线在点 $(0,0)$ 处的切线方程为
-$y-0=2(x-0)$，
-即 $2x-y=0$，法线方程为
-$y-0=-\dfrac{1}{2}(x-0)$，
-即 $x+2y=0$.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`曲线 $y=2\sin x+x^2$ 在 $x=0$ 对应点处的切线方程为（　）。`,
+      opts: [String.raw`$2x-y=0$`, String.raw`$x+2y=0$`, String.raw`$y-2x=0$`, String.raw`$x-2y=0$`],
+      ans: 'A',
       exp: String.raw`求导得斜率，代入横坐标得切点，写点斜式切线，法线斜率取负倒数。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-2-q6',

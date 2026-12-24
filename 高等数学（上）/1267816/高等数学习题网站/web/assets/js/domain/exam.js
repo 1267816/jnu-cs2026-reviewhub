@@ -1,8 +1,8 @@
-/* 模拟考试组卷域：按范围、薄弱点或真题题型模板抽题。
+/* 模拟考试组卷域：按范围、薄弱点或试卷结构模板抽题。
    纯逻辑，不碰 DOM；随机源可注入，便于 Node 测试。 */
 import { QUESTIONS, QMAP } from '../data/index.js';
 import { store } from '../core/store.js';
-import { EXAM, CHAPTERS, EXAM_TEMPLATES } from '../config.js';
+import { EXAM_TEMPLATES } from '../config.js';
 import { chapterOf, pointsOf, kindOf, storePointStats } from './points.js';
 
 function shuffleWith(arr, rng) {
@@ -14,17 +14,12 @@ function shuffleWith(arr, rng) {
   return a;
 }
 
-/* 未手动指定考点时，按 EXAM.cutoff 把该章限制在截止考点以内的题目（高数第6章只到几何应用）。 */
+/* 按章节、考点筛选；不设章节内截止点，所选章节的全部题目都可组卷。 */
 function inScope(q, chapters, points) {
   if (chapters && chapters.length && chapters.indexOf(chapterOf(q)) < 0) return false;
-  const own = pointsOf(q);
   if (points && points.length) {
+    const own = pointsOf(q);
     if (!own.some(p => points.indexOf(p) >= 0)) return false;
-  } else if (EXAM.cutoff) {
-    for (const no of Object.keys(EXAM.cutoff)) {
-      const ch = Object.values(CHAPTERS).find(c => String(c.no) === String(no));
-      if (ch && chapterOf(q) === ch.name && own.indexOf(EXAM.cutoff[no]) < 0) return false;
-    }
   }
   return true;
 }
@@ -101,14 +96,26 @@ function templateNeed(tpl) {
   return tpl.sections.reduce((n, s) => n + (Array.isArray(s.scores) ? s.scores.length : s.count), 0);
 }
 
-/* 模板抽题优先同类题型，不足时按相近题型回退（例如题库暂缺填空题时用选择题/解答题）。 */
+const OBJECTIVE_KINDS = new Set(['choice', 'fill', 'tf', 'judge']);
+
+/* 客观题栏位只在客观题型内回退，不足时明确报错，不用解答题顶替；
+   主观题栏位允许在相近主观题型与客观题间回退。 */
 function templateFallbackOrder(kind) {
-  if (kind === 'choice') return ['choice', 'fill', 'calc', 'proof', 'app'];
-  if (kind === 'fill') return ['fill', 'choice', 'calc', 'proof', 'app'];
-  if (kind === 'proof') return ['proof', 'calc', 'app', 'fill', 'choice'];
-  if (kind === 'app') return ['app', 'calc', 'proof', 'fill', 'choice'];
-  if (kind === 'judge') return ['judge', 'choice', 'fill', 'calc', 'proof'];
-  return ['calc', 'app', 'proof', 'fill', 'choice'];
+  if (kind === 'choice') return ['choice', 'fill', 'tf'];
+  if (kind === 'fill') return ['fill', 'choice', 'tf'];
+  if (kind === 'judge' || kind === 'tf') return ['tf', 'judge', 'choice', 'fill'];
+  if (kind === 'proof') return ['proof', 'calc', 'app', 'fill', 'choice', 'tf'];
+  if (kind === 'app') return ['app', 'calc', 'proof', 'fill', 'choice', 'tf'];
+  return ['calc', 'app', 'proof', 'fill', 'choice', 'tf'];
+}
+
+/* 在满足题型偏好的候选中，优先抽当前卷面出现次数最少的考点，避免同考点扎堆。 */
+function pickBalanced(pool, used, pointUsed, kind, rng) {
+  const cands = pool.filter(q => !used.has(q.id) && kindOf(q) === kind);
+  if (!cands.length) return null;
+  const minUse = Math.min(...cands.map(q => pointsOf(q).reduce((a, p) => a + (pointUsed.get(p) || 0), 0)));
+  const least = cands.filter(q => pointsOf(q).reduce((a, p) => a + (pointUsed.get(p) || 0), 0) === minUse);
+  return least[Math.floor(rng() * least.length)];
 }
 
 function planTemplate(opts, candidates, rng) {
@@ -119,6 +126,7 @@ function planTemplate(opts, candidates, rng) {
   }
   const pool = shuffleWith(candidates, rng);
   const used = new Set();
+  const pointUsed = new Map();
   const ids = [];
   const scores = {};
   const sections = [];
@@ -126,20 +134,28 @@ function planTemplate(opts, candidates, rng) {
     const itemScores = Array.isArray(sec.scores) ? sec.scores : new Array(sec.count).fill(sec.score);
     const order = templateFallbackOrder(sec.kind);
     const picked = [];
-    itemScores.forEach(sc => {
+    const actual = {};
+    for (const sc of itemScores) {
       let chosen = null;
       for (const k of order) {
-        chosen = pool.find(q => !used.has(q.id) && kindOf(q) === k);
+        chosen = pickBalanced(pool, used, pointUsed, k, rng);
         if (chosen) break;
       }
+      if (!chosen && OBJECTIVE_KINDS.has(sec.kind)) {
+        return {ok: false, error: '所选范围的客观题不足，无法组出「' + sec.name + '」栏位，请扩大章节或考点范围'};
+      }
       if (!chosen) chosen = pool.find(q => !used.has(q.id));
-      if (!chosen) return;
+      if (!chosen) return {ok: false, error: '所选范围题量不足，无法完成模板'};
       used.add(chosen.id);
+      pointsOf(chosen).forEach(p => pointUsed.set(p, (pointUsed.get(p) || 0) + 1));
       ids.push(chosen.id);
       scores[chosen.id] = Number(sc);
       picked.push(chosen.id);
-    });
-    if (picked.length) sections.push({name: sec.name, kind: sec.kind, score: picked.reduce((a, id) => a + scores[id], 0), count: picked.length});
+      const k = kindOf(chosen);
+      actual[k] = (actual[k] || 0) + 1;
+    }
+    if (picked.length) sections.push({name: sec.name, kind: sec.kind, actual,
+      score: picked.reduce((a, id) => a + scores[id], 0), count: picked.length});
   }
   const totalScore = ids.reduce((a, id) => a + scores[id], 0);
   return {

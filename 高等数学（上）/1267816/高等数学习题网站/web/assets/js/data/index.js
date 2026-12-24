@@ -28,6 +28,7 @@ RAW_SETS.forEach((raw, si) => {
       code: item.code || '',
       score: Number(item.score) || 0,
       rubric: item.rubric || [],
+      auto: item.auto !== false,
       fig: item.fig || '',
       src: item.src || ''
     };

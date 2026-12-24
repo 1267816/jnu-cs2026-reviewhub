@@ -2,7 +2,7 @@
 import { state } from '../core/state.js';
 import { persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
-import { isRight, judgeFill } from '../core/judge.js';
+import { isRight, isSelfAssess, judgeFill } from '../core/judge.js';
 import { record, rubricScore, statusForScore } from './progress.js';
 import { curQ, clearSession, stopTimer, sessionElapsed, scoreFor } from './session.js';
 import { emit } from '../core/bus.js';
@@ -52,7 +52,7 @@ function confirmAnswer() {
 function submitText(val) {
   const s = state.session;
   const q = curQ();
-  if (!s || !q) return;
+  if (!s || !q || isSelfAssess(q)) return;
   const a = s.answers[q.id] || {};
   if (a.submitted && s.mode !== 'exam') return;
   if (s.mode === 'exam' && s.revealed) return;
@@ -67,7 +67,7 @@ function submitText(val) {
 function submitFill(vals) {
   const s = state.session;
   const q = curQ();
-  if (!s || !q) return;
+  if (!s || !q || isSelfAssess(q)) return;
   const a = s.answers[q.id] || {};
   if (a.submitted && s.mode !== 'exam') return;
   if (s.mode === 'exam' && s.revealed) return;
@@ -80,11 +80,11 @@ function submitFill(vals) {
   if (s.mode === 'practice') emit('feedback');
 }
 
-/* 解答题：先看参考答案与评分标准，再按评分项逐项自评。 */
+/* 解答题与自评填空题：先看参考答案与评分标准，再自评给分。 */
 function revealCalc() {
   const s = state.session;
   const q = curQ();
-  if (!s || !q || q.type !== 'calc') return;
+  if (!s || !q || !isSelfAssess(q)) return;
   const a = s.answers[q.id] || {};
   if (a.revealed) return;
   a.revealed = true;
@@ -118,7 +118,7 @@ function applyCalc(q, s, a, items, forced) {
     const recScore = full !== own && full > 0 && own > 0
       ? (status === 'ok' ? own : status === 'no' ? 0 : Math.max(0, Math.min(own, Math.round(score * own / full))))
       : score;
-    record(q, status, recScore, false, !!a.wrongLogged);
+    record(q, status, recScore, false, status !== 'ok' && !!a.wrongLogged);
     a.wrongLogged = status !== 'ok';
   }
   if (s.mode === 'exam' && s.finished) {
@@ -130,7 +130,7 @@ function applyCalc(q, s, a, items, forced) {
 
 /* 进入评分项勾选前，确保该题处于可自评状态：练习需先点开参考答案，考试交卷回看时可直接自评。 */
 function calcTarget(q, s) {
-  if (!s || !q || q.type !== 'calc') return null;
+  if (!s || !q || !isSelfAssess(q)) return null;
   if (s.mode === 'exam' && !s.revealed) return null;
   let a = s.answers[q.id];
   if (!a) {
@@ -169,7 +169,7 @@ function setCalcAll(v) {
 function overrideCorrect() {
   const s = state.session;
   const q = curQ();
-  if (!s || !q || q.type === 'calc') return;
+  if (!s || !q || isSelfAssess(q)) return;
   const a = s.answers[q.id];
   if (!a) return;
   a.ok = true;
@@ -223,12 +223,12 @@ function sessionStats(s) {
     const full = scoreFor(q, s);
     totalScore += full;
     if (!a) {
-      if (q.type === 'calc') pendingCalc++;
+      if (isSelfAssess(q)) pendingCalc++;
       return;
     }
-    const counted = q.type === 'calc' ? !!a.submitted : (a.submitted || (s.mode === 'exam' && a.v != null));
+    const counted = isSelfAssess(q) ? !!a.submitted : (a.submitted || (s.mode === 'exam' && a.v != null));
     if (!counted) {
-      if (q.type === 'calc') pendingCalc++;
+      if (isSelfAssess(q)) pendingCalc++;
       return;
     }
     answered++;
@@ -266,7 +266,7 @@ function finishExam(auto) {
   s.ids.forEach(id => {
     const a = s.answers[id];
     const q = QMAP[id];
-    if (!a || !q || q.type === 'calc') return;
+    if (!a || !q || isSelfAssess(q)) return;
     if (a.submitted || a.v != null) {
       if (q.type === 'fill' && q.blanks && q.blanks.length) {
         const res = judgeFill(q, a.v);

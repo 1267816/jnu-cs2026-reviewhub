@@ -14,7 +14,7 @@ const JS_EXCLUDE = new Set([
   'assets/js/domain/exam.js',
   'assets/js/ui/exam.js'
 ]);
-const isBankFile = rel => /^assets\/js\/data\/(ch\d|sets|search-index)/.test(rel);
+const isBankFile = rel => /^assets\/js\/data\/(ch|sets|search-index)/.test(rel);
 
 function listFiles(base, dir) {
   const out = [];

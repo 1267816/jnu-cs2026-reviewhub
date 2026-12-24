@@ -50,67 +50,34 @@ $$\lim_{x\to1^-}f(x)=1,\quad \lim_{x\to1^+}f(x)=1,\quad f(1)=1,$$
     {
       id: 'ch1-8-q3',
       point: ['第1章 函数与极限', '间断点分类与可去间断点补充定义'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`3. 下列函数在指出的点处间断，说明这些间断点属于哪一类。如果是可去间断点，那么补充或改变函数的定义使它连续：
-(1) $y=\dfrac{x^2-1}{x^2-3x+2}$，$x=1,x=2$；
-(2) $y=\dfrac{x}{\tan x}$，$x=k\pi$，$x=k\pi+\dfrac{\pi}{2}\ (k=0,\pm1,\pm2,\cdots)$；
-(3) $y=\cos^2\dfrac{1}{x}$，$x=0$；
-(4) $y=\begin{cases}x-1,&x\le1,\\3-x,&x>1,\end{cases}$ $x=1$。`,
-      ans: String.raw`(1) $x=1$ 处，$\lim\limits_{x\to1}\dfrac{(x-1)(x+1)}{(x-2)(x-1)}=\lim\limits_{x\to1}\dfrac{x+1}{x-2}=-2$，极限存在但 $f(1)$ 无定义，是可去间断点。补充定义 $f(1)=-2$ 后连续。
-$x=2$ 处，分母趋于 $0$ 而分子趋于 $3\ne0$，$\lim\limits_{x\to2}f(x)=\infty$，是第二类间断点（无穷间断点）。
-(2) $x=0$ 处，$\lim\limits_{x\to0}\dfrac{x}{\tan x}=\lim\limits_{x\to0}\dfrac{x}{x}=1$，是可去间断点，补充定义 $f(0)=1$ 后连续。
-$x=k\pi\ (k=\pm1,\pm2,\cdots)$ 处，$\tan x\to0$ 而 $x\to k\pi\ne0$，$\lim\limits_{x\to k\pi}\dfrac{x}{\tan x}=\infty$，是无穷间断点（第二类）。
-$x=k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$ 处，$\tan x\to\infty$，$\lim\limits_{x\to k\pi+\frac{\pi}{2}}\dfrac{x}{\tan x}=0$，是可去间断点，补充定义 $f\left(k\pi+\dfrac{\pi}{2}\right)=0$ 后连续。
-(3) $x=0$ 处，当 $x\to0^+$ 与 $x\to0^-$ 时 $\dfrac{1}{x}\to\pm\infty$，$\cos^2\dfrac{1}{x}$ 在 $0$ 与 $1$ 之间无限次振荡，极限不存在，是第二类间断点（振荡间断点）。
-(4) 左极限 $\lim\limits_{x\to1^-}(x-1)=0$，右极限 $\lim\limits_{x\to1^+}(3-x)=2$，左右极限存在但不相等，是跳跃间断点（第一类）。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`函数 $y=\dfrac{x^2-1}{x^2-3x+2}$ 在 $x=1$ 与 $x=2$ 处的间断点类型分别是（　）。`,
+      opts: [String.raw`可去间断点、可去间断点`, String.raw`可去间断点、无穷间断点（第二类）`, String.raw`跳跃间断点、可去间断点`, String.raw`无穷间断点（第二类）、无穷间断点（第二类）`],
+      ans: 'B',
       exp: String.raw`先求该点处的左右极限：极限存在但函数无定义或值不等则为可去；左右极限存在不等为跳跃；极限为无穷或振荡为第二类。`,
-      rubric: [
-        {text: String.raw`(1) $x=1$ 为可去间断点并补充 $f(1)=-2$，1.5分；$x=2$ 为无穷间断点，0.5分`, score: 2},
-        {text: String.raw`(2) $x=0$ 为可去并补充 $f(0)=1$，1分；$x=k\pi\ (k\ne0)$ 为无穷间断点，1分；$x=k\pi+\dfrac{\pi}{2}$ 为可去并补充 $f=0$，1分`, score: 3},
-        {text: String.raw`(3) 判断为第二类（振荡）间断点，1.5分`, score: 1.5},
-        {text: String.raw`(4) 求出左右极限 $0$ 与 $2$ 并判断为跳跃间断点，1.5分`, score: 1.5}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-8-q4',
       point: ['第1章 函数与极限', '含极限的分段函数连续性'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`4. 讨论函数 $f(x)=\lim\limits_{n\to\infty}\dfrac{1-x^{2n}}{1+x^{2n}}x$ 的连续性，若有间断点，则判别其类型。`,
-      ans: String.raw`按 $|x|$ 与 $1$ 的大小分类：
-当 $|x|<1$ 时 $x^{2n}\to0$，$f(x)=x$；
-当 $|x|=1$ 时 $x^{2n}=1$，$f(x)=0$；
-当 $|x|>1$ 时 $x^{2n}\to+\infty$，$f(x)=-x$。
-所以
-$$f(x)=\begin{cases}-x,&|x|>1,\\0,&|x|=1,\\x,&|x|<1.\end{cases}$$
-在 $x=-1$ 处，$\lim\limits_{x\to-1^-}(-x)=1$，$\lim\limits_{x\to-1^+}x=-1$，左右极限不等，是跳跃间断点。
-在 $x=1$ 处，$\lim\limits_{x\to1^-}x=1$，$\lim\limits_{x\to1^+}(-x)=-1$，左右极限不等，是跳跃间断点。
-在 $(-\infty,-1)$、$(-1,1)$、$(1,+\infty)$ 内函数为一次函数，连续。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f(x)=\lim\limits_{n\to\infty}\dfrac{1-x^{2n}}{1+x^{2n}}x$，则 $f(x)$ 的间断点是（　）。`,
+      opts: [String.raw`$x=\pm1$，均为可去间断点`, String.raw`$x=\pm1$，均为跳跃间断点`, String.raw`$x=1$ 为跳跃间断点，$x=-1$ 为可去间断点`, String.raw`无间断点，在 $(-\infty,+\infty)$ 内连续`],
+      ans: 'B',
       exp: String.raw`先对 $x^{2n}$ 的极限按 $|x|<1$、$|x|=1$、$|x|>1$ 分类求出 $f(x)$ 的分段表达式，再检查分段点。`,
-      rubric: [
-        {text: String.raw`正确求出分段表达式（三段），2分`, score: 2},
-        {text: String.raw`$x=-1$ 处左右极限 $1$ 与 $-1$，判断为跳跃间断点，1.5分`, score: 1.5},
-        {text: String.raw`$x=1$ 处左右极限 $1$ 与 $-1$，判断为跳跃间断点，1.5分`, score: 1.5}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-8-q5',
       point: ['第1章 函数与极限', '连续函数性质的辨析'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`5. 下列陈述中，哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
-(1) 如果函数 $f(x)$ 在 $a$ 连续，那么 $|f(x)|$ 也在 $a$ 连续；
-(2) 如果函数 $|f(x)|$ 在 $a$ 连续，那么 $f(x)$ 也在 $a$ 连续。`,
-      ans: String.raw`(1) 对。因为 $\big||f(x)|-|f(a)|\big|\le|f(x)-f(a)|$，由 $f(x)$ 在 $a$ 连续得 $|f(x)-f(a)|\to0$，从而 $\big||f(x)|-|f(a)|\big|\to0$，所以 $|f(x)|$ 在 $a$ 连续。
-(2) 错。例如
-$$f(x)=\begin{cases}1,&x\ge0,\\-1,&x<0,\end{cases}$$
-则 $|f(x)|=1$ 在 $x=0$ 处连续，但 $f(x)$ 在 $x=0$ 处左右极限为 $-1$ 与 $1$，不连续。`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：若 $|f(x)|$ 在点 $a$ 连续，则 $f(x)$ 也在点 $a$ 连续。`,
+      ans: false,
       exp: String.raw`(1) 用不等式 $\big||u|-|v|\big|\le|u-v|$；(2) 取符号函数型的反例。`,
-      rubric: [
-        {text: String.raw`(1) 判断正确并用不等式证明，2分`, score: 2},
-        {text: String.raw`(2) 判断错误并给出反例，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-8-q6',

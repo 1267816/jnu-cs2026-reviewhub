@@ -98,6 +98,16 @@ textarea.mono-input:disabled{opacity:.85}
 .blank-item .mark.ok{color:var(--green)}
 .blank-item .mark.no{color:var(--red)}
 
+.symbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.sym-key{
+  min-width:30px;height:28px;padding:0 7px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--txt-2);
+  font-family:var(--mono);font-size:13px;line-height:1;transition:.15s;
+}
+.sym-key:hover{border-color:var(--cyan);color:var(--txt);background:var(--panel)}
+.sym-key:active{transform:translateY(1px)}
+.sym-tip{font-size:11.5px;color:var(--dim);margin-left:6px}
+
 .fb{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);animation:fadeUp .35s ease both}
 .fb.ok{border-color:rgba(63,224,160,.4);background:rgba(63,224,160,.07)}
 .fb.no{border-color:rgba(255,107,133,.4);background:rgba(255,107,133,.07)}

@@ -95,18 +95,13 @@ $$\boldsymbol{A}^{-1}=\begin{pmatrix} 1 & 1 & -2 & -4 \\ 0 & 1 & 0 & -1 \\ -1 & 
     {
       id: 'ch3-1-q5',
       point: ['第3章 矩阵的初等变换与线性方程组', '初等行变换解线性方程组'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`试利用矩阵的初等行变换，求解第 2 章习题二第 15 题之 (2).`,
-      ans: String.raw`对此方程组的增广矩阵作初等行变换得
-$$\boldsymbol{B}=\begin{pmatrix} 1 & 1 & 1 & 2 \\ 1 & 2 & 4 & 3 \\ 1 & 3 & 9 & 5 \end{pmatrix}\xrightarrow[r_3-r_1]{r_2-r_1} \begin{pmatrix} 1 & 1 & 1 & 2 \\ 0 & 1 & 3 & 1 \\ 0 & 2 & 8 & 3 \end{pmatrix}\xrightarrow[r_3\times\frac{1}{2}]{r_1-r_2,\ r_3-2r_2} \begin{pmatrix} 1 & 0 & -2 & 1 \\ 0 & 1 & 3 & 1 \\ 0 & 0 & 1 & \dfrac{1}{2} \end{pmatrix}$$
-$$\xrightarrow[r_2-3r_3]{r_1+2r_3} \begin{pmatrix} 1 & 0 & 0 & 2 \\ 0 & 1 & 0 & -\dfrac{1}{2} \\ 0 & 0 & 1 & \dfrac{1}{2} \end{pmatrix}.$$
-由此得到解为 $x_1=2,x_2=-\dfrac{1}{2},x_3=\dfrac{1}{2}$.`,
+      type: 'fill',
+      auto: false,
+      score: 2,
+      q: String.raw`用初等行变换解线性方程组 $\begin{cases}x_1+x_2+x_3=2,\\x_1+2x_2+4x_3=3,\\x_1+3x_2+9x_3=5,\end{cases}$ 其解为______。`,
+      ans: String.raw`$x_1=2,\ x_2=-\dfrac{1}{2},\ x_3=\dfrac{1}{2}$`,
       exp: String.raw`写出增广矩阵，化到行最简形直接读出解；与逆矩阵法相比不需要先求逆。`,
-      rubric: [
-        {text: String.raw`增广矩阵化为行最简形`, score: 2},
-        {text: String.raw`解正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q6',
@@ -139,33 +134,23 @@ $$\boldsymbol{X}=(\boldsymbol{A}-2\boldsymbol{E})^{-1}\boldsymbol{A}=\begin{pmat
     {
       id: 'ch3-1-q7',
       point: ['第3章 矩阵的初等变换与线性方程组', '秩与子式的关系'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`在秩是 $r$ 的矩阵中，有没有等于 $0$ 的 $r-1$ 阶子式？有没有等于 $0$ 的 $r$ 阶子式？`,
-      ans: String.raw`在秩是 $r$ 的矩阵中等于 $0$ 的 $r-1$ 阶子式可能有，也可能没有；等于 $0$ 的 $r$ 阶子式可能有，也可能没有. 例如：
-(i) 矩阵 $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ 的秩为 2，有等于 0 的 1 阶子式（简称 1 阶零子式，下同），但没有 2 阶零子式；
-(ii) 矩阵 $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ 的秩为 2，没有 1 阶零子式，也没有 2 阶零子式；
-(iii) 矩阵 $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ 的秩为 2，有 1 阶零子式，也有 2 阶零子式；
-(iv) 矩阵 $\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ 的秩为 2，没有 1 阶零子式，但有 2 阶零子式.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：秩为 $r$ 的矩阵中必有等于 $0$ 的 $r$ 阶子式。`,
+      ans: false,
       exp: String.raw`秩为 $r$ 只要求“存在”非零的 $r$ 阶子式且所有 $r+1$ 阶子式为零，对个别 $r$ 阶、$r-1$ 阶子式是否为零不作要求。`,
-      rubric: [
-        {text: String.raw`指出两类子式都可能为零`, score: 2},
-        {text: String.raw`用例子说明且逻辑正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q8',
       point: ['第3章 矩阵的初等变换与线性方程组', '划去一行后秩的变化范围'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`从矩阵 $\boldsymbol{A}$ 中划去一行得到矩阵 $\boldsymbol{B}$，问 $\boldsymbol{A},\boldsymbol{B}$ 的秩的关系怎样？`,
-      ans: String.raw`由矩阵秩的性质 ⑤，有
-$$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A}).$$`,
+      type: 'fill',
+      auto: false,
+      score: 2,
+      q: String.raw`从矩阵 $\boldsymbol{A}$ 中划去一行得到矩阵 $\boldsymbol{B}$，则二者秩的关系为______。`,
+      ans: String.raw`$R(\boldsymbol{A})-1\leqslant R(\boldsymbol{B})\leqslant R(\boldsymbol{A})$`,
       exp: String.raw`把矩阵的秩看成行向量组的秩：少一个向量秩至多不变，多一个向量秩至多增加 $1$。`,
-      rubric: [
-        {text: String.raw`给出不等式 $R(A)-1\le R(B)\le R(A)$`, score: 2},
-        {text: String.raw`用行向量组秩的论证说明`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q9',
@@ -188,67 +173,34 @@ $$\begin{pmatrix} 1 & 0 & 1 & 0 & 0 \\ 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \
     {
       id: 'ch3-1-q10',
       point: ['第3章 矩阵的初等变换与线性方程组', '初等行变换求矩阵的秩'],
-      type: 'calc',
-      score: 9,
-      q: String.raw`求下列矩阵的秩：
-$$(1)\ \begin{pmatrix} 3 & 1 & 0 & 2 \\ 1 & -1 & 2 & -1 \\ 1 & 3 & -4 & 4 \end{pmatrix};\qquad (2)\ \begin{pmatrix} 3 & 2 & -1 & -3 & -1 \\ 2 & -1 & 3 & 1 & -3 \\ 7 & 0 & 5 & -1 & -8 \end{pmatrix};$$
-$$(3)\ \begin{pmatrix} 2 & 1 & 8 & 3 & 7 \\ 2 & -3 & 0 & 7 & -5 \\ 3 & -2 & 5 & 8 & 0 \\ 1 & 0 & 3 & 2 & 0 \end{pmatrix}.$$`,
-      ans: String.raw`(1)
-$$\begin{pmatrix} 3 & 1 & 0 & 2 \\ 1 & -1 & 2 & -1 \\ 1 & 3 & -4 & 4 \end{pmatrix}\xrightarrow{r_1\leftrightarrow r_2} \begin{pmatrix} 1 & -1 & 2 & -1 \\ 3 & 1 & 0 & 2 \\ 1 & 3 & -4 & 4 \end{pmatrix}\xrightarrow[r_3-r_1]{r_2-3r_1} \begin{pmatrix} 1 & -1 & 2 & -1 \\ 0 & 4 & -6 & 5 \\ 0 & 4 & -6 & 5 \end{pmatrix}\xrightarrow{r_3-r_2} \begin{pmatrix} 1 & -1 & 2 & -1 \\ 0 & 4 & -6 & 5 \\ 0 & 0 & 0 & 0 \end{pmatrix},$$
-故它的秩为 2；
-(2)
-$$\begin{pmatrix} 3 & 2 & -1 & -3 & -1 \\ 2 & -1 & 3 & 1 & -3 \\ 7 & 0 & 5 & -1 & -8 \end{pmatrix}\xrightarrow[r_2-2r_1]{r_1-r_2,\ r_3-7r_1} \begin{pmatrix} 1 & 3 & -4 & -4 & 2 \\ 0 & -7 & 11 & 9 & -7 \\ 0 & -21 & 33 & 27 & -22 \end{pmatrix}\xrightarrow{r_3-3r_2} \begin{pmatrix} 1 & 3 & -4 & -4 & 2 \\ 0 & -7 & 11 & 9 & -7 \\ 0 & 0 & 0 & 0 & -1 \end{pmatrix},$$
-于是它的秩为 3；
-(3)
-$$\begin{pmatrix} 2 & 1 & 8 & 3 & 7 \\ 2 & -3 & 0 & 7 & -5 \\ 3 & -2 & 5 & 8 & 0 \\ 1 & 0 & 3 & 2 & 0 \end{pmatrix}\xrightarrow{r_1\leftrightarrow r_4} \begin{pmatrix} 1 & 0 & 3 & 2 & 0 \\ 2 & -3 & 0 & 7 & -5 \\ 3 & -2 & 5 & 8 & 0 \\ 2 & 1 & 8 & 3 & 7 \end{pmatrix}$$
-$$\xrightarrow[r_3-3r_1,\ r_4-2r_1]{r_2-2r_1} \begin{pmatrix} 1 & 0 & 3 & 2 & 0 \\ 0 & -3 & -6 & 3 & -5 \\ 0 & -2 & -4 & 2 & 0 \\ 0 & 1 & 2 & -1 & 7 \end{pmatrix}\xrightarrow[r_3+2r_2,\ r_4+3r_2]{r_2\leftrightarrow r_4} \begin{pmatrix} 1 & 0 & 3 & 2 & 0 \\ 0 & 1 & 2 & -1 & 7 \\ 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 0 & 0 & 16 \end{pmatrix}$$
-$$\xrightarrow[r_4-16r_3]{r_3\div14} \begin{pmatrix} 1 & 0 & 3 & 2 & 0 \\ 0 & 1 & 2 & -1 & 7 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
-于是它的秩为 3.`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`矩阵 $\begin{pmatrix}3&1&0&2\\1&-1&2&-1\\1&3&-4&4\end{pmatrix}$ 的秩为（　）。`,
+      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$3$`, String.raw`$0$`],
+      ans: 'A',
       exp: String.raw`用初等行变换化为行阶梯形，数非零行的个数；若能观察出行的线性组合，可直接判断。`,
-      rubric: [
-        {text: String.raw`(1) 秩为 $2$`, score: 2},
-        {text: String.raw`(2) 秩为 $3$`, score: 3},
-        {text: String.raw`(3) 秩为 $3$`, score: 4}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q11',
       point: ['第3章 矩阵的初等变换与线性方程组', '等价矩阵与秩的关系'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`设 $\boldsymbol{A},\boldsymbol{B}$ 都是 $m\times n$ 矩阵，证明 $A\sim B$ 的充要条件是 $R(\boldsymbol{A})=R(\boldsymbol{B})$.`,
-      ans: String.raw`必要性即定理 2，故只需证明充分性. 设 $R(\boldsymbol{A})=R(\boldsymbol{B})=r$，那么矩阵 $\boldsymbol{A},\boldsymbol{B}$ 有相同的标准形
-$$\boldsymbol{F}=\begin{pmatrix} \boldsymbol{E}_r & \boldsymbol{O} \\ \boldsymbol{O} & \boldsymbol{O} \end{pmatrix}_{m\times n},$$
-于是 $\boldsymbol{A}\sim\boldsymbol{F},\boldsymbol{B}\sim\boldsymbol{F}$，从而由等价关系的对称性和传递性，知 $\boldsymbol{A}\sim\boldsymbol{B}$.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：同型矩阵 $\boldsymbol{A},\boldsymbol{B}$ 等价的充分必要条件是 $R(\boldsymbol{A})=R(\boldsymbol{B})$。`,
+      ans: true,
       exp: String.raw`把初等变换和标准形联系起来：矩阵按秩分类，同秩的矩阵都与同一个标准形等价。`,
-      rubric: [
-        {text: String.raw`说明初等变换不改变秩`, score: 2},
-        {text: String.raw`用标准形证明充分性`, score: 4}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q12',
       point: ['第3章 矩阵的初等变换与线性方程组', '由秩确定参数的值'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix} 1 & -2 & 3k \\ -1 & 2k & -3 \\ k & -2 & 3 \end{pmatrix}$，问 $k$ 为何值，可使
-(1) $R(\boldsymbol{A})=1$；(2) $R(\boldsymbol{A})=2$；(3) $R(\boldsymbol{A})=3$.`,
-      ans: String.raw`因 $\boldsymbol{A}$ 为 3 阶方阵，故 $R(\boldsymbol{A})=3\Leftrightarrow|\boldsymbol{A}|\neq0$. 因
-$$|\boldsymbol{A}|=-6(k-1)^2(k+2),$$
-所以当 $k\neq1$ 且 $k\neq-2$ 时，$R(\boldsymbol{A})=3$.
-当 $k=-2$ 时，$R(\boldsymbol{A})\leqslant2$，又 $\boldsymbol{A}$ 的左上角二阶子式不为零，故 $R(\boldsymbol{A})\geqslant2$，于是 $R(\boldsymbol{A})=2$；
-当 $k=1$ 时，$\boldsymbol{A}=\begin{pmatrix} 1 & -2 & 3 \\ -1 & 2 & -3 \\ 1 & -2 & 3 \end{pmatrix}\sim\begin{pmatrix} 1 & -2 & 3 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$，
-知 $R(\boldsymbol{A})=1$.
-解二　对 $\boldsymbol{A}$ 作初等行变换.
-$$\boldsymbol{A}=\begin{pmatrix} 1 & -2 & 3k \\ -1 & 2k & -3 \\ k & -2 & 3 \end{pmatrix}\xrightarrow[r_3-kr_1]{r_2+r_1} \begin{pmatrix} 1 & -2 & 3k \\ 0 & 2(k-1) & 3(k-1) \\ 0 & 2(k-1) & -3(k^2-1) \end{pmatrix}$$
-$$\xrightarrow{r_3-r_2} \begin{pmatrix} 1 & -2 & 3k \\ 0 & 2(k-1) & 3(k-1) \\ 0 & 0 & -3(k-1)(k+2) \end{pmatrix},$$
-于是，(1) 当 $k=1$ 时，$R(\boldsymbol{A})=1$；(2) 当 $k=-2$ 时，$R(\boldsymbol{A})=2$；(3) 当 $k\neq1$ 且 $k\neq-2$ 时，$R(\boldsymbol{A})=3$.`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}1&-2&3k\\-1&2k&-3\\k&-2&3\end{pmatrix}$，使 $R(\boldsymbol{A})=1$ 的 $k$ 值为（　）。`,
+      opts: [String.raw`$1$`, String.raw`$-2$`, String.raw`$0$`, String.raw`$3$`],
+      ans: 'A',
       exp: String.raw`先算行列式定出 $R=3$ 的范围，再对 $|A|=0$ 的两个参数值分别验证是秩 $1$ 还是秩 $2$。`,
-      rubric: [
-        {text: String.raw`行列式分解为 $-6(k-1)^2(k+2)$`, score: 3},
-        {text: String.raw`$k=1$ 时秩为 $1$、$k=-2$ 时秩为 $2$ 的验证`, score: 3},
-        {text: String.raw`结论完整`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q13',
@@ -465,51 +417,32 @@ $$\boldsymbol{x}=c_1\begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}+c_2\begin{pmatrix
     {
       id: 'ch3-1-q20',
       point: ['第3章 矩阵的初等变换与线性方程组', '秩为1矩阵的分解与证明'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`证明 $R(\boldsymbol{A})=1$ 的充分必要条件是存在非零列向量 $\boldsymbol{a}$ 和非零行向量 $\boldsymbol{b}^{\mathrm{T}}$，使 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$.`,
-      ans: String.raw`先证充分性. 设 $\boldsymbol{a}=(a_1,a_2,\cdots,a_m)^{\mathrm{T}},\boldsymbol{b}^{\mathrm{T}}=(b_1,b_2,\cdots,b_n)^{\mathrm{T}}$，并不妨设 $a_1b_1\neq0$.
-按矩阵秩的性质 ⑦，由 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$ 有 $R(\boldsymbol{A})\leqslant R(\boldsymbol{a})=1$；另一方面，$\boldsymbol{A}$ 的 $(1,1)$ 元 $a_1b_1\neq0$，知 $R(\boldsymbol{A})\geqslant1$. 于是 $R(\boldsymbol{A})=1$.
-再证必要性. 设 $\boldsymbol{A}=(a_{ij})_{m\times n},R(\boldsymbol{A})=1$，并不妨设 $a_{kl}\neq0$.
-因 $R(\boldsymbol{A})=1$，知 $\boldsymbol{A}$ 的所有二阶子式均为零，故对 $\boldsymbol{A}$ 的任一元 $a_{ij}$（$i\neq k,j\neq l$）有
-$$\begin{vmatrix} a_{ij} & a_{il} \\ a_{kj} & a_{kl} \end{vmatrix}=0,\quad\text{即}\quad a_{kl}a_{ij}=a_{il}a_{kj}.$$
-上式当 $i=k$ 或 $j=l$ 时也显然成立. 于是
-$$\begin{pmatrix} a_{1l} \\ a_{2l} \\ \vdots \\ a_{ml} \end{pmatrix}(a_{k1},a_{k2},\cdots,a_{kn})=(a_{il}a_{kj})_{m\times n}=(a_{kl}a_{ij})_{m\times n}=a_{kl}\boldsymbol{A}.$$
-令 $\boldsymbol{a}=\dfrac{1}{a_{kl}}\begin{pmatrix} a_{1l} \\ a_{2l} \\ \vdots \\ a_{ml} \end{pmatrix},\boldsymbol{b}^{\mathrm{T}}=(a_{k1},a_{k2},\cdots,a_{kn})$，则因 $a_{kl}\neq0$，故 $\boldsymbol{a},\boldsymbol{b}^{\mathrm{T}}$ 分别是非零
-列向量和非零行向量，且有 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：$R(\boldsymbol{A})=1$ 的充分必要条件是存在非零列向量 $\boldsymbol{a}$ 与非零行向量 $\boldsymbol{b}^{\mathrm{T}}$，使 $\boldsymbol{A}=\boldsymbol{ab}^{\mathrm{T}}$。`,
+      ans: true,
       exp: String.raw`秩为 $1$ 的矩阵各列都成比例，把比例系数收集成行向量即可；反过来列向量乘行向量的所得各列成比例，秩不超过 $1$。`,
-      rubric: [
-        {text: String.raw`必要性：由列成比例写出 $A=\boldsymbol{a}\boldsymbol{b}^{\mathrm{T}}$`, score: 3},
-        {text: String.raw`充分性：说明 $R(A)\le1$ 且 $A\ne O$`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q21',
       point: ['第3章 矩阵的初等变换与线性方程组', '列满秩矩阵与同解方程组'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`设 $\boldsymbol{A}$ 为列满秩矩阵，$\boldsymbol{AB}=\boldsymbol{C}$，证明方程 $\boldsymbol{Bx}=\boldsymbol{0}$ 与 $\boldsymbol{Cx}=\boldsymbol{0}$ 同解.`,
-      ans: String.raw`若 $\boldsymbol{x}$ 满足 $\boldsymbol{Bx}=\boldsymbol{0}$，则 $\boldsymbol{ABx}=\boldsymbol{0}$，即 $\boldsymbol{Cx}=\boldsymbol{0}$；
-若 $\boldsymbol{x}$ 满足 $\boldsymbol{Cx}=\boldsymbol{0}$，即 $\boldsymbol{ABx}=\boldsymbol{0}$，因 $\boldsymbol{A}$ 为列满秩矩阵，由定理 4 知方程 $\boldsymbol{Ay}=\boldsymbol{0}$ 只有零解，故 $\boldsymbol{Bx}=\boldsymbol{0}$.
-综上即知方程 $\boldsymbol{Bx}=\boldsymbol{0}$ 与 $\boldsymbol{Cx}=\boldsymbol{0}$ 同解.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：若 $A$ 为列满秩矩阵且 $AB=C$，则方程 $Bx=0$ 与 $Cx=0$ 同解。`,
+      ans: true,
       exp: String.raw`列满秩等价于“$A\boldsymbol{y}=\boldsymbol{0}$ 只有零解”；把 $\boldsymbol{Cx}=\boldsymbol{0}$ 看成 $\boldsymbol{Bx}$ 再左乘 $A$ 的复合。`,
-      rubric: [
-        {text: String.raw`指出 $A\boldsymbol{y}=\boldsymbol{0}$ 只有零解`, score: 2},
-        {text: String.raw`双向验证同解`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q22',
       point: ['第3章 矩阵的初等变换与线性方程组', '矩阵方程有解的充要条件'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`设 $\boldsymbol{A}$ 为 $m\times n$ 矩阵，证明方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解的充分必要条件是 $R(\boldsymbol{A})=m$.`,
-      ans: String.raw`按定理 6 知，方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解 $\iff R(\boldsymbol{A})=R(\boldsymbol{A},\boldsymbol{E}_m)$，而 $(\boldsymbol{A},\boldsymbol{E}_m)$ 含 $m$ 行，有 $R(\boldsymbol{A},\boldsymbol{E}_m)\leqslant m$；又 $R(\boldsymbol{A},\boldsymbol{E}_m)\geqslant R(\boldsymbol{E}_m)=m$，因此 $R(\boldsymbol{A},\boldsymbol{E}_m)=m$. 所以方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解 $\iff R(\boldsymbol{A})=m$.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：设 $\boldsymbol{A}$ 为 $m\times n$ 矩阵，方程 $\boldsymbol{AX}=\boldsymbol{E}_m$ 有解的充分必要条件是 $R(\boldsymbol{A})=m$。`,
+      ans: true,
       exp: String.raw`按列拆开矩阵方程，转化为 $m$ 个有右端项 $\boldsymbol{e}_j$ 的线性方程组；有解条件用秩判定 $R(A)=R(A\mid\boldsymbol{e}_j)$。`,
-      rubric: [
-        {text: String.raw`按列拆分为 $m$ 个方程组`, score: 2},
-        {text: String.raw`用秩的判定完成充要性证明`, score: 3}
-      ]
+      rubric: []
     }
   ]
 };

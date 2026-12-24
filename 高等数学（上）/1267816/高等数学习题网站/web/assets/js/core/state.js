@@ -2,5 +2,6 @@
 export const state = {
   view:'home',
   session:null,
-  lastResult:null
+  lastResult:null,
+  pointChapter:''
 };

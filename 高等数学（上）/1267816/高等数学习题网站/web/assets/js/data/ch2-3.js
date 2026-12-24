@@ -6,59 +6,22 @@ export default {
     {
       id: 'ch2-3-q1',
       point: ['第2章 导数与微分', '二阶导数计算'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`求下列函数的二阶导数：
-(1) $y=2x^2+\ln x$；　(2) $y=\mathrm{e}^{2x-1}$；
-(3) $y=x\cos x$；　(4) $y=\mathrm{e}^{-t}\sin t$；
-(5) $y=\sqrt{a^2-x^2}$；　(6) $y=\ln(1-x^2)$；
-(7) $y=\tan x$；　(8) $y=\dfrac{1}{x^3+1}$；
-(9) $y=(1+x^2)\arctan x$；　(10) $y=\dfrac{\mathrm{e}^x}{x}$；
-(11) $y=x\mathrm{e}^{x^2}$；　(12) $y=\ln(x+\sqrt{1+x^2})$.`,
-      ans: String.raw`(1) $y'=4x+\dfrac{1}{x}, y''=4-\dfrac{1}{x^2}$.
-(2) $y'=\mathrm{e}^{2x-1}\cdot2=2\mathrm{e}^{2x-1}, y''=2\mathrm{e}^{2x-1}\cdot2=4\mathrm{e}^{2x-1}$.
-(3) $y'=\cos x+x(-\sin x)=\cos x-x\sin x$,
-$$y''=-\sin x-\sin x-x\cos x=-2\sin x-x\cos x.$$
-(4) $y'=\mathrm{e}^{-t}(-1)\sin t+\mathrm{e}^{-t}\cos t=\mathrm{e}^{-t}(\cos t-\sin t)$,
-$$y''=\mathrm{e}^{-t}(-1)(\cos t-\sin t)+\mathrm{e}^{-t}(-\sin t-\cos t)$$
-$$=\mathrm{e}^{-t}(-2\cos t)=-2\mathrm{e}^{-t}\cos t.$$
-(5) $y'=\dfrac{-2x}{2\sqrt{a^2-x^2}}=-\dfrac{x}{\sqrt{a^2-x^2}}$,
-$$y''=-\frac{\sqrt{a^2-x^2}-x\cdot\dfrac{(-2x)}{2\sqrt{a^2-x^2}}}{\left(\sqrt{a^2-x^2}\right)^2}=-\frac{a^2}{(a^2-x^2)^{3/2}}.$$
-(6) $y'=\dfrac{1}{1-x^2}\cdot(-2x)=\dfrac{2x}{x^2-1}$,
-$$y''=\frac{2(x^2-1)-2x\cdot(2x)}{(x^2-1)^2}=-\frac{2(1+x^2)}{(1-x^2)^2}.$$
-(7) $y'=\sec^2 x, y''=2\sec^2 x\tan x$.
-(8) $y'=\dfrac{-3x^2}{(x^3+1)^2}$,
-$$y''=-\frac{3\left[2x(x^3+1)^2-x^2\cdot2(x^3+1)\cdot3x^2\right]}{(x^3+1)^4}=\frac{6x(2x^3-1)}{(x^3+1)^3}.$$
-(9) $y'=2x\arctan x+(1+x^2)\cdot\dfrac{1}{1+x^2}=2x\arctan x+1$,
-$$y''=2\arctan x+2x\frac{1}{1+x^2}=2\arctan x+\frac{2x}{1+x^2}.$$
-(10) $y'=\dfrac{x\mathrm{e}^x-\mathrm{e}^x}{x^2}=\dfrac{(x-1)\mathrm{e}^x}{x^2}$,
-$$y''=\frac{\left[\mathrm{e}^x+(x-1)\mathrm{e}^x\right]x^2-2x(x-1)\mathrm{e}^x}{x^4}=\frac{\mathrm{e}^x(x^2-2x+2)}{x^3}.$$
-(11) $y'=\mathrm{e}^{x^2}+x\mathrm{e}^{x^2}\cdot2x=(1+2x^2)\mathrm{e}^{x^2}$,
-$$y''=4x\mathrm{e}^{x^2}+(1+2x^2)\mathrm{e}^{x^2}\cdot2x=2x(3+2x^2)\mathrm{e}^{x^2}.$$
-(12) $y'=\dfrac{1}{x+\sqrt{1+x^2}}\left(1+\dfrac{2x}{2\sqrt{1+x^2}}\right)=\dfrac{1}{\sqrt{1+x^2}}$,
-$$y''=-\frac{\dfrac{2x}{2\sqrt{1+x^2}}}{\left(\sqrt{1+x^2}\right)^2}=-\frac{x}{\sqrt{(1+x^2)^3}}.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`设 $y=2x^2+\ln x$，则 $y''=$______。`,
+      ans: String.raw`$4-\dfrac{1}{x^2}$`,
       exp: String.raw`先求一阶导数，再对结果求导，注意乘积、指数、三角函数的导数符号。`,
-      rubric: [
-        {text: String.raw`第(1)–(3)小题正确`, score: 2},
-        {text: String.raw`第(4)–(6)小题正确`, score: 2},
-        {text: String.raw`第(7)–(8)小题正确`, score: 2},
-        {text: String.raw`第(9)–(10)小题正确`, score: 2},
-        {text: String.raw`第(11)–(12)小题正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-3-q2',
       point: ['第2章 导数与微分', '高阶导数在一点的值'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`设 $f(x)=(x+10)^6$，求 $f'''(2)$.`,
-      ans: String.raw`$f'(x)=6(x+10)^5, f''(x)=30(x+10)^4, f'''(x)=120(x+10)^3$,
-$$f'''(2)=120\times12^3=207\ 360.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`设 $f(x)=(x+10)^6$，则 $f'''(2)=$______。`,
+      ans: String.raw`$207360$`,
       exp: String.raw`逐次求导到三阶，再代入 $x=2$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-3-q3',
@@ -127,16 +90,13 @@ $$a=\frac{\mathrm{d}^2s}{\mathrm{d}t^2}=\frac{\mathrm{d}}{\mathrm{d}s}\left(\fra
     {
       id: 'ch2-3-q7',
       point: ['第2章 导数与微分', '由速度函数求加速度'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`假设质点沿 $x$ 轴运动的速度为 $\dfrac{\mathrm{d}x}{\mathrm{d}t}=f(x)$，试求质点运动的加速度。`,
-      ans: String.raw`质点运动的加速度为
-$$a=\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=\frac{\mathrm{d}}{\mathrm{d}x}(f(x))\frac{\mathrm{d}x}{\mathrm{d}t}=f'(x)f(x).$$`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`质点沿 $x$ 轴运动的速度为 $\dfrac{\mathrm{d}x}{\mathrm{d}t}=f(x)$，则其加速度为（　）。`,
+      opts: [String.raw`$f'(x)f(x)$`, String.raw`$f'(x)$`, String.raw`$f(x)$`, String.raw`$f''(x)f(x)$`],
+      ans: 'A',
       exp: String.raw`由 $v=\dfrac{\mathrm{d}x}{\mathrm{d}t}=f(x)$，用链式法则 $a=\dfrac{\mathrm{d}v}{\mathrm{d}x}\cdot\dfrac{\mathrm{d}x}{\mathrm{d}t}$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-3-q8',

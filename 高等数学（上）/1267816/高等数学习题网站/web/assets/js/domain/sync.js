@@ -1,8 +1,7 @@
 /* 同步域：把进度压成短码/链接，也负责反向解码与合并。
-   编码格式：3.<题库顺序指纹>.<进度位>.<收藏位>.<错题次数>.<部分得分>。
-   进度位每2位：0未答、1完全正确、2没答对、3部分正确；
-   部分得分列出每题得分的 2 倍（36 进制，顺序与进度位中 3 的位置一致）。
-   旧版 2.<...> 码仍可解码，只是部分得分按旧口径回填。 */
+   v3 按题目 id 自描述编码，只写有状态的题，增删或调序旧码不错位：
+   条目 id:1（ok）、id:2w3（错3次）、id:3w2s6（部分正确、得分×2的大写36进制）、id:f（仅收藏），小写f后缀可叠加。
+   旧版 2.<...> 与旧 3.<顺序指纹> 位图按 syncOrder() 解码兼容，JSON/b64 旧长链接仍可导入。 */
 import { SITE } from '../config.js';
 import { store } from '../core/store.js';
 import { QMAP, QUESTIONS } from '../data/index.js';
@@ -126,24 +125,58 @@ function unpackBits(str, per, count) {
 }
 
 function encodeSyncCode() {
-  const order = syncOrder();
-  const state = order.map(id => {
+  const parts = [];
+  const put = (id, tag) => { if (QMAP[id]) parts.push(id + ':' + tag); };
+  Object.keys(store.progress).sort().forEach(id => {
     const p = store.progress[id];
-    return p === 'ok' ? 1 : p === 'no' ? 2 : p === 'partial' ? 3 : 0;
+    const w = Math.max(0, Number(store.wrong[id]) || 0);
+    const wTag = w > 1 ? 'w' + w.toString(36).toUpperCase() : '';
+    let tag;
+    if (p === 'ok') tag = '1';
+    else if (p === 'no') tag = '2' + wTag;
+    else if (p === 'partial') tag = '3' + wTag + 's' + Math.round((Number(store.scores[id]) || 0) * 2).toString(36).toUpperCase();
+    else return;
+    if (store.fav[id]) tag += 'f';
+    put(id, tag);
   });
-  const fav = order.map(id => (store.fav[id] ? 1 : 0));
-  const counts = [];
-  const pscores = [];
-  order.forEach((id, i) => {
-    if (state[i] === 2 || state[i] === 3) counts.push((store.wrong[id] || 1).toString(36));
-    if (state[i] === 3) pscores.push(Math.round((Number(store.scores[id]) || 0) * 2).toString(36));
+  Object.keys(store.wrong).sort().forEach(id => {
+    if (store.progress[id]) return;
+    put(id, '2w' + Math.max(1, Number(store.wrong[id]) || 1).toString(36).toUpperCase() + (store.fav[id] ? 'f' : ''));
   });
-  return '3.' + orderSig(order) + '.' + packBits(state, 2) + '.' + packBits(fav, 1) + '.'
-    + counts.join(',') + '.' + pscores.join(',');
+  Object.keys(store.fav).sort().forEach(id => {
+    if (store.progress[id] || store.wrong[id]) return;
+    put(id, 'f');
+  });
+  return '3.' + parts.join(',');
+}
+
+function decodeById(code) {
+  const p = {}, w = {}, f = {}, s = {};
+  (code.slice(2) || '').split(',').filter(Boolean).forEach(item => {
+    const i = item.indexOf(':');
+    if (i < 0) return;
+    const id = item.slice(0, i), tag = item.slice(i + 1);
+    const q = QMAP[id];
+    if (!q) return;
+    if (tag === 'f') { f[id] = 1; return; }
+    const m = /^([123])(?:w([0-9A-Z]+))?(?:s([0-9A-Z]+))?(f?)$/.exec(tag);
+    if (!m) return;
+    const [, st, wv, sv, fav] = m;
+    if (st === '1') { p[id] = 'ok'; s[id] = fullOf(q); }
+    else if (st === '2' || st === '3') {
+      p[id] = st === '2' ? 'no' : 'partial';
+      w[id] = Math.max(1, wv ? parseInt(wv, 36) || 1 : 1);
+      s[id] = st === '2' ? 0 : clampScore(q, (sv ? parseInt(sv, 36) || 0 : 0) / 2);
+    }
+    if (fav) f[id] = 1;
+  });
+  return {p, w, f, s};
 }
 
 function decodeSyncCode(code) {
   code = (code || '').trim();
+  try { code = decodeURIComponent(code); } catch (e) {}
+  if (code.indexOf('3.') === 0 && code.split('.').length === 2) return decodeById(code);
   if (code.indexOf('3.') === 0 || code.indexOf('2.') === 0) {
     const legacy = code.indexOf('2.') === 0;
     const parts = code.split('.');

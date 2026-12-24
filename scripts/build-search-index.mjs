@@ -33,12 +33,18 @@ for (const dir of [...mathSites, cSite]) {
     const sets = (await import(pathToFileURL(path.join(dataDir, 'sets.js')).href)).default;
     questions = sets.flatMap(s => s.questions);
   }
+  const ansOf = q => {
+    if (q.ans != null) return Array.isArray(q.ans) ? q.ans.join(' ') : String(q.ans);
+    if (Array.isArray(q.blanks)) return q.blanks.map(b => (b && b.a ? b.a.join(' ') : '')).join(' ');
+    return '';
+  };
   const index = questions.map(q => ({
     id: q.id,
     t: plain(q.q),
     p: (q.point || []).join(' '),
     y: q.type,
-    e: plain(q.exp || '')
+    e: plain(q.exp || ''),
+    ...(dir === cSite ? {} : { o: plain((q.opts || []).join(' ')), a: plain(ansOf(q)) })
   }));
   const out = '/* 由 scripts/build-search-index.mjs 生成，请勿手改；题库变更后重新生成。 */\n'
     + 'export default ' + JSON.stringify(index) + ';\n';

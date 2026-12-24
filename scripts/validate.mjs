@@ -11,6 +11,10 @@ globalThis.localStorage = {
   setItem: (k, v) => { mem[k] = String(v); },
   removeItem: k => { delete mem[k]; }
 };
+globalThis.window = { scrollTo: () => {} };
+
+const judge = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/judge.js');
+const { store } = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/store.js');
 
 function balanced(s) {
   // Remove escaped dollars then check $$ and single $ pairing
@@ -27,6 +31,7 @@ function balanced(s) {
 async function validateMath(label, base) {
   const sets = (await import(root + base + 'data/sets.js')).default;
   const ids = new Set();
+  const all = [];
   let total = 0, sumScore = 0;
   for (const s of sets) {
     assert.ok(s.id && s.name && Array.isArray(s.questions), label + ' set fields');
@@ -34,30 +39,48 @@ async function validateMath(label, base) {
       total++;
       assert.ok(q.id && !ids.has(q.id), label + ' duplicate/missing id ' + q.id);
       ids.add(q.id);
-      assert.ok(['choice', 'calc'].includes(q.type), label + ' type ' + q.id);
+      all.push(q);
+      assert.ok(['choice', 'fill', 'tf', 'calc'].includes(q.type), label + ' type ' + q.id);
+      assert.ok(q.auto === undefined || q.type === 'fill', label + ' auto only on fill ' + q.id);
       assert.ok(Number.isFinite(q.score) && q.score > 0, label + ' score ' + q.id);
       sumScore += q.score;
       assert.ok(Array.isArray(q.point) && q.point.length >= 2, label + ' point ' + q.id);
       assert.ok(q.point.every(x => typeof x === 'string' && x.trim()), label + ' point string ' + q.id);
       assert.ok(typeof q.q === 'string' && q.q.trim(), label + ' q ' + q.id);
-      assert.ok(typeof q.ans === 'string' && q.ans.trim(), label + ' ans ' + q.id);
       assert.ok(typeof q.exp === 'string', label + ' exp ' + q.id);
+      if (q.type === 'tf') {
+        assert.equal(typeof q.ans, 'boolean', label + ' tf ans ' + q.id);
+      } else if (q.type === 'fill') {
+        const list = Array.isArray(q.ans) ? q.ans : [q.ans];
+        assert.ok(list.length > 0 && list.every(a => typeof a === 'string' && a.trim()), label + ' fill ans ' + q.id);
+        assert.ok(list.every(a => judge.normAns(a).trim()), label + ' empty normAns fill ' + q.id);
+        assert.ok(q.opts === undefined, label + ' fill opts ' + q.id);
+      } else {
+        assert.ok(typeof q.ans === 'string' && q.ans.trim(), label + ' ans ' + q.id);
+      }
       if (q.type === 'choice') {
         assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' opts ' + q.id);
-        assert.ok('ABCD'.includes(q.ans) && q.ans.length === 1, label + ' choice ans ' + q.id);
+        assert.ok(q.opts.every(o => typeof o === 'string' && o.trim() && judge.normAns(o).trim()), label + ' opt text ' + q.id);
+        assert.ok('ABCD'.slice(0, q.opts.length).includes(q.ans) && q.ans.length === 1, label + ' choice ans range ' + q.id);
+        const seen = new Set(q.opts.map(o => judge.normAns(o)));
+        assert.equal(seen.size, q.opts.length, label + ' duplicate choice opts ' + q.id);
       }
-      assert.ok(Array.isArray(q.rubric) && q.rubric.length > 0, label + ' rubric ' + q.id);
-      const rs = q.rubric.reduce((a, r) => a + Number(r.score || 0), 0);
-      assert.equal(rs, q.score, label + ' rubric sum ' + q.id + ' ' + rs + '!=' + q.score);
-      for (const field of ['q', 'ans', 'exp']) {
+      if (q.type === 'calc') {
+        assert.ok(Array.isArray(q.rubric) && q.rubric.length > 0, label + ' rubric ' + q.id);
+        const rs = q.rubric.reduce((a, r) => a + Number(r.score || 0), 0);
+        assert.equal(rs, q.score, label + ' rubric sum ' + q.id + ' ' + rs + '!=' + q.score);
+        for (const r of q.rubric) assert.ok(balanced(r.text), label + ' rubric $ ' + q.id);
+      }
+      for (const field of ['q', 'exp']) {
         assert.ok(balanced(q[field]), label + ' $ unbalanced ' + q.id + ' ' + field);
       }
-      for (const r of q.rubric) assert.ok(balanced(r.text), label + ' rubric $ ' + q.id);
+      if (typeof q.ans === 'string') assert.ok(balanced(q.ans), label + ' $ unbalanced ' + q.id + ' ans');
+      if (Array.isArray(q.ans)) for (const a of q.ans) assert.ok(balanced(a), label + ' $ unbalanced ' + q.id + ' ans');
       for (const o of q.opts || []) assert.ok(balanced(o), label + ' opt $ ' + q.id);
     }
   }
   console.log(label, 'sets', sets.length, 'questions', total, 'score', sumScore, 'OK');
-  return { total, sumScore };
+  return { total, sumScore, all };
 }
 
 const g = await validateMath('gaoshu', '高等数学（上）/1267816/高等数学习题网站/web/assets/js/');
@@ -82,9 +105,26 @@ assert.equal(cTotal, 150);
 console.log('C bank questions', cTotal, 'OK');
 
 // Scoring / judgment
-const judge = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/judge.js');
 assert.equal(judge.isRight({ type: 'choice', ans: 'B' }, 'B'), true);
 assert.equal(judge.isRight({ type: 'choice', ans: 'B' }, 'A'), false);
+for (const [std, input] of [
+  [String.raw`$\dfrac{3}{4}$`, '3/4'],
+  [String.raw`$\dfrac{\pi}{2}$`, 'π/2'],
+  [String.raw`$\sqrt{1-x^2}$`, '√(1-x^2)'],
+  [String.raw`$\mathrm{e}^x$`, 'e^x'],
+  [String.raw`$\begin{pmatrix}1&2\\3&4\end{pmatrix}$`, '(1,2;3,4)'],
+  [String.raw`$\begin{vmatrix}1&2\\3&4\end{vmatrix}$`, '|1,2;3,4|'],
+  [String.raw`$\ln|x+3|+C$`, 'ln|x+3|+C'],
+  [String.raw`$\sqrt[3]{8}$`, '3√8'],
+  [String.raw`$\sqrt[3]{8}$`, '8^(1/3)'],
+  [String.raw`$\sqrt[3]{8}$`, '(8)^(1/3)'],
+  [String.raw`$\dfrac{1}{2}$`, '0.5'],
+  [String.raw`$(1,2;3,4)$`, '[1,2;3,4]'],
+  [String.raw`$\log_2 8$`, 'log2(8)'],
+  [String.raw`$\pm1$`, '+-1'],
+  [String.raw`$\varnothing$`, '∅']
+]) assert.equal(judge.isRight({ type: 'fill', ans: std }, input), true, 'fill symbol ' + input);
+assert.equal(judge.isRight({ type: 'fill', ans: String.raw`$\dfrac{1}{2}$` }, '-1'), false, 'decimals only equivalent for pure rationals');
 const progress = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/progress.js');
 assert.equal(progress.scoreOf({ score: 10 }, 'ok'), 10);
 assert.equal(progress.scoreOf({ score: 10 }, 'partial'), 0, 'partial without earned score is 0');
@@ -107,35 +147,92 @@ assert.equal(progress.rubricScores(rq1, 7).every(x => x >= 0), true);
 assert.equal(progress.statusForScore(10, 10), 'ok');
 assert.equal(progress.statusForScore(7, 10), 'partial');
 assert.equal(progress.statusForScore(0, 10), 'no');
+// 自评填空题与解答题共用「查看参考答案→自评」通道，仍按 fill 计题型
+const gsSelfFills = g.all.filter(q => q.type === 'fill' && q.auto === false);
+const xdSelfFills = x.all.filter(q => q.type === 'fill' && q.auto === false);
+assert.equal(g.all.filter(q => q.type === 'fill').length, 107);
+assert.equal(x.all.filter(q => q.type === 'fill').length, 27);
+assert.equal(gsSelfFills.length, 64, 'gaoshu self-assess fills');
+assert.equal(xdSelfFills.length, 3, 'xiandai self-assess fills');
+assert.equal(judge.isSelfAssess(gsSelfFills[0]), true);
+assert.equal(judge.isRight(gsSelfFills[0], judge.fmtAns(gsSelfFills[0])), false, 'self-assess fill never auto-judges');
+const sessionMod = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/session.js');
+const flow = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/quiz-flow.js');
+store.progress = {}; store.scores = {}; store.wrong = {}; store.streak = {}; store.fav = {};
+sessionMod.startSession({ ids: [gsSelfFills[0].id], mode: 'practice', title: '自评填空测试', fresh: true });
+flow.revealCalc();
+flow.setCalcAll('ok');
+assert.equal(store.progress[gsSelfFills[0].id], 'ok', 'self-assess fill records ok via progress.record');
+assert.equal(store.scores[gsSelfFills[0].id], gsSelfFills[0].score);
+// applyCalc 错题移出：首次满分需计入连续答对，不能空转一轮
+const calcQ = g.all.find(q => q.type === 'calc');
+store.progress = {}; store.scores = {}; store.wrong = { [calcQ.id]: 2 }; store.streak = {};
+sessionMod.startSession({ ids: [calcQ.id], mode: 'practice', title: '错题移出测试', fresh: true });
+flow.revealCalc();
+flow.setCalcAll('no');
+assert.equal(store.wrong[calcQ.id], 3, 'first wrong assessment logs once');
+flow.setCalcAll('ok');
+assert.equal(store.streak[calcQ.id], 1, 'first full score bumps streak');
+sessionMod.startSession({ ids: [calcQ.id], mode: 'practice', title: '错题移出测试2', fresh: true });
+flow.revealCalc();
+flow.setCalcAll('ok');
+assert.equal(store.wrong[calcQ.id], undefined, 'two full scores clear wrong book');
+sessionMod.stopTimer();
 console.log('judge & score OK');
 
 // Sync: encode/decode + monotonic merge
 const sync = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/sync.js');
-const storeMod = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/core/store.js');
-const { store } = storeMod;
-store.progress = { 'ch1-1-q1': 'no', 'ch1-1-q2': 'ok', 'ch1-2-q1': 'partial' };
-store.scores = { 'ch1-1-q1': 0, 'ch1-1-q2': 8, 'ch1-2-q1': 5 };
-store.wrong = { 'ch1-1-q1': 2, 'ch1-2-q1': 1 };
-store.fav = { 'ch1-1-q2': 1 };
+store.progress = { 'ch1-1-q1': 'no', 'ch1-3-q1': 'ok', 'ch2-1-q1': 'partial' };
+store.scores = { 'ch1-1-q1': 0, 'ch1-3-q1': 6, 'ch2-1-q1': 5 };
+store.wrong = { 'ch1-1-q1': 2, 'ch2-1-q1': 1 };
+store.fav = { 'ch1-3-q1': 1 };
 const code = sync.encodeSyncCode();
-assert.ok(code.startsWith('3.'), 'sync code is version 3');
-store.progress = { 'ch1-1-q1': 'ok', 'ch1-2-q1': 'partial' }; // local better on q1, lower partial on ch1-2-q1
-store.scores = { 'ch1-1-q1': 10, 'ch1-2-q1': 3 };
+assert.equal(code, '3.ch1-1-q1:2w2,ch1-3-q1:1f,ch2-1-q1:3sA', 'v3 sync code is id-based');
+store.progress = { 'ch1-1-q1': 'ok', 'ch2-1-q1': 'partial' }; // local better on q1, lower partial on ch2-1-q1
+store.scores = { 'ch1-1-q1': 10, 'ch2-1-q1': 3 };
 store.wrong = {};
 store.fav = {};
 const dec = sync.decodeSyncCode(code);
-assert.equal(dec.s['ch1-2-q1'], 5, 'partial score survives sync code');
+assert.equal(dec.s['ch2-1-q1'], 5, 'partial score survives sync code');
 const changed = sync.mergeProgress(dec);
 assert.equal(store.progress['ch1-1-q1'], 'ok', 'monotonic keeps local ok');
-assert.equal(store.progress['ch1-1-q2'], 'ok', 'merge adds remote ok');
-assert.equal(store.progress['ch1-2-q1'], 'partial', 'partial stays partial');
-assert.equal(store.scores['ch1-2-q1'], 5, 'partial keeps the higher earned score');
-assert.equal(store.scores['ch1-1-q2'], 8, 'ok score equals full score');
-assert.equal(store.fav['ch1-1-q2'], 1, 'merge adds fav');
+assert.equal(store.progress['ch1-3-q1'], 'ok', 'merge adds remote ok');
+assert.equal(store.progress['ch2-1-q1'], 'partial', 'partial stays partial');
+assert.equal(store.scores['ch2-1-q1'], 5, 'partial keeps the higher earned score');
+assert.equal(store.scores['ch1-3-q1'], 6, 'ok score equals full score');
+assert.equal(store.fav['ch1-3-q1'], 1, 'merge adds fav');
 assert.equal(changed, 2, 'changed items: new ok + raised partial score');
 console.log('sync monotonic OK', changed);
 
+// 旧码兼容：2. 位图按题库顺序解码，JSON/b64 旧长链接仍可导入
+const pack = (arr, per) => {
+  const bytes = []; let cur = 0, bits = 0;
+  arr.forEach(v => {
+    cur |= (v & ((1 << per) - 1)) << bits; bits += per;
+    while (bits >= 8) { bytes.push(cur & 255); cur >>= 8; bits -= 8; }
+  });
+  if (bits) bytes.push(cur & 255);
+  return Buffer.from(bytes).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const order = g.all.map(q => q.id);
+const sigStr = order.join('|');
+let hash = 5381;
+for (let i = 0; i < sigStr.length; i++) hash = (((hash * 33) ^ sigStr.charCodeAt(i)) >>> 0);
+const legacyCode = '2.' + hash.toString(36) + '.' + pack(order.map((_, i) => i === 0 ? 1 : 0), 2)
+  + '.' + pack(order.map(() => 0), 1) + '..';
+assert.equal(sync.decodeSyncCode(legacyCode).p['ch1-1-q1'], 'ok', 'legacy v2 bitmap decodes');
+const longJson = JSON.stringify({ progress: { 'ch1-1-q1': 'ok' }, fav: { 'ch1-1-q1': 1 } });
+assert.equal(sync.decodeSyncCode(longJson).progress['ch1-1-q1'], 'ok', 'legacy JSON link decodes');
+assert.equal(sync.decodeSyncCode(Buffer.from(longJson).toString('base64url')).progress['ch1-1-q1'], 'ok', 'legacy b64 link decodes');
+assert.equal(sync.decodeSyncCode('3.ch1-1-q1:2wF').w['ch1-1-q1'], 15, 'uppercase F in w is not fav');
+assert.equal(sync.decodeSyncCode('3.ch1-1-q1:2wF').f['ch1-1-q1'], undefined);
+assert.equal(sync.decodeSyncCode('3.ch1-1-q1:2w3f').f['ch1-1-q1'], 1, 'trailing f is fav');
+assert.equal(sync.decodeSyncCode('3.ch1-1-q1:f').f['ch1-1-q1'], 1, 'fav-only entry');
+assert.equal(sync.decodeSyncCode('3.ch1-1-q1:3w2s6f').s['ch1-1-q1'], 3, 'partial score with fav');
+console.log('sync legacy decode OK');
+
 // Plan exam
+const QMAP_G = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js')).QMAP;
 const examG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/exam.js');
 const pointsG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/points.js');
 const rng = () => 0.37;
@@ -145,12 +242,29 @@ assert.ok(p.ok); assert.equal(p.count, 10); assert.equal(new Set(p.ids).size, 10
 assert.ok(p.ids.every(id => g.total > 0));
 p = examG.planExam({ mode: 'scope', chapters: [CH1], countMode: 'score', totalScore: 100 }, rng);
 assert.ok(p.ok); assert.equal(p.totalScore, 100);
+// 第6章无 cutoff 死链，56题全部可组卷
+const CH6 = '第6章 定积分的应用';
+p = examG.planExam({ mode: 'scope', chapters: [CH6], countMode: 'count', count: 56 }, rng);
+assert.ok(p.ok); assert.equal(p.count, 56);
+assert.ok(p.ids.every(id => (QMAP_G[id] || {}).point[0] === CH6));
+// 默认范围（1-6章）模板客观题栏位不被 calc 顶替
+const DEFAULT_CH = ['第1章 函数与极限', '第2章 导数与微分', '第3章 微分中值定理与导数的应用',
+  '第4章 不定积分', '第5章 定积分', CH6];
+const OBJ = new Set(['choice', 'fill', 'tf']);
+for (const tpl of ['gn-a', 'gn-b', 'wz']) {
+  p = examG.planExam({ mode: 'template', chapters: DEFAULT_CH, templateId: tpl }, rng);
+  assert.ok(p.ok && p.totalScore === 100, 'default range template ' + tpl);
+  for (const sec of p.meta.sections) {
+    if (!OBJ.has(sec.kind)) continue;
+    assert.ok(Object.keys(sec.actual).every(k => OBJ.has(k)), 'objective slot not replaced by calc: ' + tpl + ' ' + sec.name);
+  }
+}
 p = examG.planExam({ mode: 'template', chapters: [CH1], templateId: 'gn-a' }, rng);
 assert.ok(p.ok); assert.equal(p.count, 22); assert.equal(p.totalScore, 100);
-p = examG.planExam({ mode: 'template', chapters: [CH1], templateId: 'gn-b' }, rng);
-assert.ok(p.ok); assert.equal(p.totalScore, 100);
-p = examG.planExam({ mode: 'template', chapters: [CH1], templateId: 'wz' }, rng);
-assert.ok(p.ok); assert.equal(p.totalScore, 100);
+// 单章客观题不足时明确报错
+p = examG.planExam({ mode: 'template', chapters: ['第7章 微分方程'], templateId: 'gn-a' }, rng);
+assert.equal(p.ok, false);
+assert.ok(/客观题不足/.test(p.error), 'explicit objective shortage error: ' + p.error);
 
 // Weak weighting: seed weak points
 store.progress = {};
@@ -222,6 +336,9 @@ const cData = await import(root + 'C语言/woteteow/期末刷题网站/quiz/asse
 assert.deepEqual(gIdx.map(e => e.id).sort(), gSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'gaoshu index');
 assert.deepEqual(xIdx.map(e => e.id).sort(), xSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'xiandai index');
 assert.deepEqual(cIdx.map(e => e.id).sort(), cData.QUESTIONS.map(q => q.id).sort(), 'C index');
+assert.ok(gIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'gaoshu index covers options & answers');
+assert.ok(xIdx.every(e => typeof e.o === 'string' && typeof e.a === 'string'), 'xiandai index covers options & answers');
+assert.ok(gIdx.some(e => e.o.length > 0) && gIdx.some(e => e.a.length > 0), 'index fields populated');
 console.log('search index OK', gIdx.length, xIdx.length, cIdx.length);
 
 // Wrong-book rule: 2 consecutive correct answers to clear
@@ -252,5 +369,28 @@ assert.equal(cstore.streak['s1-choice-1'], 1);
 cprog.record({ id: 's1-choice-1' }, true, true);
 assert.equal(cstore.wrong['s1-choice-1'], undefined, 'C two consecutive correct clears');
 console.log('wrong-book streak rule OK');
+
+// 收录边界：两站前端与说明文档不得出现与收录边界冲突的表述
+for (const base of [
+  '高等数学（上）/1267816/高等数学习题网站',
+  '线性代数/1267816/线性代数习题网站'
+]) {
+  const dir = repoRoot + '/' + base;
+  const files = ['README.md', 'index.html'];
+  const walk = d => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = d + '/' + e.name;
+      if (e.isDirectory()) walk(p);
+      else if (/\.(js|css|html)$/.test(e.name)) files.push(p.slice(dir.length + 1));
+    }
+  };
+  walk(dir + '/web');
+  const banned = ['真' + '题', '内' + '招', '外' + '招', '考试' + '范围', '对齐20\\d\\d'].join('|');
+  for (const rel of files) {
+    const txt = fs.readFileSync(dir + '/' + rel, 'utf8');
+    assert.ok(!new RegExp(banned).test(txt), 'disallowed wording in ' + base + '/' + rel);
+  }
+}
+console.log('neutral wording OK');
 
 console.log('ALL TESTS PASSED');

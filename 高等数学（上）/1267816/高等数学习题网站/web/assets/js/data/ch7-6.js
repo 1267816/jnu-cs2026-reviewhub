@@ -6,30 +6,13 @@ export default {
     {
       id: 'ch7-6-q1',
       point: ['第7章 微分方程', '函数组的线性无关性（朗斯基行列式）'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`下列函数组在其定义区间内哪些是线性无关的？
-(1) $x,x^2$；　　　　(2) $x,2x$；
-(3) $\mathrm{e}^{2x},3\mathrm{e}^{2x}$；　　　　(4) $\mathrm{e}^{-x},\mathrm{e}^{x}$；
-(5) $\cos 2x,\sin 2x$；　　　　(6) $\mathrm{e}^{x^2},x\mathrm{e}^{x^2}$；
-(7) $\sin 2x,\cos x\sin x$；　　　　(8) $\mathrm{e}^{x}\cos 2x,\mathrm{e}^{x}\sin 2x$；
-(9) $\ln x,x\ln x$；　　　　(10) $\mathrm{e}^{ax},\mathrm{e}^{bx}\ (a\neq b)$.`,
-      ans: String.raw`对于两个函数构成的函数组，如果两个函数的比为常数，则它们是线性相关的，否则就线性无关，因此本题中除了
-(2) $\dfrac x{2x}=\dfrac12$；　(3) $\dfrac{\mathrm{e}^{2x}}{3\mathrm{e}^{2x}}=\dfrac13$；　(7) $\dfrac{\sin 2x}{\cos x\sin x}=2$，
-即(2)(3)(7)中的函数组线性相关外，其余的 $7$ 个函数组中两函数之比不是常数，从而线性无关.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`下列函数组在其定义区间内线性相关的是（　）。`,
+      opts: [String.raw`$x,\ x^2$`, String.raw`$x,\ 2x$`, String.raw`$\mathrm{e}^{-x},\ \mathrm{e}^{x}$`, String.raw`$\cos 2x,\ \sin 2x$`],
+      ans: 'B',
       exp: String.raw`计算朗斯基行列式 $W$，恒不为零则线性无关；恒为零时需进一步讨论。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 1},
-        {text: String.raw`第(2)小题正确`, score: 1},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1},
-        {text: String.raw`第(9)小题正确`, score: 1},
-        {text: String.raw`第(10)小题正确`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch7-6-q2',

@@ -6,16 +6,13 @@ export default {
     {
       id: 'ch3-7-q1',
       point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率。`,
-      ans: String.raw`由 $8x+2yy'=0$ 知 $y'=\dfrac{-4x}{y},y''=\dfrac{-16}{y^3}$. 故 $y'\Big|_{x=0}=0,y''\Big|_{x=0}=-2$，故在点 $(0,2)$ 处的曲率为
-$$K=\frac{|y''|}{(1+y'^2)^{\frac{3}{2}}}\Big|_{(0,2)}=2.$$`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率为（　）。`,
+      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$\dfrac{1}{2}$`, String.raw`$4$`],
+      ans: 'A',
       exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-7-q2',
@@ -35,18 +32,12 @@ $$K=\frac{|y''|}{(1+y'^2)^{3/2}}=\frac{\sec^2 x}{(1+\tan^2 x)^{3/2}}=|\cos x|,$$
     {
       id: 'ch3-7-q3',
       point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求抛物线 $y=x^2-4x+3$ 在其顶点处的曲率及曲率半径。`,
-      ans: String.raw`抛物线的顶点为 $(2,-1)$，$y'=2x-4,y''=2$.
-抛物线 $y=x^2-4x+3$ 在其顶点处的曲率
-$$K=\frac{|y''|}{(1+y'^2)^{3/2}}\Big|_{(2,-1)}=2,$$
-曲率半径 $\rho=\dfrac{1}{K}=\dfrac{1}{2}$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`抛物线 $y=x^2-4x+3$ 在其顶点处的曲率为______。`,
+      ans: String.raw`$2$`,
       exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-7-q4',

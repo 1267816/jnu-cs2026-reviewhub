@@ -24,18 +24,12 @@ $$F(0)=f(0)\ge0,\quad F(1)=f(1)-1\le0.$$
     {
       id: 'ch1-10-q2',
       point: ['第1章 函数与极限', '零点定理证明方程有根'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`*2. 证明方程 $x^5-3x=1$ 至少有一个根介于 $1$ 和 $2$ 之间。`,
-      ans: String.raw`设 $f(x)=x^5-3x-1$，则 $f(x)$ 在闭区间 $[1,2]$ 上连续，且
-$$f(1)=1-3-1=-3<0,\quad f(2)=32-6-1=25>0.$$
-由零点定理，存在 $\xi\in(1,2)$ 使 $f(\xi)=0$，即 $\xi$ 是原方程的根。`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：方程 $x^5-3x=1$ 至少有一个根介于 $1$ 和 $2$ 之间。`,
+      ans: true,
       exp: String.raw`移项构造 $f(x)=x^5-3x-1$，验证 $f(1)$ 与 $f(2)$ 异号。`,
-      rubric: [
-        {text: String.raw`设 $f(x)=x^5-3x-1$ 并指出在 $[1,2]$ 上连续，1分`, score: 1},
-        {text: String.raw`算出 $f(1)=-3<0$，$f(2)=25>0$，2分`, score: 2},
-        {text: String.raw`用零点定理得出结论，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-10-q3',

@@ -79,33 +79,13 @@ $$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{
     {
       id: 'ch2-5-q4',
       point: ['第2章 导数与微分', '凑微分'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`将适当的函数填入下列括号内，使等式成立：
-(1) $\mathrm{d}(\quad)=2\mathrm{d}x$；　(2) $\mathrm{d}(\quad)=3x\mathrm{d}x$；
-(3) $\mathrm{d}(\quad)=\cos t\mathrm{d}t$；　(4) $\mathrm{d}(\quad)=\sin\omega x\mathrm{d}x$（$\omega\neq0$）；
-(5) $\mathrm{d}(\quad)=\dfrac{1}{1+x}\mathrm{d}x$；　(6) $\mathrm{d}(\quad)=\mathrm{e}^{-2x}\mathrm{d}x$；
-(7) $\mathrm{d}(\quad)=\dfrac{1}{\sqrt{x}}\mathrm{d}x$；　(8) $\mathrm{d}(\quad)=\sec^2 3x\mathrm{d}x$。`,
-      ans: String.raw`(1) $\mathrm{d}(2x+C)=2\mathrm{d}x$.
-(2) $\mathrm{d}\left(\dfrac{3}{2}x^2+C\right)=3x\mathrm{d}x$.
-(3) $\mathrm{d}(\sin t+C)=\cos t\mathrm{d}t$.
-(4) $\mathrm{d}\left(-\dfrac{1}{\omega}\cos\omega x+C\right)=\sin\omega x\mathrm{d}x$.
-(5) $\mathrm{d}(\ln(1+x)+C)=\dfrac{1}{1+x}\mathrm{d}x$.
-(6) $\mathrm{d}\left(-\dfrac{1}{2}\mathrm{e}^{-2x}+C\right)=\mathrm{e}^{-2x}\mathrm{d}x$.
-(7) $\mathrm{d}(2\sqrt{x}+C)=\dfrac{1}{\sqrt{x}}\mathrm{d}x$.
-(8) $\mathrm{d}\left(\dfrac{1}{3}\tan 3x+C\right)=\sec^2 3x\mathrm{d}x$.
-上述 $C$ 均为任意常数.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`使 $\mathrm{d}(\quad)=3x\mathrm{d}x$ 成立的是（　）。`,
+      opts: [String.raw`$\dfrac{3}{2}x^2+C$`, String.raw`$3x^2+C$`, String.raw`$x^2+C$`, String.raw`$\dfrac{3}{2}x+C$`],
+      ans: 'A',
       exp: String.raw`把 $\mathrm{d}(\cdot)$ 内的函数求导与左边比较系数，凑成 $f'(x)\mathrm{d}x=\mathrm{d}f(x)$。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 1},
-        {text: String.raw`第(4)小题正确`, score: 1},
-        {text: String.raw`第(5)小题正确`, score: 1},
-        {text: String.raw`第(6)小题正确`, score: 1},
-        {text: String.raw`第(7)小题正确`, score: 1},
-        {text: String.raw`第(8)小题正确`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-5-q5',

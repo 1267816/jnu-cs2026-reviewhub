@@ -340,18 +340,14 @@ $$=\frac16\pi h\left[2(ab+AB)+aB+bA\right].$$`,
     {
       id: 'ch6-1-q18',
       point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`计算底面是半径为 $R$ 的圆，而垂直于底面上一条固定直径的所有截面都是等边三角形的立体体积（图6-23）.`,
-      ans: String.raw`以 $x$ 为积分变量，则 $x$ 的变化范围为 $[-R,R]$，相应的截面等边三角形边长为
-$2\sqrt{R^2-x^2}$，面积为 $\dfrac{\sqrt3}{4}\left(2\sqrt{R^2-x^2}\right)^2=\sqrt3(R^2-x^2)$，因此体积为
-$$V=\int_{-R}^R\sqrt3(R^2-x^2)\mathrm{d}x=\frac{4\sqrt3}{3}R^3.$$`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`底面是半径为 $R$ 的圆，垂直于底面上一条固定直径的所有截面都是等边三角形的立体体积为（　）。`,
+      opts: [String.raw`$\dfrac{4\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{2\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{4}{3}\pi R^3$`, String.raw`$\sqrt{3}R^3$`],
+      ans: 'A',
       exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。`,
       fig: 'assets/img/fig6-23.png',
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-1-q19',
@@ -370,16 +366,12 @@ $$V=2\pi\int_a^b xf(x)\mathrm{d}x.$$`,
     {
       id: 'ch6-1-q20',
       point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`利用题 19 的结论，计算曲线 $y=\sin x\ (0\leqslant x\leqslant\pi)$ 和 $x$ 轴所围成的图形绕 $y$ 轴旋转所得旋转体的体积.`,
-      ans: String.raw`$V=2\pi\displaystyle\int_0^\pi x\sin x\mathrm{d}x=\pi^2\int_0^\pi\sin x\mathrm{d}x=2\pi^2$.
-注　在计算积分时，这里利用了教材第五章第三节中的例 6 的结论 $\displaystyle\int_0^\pi xf(\sin x)\mathrm{d}x=\frac\pi2\int_0^\pi f(\sin x)\mathrm{d}x$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`曲线 $y=\sin x\ (0\leqslant x\leqslant\pi)$ 与 $x$ 轴所围图形绕 $y$ 轴旋转所得旋转体的体积为______。`,
+      ans: String.raw`$2\pi^2$`,
       exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-1-q21',
@@ -449,17 +441,13 @@ $$=\frac{1}{2p}y\sqrt{p^2+y^2}+\frac12p\ln\frac{y+\sqrt{p^2+y^2}}{p}.$$`,
     {
       id: 'ch6-1-q25',
       point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`计算星形线 $x=a\cos^3 t,y=a\sin^3 t$（图6-25）的全长.`,
-      ans: String.raw`$s=4\displaystyle\int_0^{\frac\pi2}\sqrt{(-3a\cos^2t\sin t)^2+(3a\sin^2t\cos t)^2}\mathrm{d}t$
-$$=12a\int_0^{\frac\pi2}\sin t\cos t\mathrm{d}t=6a.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`星形线 $x=a\cos^3 t,\ y=a\sin^3 t$ 的全长为______。`,
+      ans: String.raw`$6a$`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
       fig: 'assets/img/fig6-25.png',
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-1-q26',
@@ -501,15 +489,13 @@ $t_0=\dfrac{2\pi}{3}$，从而得到点的坐标为 $\left(\left(\dfrac{2\pi}{3}
     {
       id: 'ch6-1-q28',
       point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`求对数螺线 $\rho=\mathrm{e}^{a\theta}$ 相应于 $0\leqslant\theta\leqslant\varphi$ 的一段弧长.`,
-      ans: String.raw`$s=\displaystyle\int_0^\varphi\sqrt{\rho^2+\rho'^2}\mathrm{d}\theta=\int_0^\varphi\sqrt{1+a^2}\mathrm{e}^{a\theta}\mathrm{d}\theta=\frac{\sqrt{1+a^2}}{a}(\mathrm{e}^{a\varphi}-1)$.`,
+      type: 'fill',
+      auto: false,
+      score: 2,
+      q: String.raw`对数螺线 $\rho=\mathrm{e}^{a\theta}$ 相应于 $0\leqslant\theta\leqslant\varphi$ 的一段弧长为______。`,
+      ans: String.raw`$\dfrac{\sqrt{1+a^2}}{a}\left(\mathrm{e}^{a\varphi}-1\right)$`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-1-q29',
@@ -529,15 +515,12 @@ $$=\ln\frac32+\frac5{12}.$$`,
     {
       id: 'ch6-1-q30',
       point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求心形线 $\rho=a(1+\cos\theta)$ 的全长.`,
-      ans: String.raw`$s=\displaystyle\int_0^{2\pi}\sqrt{a^2(1+\cos\theta)^2+a^2\sin^2\theta}\mathrm{d}\theta=\int_0^{2\pi}2a\left|\cos\frac\theta2\right|\mathrm{d}\theta=8a$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`心形线 $\rho=a(1+\cos\theta)$ 的全长为______。`,
+      ans: String.raw`$8a$`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     }
   ]
 };

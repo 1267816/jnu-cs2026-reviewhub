@@ -84,22 +84,13 @@ export default {
     {
       id: 'ch1-3-q4',
       point: ['第1章 函数与极限', '左极限、右极限与极限存在性'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`求 $f(x)=\dfrac{x}{x}$，$\varphi(x)=\dfrac{|x|}{x}$ 当 $x\to0$ 时的左、右极限，并说明它们在 $x\to0$ 时的极限是否存在。`,
-      ans: String.raw`对 $f(x)$：当 $x\ne0$ 时 $f(x)=1$，所以
-$$\lim_{x\to0^+}f(x)=1,\quad \lim_{x\to0^-}f(x)=1.$$
-左右极限存在且相等，故 $\lim\limits_{x\to0}f(x)=1$。
-对 $\varphi(x)$：当 $x>0$ 时 $\varphi(x)=\dfrac{x}{x}=1$；当 $x<0$ 时 $\varphi(x)=\dfrac{-x}{x}=-1$，所以
-$$\lim_{x\to0^+}\varphi(x)=1,\quad \lim_{x\to0^-}\varphi(x)=-1.$$
-左右极限不相等，故 $\lim\limits_{x\to0}\varphi(x)$ 不存在。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`关于 $f(x)=\dfrac{x}{x}$ 与 $\varphi(x)=\dfrac{|x|}{x}$ 当 $x\to0$ 时的极限，正确的是（　）。`,
+      opts: [String.raw`两者的极限都存在且相等`, String.raw`$\lim\limits_{x\to0}f(x)=1$，$\lim\limits_{x\to0}\varphi(x)$ 不存在`, String.raw`$\lim\limits_{x\to0}\varphi(x)=1$，$\lim\limits_{x\to0}f(x)$ 不存在`, String.raw`两者的极限都不存在`],
+      ans: 'B',
       exp: String.raw`先去绝对值，再分别求左右极限；左右极限相等则极限存在且等于该值。`,
-      rubric: [
-        {text: String.raw`$f(x)$ 左右极限均为 $1$，1分`, score: 1},
-        {text: String.raw`说明 $f(x)$ 极限存在且为 $1$，1分`, score: 1},
-        {text: String.raw`$\varphi(x)$ 右极限 $1$、左极限 $-1$，2分`, score: 2},
-        {text: String.raw`说明 $\varphi(x)$ 极限不存在，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-3-q5',
@@ -150,34 +141,22 @@ $$\left|\frac{\sin x}{\sqrt{x}}-0\right|\le\frac{1}{\sqrt{x}},$$
     {
       id: 'ch1-3-q7',
       point: ['第1章 函数与极限', '按ε-δ定义估计δ'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`*7. 当 $x\to2$ 时，$y=x^2\to4$。问 $\delta$ 等于多少，使当 $|x-2|<\delta$ 时，$|y-4|<0.001$？`,
-      ans: String.raw`先限制 $|x-2|<1$，即 $1<x<3$，此时 $|x+2|<5$。于是
-$$|x^2-4|=|x+2||x-2|<5|x-2|.$$
-要使 $|x^2-4|<0.001$，只要 $5|x-2|<0.001$，即 $|x-2|<0.0002$。
-取 $\delta=0.0002$（它小于 $1$，与前面的限制相容），则当 $0<|x-2|<\delta$ 时 $|x^2-4|<0.001$。`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`当 $x\to2$ 时 $y=x^2\to4$，取 $\delta=$______，可使当 $|x-2|<\delta$ 时 $|y-4|<0.001$。`,
+      ans: String.raw`$0.0002$`,
       exp: String.raw`先限定 $|x-2|<1$ 把 $|x+2|$ 放大成 $5$，再解 $5|x-2|<0.001$。`,
-      rubric: [
-        {text: String.raw`先限定 $|x-2|<1$ 并得到 $|x+2|<5$，2分`, score: 2},
-        {text: String.raw`解出 $|x-2|<0.0002$，取 $\delta=0.0002$，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-3-q8',
       point: ['第1章 函数与极限', '按ε-X定义估计X'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`*8. 当 $x\to\infty$ 时，$y=\dfrac{x^2-1}{x^2+3}\to1$。问 $X$ 等于多少，使当 $|x|>X$ 时，$|y-1|<0.01$？`,
-      ans: String.raw`因为
-$$\left|\frac{x^2-1}{x^2+3}-1\right|=\frac{4}{x^2+3}<\frac{4}{x^2},$$
-要使 $\left|\dfrac{x^2-1}{x^2+3}-1\right|<0.01$，只要 $\dfrac{4}{x^2}<0.01$，即 $|x|>20$。
-取 $X=20$，则当 $|x|>X$ 时 $\left|\dfrac{x^2-1}{x^2+3}-1\right|<0.01$。`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`当 $x\to\infty$ 时 $y=\dfrac{x^2-1}{x^2+3}\to1$，取 $X=$______，可使当 $|x|>X$ 时 $|y-1|<0.01$。`,
+      ans: String.raw`$20$`,
       exp: String.raw`把分式差化简后放大为 $\dfrac{4}{x^2}$，再解不等式。`,
-      rubric: [
-        {text: String.raw`化简得 $\dfrac{4}{x^2+3}<\dfrac{4}{x^2}$，2分`, score: 2},
-        {text: String.raw`解出 $|x|>20$，取 $X=20$，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-3-q9',

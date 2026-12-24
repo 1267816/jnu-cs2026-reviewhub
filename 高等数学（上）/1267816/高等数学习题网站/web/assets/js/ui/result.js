@@ -4,7 +4,7 @@ import { QMAP } from '../data/index.js';
 import { TYPES, CIRCLED } from '../config.js';
 import { esc, mmss } from '../core/utils.js';
 import { rich } from '../core/format.js';
-import { fmtAns } from '../core/judge.js';
+import { fmtAns, isSelfAssess } from '../core/judge.js';
 import { sessionElapsed } from '../domain/session.js';
 import { pointStatsFor } from '../domain/points.js';
 import { markNav } from './nav.js';
@@ -43,7 +43,7 @@ function viewResult(note) {
   const pendingCalc = s.ids.filter(id => {
     const q = QMAP[id];
     const a = s.answers[id];
-    return q && q.type === 'calc' && !(a && a.submitted);
+    return isSelfAssess(q) && !(a && a.submitted);
   }).length;
   const isExam = s.mode === 'exam';
   const ps = pointStatsFor(s);
@@ -100,7 +100,7 @@ function viewResult(note) {
             <div class="kpi"><b>${unanswered.length}</b><span>未作答 / 未评</span></div>
             <div class="kpi"><b>${r.answered}/${r.total}</b><span>完成度</span></div>
           </div>
-          ${pendingCalc ? `<p class="result-tip">还有${pendingCalc}道解答题未自评，点「逐题看解析与自评」按评分标准给分后，成绩会更新。</p>` : ''}
+          ${pendingCalc ? `<p class="result-tip">还有${pendingCalc}道题未自评，点「逐题看解析与自评」核对参考答案与评分标准后，成绩会更新。</p>` : ''}
           <div class="hero-actions" style="margin-top:22px">
             <button class="btn primary" data-act="result:review">${isExam ? '逐题看解析与自评' : '逐题看解析'}</button>
             ${wrongItems.length ? `<button class="btn" data-act="result:retrywrong">只重练错题（${wrongItems.length}）</button>` : ''}
@@ -132,8 +132,8 @@ function viewResult(note) {
       </section>` : `
       <section class="block"><div class="card" style="padding:40px;text-align:center">
         <div style="font-size:34px;margin-bottom:10px">🎯</div>
-        <h3 style="font-size:17px">${pendingCalc ? '客观题全部答对，解答题等你自评' : '全部答对，这套题你已经吃透了'}</h3>
-        <p style="color:var(--dim);font-size:13px;margin-top:6px">${pendingCalc ? '点上方「逐题看解析与自评」逐题核对解答题' : '可以换一套卷，或者去错题本清一下历史遗留'}</p>
+        <h3 style="font-size:17px">${pendingCalc ? '客观题全部答对，自评题等你核对' : '全部答对，这套题你已经吃透了'}</h3>
+        <p style="color:var(--dim);font-size:13px;margin-top:6px">${pendingCalc ? '点上方「逐题看解析与自评」逐题核对参考答案与评分标准' : '可以换一套卷，或者去错题本清一下历史遗留'}</p>
       </div></section>`}
     </div>
   </div>`;

@@ -6,17 +6,12 @@ export default {
     {
       id: 'ch6-2-q1',
       point: ['第6章 定积分的应用', '变力做功'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`由实验知道，弹簧在拉伸过程中，需要的力 $F$（单位：$\mathrm{N}$）与伸长量 $s$（单位：$\mathrm{cm}$）成正比，即
-$$F=ks$$
-（$k$ 是比例常数）. 如果把弹簧由原长拉伸 $6\ \mathrm{cm}$，计算所作的功.`,
-      ans: String.raw`$W=\displaystyle\int_0^6ks\mathrm{d}s=18k\ (\mathrm{N\cdot cm})=0.18k\ (\mathrm{J})$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`弹簧在拉伸过程中需要的力 $F=ks$（$k$ 为比例常数），将弹簧由原长拉伸 $6\ \mathrm{cm}$ 所作的功为______$\ \mathrm{J}$。`,
+      ans: String.raw`$0.18k$`,
       exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch6-2-q2',

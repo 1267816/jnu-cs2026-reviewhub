@@ -6,24 +6,13 @@ export default {
     {
       id: 'ch1-z-q1',
       point: ['第1章 函数与极限', '充分必要条件（极限与有界）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`*1. 在“充分”“必要”和“充分必要”三者中选择一个正确的填入下列空格内：
-(1) 数列 $\{x_n\}$ 有界是数列 $\{x_n\}$ 收敛的______条件，数列 $\{x_n\}$ 收敛是数列 $\{x_n\}$ 有界的______条件；
-(2) $f(x)$ 在 $x_0$ 的某一去心邻域内有界是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件，$\lim\limits_{x\to x_0}f(x)$ 存在是 $f(x)$ 在 $x_0$ 的某一去心邻域内有界的______条件；
-(3) $f(x)$ 在 $x_0$ 的某一去心邻域内无界是 $\lim\limits_{x\to x_0}f(x)=\infty$ 的______条件，$\lim\limits_{x\to x_0}f(x)=\infty$ 是 $f(x)$ 在 $x_0$ 的某一去心邻域内无界的______条件；
-(4) $f(x)$ 当 $x\to x_0$ 时的右极限 $f(x_0^+)$ 及左极限 $f(x_0^-)$ 都存在且相等是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件。`,
-      ans: String.raw`(1) 必要，充分。
-(2) 必要，充分。
-(3) 必要，充分。
-(4) 充分必要。`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`数列 $\{x_n\}$ 有界是数列 $\{x_n\}$ 收敛的（　）。`,
+      opts: [String.raw`充分而不必要条件`, String.raw`必要而不充分条件`, String.raw`充分必要条件`, String.raw`既不充分也不必要条件`],
+      ans: 'B',
       exp: String.raw`判断“$A$ 是 $B$ 的什么条件”：$B\Rightarrow A$ 则 $A$ 必要，$A\Rightarrow B$ 则 $A$ 充分。收敛 $\Rightarrow$ 有界，反之不成立；极限存在 $\Rightarrow$ 局部有界，反之不成立；无穷大 $\Rightarrow$ 局部无界，反之不成立。`,
-      rubric: [
-        {text: String.raw`(1) 必要、充分，每空1分`, score: 2},
-        {text: String.raw`(2) 必要、充分，每空1分`, score: 2},
-        {text: String.raw`(3) 必要、充分，每空1分`, score: 2},
-        {text: String.raw`(4) 充分必要，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-z-q2',

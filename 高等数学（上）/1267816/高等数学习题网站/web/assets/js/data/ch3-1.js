@@ -6,17 +6,12 @@ export default {
     {
       id: 'ch3-1-q1',
       point: ['第3章 微分中值定理与导数的应用', '中值定理的验证'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`验证罗尔定理对函数 $y=\ln\sin x$ 在区间 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上的正确性。`,
-      ans: String.raw`函数 $f(x)=\ln\sin x$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上连续，在 $\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$ 内可导，又
-$$f\left(\frac{\pi}{6}\right)=\ln\sin\frac{\pi}{6}=\ln\frac{1}{2},\quad f\left(\frac{5\pi}{6}\right)=\ln\sin\frac{5\pi}{6}=\ln\frac{1}{2},$$
-即 $f\left(\dfrac{\pi}{6}\right)=f\left(\dfrac{5\pi}{6}\right)$，故 $f(x)$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上满足罗尔定理条件，由罗尔定理知至少存在一点 $\xi\in\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$，使 $f'(\xi)=0$. 又 $f'(x)=\dfrac{\cos x}{\sin x}=\cot x$，令 $f'(x)=0$ 得 $x=n\pi+\dfrac{\pi}{2}$ $(n=0,\pm1,\pm2,\cdots)$. 取 $n=0$，得 $\xi=\dfrac{\pi}{2}\in\left(\dfrac{\pi}{6},\dfrac{5\pi}{6}\right)$. 因此罗尔定理对函数 $y=\ln\sin x$ 在区间 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上是正确的.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`对 $f(x)=\ln\sin x$ 在 $\left[\dfrac{\pi}{6},\dfrac{5\pi}{6}\right]$ 上应用罗尔定理，满足 $f'(\xi)=0$ 的 $\xi=$______。`,
+      ans: String.raw`$\dfrac{\pi}{2}$`,
       exp: String.raw`分别验证连续、可导与端点值条件，再按定理结论求出对应的点。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-1-q2',

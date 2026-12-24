@@ -91,18 +91,12 @@ $$\stackrel{u=\cos x}{=}-2\int_1^0\sqrt{u}\mathrm{d}u=\frac{4}{3}.$$
     {
       id: 'ch5-3-q2',
       point: ['第5章 定积分', '定积分换元公式证明（对称性）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $f(x)$ 在 $[a,b]$ 上连续，证明：
-$$\int_a^b f(x)\mathrm{d}x=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
-      ans: String.raw`令 $x=a+b-u$，则
-$$\int_a^b f(x)\mathrm{d}x=-\int_b^a f(a+b-u)\mathrm{d}u=\int_a^b f(a+b-u)\mathrm{d}u$$
-$$=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：设 $f(x)$ 在 $[a,b]$ 上连续，则 $\displaystyle\int_a^b f(x)\mathrm{d}x=\int_a^b f(a+b-x)\mathrm{d}x$。`,
+      ans: true,
       exp: String.raw`令 $t=a+b-x$，则 $\mathrm{d}t=-\mathrm{d}x$，换限后整理。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch5-3-q3',

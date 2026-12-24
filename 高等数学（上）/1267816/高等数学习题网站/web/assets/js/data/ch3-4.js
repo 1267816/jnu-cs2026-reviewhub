@@ -6,28 +6,24 @@ export default {
     {
       id: 'ch3-4-q1',
       point: ['第3章 微分中值定理与导数的应用', '函数单调性的判定'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`判定函数 $f(x)=\arctan x-x$ 的单调性。`,
-      ans: String.raw`$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立. 因此函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内单调减少.`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内的单调性是（　）。`,
+      opts: [String.raw`单调增加`, String.raw`单调减少`, String.raw`先增后减`, String.raw`先减后增`],
+      ans: 'B',
       exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-4-q2',
       point: ['第3章 微分中值定理与导数的应用', '函数单调性的判定'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`判定函数 $f(x)=x+\cos x$ 的单调性。`,
-      ans: String.raw`$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$. 可以看出在 $(-\infty,+\infty)$ 的任一有限子区间上，使 $f'(x)=0$ 的点只有有限个. 因此函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内单调增加.`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内的单调性是（　）。`,
+      opts: [String.raw`单调增加`, String.raw`单调减少`, String.raw`先增后减`, String.raw`先减后增`],
+      ans: 'A',
       exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-4-q3',
@@ -177,16 +173,12 @@ $$f'(x)=\frac{1}{x}-a.$$
     {
       id: 'ch3-4-q7',
       point: ['第3章 微分中值定理与导数的应用', '单调函数的导函数单调性辨析'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`单调函数的导函数是否必为单调函数？研究下面的例子：
-$$f(x)=x+\sin x.$$`,
-      ans: String.raw`单调函数的导函数不一定是单调函数. 例如函数 $f(x)=x+\sin x$，由于 $f'(x)=1+\cos x\geqslant0$，且 $f'(x)$ 在任何有限区间内只有有限个零点. 因此函数 $f(x)$ 在 $(-\infty,+\infty)$ 内为单调增加函数. 但它的导函数 $f'(x)=1+\cos x$ 在 $(-\infty,+\infty)$ 内却不是单调函数.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：单调函数的导函数必为单调函数。`,
+      ans: false,
       exp: String.raw`求导说明 $f'(x)=1+\cos x\ge0$ 但 $f'(x)$ 不单调，由此否定。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-4-q8',
@@ -374,15 +366,12 @@ $$Y-4k=\frac{1}{8k}(X-1).$$
     {
       id: 'ch3-4-q16',
       point: ['第3章 微分中值定理与导数的应用', '三阶导数与拐点判定'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $y=f(x)$ 在 $x=x_0$ 的某邻域内具有三阶连续导数，如果 $f''(x_0)=0$，而 $f'''(x_0)\neq0$，试问 $(x_0,f(x_0))$ 是否为拐点？为什么？`,
-      ans: String.raw`已知 $f'''(x_0)\neq0$, 不妨设 $f'''(x_0)>0$, 由于 $f'''(x)$ 在 $x=x_0$ 的某个邻域内连续，因此必存在 $\delta>0$, 当 $x\in(x_0-\delta,x_0+\delta)$ 时 $f'''(x)>0$, 故在 $(x_0-\delta,x_0+\delta)$ 内 $f''(x)$ 单调增加. 又已知 $f''(x_0)=0$, 从而当 $x\in(x_0-\delta,x_0)$ 时 $f''(x)<f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0-\delta,x_0)$ 内的图形是凸的，当 $x\in(x_0,x_0+\delta)$ 时 $f''(x)>f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0,x_0+\delta)$ 内的图形是凹的，所以点 $(x_0,f(x_0))$ 为曲线的拐点.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：若 $f(x)$ 在 $x_0$ 某邻域内三阶连续可导，$f''(x_0)=0$ 且 $f'''(x_0)\ne0$，则 $(x_0,f(x_0))$ 是曲线的拐点。`,
+      ans: true,
       exp: String.raw`由 $f''(x_0)=0$、$f'''(x_0)\ne0$ 知 $f''$ 在 $x_0$ 两侧变号，故为拐点。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     }
   ]
 };

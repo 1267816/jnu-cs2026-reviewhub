@@ -244,27 +244,13 @@ $$h(x)=0,$$
     {
       id: 'ch5-1-q13',
       point: ['第5章 定积分', '比较定积分大小'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`根据定积分的性质及第 12 题的结论，说明下列各对积分中哪一个的值较大：
-(1)$\displaystyle\int_0^1 x^2\mathrm{d}x$ 还是 $\displaystyle\int_0^1 x^3\mathrm{d}x$？
-(2)$\displaystyle\int_1^2 x^2\mathrm{d}x$ 还是 $\displaystyle\int_1^2 x^3\mathrm{d}x$？
-(3)$\displaystyle\int_1^2\ln x\mathrm{d}x$ 还是 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$？
-(4)$\displaystyle\int_0^1 x\mathrm{d}x$ 还是 $\displaystyle\int_0^1\ln(1+x)\mathrm{d}x$？
-(5)$\displaystyle\int_0^1 e^x\mathrm{d}x$ 还是 $\displaystyle\int_0^1(1+x)\mathrm{d}x$？`,
-      ans: String.raw`(1) 在区间 $[0,1]$ 上 $x^2\ge x^3$，因此 $\displaystyle\int_0^1 x^2\mathrm{d}x$ 比 $\displaystyle\int_0^1 x^3\mathrm{d}x$ 大.
-(2) 在区间 $[1,2]$ 上 $x^2\le x^3$，因此 $\displaystyle\int_1^2 x^3\mathrm{d}x$ 比 $\displaystyle\int_1^2 x^2\mathrm{d}x$ 大.
-(3) 在区间 $[1,2]$ 上由于 $0\le\ln x\le1$，得 $\ln x\ge(\ln x)^2$，因此 $\displaystyle\int_1^2\ln x\mathrm{d}x$ 比 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$ 大.
-(4) 由教材第三章第一节例 1 可知，当 $x>0$ 时，$\ln(1+x)<x$，因此 $\displaystyle\int_0^1 x\mathrm{d}x$ 比 $\displaystyle\int_0^1\ln(1+x)\mathrm{d}x$ 大.
-(5) 由于当 $x>0$ 时 $\ln(1+x)<x$，故此时有 $1+x<\mathrm{e}^x$，因此 $\displaystyle\int_0^1\mathrm{e}^x\mathrm{d}x$ 比 $\displaystyle\int_0^1(1+x)\mathrm{d}x$ 大.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`下列各对定积分中，前者小于后者的是（　）。`,
+      opts: [String.raw`$\displaystyle\int_0^1 x^2\mathrm{d}x$ 与 $\displaystyle\int_0^1 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2 x^2\mathrm{d}x$ 与 $\displaystyle\int_1^2 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2\ln x\mathrm{d}x$ 与 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$`, String.raw`以上都不对`],
+      ans: 'B',
       exp: String.raw`比较区间上被积函数的大小，或利用对称性、奇偶性判断。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 2},
-        {text: String.raw`第(2)小题正确`, score: 2},
-        {text: String.raw`第(3)小题正确`, score: 2},
-        {text: String.raw`第(4)小题正确`, score: 2},
-        {text: String.raw`第(5)小题正确`, score: 2}
-      ]
+      rubric: []
     }
   ]
 };

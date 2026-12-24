@@ -92,25 +92,13 @@ f'(-1)&=\lim_{\Delta x\to0}\frac{f(-1+\Delta x)-f(-1)}{\Delta x}=\lim_{\Delta x\
     {
       id: 'ch2-1-q6',
       point: ['第2章 导数与微分', '导数定义的等价形式'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`下列各题中均假定 $f'(x_0)$ 存在，按照导数定义观察下列极限，指出 $A$ 表示什么：
-(1) $\lim\limits_{\Delta x\to0}\dfrac{f(x_0-\Delta x)-f(x_0)}{\Delta x}=A$；
-(2) $\lim\limits_{x\to0}\dfrac{f(x)}{x}=A$，其中 $f(0)=0$，且 $f'(0)$ 存在；
-(3) $\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0-h)}{h}=A$。`,
-      ans: String.raw`(1) $A=\lim\limits_{\Delta x\to0}\dfrac{f(x_0-\Delta x)-f(x_0)}{\Delta x}$
-$$=-\lim_{-\Delta x\to0}\frac{f(x_0+(-\Delta x))-f(x_0)}{-\Delta x}=-f'(x_0).$$
-(2) 由于 $f(0)=0$，故 $A=\lim\limits_{x\to0}\dfrac{f(x)}{x}=\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x-0}=f'(0)$.
-(3) $A=\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0-h)}{h}$
-$$=\lim_{h\to0}\left[\frac{f(x_0+h)-f(x_0)}{h}-\frac{f(x_0-h)-f(x_0)}{h}\right]$$
-$$=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}+\lim_{-h\to0}\frac{f(x_0+(-h))-f(x_0)}{-h}$$
-$$=2f'(x_0).$$`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f'(x_0)$ 存在，下列极限中表示 $2f'(x_0)$ 的是（　）。`,
+      opts: [String.raw`$\lim\limits_{\Delta x\to0}\dfrac{f(x_0-\Delta x)-f(x_0)}{\Delta x}$`, String.raw`$\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0)}{h}$`, String.raw`$\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0-h)}{h}$`, String.raw`$\lim\limits_{x\to0}\dfrac{f(x)}{x}$（其中 $f(0)=0$，$f'(0)$ 存在）`],
+      ans: 'C',
       exp: String.raw`把极限变形为 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$ 的倍数，注意自变量增量的符号与系数。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q7',
@@ -184,46 +172,33 @@ $=\lim\limits_{x\to0^-}\left[\dfrac{f(x)-f(0)}{x}-f(x)\dfrac{\sin x}{x}\right]=f
     {
       id: 'ch2-1-q10',
       point: ['第2章 导数与微分', '导数的实际意义（速度）'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`已知物体的运动规律为 $s=t^3$ m，求这物体在 $t=2$ s 时的速度.`,
-      ans: String.raw`$v=\dfrac{\mathrm{d}s}{\mathrm{d}t}=3t^2,\quad v|_{t=2}=12$ (m/s).`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`已知物体的运动规律为 $s=t^3$ m，则物体在 $t=2$ s 时的速度为______m/s。`,
+      ans: String.raw`$12$`,
       exp: String.raw`路程对时间的导数就是瞬时速度，先求导再代入 $t=2$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q11',
       point: ['第2章 导数与微分', '奇偶函数的导数与定义'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`如果 $f(x)$ 为偶函数，且 $f'(0)$ 存在，证明 $f'(0)=0$.`,
-      ans: String.raw`$f(x)$ 为偶函数，故有 $f(-x)=f(x)$. 因为
-$$f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{f(-x)-f(0)}{x-0}$$
-$$=-\lim_{-x\to0}\frac{f(-x)-f(0)}{-x-0}=-f'(0),$$
-所以 $f'(0)=0$.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：若 $f(x)$ 为偶函数且 $f'(0)$ 存在，则 $f'(0)=0$。`,
+      ans: true,
       exp: String.raw`由 $f'(0)=\lim\limits_{\Delta x\to0}\dfrac{f(\Delta x)-f(0)}{\Delta x}$，利用偶函数 $f(-\Delta x)=f(\Delta x)$ 与 $f'(0)$ 存在，比较 $\Delta x\to0^+$ 与 $0^-$ 的极限。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q12',
       point: ['第2章 导数与微分', '导数的几何意义（切线斜率）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`求曲线 $y=\sin x$ 在具有下列横坐标的各点处切线的斜率：
-$$x=\frac{2}{3}\pi,\quad x=\pi.$$`,
-      ans: String.raw`由导数的几何意义知
-$$k_1=y'\big|_{x=\frac{2}{3}\pi}=\cos x\big|_{x=\frac{2}{3}\pi}=-\frac{1}{2},\quad k_2=y'\big|_{x=\pi}=\cos x\big|_{x=\pi}=-1.$$`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`曲线 $y=\sin x$ 在 $x=\dfrac{2\pi}{3}$ 处的切线斜率为（　）。`,
+      opts: [String.raw`$-\dfrac{1}{2}$`, String.raw`$\dfrac{1}{2}$`, String.raw`$-1$`, String.raw`$\dfrac{\sqrt{3}}{2}$`],
+      ans: 'A',
       exp: String.raw`切线斜率就是导数值，先求导再代入给定横坐标。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q13',
@@ -247,93 +222,55 @@ $$y-\frac{1}{2}=\frac{2}{\sqrt{3}}\left(x-\frac{\pi}{3}\right),$$
     {
       id: 'ch2-1-q14',
       point: ['第2章 导数与微分', '切线与法线方程'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求曲线 $y=\mathrm{e}^x$ 在点 $(0,1)$ 处的切线方程.`,
-      ans: String.raw`$y'|_{x=0}=\mathrm{e}^x|_{x=0}=1$，
-故曲线在 $(0,1)$ 处的切线方程为
-$$y-1=1\cdot(x-0),$$
-即 $x-y+1=0$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`曲线 $y=\mathrm{e}^x$ 在点 $(0,1)$ 处的切线方程为______。`,
+      ans: String.raw`$x-y+1=0$`,
       exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q15',
       point: ['第2章 导数与微分', '切线与法线方程'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`在抛物线 $y=x^2$ 上取横坐标为 $x_1=1$ 及 $x_2=3$ 的两点，作过这两点的割线. 问该抛物线上哪一点的切线平行于这条割线？`,
-      ans: String.raw`割线的斜率
-$$k=\frac{3^2-1^2}{3-1}=\frac{8}{2}=4.$$
-假设抛物线上点 $(x_0,x_0^2)$ 处的切线平行于该割线，则有
-$(x^2)'|_{x=x_0}=4$，即 $2x_0=4$.
-故 $x_0=2$，由此得所求点为 $(2,4)$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`在抛物线 $y=x^2$ 上，切线平行于过 $x_1=1$ 与 $x_2=3$ 两点割线的点为______。`,
+      ans: String.raw`$(2,4)$`,
       exp: String.raw`求导得切线斜率，用点斜式写切线方程，法线斜率取负倒数；平行切线令两处斜率相等。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q16',
       point: ['第2章 导数与微分', '连续性与可导性讨论'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`讨论下列函数在 $x=0$ 处的连续性与可导性：
-(1) $y=|\sin x|$；
-(2) $y=\begin{cases}x^2\sin\dfrac{1}{x}, & x\neq0,\\0, & x=0.\end{cases}$`,
-      ans: String.raw`(1) $\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}|\sin x|=0=f(0)$，故 $y=|\sin x|$ 在 $x=0$ 处连续. 又
-$$f'_-(0)=\lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^-}\frac{-\sin x}{x}=-1,$$
-$$f'_+(0)=\lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0^+}\frac{\sin x}{x}=1,$$
-$f'_-(0)\neq f'_+(0)$，故 $y=|\sin x|$ 在 $x=0$ 处不可导.
-(2) $\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=0=f(0)$，故函数在 $x=0$ 处连续. 又
-$$f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{x^2\sin\frac{1}{x}}{x}=\lim_{x\to0}x\sin\frac{1}{x}=0,$$
-故函数在 $x=0$ 处可导.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`关于 $y=|\sin x|$ 与 $y=\begin{cases}x^2\sin\dfrac{1}{x},&x\ne0,\\0,&x=0\end{cases}$ 在 $x=0$ 处的连续性与可导性，正确的是（　）。`,
+      opts: [String.raw`两者都连续且可导`, String.raw`前者连续不可导，后者连续且可导`, String.raw`前者连续且可导，后者连续不可导`, String.raw`两者都连续但都不可导`],
+      ans: 'B',
       exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q17',
       point: ['第2章 导数与微分', '连续性与可导性讨论'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设函数
-$$f(x)=\begin{cases}x^2, & x\leqslant1,\\ax+b, & x>1.\end{cases}$$
-为了使函数 $f(x)$ 在 $x=1$ 处连续且可导，$a,b$ 应取什么值？`,
-      ans: String.raw`要函数 $f(x)$ 在 $x=1$ 处连续，应有
-$$\lim_{x\to1^-}f(x)=\lim_{x\to1^+}f(x)=f(1),$$
-即 $1=a+b$.
-要函数 $f(x)$ 在 $x=1$ 处可导，应有 $f'_-(1)=f'_+(1)$. 而
-$$f'_-(1)=\lim_{x\to1^-}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^-}\frac{x^2-1}{x-1}=2,$$
-$$f'_+(1)=\lim_{x\to1^+}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^+}\frac{ax+b-1}{x-1}$$
-$$=\lim_{x\to1^+}\frac{a(x-1)+a+b-1}{x-1}=\lim_{x\to1^+}\frac{a(x-1)}{x-1}=a.$$
-故 $a=2,b=-1$.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f(x)=\begin{cases}x^2,&x\leqslant1,\\ax+b,&x>1.\end{cases}$ 若 $f(x)$ 在 $x=1$ 处连续且可导，则 $(a,b)=$（　）。`,
+      opts: [String.raw`$(2,-1)$`, String.raw`$(1,0)$`, String.raw`$(2,1)$`, String.raw`$(-2,1)$`],
+      ans: 'A',
       exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q18',
       point: ['第2章 导数与微分', '连续性与可导性讨论'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`已知 $f(x)=\begin{cases}-x, & x<0,\\x^2, & x\geqslant0,\end{cases}$ 求 $f'_+(0)$ 及 $f'_-(0)$，又 $f'(0)$ 是否存在？`,
-      ans: String.raw`$f'_-(0)=\lim\limits_{x\to0^-}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^-}\dfrac{-x-0}{x}=-1$，
-$f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac{x^2-0}{x}=0$.
-由于 $f'_-(0)\neq f'_+(0)$，故 $f'(0)$ 不存在.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f(x)=\begin{cases}-x,&x<0,\\x^2,&x\geqslant0.\end{cases}$ 关于 $f'_-(0),f'_+(0)$ 及 $f'(0)$ 正确的是（　）。`,
+      opts: [String.raw`$f'_-(0)=-1,\ f'_+(0)=0$，$f'(0)$ 不存在`, String.raw`$f'_-(0)=0,\ f'_+(0)=-1$，$f'(0)$ 不存在`, String.raw`$f'_-(0)=1,\ f'_+(0)=0$，$f'(0)=0$`, String.raw`$f'_-(0)=f'_+(0)=-1$，$f'(0)=-1$`],
+      ans: 'A',
       exp: String.raw`分段点先看左右极限判断连续性，再分别按定义求左右导数；左右导数存在且相等才可导。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-1-q19',

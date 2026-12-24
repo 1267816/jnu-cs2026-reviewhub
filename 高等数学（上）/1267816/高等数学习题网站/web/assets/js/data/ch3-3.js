@@ -117,24 +117,13 @@ $$\begin{aligned}
     {
       id: 'ch3-3-q6',
       point: ['第3章 微分中值定理与导数的应用', '带佩亚诺余项的麦克劳林公式'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`求函数 $f(x)=\tan x$ 的带有佩亚诺余项的 3 阶麦克劳林公式。`,
-      ans: String.raw`因为
-$$f(x)=\tan x,\quad f'(x)=\sec^2 x,\quad f''(x)=2\sec^2 x\tan x,$$
-$$\begin{aligned}
-f'''(x)&=4\sec^2 x\tan^2 x+2\sec^4 x,\\
-f^{(4)}(x)&=8\sec^2 x\tan^3 x+8\sec^4 x\tan x+8\sec^4 x\tan x\\
-&=8\sec^2 x\tan^3 x+16\sec^4 x\tan x\\
-&=\frac{8(\sin^2 x+2)\sin x}{\cos^5 x},\\
-f(0)&=0,\quad f'(0)=1,\quad f''(0)=0,\quad f'''(0)=2,
-\end{aligned}$$
-故 $f(x)=x+\dfrac{x^3}{3}+o(x^3)$.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`$f(x)=\tan x$ 带佩亚诺余项的 3 阶麦克劳林公式为（　）。`,
+      opts: [String.raw`$x+\dfrac{x^3}{3}+o(x^3)$`, String.raw`$x-\dfrac{x^3}{3}+o(x^3)$`, String.raw`$x+\dfrac{x^3}{6}+o(x^3)$`, String.raw`$x+x^3+o(x^3)$`],
+      ans: 'A',
       exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-3-q7',

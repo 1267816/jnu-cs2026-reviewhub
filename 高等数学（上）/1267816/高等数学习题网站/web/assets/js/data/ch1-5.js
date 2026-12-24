@@ -67,61 +67,32 @@ $$\lim_{x\to1}\frac{1+x+x^2-3}{(1-x)(1+x+x^2)}=\lim_{x\to1}\frac{(x-1)(x+2)}{(1-
     {
       id: 'ch1-5-q3',
       point: ['第1章 函数与极限', '有界函数乘无穷小求极限'],
-      type: 'calc',
+      type: 'fill',
       score: 2,
-      q: String.raw`*3. 计算下列极限：
-(1) $\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}$；
-(2) $\lim\limits_{x\to\infty}\dfrac{\arctan x}{x}$。`,
-      ans: String.raw`(1) 因为 $x^2\to0\ (x\to0)$，而 $\left|\sin\dfrac{1}{x}\right|\le1$ 有界，所以 $\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=0$。
-(2) 因为 $\dfrac{1}{x}\to0\ (x\to\infty)$，而 $|\arctan x|<\dfrac{\pi}{2}$ 有界，所以 $\lim\limits_{x\to\infty}\dfrac{\arctan x}{x}=0$。`,
+      q: String.raw`$\lim\limits_{x\to0}x^2\sin\dfrac{1}{x}=$______。`,
+      ans: String.raw`$0$`,
       exp: String.raw`无穷小乘有界量仍是无穷小。`,
-      rubric: [
-        {text: String.raw`(1) 用“无穷小×有界量”得 $0$，1分`, score: 1},
-        {text: String.raw`(2) 用“无穷小×有界量”得 $0$，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-5-q4',
       point: ['第1章 函数与极限', '数列极限运算与无穷小比较'],
-      type: 'calc',
-      score: 4,
-      q: String.raw`*4. 设 $\{a_n\},\{b_n\},\{c_n\}$ 均为非负数列，且 $\lim\limits_{n\to\infty}a_n=0$，$\lim\limits_{n\to\infty}b_n=1$，$\lim\limits_{n\to\infty}c_n=\infty$。下列陈述中哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
-(1) $a_n<b_n,\ n\in\mathbf{N}_+$；
-(2) $b_n<c_n,\ n\in\mathbf{N}_+$；
-(3) $\lim\limits_{n\to\infty}a_nc_n$ 不存在；
-(4) $\lim\limits_{n\to\infty}b_nc_n$ 不存在。`,
-      ans: String.raw`(1) 错。取 $a_n=\dfrac{1}{n}$，$b_n=\dfrac{n}{n+1}$，则 $a_1=1>\dfrac{1}{2}=b_1$。
-(2) 错。取 $b_n=\dfrac{n}{n+1}$，$c_n=n-1$，都是非负数列且 $b_n\to1$，$c_n\to\infty$，但 $b_1=\dfrac{1}{2}>0=c_1$。
-(3) 错。取 $a_n=\dfrac{1}{n^2}$，$c_n=n$，则 $a_nc_n=\dfrac{1}{n}\to0$，极限存在。
-(4) 对。若 $\lim\limits_{n\to\infty}b_nc_n=L$ 存在，由于 $b_n\to1$，当 $n$ 充分大时 $b_n\ne0$，于是
-$$\lim_{n\to\infty}c_n=\lim_{n\to\infty}\frac{b_nc_n}{b_n}=\frac{L}{1}=L,$$
-与 $c_n\to\infty$ 矛盾，所以 $b_nc_n$ 的极限不存在。`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：设 $\{a_n\},\{b_n\},\{c_n\}$ 均为非负数列，且 $a_n\to0,\ b_n\to1,\ c_n\to\infty$，则 $\lim\limits_{n\to\infty}a_nc_n$ 一定不存在。`,
+      ans: false,
       exp: String.raw`极限只控制“充分靠后”的项，不能推出对一切 $n$ 成立；无穷大乘趋于 $1$ 的量仍是无穷大，可用反证法。`,
-      rubric: [
-        {text: String.raw`(1) 判断错误并给出反例，1分`, score: 1},
-        {text: String.raw`(2) 判断错误并给出非负反例，1分`, score: 1},
-        {text: String.raw`(3) 判断错误并给出反例，1分`, score: 1},
-        {text: String.raw`(4) 判断正确并用反证法说明，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-5-q5',
       point: ['第1章 函数与极限', '极限运算性质的辨析'],
-      type: 'calc',
-      score: 3,
-      q: String.raw`*5. 下列陈述中，哪些是对的，哪些是错的？如果是对的，说明理由；如果是错的，试给出一个反例。
-(1) 如果 $\lim\limits_{x\to x_0}f(x)$ 存在，但 $\lim\limits_{x\to x_0}g(x)$ 不存在，那么 $\lim\limits_{x\to x_0}[f(x)+g(x)]$ 不存在；
-(2) 如果 $\lim\limits_{x\to x_0}f(x)$ 和 $\lim\limits_{x\to x_0}g(x)$ 都不存在，那么 $\lim\limits_{x\to x_0}[f(x)+g(x)]$ 不存在；
-(3) 如果 $\lim\limits_{x\to x_0}f(x)$ 存在，但 $\lim\limits_{x\to x_0}g(x)$ 不存在，那么 $\lim\limits_{x\to x_0}f(x)\cdot g(x)$ 不存在。`,
-      ans: String.raw`(1) 对。若 $\lim[f(x)+g(x)]$ 存在，则 $g(x)=[f(x)+g(x)]-f(x)$ 的极限也存在，与已知矛盾。
-(2) 错。取 $f(x)=\mathrm{sgn}\,x$，$g(x)=-\mathrm{sgn}\,x$，在 $x\to0$ 时两者的极限都不存在，但 $f(x)+g(x)=0$ 的极限存在。
-(3) 错。取 $f(x)=x$，$g(x)=\sin\dfrac{1}{x}$。当 $x\to0$ 时 $\lim f(x)=0$ 存在，$\lim g(x)$ 不存在，但 $f(x)g(x)=x\sin\dfrac{1}{x}\to0$，极限存在。`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：若 $\lim\limits_{x\to x_0}f(x)$ 存在而 $\lim\limits_{x\to x_0}g(x)$ 不存在，则 $\lim\limits_{x\to x_0}[f(x)+g(x)]$ 必不存在。`,
+      ans: true,
       exp: String.raw`和的极限法则要求两个极限都存在；乘法中若存在极限的那个因子为 $0$，可能“压住”不存在的因子。`,
-      rubric: [
-        {text: String.raw`(1) 判断正确并给出理由，1分`, score: 1},
-        {text: String.raw`(2) 判断错误并给出反例，1分`, score: 1},
-        {text: String.raw`(3) 判断错误并给出反例，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-5-q6',

@@ -13,6 +13,7 @@ const FILTERS = [
 const LIMIT = 80;
 let filter = 'all';
 let keyword = '';
+let shown = LIMIT;
 
 function hitFilter(item) {
   const id = item.id;
@@ -24,7 +25,7 @@ function hitFilter(item) {
 }
 function hitKeyword(item) {
   if (!keyword) return true;
-  const hay = (item.id + ' ' + item.t + ' ' + item.p + ' ' + item.e).toLowerCase();
+  const hay = (item.id + ' ' + item.t + ' ' + item.p + ' ' + item.e + ' ' + (item.o || '') + ' ' + (item.a || '')).toLowerCase();
   return keyword.toLowerCase().split(/\s+/).every(k => hay.indexOf(k) >= 0);
 }
 function matched() {
@@ -39,7 +40,7 @@ function statusTag(id) {
 }
 function resultHtml(list) {
   if (!list.length) return '<div class="search-empty">没有匹配的题目，换个关键词或筛选条件试试</div>';
-  return list.slice(0, LIMIT).map(item => {
+  const rows = list.slice(0, shown).map(item => {
     const t = TYPES[item.y] || {short: item.y};
     const q = QMAP[item.id];
     const pts = (q && q.point || []).join('、');
@@ -50,12 +51,15 @@ function resultHtml(list) {
       <div class="si-pts">${esc(pts)}</div>
     </button>`;
   }).join('');
+  return rows + (list.length > shown
+    ? `<button type="button" class="btn sm ghost search-more" data-act="search:more">加载更多（还有${list.length - shown}题）</button>`
+    : '');
 }
 function renderResults() {
   const list = matched();
   const cnt = document.getElementById('searchCount');
   const box = document.getElementById('searchResults');
-  if (cnt) cnt.textContent = list.length > LIMIT ? '匹配' + list.length + '题，显示前' + LIMIT + '题' : '匹配' + list.length + '题';
+  if (cnt) cnt.textContent = '匹配' + list.length + '题' + (list.length > shown ? '，已显示' + shown + '题' : '');
   if (box) box.innerHTML = resultHtml(list);
   document.querySelectorAll('[data-act="search:filter"]').forEach(b => {
     b.classList.toggle('on', b.dataset.v === filter);
@@ -64,6 +68,7 @@ function renderResults() {
 function openSearch() {
   filter = 'all';
   keyword = '';
+  shown = LIMIT;
   openModal(`<div class="search-panel">
     <div class="sp-head"><h3>搜索题目</h3><button class="btn sm ghost" data-act="closeModal">关闭</button></div>
     <input id="searchInput" class="sp-input" type="search" placeholder="输入题干、考点或知识点关键词，支持空格多词" autocomplete="off">
@@ -77,12 +82,17 @@ function openSearch() {
   const input = document.getElementById('searchInput');
   if (input) {
     input.focus();
-    input.addEventListener('input', () => { keyword = input.value.trim(); renderResults(); });
+    input.addEventListener('input', () => { keyword = input.value.trim(); shown = LIMIT; renderResults(); });
   }
   renderResults();
 }
 function setFilter(v) {
   filter = v;
+  shown = LIMIT;
   renderResults();
 }
-export { openSearch, setFilter, renderResults };
+function moreResults() {
+  shown += LIMIT;
+  renderResults();
+}
+export { openSearch, setFilter, moreResults, renderResults };

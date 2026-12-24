@@ -19,7 +19,7 @@ function pointLabel(q) {
 
 /* 题型归类：不改动判分类型，只用于模板抽题时优先匹配。 */
 function kindOf(q) {
-  if (q.type === 'choice') return 'choice';
+  if (['choice', 'fill', 'tf', 'multi', 'text'].includes(q.type)) return q.type;
   const txt = String(q.q || '');
   if (/证明|试证|求证/.test(txt)) return 'proof';
   if (/_{3,}|＿{2,}|填空/.test(txt)) return 'fill';

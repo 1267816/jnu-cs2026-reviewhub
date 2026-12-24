@@ -6,56 +6,34 @@ export default {
     {
       id: 'ch2-6-q1',
       point: ['第2章 导数与微分', '可导与连续的关系（填空）'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`在“充分”“必要”和“充分必要”三者中选择一个正确的填入下列空格内：
-(1) $f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 连续的________条件。$f(x)$ 在点 $x_0$ 连续是 $f(x)$ 在点 $x_0$ 可导的________条件。
-(2) $f(x)$ 在点 $x_0$ 的左导数 $f'_-(x_0)$ 及右导数 $f'_+(x_0)$ 都存在且相等是 $f(x)$ 在点 $x_0$ 可导的________条件。
-(3) $f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 可微的________条件。`,
-      ans: String.raw`(1) 充分，必要.
-(2) 充分必要.
-(3) 充分必要.`,
+      type: 'choice',
+      score: 2,
+      q: String.raw`$f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 连续的（　）。`,
+      opts: [String.raw`充分而不必要条件`, String.raw`必要而不充分条件`, String.raw`充分必要条件`, String.raw`既不充分也不必要条件`],
+      ans: 'A',
       exp: String.raw`可导必连续，连续不一定可导；结合具体条件判断充分、必要或充分必要。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 4},
-        {text: String.raw`第(2)小题正确`, score: 3},
-        {text: String.raw`第(3)小题正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-6-q2',
       point: ['第2章 导数与微分', '导数定义与乘积求导'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $f(x)=x(x+1)(x+2)\cdots(x+n)$（$n\geqslant2$），则 $f'(0)=$________。`,
-      ans: String.raw`$f'(0)=\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0}[(x+1)(x+2)\cdots(x+n)]=n!$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`设 $f(x)=x(x+1)(x+2)\cdots(x+n)$（$n\geqslant2$），则 $f'(0)=$______。`,
+      ans: String.raw`$n!$`,
       exp: String.raw`用乘积求导公式或导数定义，注意含因子 $x$ 时在 $x=0$ 处的值。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-6-q3',
       point: ['第2章 导数与微分', '导数的充分条件（选择）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`下述题中给出了四个结论，从中选出一个正确的结论：
-设 $f(x)$ 在 $x=a$ 的某个邻域内有定义，则 $f(x)$ 在 $x=a$ 处可导的一个充分条件是
-(　)。
-(A) $\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]$ 存在
-(B) $\lim\limits_{h\to0}\dfrac{f(a+2h)-f(a+h)}{h}$ 存在
-(C) $\lim\limits_{h\to0}\dfrac{f(a+h)-f(a-h)}{2h}$ 存在
-(D) $\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}$ 存在`,
-      ans: String.raw`由 $\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]=\lim\limits_{h\to+\infty}\dfrac{f\left(a+\frac{1}{h}\right)-f(a)}{\frac{1}{h}}$ 存在，仅可知 $f'_+(a)$ 存在，故不能选（A）.
-取 $f(x)=\begin{cases}1,&x\neq0,\\0,&x=0.\end{cases}$ 显然，$\lim\limits_{h\to0}\dfrac{f(0+2h)-f(0+h)}{h}=0$，但 $f(x)$ 在 $x=0$ 处不可导，故不能选（B）.
-取 $f(x)=|x|$，显然，$\lim\limits_{h\to0}\dfrac{f(0+h)-f(0-h)}{2h}=0$. 但 $f(x)$ 在 $x=0$ 处不可导，故不能选（C）.
-而 $\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}=\lim\limits_{h\to0}\dfrac{f(a+(-h))-f(a)}{-h}$ 存在，按导数定义知 $f'(a)$ 存在，故选择（D）.`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f(x)$ 在 $x=a$ 的某邻域内有定义，则 $f(x)$ 在 $x=a$ 处可导的一个充分条件是（　）。`,
+      opts: [String.raw`$\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a+2h)-f(a+h)}{h}$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a+h)-f(a-h)}{2h}$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}$ 存在`],
+      ans: 'D',
       exp: String.raw`用导数定义判断哪个极限能推出 $\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$ 存在。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-6-q4',
@@ -318,16 +296,12 @@ $$\left.v\right|_{t=1}=\frac{-128+72}{20}=-2.8\ (\mathrm{km/h}).$$`,
     {
       id: 'ch2-6-q17',
       point: ['第2章 导数与微分', '微分近似计算'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`利用函数的微分代替函数的增量求 $\sqrt[3]{1.02}$ 的近似值。`,
-      ans: String.raw`利用 $\sqrt[3]{1+x}\approx1+\dfrac{1}{3}x$，取 $x=0.02$，得
-$$\sqrt[3]{1.02}\approx1+\frac{1}{3}\times(0.02)=1.007.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`利用函数的微分代替函数的增量，$\sqrt[3]{1.02}\approx$______。`,
+      ans: String.raw`$1.007$`,
       exp: String.raw`用 $\sqrt[3]{1+x}\approx1+\dfrac{x}{3}$，取 $x=0.02$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 4},
-        {text: String.raw`最终结果正确`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch2-6-q18',

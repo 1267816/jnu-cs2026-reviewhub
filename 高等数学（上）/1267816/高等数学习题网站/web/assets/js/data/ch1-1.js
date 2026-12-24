@@ -38,24 +38,13 @@ export default {
     {
       id: 'ch1-1-q2',
       point: ['第1章 函数与极限', '函数相同判定（定义域与对应法则）'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`下列各题中，函数 $f(x)$ 和 $g(x)$ 是否相同？为什么？
-(1) $f(x)=\lg x^2,\ g(x)=2\lg x$；
-(2) $f(x)=x,\ g(x)=\sqrt{x^2}$；
-(3) $f(x)=\sqrt[3]{x^4-x^3},\ g(x)=x\sqrt[3]{x-1}$；
-(4) $f(x)=1,\ g(x)=\sec^2x-\tan^2x$。`,
-      ans: String.raw`(1) 不同。定义域不同：$f$ 的定义域为 $x\ne0$，$g$ 的定义域为 $x>0$。
-(2) 不同。对应法则不同：$g(x)=|x|=\begin{cases}x,&x\ge0,\\-x,&x<0,\end{cases}$，当 $x<0$ 时与 $f(x)=x$ 不相等。
-(3) 相同。两者的定义域都是 $\mathbf{R}$，且 $\sqrt[3]{x^4-x^3}=\sqrt[3]{x^3(x-1)}=x\sqrt[3]{x-1}$，对应法则也相同。
-(4) 不同。定义域不同：$f$ 的定义域为 $\mathbf{R}$，$g$ 要求 $\cos x\ne0$，即 $x\ne k\pi+\dfrac{\pi}{2}\ (k\in\mathbf{Z})$。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`下列各组函数中，$f(x)$ 与 $g(x)$ 相同的是（　）。`,
+      opts: [String.raw`$f(x)=\lg x^2,\ g(x)=2\lg x$`, String.raw`$f(x)=x,\ g(x)=\sqrt{x^2}$`, String.raw`$f(x)=\sqrt[3]{x^4-x^3},\ g(x)=x\sqrt[3]{x-1}$`, String.raw`$f(x)=1,\ g(x)=\sec^2x-\tan^2x$`],
+      ans: 'C',
       exp: String.raw`两个函数相同，当且仅当定义域相同且对应法则相同；定义域优先判断。`,
-      rubric: [
-        {text: String.raw`(1) 判断不同并指出定义域不同，2分`, score: 2},
-        {text: String.raw`(2) 判断不同并指出对应法则不同（化简为 $|x|$），2分`, score: 2},
-        {text: String.raw`(3) 判断相同并从定义域、对应法则两方面说明，2分`, score: 2},
-        {text: String.raw`(4) 判断不同并指出定义域不同，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-1-q3',
@@ -141,49 +130,23 @@ $$G(-x)=g_1(-x)+g_2(-x)=-g_1(x)-g_2(x)=-G(x),$$
     {
       id: 'ch1-1-q7',
       point: ['第1章 函数与极限', '函数奇偶性判定'],
-      type: 'calc',
-      score: 6,
-      q: String.raw`下列函数中哪些是偶函数，哪些是奇函数，哪些既非偶函数又非奇函数？
-(1) $y=x^2(1-x^2)$；
-(2) $y=3x^2-x^3$；
-(3) $y=\dfrac{1-x^2}{1+x^2}$；
-(4) $y=x(x-1)(x+1)$；
-(5) $y=\sin x-\cos x+1$；
-(6) $y=\dfrac{a^x+a^{-x}}{2}$。`,
-      ans: String.raw`(1) $f(-x)=x^2(1-x^2)=f(x)$，是偶函数。
-(2) $f(-x)=3x^2+x^3$，既等于 $f(x)$ 又等于 $-f(x)$ 都不成立，既非偶函数又非奇函数。
-(3) $f(-x)=\dfrac{1-x^2}{1+x^2}=f(x)$，是偶函数。
-(4) $f(-x)=-x(-x-1)(-x+1)=-x(x+1)(x-1)=-f(x)$，是奇函数。
-(5) $f(-x)=-\sin x-\cos x+1$，既不等于 $f(x)$ 也不等于 $-f(x)$，既非偶函数又非奇函数。
-(6) $f(-x)=\dfrac{a^{-x}+a^x}{2}=f(x)$，是偶函数。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`下列函数中为奇函数的是（　）。`,
+      opts: [String.raw`$y=x^2(1-x^2)$`, String.raw`$y=3x^2-x^3$`, String.raw`$y=\dfrac{1-x^2}{1+x^2}$`, String.raw`$y=x(x-1)(x+1)$`],
+      ans: 'D',
       exp: String.raw`定义域都是关于原点对称的区间，直接计算 $f(-x)$ 并与 $f(x)$、$-f(x)$ 比较。`,
-      rubric: [
-        {text: String.raw`(1)(3)(6) 判断为偶函数，每问1分`, score: 3},
-        {text: String.raw`(4) 判断为奇函数，1分`, score: 1},
-        {text: String.raw`(2)(5) 判断为既非奇又非偶，每问1分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-1-q8',
       point: ['第1章 函数与极限', '函数周期性判定'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`下列各函数中哪些是周期函数？对于周期函数，指出其周期：
-(1) $y=\cos(x-2)$；
-(2) $y=\cos4x$；
-(3) $y=1+\sin\pi x$；
-(4) $y=x\cos x$；
-(5) $y=\sin^2x$。`,
-      ans: String.raw`(1) 是周期函数，周期 $T=2\pi$。
-(2) 是周期函数，周期 $T=\dfrac{2\pi}{4}=\dfrac{\pi}{2}$。
-(3) 是周期函数，周期 $T=\dfrac{2\pi}{\pi}=2$。
-(4) 不是周期函数。
-(5) 是周期函数，因为 $\sin^2x=\dfrac{1-\cos2x}{2}$，周期 $T=\dfrac{2\pi}{2}=\pi$。`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：函数 $y=x\cos x$ 是周期函数。`,
+      ans: false,
       exp: String.raw`$\cos(\omega x+\varphi)$、$\sin(\omega x+\varphi)$ 的周期为 $\dfrac{2\pi}{|\omega|}$；$x\cos x$ 的振幅随 $x$ 变化，不可能周期重复。`,
-      rubric: [
-        {text: String.raw`(1)(2)(3)(5) 判断为周期函数并写对周期，每问1分`, score: 4},
-        {text: String.raw`(4) 判断不是周期函数，1分`, score: 1}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-1-q9',
@@ -231,46 +194,23 @@ $$-M\le f(x)\le M\quad(x\in X),$$
     {
       id: 'ch1-1-q11',
       point: ['第1章 函数与极限', '复合函数求值与定义域'],
-      type: 'calc',
-      score: 5,
-      q: String.raw`在下列各题中，求由所给函数构成的复合函数，并求这函数分别对应于给定自变量值 $x_1$ 和 $x_2$ 的函数值：
-(1) $y=u^2,\ u=\sin x,\ x_1=\dfrac{\pi}{6},\ x_2=\dfrac{\pi}{3}$；
-(2) $y=\sin u,\ u=2x,\ x_1=\dfrac{\pi}{8},\ x_2=\dfrac{\pi}{4}$；
-(3) $y=\sqrt{u},\ u=1+x^2,\ x_1=1,\ x_2=2$；
-(4) $y=e^u,\ u=x^2,\ x_1=0,\ x_2=1$；
-(5) $y=u^2,\ u=e^x,\ x_1=1,\ x_2=-1$。`,
-      ans: String.raw`(1) $y=\sin^2x$，$y_1=\dfrac{1}{4}$，$y_2=\dfrac{3}{4}$。
-(2) $y=\sin2x$，$y_1=\dfrac{\sqrt{2}}{2}$，$y_2=1$。
-(3) $y=\sqrt{1+x^2}$，$y_1=\sqrt{2}$，$y_2=\sqrt{5}$。
-(4) $y=e^{x^2}$，$y_1=1$，$y_2=e$。
-(5) $y=e^{2x}$，$y_1=e^2$，$y_2=e^{-2}$。`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`由 $y=u^2,\ u=\sin x$ 构成复合函数，则当 $x=\dfrac{\pi}{3}$ 时函数值为______。`,
+      ans: String.raw`$\dfrac{3}{4}$`,
       exp: String.raw`把中间变量代入外层函数得到复合函数，再代入 $x_1,x_2$。`,
-      rubric: [
-        {text: String.raw`(1)(2)(3)(4)(5) 复合函数表达式正确，每问0.6分`, score: 3},
-        {text: String.raw`(1)(2)(3)(4)(5) 两个函数值都正确，每问0.4分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-1-q12',
       point: ['第1章 函数与极限', '抽象函数定义域'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $f(x)$ 的定义域 $D=[0,1]$，求下列各函数的定义域：
-(1) $f(x^2)$；
-(2) $f(\sin x)$；
-(3) $f(x+a)\ (a>0)$；
-(4) $f(x+a)+f(x-a)\ (a>0)$。`,
-      ans: String.raw`(1) 由 $0\le x^2\le1$ 得 $-1\le x\le1$，定义域为 $[-1,1]$。
-(2) 由 $0\le\sin x\le1$ 得 $2n\pi\le x\le(2n+1)\pi\ (n\in\mathbf{Z})$，定义域为 $\bigcup_{n\in\mathbf{Z}}[2n\pi,(2n+1)\pi]$。
-(3) 由 $0\le x+a\le1$ 得 $-a\le x\le1-a$，定义域为 $[-a,1-a]$。
-(4) 需同时满足 $0\le x+a\le1$ 与 $0\le x-a\le1$，即 $-a\le x\le1-a$ 且 $a\le x\le1+a$。当 $0<a\le\dfrac{1}{2}$ 时，定义域为 $[a,1-a]$；当 $a>\dfrac{1}{2}$ 时，两区间不相交，定义域为 $\varnothing$。`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设 $f(x)$ 的定义域为 $[0,1]$，则 $f(x^2)$ 的定义域是（　）。`,
+      opts: [String.raw`$[-1,1]$`, String.raw`$[0,1]$`, String.raw`$[0,+\infty)$`, String.raw`$[-1,0]$`],
+      ans: 'A',
       exp: String.raw`把内层函数整体看成 $f$ 的自变量，令其落在 $[0,1]$ 内解不等式；第(4)题取两个区间的交集，需按 $a$ 与 $\dfrac{1}{2}$ 的大小分类。`,
-      rubric: [
-        {text: String.raw`(1) 定义域 $[-1,1]$，2分`, score: 2},
-        {text: String.raw`(2) 定义域 $\bigcup_{n\in\mathbf{Z}}[2n\pi,(2n+1)\pi]$，2分`, score: 2},
-        {text: String.raw`(3) 定义域 $[-a,1-a]$，2分`, score: 2},
-        {text: String.raw`(4) 正确分类：$0<a\le\dfrac{1}{2}$ 时为 $[a,1-a]$，$a>\dfrac{1}{2}$ 时为 $\varnothing$，2分`, score: 2}
-      ]
+      rubric: []
     },
     {
       id: 'ch1-1-q13',

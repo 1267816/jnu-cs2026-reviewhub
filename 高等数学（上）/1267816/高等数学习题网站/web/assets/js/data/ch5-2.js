@@ -19,41 +19,32 @@ export default {
     {
       id: 'ch5-2-q2',
       point: ['第5章 定积分', '参数方程/隐函数与变上限积分求导'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`求由参数表达式 $x=\displaystyle\int_0^t\sin u\mathrm{d}u,\ y=\int_0^t\cos u\mathrm{d}u$ 所确定的函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
-      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\dfrac{\cos t}{\sin t}=\cot t$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`由 $x=\displaystyle\int_0^t\sin u\mathrm{d}u,\ y=\int_0^t\cos u\mathrm{d}u$ 所确定的函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$______。`,
+      ans: String.raw`$\cot t$`,
       exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch5-2-q3',
       point: ['第5章 定积分', '参数方程/隐函数与变上限积分求导'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`求由 $\displaystyle\int_0^y e^t\mathrm{d}t+\int_0^x\cos t\mathrm{d}t=0$ 所确定的隐函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
-      ans: String.raw`方程两端分别对 $x$ 求导，得 $\mathrm{e}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}+\cos x=0$，故 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\mathrm{e}^{-y}\cos x$.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`由 $\displaystyle\int_0^y \mathrm{e}^t\mathrm{d}t+\int_0^x\cos t\mathrm{d}t=0$ 所确定的隐函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$______。`,
+      ans: String.raw`$-\mathrm{e}^{-y}\cos x$`,
       exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch5-2-q4',
       point: ['第5章 定积分', '变上限积分函数的极值'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`当 $x$ 为何值时，函数 $I(x)=\displaystyle\int_0^x te^{-t^2}\mathrm{d}t$ 有极值？`,
-      ans: String.raw`容易知道 $I(x)$ 可导，而 $I'(x)=x\mathrm{e}^{-x^2}=0$ 只有惟一解 $x=0$. 当 $x<0$ 时 $I'(x)<0$，当 $x>0$ 时 $I'(x)>0$，故 $x=0$ 为函数 $I(x)$ 的惟一的极值点（极小值点）.`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`函数 $I(x)=\displaystyle\int_0^x t\mathrm{e}^{-t^2}\mathrm{d}t$ 的极值点 $x=$______。`,
+      ans: String.raw`$0$`,
       exp: String.raw`求导令 $I'(x)=0$，再讨论导数符号确定极值。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch5-2-q5',
@@ -272,16 +263,12 @@ $$=\frac{x-\xi}{x-a}f'(\eta)\quad(\eta\in(\xi,x)\subset(a,b)),$$
     {
       id: 'ch5-2-q15',
       point: ['第5章 定积分', '变上限积分与微分方程/不等式'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $F(x)=\displaystyle\int_0^x\frac{\sin t}{t}\mathrm{d}t$，求 $F'(0)$.`,
-      ans: String.raw`$F'(0)=\displaystyle\lim_{x\to0}\frac{F(x)-F(0)}{x}=\lim_{x\to0}\frac{\int_0^x\frac{\sin t}{t}\mathrm{d}t}{x}$
-$$=\lim_{x\to0}\frac{\frac{\sin x}{x}}{1}=1.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`设 $F(x)=\displaystyle\int_0^x\dfrac{\sin t}{t}\mathrm{d}t$，则 $F'(0)=$______。`,
+      ans: String.raw`$1$`,
       exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch5-2-q16',

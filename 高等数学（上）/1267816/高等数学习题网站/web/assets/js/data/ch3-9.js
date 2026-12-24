@@ -23,55 +23,33 @@ $$\lim_{x\to0^+}f(x)=-\infty,\quad\lim_{x\to+\infty}f(x)=-\infty,$$
     {
       id: 'ch3-9-q2',
       point: ['第3章 微分中值定理与导数的应用', '函数值与导数的大小比较（选择）'],
-      type: 'calc',
-      score: 10,
-      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
-(1) 设在 $[0,1]$ 上 $f''(x)>0$，则 $f'(0),f'(1),f(1)-f(0)$ 或 $f(0)-f(1)$ 几个数的大小顺序为（　）；
-(A) $f'(1)>f'(0)>f(1)-f(0)$　　(B) $f'(1)>f(1)-f(0)>f'(0)$
-(C) $f(1)-f(0)>f'(1)>f'(0)$　　(D) $f'(1)>f(0)-f(1)>f'(0)$
-(2) 设 $f'(x_0)=f''(x_0)=0,f'''(x_0)>0$，则（　）。
-(A) $f'(x_0)$ 是 $f'(x)$ 的极大值　　(B) $f(x_0)$ 是 $f(x)$ 的极大值
-(C) $f(x_0)$ 是 $f(x)$ 的极小值　　(D) $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点`,
-      ans: String.raw`(1) 由拉格朗日中值定理知 $f(1)-f(0)=f'(\xi)$，其中 $\xi\in(0,1)$. 由于 $f''(x)>0$，$f'(x)$ 单调增加，故 $f'(0)<f'(\xi)<f'(1)$. 即
-$$f'(0)<f(1)-f(0)<f'(1).$$
-因此应填(B).
-(2) 解法一　取 $f(x)=x^3$，$f'(x)=3x^2$，$f''(x)=6x$，$f'''(x)=6>0$，$x_0=0$，符合题意，但明显排除(A)、(B)、(C). 因此应填(D).
-解法二　由已知条件及 $f'''(x_0)=\lim\limits_{x\to x_0}\dfrac{f''(x)-f''(x_0)}{x-x_0}=\lim\limits_{x\to x_0}\dfrac{f''(x)}{x-x_0}>0$ 知，在 $x_0$ 某邻域内，当 $x<x_0$ 时，$f''(x)<0$；当 $x>x_0$ 时，$f''(x)>0$，所以 $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点.
-由此可知，在 $x_0$ 的某去心邻域内有 $f'(x)>f'(x_0)=0$，所以 $f(x)$ 在 $x_0$ 的某邻域内是单调增加的，从而 $f(x_0)$ 不是 $f(x)$ 的极值. 再由已知条件及极值的第二充分判别法知，$f'(x_0)$ 是 $f'(x)$ 的极小值. 综上所述，本题只能选(D).`,
+      type: 'choice',
+      score: 3,
+      q: String.raw`设在 $[0,1]$ 上 $f''(x)>0$，则（　）。`,
+      opts: [String.raw`$f'(1)>f'(0)>f(1)-f(0)$`, String.raw`$f'(1)>f(1)-f(0)>f'(0)$`, String.raw`$f(1)-f(0)>f'(1)>f'(0)$`, String.raw`$f'(1)>f(0)-f(1)>f'(0)$`],
+      ans: 'B',
       exp: String.raw`由 $f''>0$ 知 $f'$ 单调增，再用拉格朗日中值定理比较 $f(1)-f(0)$ 与 $f'(0),f'(1)$。`,
-      rubric: [
-        {text: String.raw`第(1)小题正确`, score: 5},
-        {text: String.raw`第(2)小题正确`, score: 5}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-9-q3',
       point: ['第3章 微分中值定理与导数的应用', '中值定理结论反例的构造'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`列举一个函数 $f(x)$ 满足：$f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内除某一点外处处可导，但在 $(a,b)$ 内不存在点 $\xi$，使 $f(b)-f(a)=f'(\xi)(b-a)$。`,
-      ans: String.raw`取 $f(x)=|x|$，区间为 $[-1,1]$. 函数 $f(x)$ 在 $[-1,1]$ 上连续，在 $(-1,1)$ 内除点 $x=0$ 外处处可导，但 $f(x)$ 在 $(-1,1)$ 内不存在点 $\xi$，使 $f'(\xi)=0$，即不存在 $\xi\in(-1,1)$，使 $f(1)-f(-1)=f'(\xi)[1-(-1)]$.`,
+      type: 'tf',
+      score: 2,
+      q: String.raw`判断：$f(x)=|x|$ 在 $[-1,1]$ 上连续、在 $(-1,1)$ 内除 $x=0$ 外处处可导，且存在 $\xi\in(-1,1)$ 使 $f(1)-f(-1)=f'(\xi)\cdot2$。`,
+      ans: false,
       exp: String.raw`取在分段点不可导的分段函数（如折线），说明不存在满足结论的 $\xi$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-9-q4',
       point: ['第3章 微分中值定理与导数的应用', '导数极限与函数差的极限'],
-      type: 'calc',
-      score: 8,
-      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，求 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]$。`,
-      ans: String.raw`由拉格朗日中值定理知
-$$f(x+a)-f(x)=f'(\xi)a,$$
-$\xi$ 介于 $x$ 与 $x+a$ 之间，当 $x\to\infty$ 时，$\xi\to\infty$. 故
-$$\lim_{x\to\infty}[f(x+a)-f(x)]=\lim_{\xi\to\infty}f'(\xi)a=ka.$$`,
+      type: 'fill',
+      score: 2,
+      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，则 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]=$______。`,
+      ans: String.raw`$ka$`,
       exp: String.raw`由 $f'(x)\to k$ 用拉格朗日中值定理或洛必达法则求差商极限 $\lim[f(x+a)-f(x)]$。`,
-      rubric: [
-        {text: String.raw`主要步骤与变形正确`, score: 5},
-        {text: String.raw`最终结果正确`, score: 3}
-      ]
+      rubric: []
     },
     {
       id: 'ch3-9-q5',

@@ -5,7 +5,7 @@ export const SITE = {
   brand: '线性代数',
   logo: '线',
   heroTitle: '{total}道课后题，按步骤自评。',
-  heroLead: '按节练习，先自己写，再看参考答案与评分标准，对照评分标准逐项勾选得分；也可以按范围、薄弱点或真题题型模板组一份模拟卷。',
+  heroLead: '按节练习，先自己写，再看参考答案与评分标准，对照评分标准逐项勾选得分；也可以按范围、薄弱点或试卷结构模板组一份模拟卷。',
   setsTitle: '章节练习',
   setsSub: '含参考答案与评分标准',
   footerCredit: '题目来自同济《线性代数》第六版课后习题；参考答案整理自教材习题答案与《学习辅导与习题全解》，评分标准由AI整理，仅供学习交流。',
@@ -20,11 +20,13 @@ export const SITE = {
 
 export const TYPES = {
   choice: {name: '单项选择题', short: '单选', color: 'var(--cyan)', bg: 'rgba(62,233,255,.12)', auto: true},
+  fill:   {name: '填空题', short: '填空', color: 'var(--amber)', bg: 'rgba(255,196,107,.12)', auto: true},
+  tf:     {name: '判断对错', short: '判断', color: 'var(--green)', bg: 'rgba(88,230,160,.12)', auto: true},
   calc:   {name: '解答题（自评）', short: '解答', color: 'var(--red)', bg: 'rgba(255,107,133,.12)', auto: false}
 };
-export const TYPE_ORDER = ['choice', 'calc'];
+export const TYPE_ORDER = ['choice', 'fill', 'tf', 'calc'];
 
-/* 教材章节：第6章带星号，已上线供练习，不纳入考试范围。 */
+/* 教材章节：第6章带星号，已上线供练习，默认不勾选。 */
 export const CHAPTERS = [
   {no: 1, name: '第1章 行列式'},
   {no: 2, name: '第2章 矩阵及其运算'},
@@ -36,15 +38,14 @@ export const CHAPTERS = [
 
 export const EXAM = {
   minutes: 120,
-  note: '考试范围：第1–5章；第6章带*，仅作练习不纳入组卷',
-  defaultChapters: [1, 2, 3, 4, 5],
-  cutoff: {}
+  /* 默认勾选第1–5章，第6章带*，可在组卷页自行勾选。 */
+  defaultChapters: [1, 2, 3, 4, 5]
 };
 
-/* 按 README 中的内招/外招真题题型与分值整理。真题原文不上线，这里只保留结构。 */
+/* 试卷结构模板：只保留题型与分值结构，均按教材题目抽取。 */
 export const EXAM_TEMPLATES = [
   {
-    id: 'gn-a', name: '内招模板A', source: '对齐2017-2018内招',
+    id: 'gn-a', name: '结构模板A',
     sections: [
       {name: '填空', kind: 'fill', count: 10, score: 2},
       {name: '选择', kind: 'choice', count: 10, score: 2},
@@ -53,7 +54,7 @@ export const EXAM_TEMPLATES = [
     ]
   },
   {
-    id: 'gn-b', name: '内招模板B', source: '对齐2016-2017内招',
+    id: 'gn-b', name: '结构模板B',
     sections: [
       {name: '填空', kind: 'fill', count: 10, score: 2},
       {name: '选择', kind: 'choice', count: 10, score: 2},
@@ -63,7 +64,7 @@ export const EXAM_TEMPLATES = [
     ]
   },
   {
-    id: 'gn-c', name: '内招模板C', source: '对齐2022-2023内招',
+    id: 'gn-c', name: '结构模板C',
     sections: [
       {name: '填空', kind: 'fill', count: 10, score: 1},
       {name: '选择', kind: 'choice', count: 5, score: 2},
@@ -72,7 +73,7 @@ export const EXAM_TEMPLATES = [
     ]
   },
   {
-    id: 'wz-a', name: '外招模板A', source: '对齐2021-2022外招',
+    id: 'wz-a', name: '结构模板D',
     sections: [
       {name: '填空', kind: 'fill', count: 5, scores: [3, 3, 3, 3, 2]},
       {name: '计算', kind: 'calc', count: 12, scores: [8, 8, 8, 8, 8, 8, 8, 8, 3, 3, 2, 2]},
@@ -80,7 +81,7 @@ export const EXAM_TEMPLATES = [
     ]
   },
   {
-    id: 'wz-b', name: '外招模板B', source: '对齐2020-2021外招',
+    id: 'wz-b', name: '结构模板E',
     sections: [
       {name: '选择', kind: 'choice', count: 5, score: 4},
       {name: '填空', kind: 'fill', count: 5, score: 4},
