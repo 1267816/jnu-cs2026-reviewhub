@@ -2,7 +2,7 @@
    纯逻辑，不碰 DOM；随机源可注入，便于 Node 测试。 */
 import { QUESTIONS, QMAP } from '../data/index.js';
 import { store } from '../core/store.js';
-import { EXAM_TEMPLATES } from '../config.js';
+import { EXAM, CHAPTERS, EXAM_TEMPLATES } from '../config.js';
 import { chapterOf, pointsOf, kindOf, storePointStats } from './points.js';
 
 function shuffleWith(arr, rng) {
@@ -14,11 +14,17 @@ function shuffleWith(arr, rng) {
   return a;
 }
 
+/* 未手动指定考点时，按 EXAM.cutoff 把该章限制在截止考点以内的题目（高数第6章只到几何应用）。 */
 function inScope(q, chapters, points) {
   if (chapters && chapters.length && chapters.indexOf(chapterOf(q)) < 0) return false;
+  const own = pointsOf(q);
   if (points && points.length) {
-    const own = pointsOf(q);
     if (!own.some(p => points.indexOf(p) >= 0)) return false;
+  } else if (EXAM.cutoff) {
+    for (const no of Object.keys(EXAM.cutoff)) {
+      const ch = Object.values(CHAPTERS).find(c => String(c.no) === String(no));
+      if (ch && chapterOf(q) === ch.name && own.indexOf(EXAM.cutoff[no]) < 0) return false;
+    }
   }
   return true;
 }

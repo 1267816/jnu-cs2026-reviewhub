@@ -10,7 +10,7 @@ import { fixSymbols } from './core/judge.js';
 import { curQ, resumeSaved, savedForSet, clearSession, persistSession,
          answeredCount, stopTimer, startTimer, startSession } from './domain/session.js';
 import { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill,
-         revealCalc, selfAssess, overrideCorrect, go, jump, finishExam, sessionStats } from './domain/quiz-flow.js';
+         revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, finishExam, sessionStats } from './domain/quiz-flow.js';
 import { buildSyncLink, syncSignature } from './domain/sync.js';
 import { planExam, examSessionOpts } from './domain/exam.js';
 import { viewHome } from './ui/home.js';
@@ -227,8 +227,12 @@ export function bindEvents() {
       revealCalc();
       return;
     }
-    if (act === 'calc:self') {
-      selfAssess(el.dataset.v);
+    if (act === 'calc:item') {
+      toggleCalcItem(Number(el.dataset.i));
+      return;
+    }
+    if (act === 'calc:all') {
+      setCalcAll(el.dataset.v);
       return;
     }
     if (act === 'override') {

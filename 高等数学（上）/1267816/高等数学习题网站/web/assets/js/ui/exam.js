@@ -37,7 +37,10 @@ function pointsOfChapters(chs) {
   const cat = catalog();
   const out = [];
   cat.forEach(c => {
-    if (chs.includes(c.chapter)) c.points.forEach(p => out.push(p));
+    if (!chs.includes(c.chapter)) return;
+    const meta = CHAPTERS.find(x => x.name === c.chapter);
+    const cut = meta && EXAM.cutoff ? EXAM.cutoff[meta.no] : null;
+    c.points.forEach(p => { if (!cut || p === cut) out.push(p); });
   });
   return out;
 }
@@ -123,7 +126,7 @@ function viewExam() {
         <div class="spacer"></div>
         <button class="btn ghost" data-act="home">返回题库</button>
       </div>
-      <p class="exam-lead">组卷后可中途退出，进度保存在本机；交卷后选择题自动判分，解答题逐题看参考答案按三档自评，错题进入错题本。</p>
+      <p class="exam-lead">组卷后可中途退出，进度保存在本机；交卷后选择题自动判分，解答题逐题看参考答案并按评分标准逐项自评，未满分的题进入错题本。</p>
 
       <div class="card exam-builder">
         <section class="exam-step">

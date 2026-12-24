@@ -50,7 +50,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
       point: ['第1章 函数与极限', '无穷小阶的比较'],
       type: 'choice',
       score: 4,
-      q: String.raw`*3(1). 设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有（　）。`,
+      q: String.raw`设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有（　）。`,
       opts: [
         String.raw`$f(x)$ 与 $x$ 是等价无穷小`,
         String.raw`$f(x)$ 与 $x$ 同阶但非等价无穷小`,
@@ -68,7 +68,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
       point: ['第1章 函数与极限', '间断点类型的判定'],
       type: 'choice',
       score: 4,
-      q: String.raw`*3(2). 设 $f(x)=\dfrac{e^{\frac{1}{x}}-1}{e^{\frac{1}{x}}+1}$，则 $x=0$ 是 $f(x)$ 的（　）。`,
+      q: String.raw`设 $f(x)=\dfrac{e^{\frac{1}{x}}-1}{e^{\frac{1}{x}}+1}$，则 $x=0$ 是 $f(x)$ 的（　）。`,
       opts: [
         '可去间断点',
         '跳跃间断点',

@@ -1,6 +1,8 @@
 /* 同步域：把进度压成短码/链接，也负责反向解码与合并。
-   编码格式：2.<题库顺序指纹>.<进度位>.<收藏位>.<错题次数>。
-   进度位每2位：0未答、1完全正确、2没答对、3部分正确。 */
+   编码格式：3.<题库顺序指纹>.<进度位>.<收藏位>.<错题次数>.<部分得分>。
+   进度位每2位：0未答、1完全正确、2没答对、3部分正确；
+   部分得分列出每题得分的 2 倍（36 进制，顺序与进度位中 3 的位置一致）。
+   旧版 2.<...> 码仍可解码，只是部分得分按旧口径回填。 */
 import { SITE } from '../config.js';
 import { store } from '../core/store.js';
 import { QMAP, QUESTIONS } from '../data/index.js';
@@ -9,11 +11,13 @@ function rank(st) {
   return st === 'ok' ? 3 : st === 'partial' ? 2 : st === 'no' ? 1 : 0;
 }
 
-function scoreFor(q, st) {
-  const full = Number(q && q.score) || 0;
-  if (st === 'ok') return full;
-  if (st === 'partial') return Math.round(full * 0.5);
-  return 0;
+function fullOf(q) {
+  return Number(q && q.score) || 0;
+}
+
+function clampScore(q, sc) {
+  const v = Number(sc);
+  return Math.max(0, Math.min(fullOf(q), isFinite(v) ? v : 0));
 }
 
 function exportCode() {
@@ -30,16 +34,21 @@ function mergeProgress(data) {
   const fav = data.fav || data.f || {};
   const scores = data.scores || data.s || {};
   const changed = new Set();
-  /* 只升不降：ok > partial > no */
+  /* 只升不降：ok > partial > no；同为 partial 时取较高的得分 */
   Object.keys(prog).forEach(k => {
     const q = QMAP[k];
     if (!q) return;
     const raw = prog[k];
     const v = raw === 'ok' ? 'ok' : raw === 'partial' ? 'partial' : 'no';
+    const full = fullOf(q);
+    const sc = scores[k] != null ? clampScore(q, scores[k]) : (v === 'ok' ? full : 0);
     const cur = store.progress[k];
     if (!cur || rank(v) > rank(cur)) {
       store.progress[k] = v;
-      store.scores[k] = scores[k] != null ? Number(scores[k]) : scoreFor(q, v);
+      store.scores[k] = sc;
+      changed.add(k);
+    } else if (v === 'partial' && cur === 'partial' && sc > (Number(store.scores[k]) || 0)) {
+      store.scores[k] = sc;
       changed.add(k);
     }
   });
@@ -124,15 +133,19 @@ function encodeSyncCode() {
   });
   const fav = order.map(id => (store.fav[id] ? 1 : 0));
   const counts = [];
+  const pscores = [];
   order.forEach((id, i) => {
     if (state[i] === 2 || state[i] === 3) counts.push((store.wrong[id] || 1).toString(36));
+    if (state[i] === 3) pscores.push(Math.round((Number(store.scores[id]) || 0) * 2).toString(36));
   });
-  return '2.' + orderSig(order) + '.' + packBits(state, 2) + '.' + packBits(fav, 1) + '.' + counts.join(',');
+  return '3.' + orderSig(order) + '.' + packBits(state, 2) + '.' + packBits(fav, 1) + '.'
+    + counts.join(',') + '.' + pscores.join(',');
 }
 
 function decodeSyncCode(code) {
   code = (code || '').trim();
-  if (code.indexOf('2.') === 0) {
+  if (code.indexOf('3.') === 0 || code.indexOf('2.') === 0) {
+    const legacy = code.indexOf('2.') === 0;
     const parts = code.split('.');
     const order = syncOrder();
     if (parts.length < 5 || parts[1] !== orderSig(order)) {
@@ -141,20 +154,28 @@ function decodeSyncCode(code) {
     const state = unpackBits(parts[2], 2, order.length);
     const fav = unpackBits(parts[3], 1, order.length);
     const counts = (parts[4] || '').split(',').filter(Boolean);
-    const p = {}, w = {}, f = {};
-    let ci = 0;
+    const pscores = legacy ? [] : (parts[5] || '').split(',').filter(Boolean);
+    const p = {}, w = {}, f = {}, s = {};
+    let ci = 0, pi = 0;
     order.forEach((id, i) => {
-      if (state[i] === 1) p[id] = 'ok';
-      else if (state[i] === 2) {
+      const q = QMAP[id];
+      if (state[i] === 1) {
+        p[id] = 'ok';
+        s[id] = fullOf(q);
+      } else if (state[i] === 2) {
         p[id] = 'no';
         w[id] = Math.max(1, parseInt(counts[ci++] || '1', 36) || 1);
+        s[id] = 0;
       } else if (state[i] === 3) {
         p[id] = 'partial';
         w[id] = Math.max(1, parseInt(counts[ci++] || '1', 36) || 1);
+        s[id] = legacy
+          ? clampScore(q, Math.round(fullOf(q) * 0.5))
+          : clampScore(q, (parseInt(pscores[pi++] || '0', 36) || 0) / 2);
       }
       if (fav[i]) f[id] = 1;
     });
-    return {p, w, f};
+    return {p, w, f, s};
   }
   if (code.charAt(0) === '{') return JSON.parse(code);
   return JSON.parse(b64dec(code));
@@ -167,7 +188,7 @@ function buildSyncLink() {
 /* 记录指纹：用来判断上次复制之后有没有新作答 */
 function syncSignature() {
   const keys = Object.keys(store.progress).sort();
-  const str = keys.map(k => k + store.progress[k]).join('|')
+  const str = keys.map(k => k + store.progress[k] + ':' + (Number(store.scores[k]) || 0)).join('|')
     + '#' + Object.keys(store.fav).sort().join('|')
     + '#' + Object.keys(store.wrong).sort().map(k => k + (store.wrong[k] || 0)).join('|');
   let h = 5381;

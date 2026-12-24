@@ -6,6 +6,7 @@ import { esc } from '../core/utils.js';
 import { rich } from '../core/format.js';
 import { fmtAns } from '../core/judge.js';
 import { curQ, persistSession, answeredCount, scoreFor } from '../domain/session.js';
+import { rubricScores } from '../domain/progress.js';
 import { app } from '../core/dom.js';
 import { viewHome } from './home.js';
 
@@ -86,7 +87,7 @@ function renderQuiz() {
             <span style="color:var(--green)">●</span> 进度已自动保存，随时退出都能接着做
           </div>
           ${s.mode === 'practice' ? `<div class="card sheet" style="font-size:12.5px;color:var(--dim);line-height:1.9">
-            小提示：解答题先写草稿，点「查看参考答案」后对照评分标准，选完全正确、部分正确或没答对。
+            小提示：解答题先写草稿，点「查看参考答案」后对照评分标准，逐项勾选你做到的步骤，得分自动累计。
           </div>` : ''}
         </aside>
       </div>
@@ -198,7 +199,7 @@ function questionBody(q, ans, showFb, s) {
     const revealed = !!ans.revealed || s.revealed;
     return `<div style="margin-top:18px">
       <textarea class="mono-input" id="calcDraft" rows="4" placeholder="${esc(SITE.placeholders.calc)}" ${revealed ? 'disabled' : ''} spellcheck="false">${esc(ans.v || '')}</textarea>
-      ${revealed ? '' : '<div class="answer-row"><button class="btn primary" data-act="revealCalc">查看参考答案</button><span class="hint">先自己作答，再对照评分标准自评</span></div>'}
+      ${revealed ? '' : '<div class="answer-row"><button class="btn primary" data-act="revealCalc">查看参考答案</button><span class="hint">先自己作答，再对照评分标准逐项自评</span></div>'}
     </div>`;
   }
   return '';
@@ -240,42 +241,46 @@ function feedback(q, ans, s) {
   </div>`;
 }
 
-function rubricHtml(q, s) {
-  const list = Array.isArray(q.rubric) ? q.rubric : [];
-  if (!list.length) return '';
-  const items = list.map(r => {
-    if (r && typeof r === 'object') {
-      const sc = r.score != null ? `<span class="rubric-score">${esc(String(r.score))}分</span>` : '';
-      return `<li>${rich(r.text || '')}${sc}</li>`;
-    }
-    return `<li>${rich(r)}</li>`;
-  }).join('');
-  const full = scoreFor(q, s);
-  return `<div class="rubric"><div class="rubric-title">评分标准（本题满分${full}分）</div><ul>${items}</ul></div>`;
-}
-
 function feedbackCalc(q, ans, s) {
   const full = scoreFor(q, s);
-  const half = Math.round(full * 0.5);
-  const status = ans.status || (ans.ok === true ? 'ok' : (ans.ok === false ? 'no' : ''));
+  const list = Array.isArray(q.rubric) ? q.rubric : [];
+  const pts = rubricScores(q, full);
+  const status = ans.status || '';
   const assessed = !!ans.submitted && !!status;
+  const items = list.map((_, i) => !!(ans.items && ans.items[i]));
+  const got = assessed ? (Number(ans.score) || 0)
+    : list.reduce((sum, r, i) => sum + (items[i] ? (pts[i] || 0) : 0), 0);
   const cls = assessed ? (status === 'ok' ? 'ok' : status === 'partial' ? 'partial' : 'no') : '';
   const head = assessed
-    ? (status === 'ok' ? '✓ 已记为完全正确' : status === 'partial' ? '◐ 已记为部分正确' : '✗ 已记为没答对')
+    ? (status === 'ok' ? '✓ 已记为完全正确' : status === 'partial' ? '◐ 部分正确' : '✗ 没答对')
     : '参考答案与评分标准';
-  const scoreLine = assessed ? `<div class="calc-score">本题得分：<b>${Number(ans.score) || 0}</b> / ${full} 分</div>` : '';
+  const statusText = status === 'ok' ? '完全正确' : status === 'partial' ? '部分正确' : '没答对';
   const ansText = fmtAns(q);
+  const rubricRows = list.map((r, i) => `
+        <li class="rubric-row${items[i] ? ' on' : ''}">
+          <button type="button" class="rubric-dot${items[i] ? ' on' : ''}" data-act="calc:item" data-i="${i}" aria-pressed="${items[i]}" aria-label="第${i + 1}条评分标准${items[i] ? '已得分' : '未得分'}">${items[i] ? '✓' : ''}</button>
+          <span class="rubric-text">${rich(r && r.text || '')}</span>
+          <span class="rubric-score">${esc(String(pts[i] || 0))}分</span>
+        </li>`).join('');
+  const body = list.length
+    ? `<div class="rubric">
+        <div class="rubric-title">评分标准（本题满分${full}分）<span class="rubric-tip">对照步骤勾选得分项，自动累计</span></div>
+        <ul class="rubric-list">${rubricRows}</ul>
+      </div>
+      <div class="calc-score">本题得分：<b>${got}</b> / ${full} 分${assessed ? `（${statusText}）` : ''}</div>
+      <div class="fb-actions calc-assess">
+        <button class="btn sm ${status === 'ok' ? 'primary' : ''}" data-act="calc:all" data-v="ok">全部得分（${full}分）</button>
+        <button class="btn sm ${status === 'no' ? 'primary' : ''}" data-act="calc:all" data-v="no">都没做到（0分）</button>
+      </div>`
+    : `<div class="fb-actions calc-assess">
+        <button class="btn sm ${status === 'ok' ? 'primary' : ''}" data-act="calc:all" data-v="ok">完全正确（${full}分）</button>
+        <button class="btn sm ${status === 'no' ? 'primary' : ''}" data-act="calc:all" data-v="no">没答对（0分）</button>
+      </div>`;
   return `<div class="fb calc-fb ${cls}">
     <div class="fb-head">${head}</div>
     ${ansText ? `<div class="fb-line">参考答案：</div><div class="calc-ans">${rich(ansText)}</div>` : ''}
     ${q.exp ? '<div class="fb-exp"><b style="color:var(--txt)">思路提示　</b>' + rich(q.exp) + '</div>' : ''}
-    ${rubricHtml(q, s)}
-    ${scoreLine}
-    <div class="fb-actions calc-assess">
-      <button class="btn sm ${status === 'ok' ? 'primary' : ''}" data-act="calc:self" data-v="ok">完全正确（${full}分）</button>
-      <button class="btn sm ${status === 'partial' ? 'primary' : ''}" data-act="calc:self" data-v="partial">部分正确（约${half}分）</button>
-      <button class="btn sm ${status === 'no' ? 'primary' : ''}" data-act="calc:self" data-v="no">没答对（0分）</button>
-    </div>
+    ${body}
   </div>`;
 }
 

@@ -3,7 +3,7 @@ import { state } from '../core/state.js';
 import { persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
 import { isRight, judgeFill } from '../core/judge.js';
-import { record, normStatus, scoreOf } from './progress.js';
+import { record, rubricScore, statusForScore } from './progress.js';
 import { curQ, clearSession, stopTimer, sessionElapsed, scoreFor } from './session.js';
 import { emit } from '../core/bus.js';
 
@@ -80,7 +80,7 @@ function submitFill(vals) {
   if (s.mode === 'practice') emit('feedback');
 }
 
-/* 解答题：先看参考答案与评分标准，再三档自评。 */
+/* 解答题：先看参考答案与评分标准，再按评分项逐项自评。 */
 function revealCalc() {
   const s = state.session;
   const q = curQ();
@@ -92,26 +92,78 @@ function revealCalc() {
   emit('render');
 }
 
-function selfAssess(v) {
-  const s = state.session;
-  const q = curQ();
-  if (!s || !q || q.type !== 'calc') return;
-  if (s.mode === 'exam' && !s.revealed) return;
-  const a = s.answers[q.id] || {};
-  const status = normStatus(v);
+/* 解答题：查看参考答案与评分标准后，按评分项逐项勾选给分。
+   items[i] 表示第 i 条评分标准是否得分，合计即本题得分；
+   状态由得分推出：满分 ok、0 分 no、其余 partial；未满分的题进入错题本，满分后移出。 */
+function applyCalc(q, s, a, items, forced) {
   const full = scoreFor(q, s);
+  const list = Array.isArray(q.rubric) ? q.rubric : [];
+  let score;
+  if (forced === 'ok') score = full;
+  else if (forced === 'no') score = 0;
+  else score = list.length ? rubricScore(q, items, full) : 0;
+  const status = statusForScore(score, full);
+  const wasSubmitted = a.submitted === true;
+  const prevStatus = a.status || '';
+  const prevScore = wasSubmitted ? Number(a.score) || 0 : -1;
   a.revealed = true;
   a.submitted = true;
+  a.items = list.map((_, i) => !!(items && items[i]));
   a.status = status;
   a.ok = status === 'ok';
-  a.score = scoreOf(q, status, full);
+  a.score = score;
   s.answers[q.id] = a;
-  record(q, status, a.score);
+  if (!wasSubmitted || prevStatus !== status || prevScore !== score) {
+    const own = Number(q.score) || 0;
+    const recScore = full !== own && full > 0 && own > 0
+      ? (status === 'ok' ? own : status === 'no' ? 0 : Math.max(0, Math.min(own, Math.round(score * own / full))))
+      : score;
+    record(q, status, recScore, false, !!a.wrongLogged);
+    a.wrongLogged = status !== 'ok';
+  }
   if (s.mode === 'exam' && s.finished) {
     state.lastResult = {session: s, elapsed: Math.round(sessionElapsed(s)), ...sessionStats(s)};
   }
   emit('render');
-  emit('toast', status === 'ok' ? '已记为完全正确' : status === 'partial' ? '已记为部分正确，已放入错题本' : '已记为没答对，已放入错题本');
+  emit('toast', status === 'ok' ? `已记满分 ${full} 分，移出错题本` : `已记 ${score} 分，留在错题本`);
+}
+
+/* 进入评分项勾选前，确保该题处于可自评状态：练习需先点开参考答案，考试交卷回看时可直接自评。 */
+function calcTarget(q, s) {
+  if (!s || !q || q.type !== 'calc') return null;
+  if (s.mode === 'exam' && !s.revealed) return null;
+  let a = s.answers[q.id];
+  if (!a) {
+    if (!s.revealed) return null;
+    a = s.answers[q.id] = {};
+  }
+  if (!a.revealed) {
+    if (!s.revealed) return null;
+    a.revealed = true;
+  }
+  return a;
+}
+
+function toggleCalcItem(i) {
+  const s = state.session;
+  const q = curQ();
+  const a = calcTarget(q, s);
+  if (!a) return;
+  const list = Array.isArray(q.rubric) ? q.rubric : [];
+  if (i < 0 || i >= list.length) return;
+  const items = list.map((_, k) => !!(a.items && a.items[k]));
+  items[i] = !items[i];
+  applyCalc(q, s, a, items);
+}
+
+function setCalcAll(v) {
+  const s = state.session;
+  const q = curQ();
+  const a = calcTarget(q, s);
+  if (!a) return;
+  const list = Array.isArray(q.rubric) ? q.rubric : [];
+  const all = v === 'ok';
+  applyCalc(q, s, a, list.map(() => all), all ? 'ok' : 'no');
 }
 
 function overrideCorrect() {
@@ -238,5 +290,5 @@ function finishExam(auto) {
 }
 
 export {selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill,
-        revealCalc, selfAssess, overrideCorrect, go, jump, sessionStats,
+        revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, sessionStats,
         finishPractice, finishExam};

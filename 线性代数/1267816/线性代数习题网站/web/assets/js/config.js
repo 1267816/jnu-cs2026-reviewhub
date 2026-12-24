@@ -5,10 +5,10 @@ export const SITE = {
   brand: '线性代数',
   logo: '线',
   heroTitle: '{total}道课后题，按步骤自评。',
-  heroLead: '按节练习，先自己写，再看参考答案与评分标准，选完全正确、部分正确或没答对；也可以按范围、薄弱点或真题题型模板组一份模拟卷。',
+  heroLead: '按节练习，先自己写，再看参考答案与评分标准，对照评分标准逐项勾选得分；也可以按范围、薄弱点或真题题型模板组一份模拟卷。',
   setsTitle: '章节练习',
   setsSub: '含参考答案与评分标准',
-  footerCredit: '题目来自同济《线性代数》第六版课后习题；解答与评分标准由AI重写，仅供学习交流。',
+  footerCredit: '题目来自同济《线性代数》第六版课后习题；参考答案整理自教材习题答案与《学习辅导与习题全解》，评分标准由AI整理，仅供学习交流。',
   downloadName: '线性代数答题记录.json',
   themeKey: 'reviewhub.nav.theme',
   placeholders: {
@@ -24,18 +24,19 @@ export const TYPES = {
 };
 export const TYPE_ORDER = ['choice', 'calc'];
 
-/* 教材章节：第6章带星号，暂不纳入题库与考试范围。 */
+/* 教材章节：第6章带星号，已上线供练习，不纳入考试范围。 */
 export const CHAPTERS = [
   {no: 1, name: '第1章 行列式'},
   {no: 2, name: '第2章 矩阵及其运算'},
   {no: 3, name: '第3章 矩阵的初等变换与线性方程组'},
   {no: 4, name: '第4章 向量组的线性相关性'},
-  {no: 5, name: '第5章 相似矩阵及二次型'}
+  {no: 5, name: '第5章 相似矩阵及二次型'},
+  {no: 6, name: '第6章 线性空间与线性变换'}
 ];
 
 export const EXAM = {
   minutes: 120,
-  note: '范围：第1–5章，第6章带*暂不纳入',
+  note: '考试范围：第1–5章；第6章带*，仅作练习不纳入组卷',
   defaultChapters: [1, 2, 3, 4, 5],
   cutoff: {}
 };
