@@ -2,9 +2,9 @@
 import { state } from '../core/state.js';
 import { persist } from '../core/store.js';
 import { QMAP } from '../data/index.js';
-import { isRight, normAns } from '../core/judge.js';
+import { isRight, judgeCodefill } from '../core/judge.js';
 import { record } from './progress.js';
-import { curQ, clearSession, stopTimer } from './session.js';
+import { curQ, clearSession, stopTimer, sessionElapsed } from './session.js';
 import { emit } from '../core/bus.js';
 
 function selectAnswer(v){
@@ -32,6 +32,7 @@ function submitText(val){
   if(!s) return;
   const a = s.answers[q.id] || {};
   if(a.submitted && s.mode !== 'exam') return;
+  if(s.mode === 'exam' && s.revealed) return;
   const ok = isRight(q, val);
   s.answers[q.id] = {v:val, ok, submitted:true};
   if(s.mode==='practice') record(q, ok);
@@ -40,10 +41,12 @@ function submitText(val){
 }
 function submitCodefill(vals){
   const s = state.session, q = curQ();
-  if(!s) return;
+  if(!s || !q) return;
+  const a = s.answers[q.id] || {};
+  if(a.submitted && s.mode !== 'exam') return;
+  if(s.mode === 'exam' && s.revealed) return;
   vals = Array.isArray(vals) ? vals : [];
-  const parts = q.blanks.map((b,i)=> b.a.some(x=>normAns(x)===normAns(vals[i]||'')));
-  const ok = parts.every(Boolean);
+  const {ok, parts} = judgeCodefill(q, vals);
   s.answers[q.id] = {v:vals, ok, submitted:true, parts};
   if(s.mode==='practice') record(q, ok);
   emit('render');
@@ -76,45 +79,58 @@ function jump(i){
   const s = state.session; if(!s) return;
   s.idx = Math.max(0, Math.min(s.ids.length-1, i));
   emit('render');
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function sessionStats(s){
   let ok=0, no=0, answered=0;
   s.ids.forEach(id=>{
     const a = s.answers[id];
-    if(a && (a.submitted || a.v != null)){
-      answered++;
-      const right = (a.ok === true) || (a.ok == null && isRight(QMAP[id], a.v));
-      right ? ok++ : no++;
-    }
+    const counted = a && (a.submitted || (s.mode==='exam' && a.v != null));
+    if(!counted) return;
+    answered++;
+    const right = (a.ok === true) || (a.ok == null && isRight(QMAP[id], a.v));
+    right ? ok++ : no++;
   });
   return {ok, no, answered, total:s.ids.length};
 }
 function finishPractice(){
   const s = state.session;
+  if(!s) return;
+  if(s.finished && state.lastResult){
+    state.lastResult = {session:s, elapsed:state.lastResult.elapsed != null ? state.lastResult.elapsed : Math.round(sessionElapsed(s)), ...sessionStats(s)};
+    stopTimer();
+    emit('result');
+    return;
+  }
   s.revealed = true;
   s.finished = true;
-  state.lastResult = {session:s, ...sessionStats(s)};
+  state.lastResult = {session:s, elapsed:Math.round(sessionElapsed(s)), ...sessionStats(s)};
   clearSession();
   stopTimer();
   emit('result');
 }
 function finishExam(auto){
   const s = state.session;
-  if(s.revealed) return;
+  if(!s || s.revealed) return;
   s.revealed = true;
   s.ids.forEach(id=>{
     const a = s.answers[id];
     if(a && (a.submitted || a.v != null)){
       const q = QMAP[id];
-      a.ok = isRight(q, a.v);
+      if(q.type==='codefill'){
+        const res = judgeCodefill(q, a.v);
+        a.ok = res.ok; a.parts = res.parts;
+      }else{
+        a.ok = isRight(q, a.v);
+      }
       a.submitted = true;
-      record(q, a.ok);
+      record(q, a.ok, true);
     }
   });
   persist();
   s.finished = true;
-  state.lastResult = {session:s, ...sessionStats(s)};
+  state.lastResult = {session:s, elapsed:Math.round(sessionElapsed(s)), ...sessionStats(s)};
   clearSession();
   stopTimer();
   emit('result', auto ? '时间到，已自动交卷' : '');

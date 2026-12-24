@@ -18,14 +18,15 @@ function renderQuiz(){
   const ans = s.answers[q.id] || {};
   const submitted = !!ans.submitted;
   const showFb = submitted && (s.mode==='practice' || s.revealed);
+  const hideJudge = s.mode==='exam' && !s.revealed;
 
   const sheet = s.ids.map((id,i)=>{
     const a = s.answers[id];
     let cls = '';
-    if(a && a.submitted) cls = a.ok ? 'ok' : 'no';
+    if(a && a.submitted) cls = hideJudge ? 'done' : (a.ok ? 'ok' : 'no');
     else if(a && a.v != null) cls = 'done';
     if(i===s.idx) cls += ' cur';
-    return `<button class="${cls}" data-act="jump" data-i="${i}">${i+1}</button>`;
+    return `<button class="${cls}" data-act="jump" data-i="${i}" aria-label="第${i+1}题"${i===s.idx?' aria-current="true"':''}>${i+1}</button>`;
   }).join('');
 
   app.innerHTML = `
@@ -59,10 +60,9 @@ function renderQuiz(){
             <h4><span>答题卡</span><span style="font-family:var(--mono)">${s.idx+1}/${total}</span></h4>
             <div class="sheet-grid">${sheet}</div>
             <div class="legend">
-              <span><i style="background:rgba(63,224,160,.6)"></i>答对</span>
-              <span><i style="background:rgba(255,107,133,.6)"></i>答错</span>
-              <span><i style="background:rgba(62,233,255,.5)"></i>已答</span>
-              <span><i style="background:var(--panel-2);border:1px solid var(--line)"></i>未答</span>
+              ${hideJudge
+                ? '<span><i style="background:rgba(62,233,255,.5)"></i>已答</span><span><i style="background:var(--panel-2);border:1px solid var(--line)"></i>未答</span>'
+                : '<span><i style="background:rgba(63,224,160,.6)"></i>答对</span><span><i style="background:rgba(255,107,133,.6)"></i>答错</span><span><i style="background:rgba(62,233,255,.5)"></i>已答</span><span><i style="background:var(--panel-2);border:1px solid var(--line)"></i>未答</span>'}
             </div>
           </div>
           <div class="card sheet">
@@ -83,6 +83,7 @@ function renderQuiz(){
         </aside>
       </div>
     </div>
+    <button type="button" class="sheet-fab" data-act="sheet:jump">答题卡 <b>${s.idx+1}/${total}</b></button>
   </div>`;
   persistSession();
 }
@@ -94,7 +95,7 @@ function questionHead(q, s){
     <span class="badge ${q.type}">${TYPES[q.type].name}</span>
     <span class="idx">${q.setLabel} · 第 ${q.num} 题</span>
     ${s.mode==='exam' && s.revealed ? '<span class="chip">解析已开放</span>':''}
-    <button class="fav ${fav?'on':''}" data-act="fav" title="收藏（F）">${fav?'★':'☆'}</button>
+    <button class="fav ${fav?'on':''}" data-act="fav" title="收藏（F）" aria-label="${fav?'取消收藏':'收藏本题'}" aria-pressed="${fav}">${fav?'★':'☆'}</button>
   </div>`;
 }
 
@@ -103,14 +104,15 @@ function questionBody(q, ans, showFb, s){
     return '<div class="opts">' + q.opts.map((o,i)=>{
       const key = 'ABCD'[i];
       let cls = '';
+      let mark = '';
       const chosen = ans.v === key;
       if(showFb){
-        if(key === q.ans) cls = 'correct';
-        else if(chosen) cls = 'wrong';
+        if(key === q.ans){ cls = 'correct'; mark = '<span class="mark ok" aria-hidden="true">✓</span>'; }
+        else if(chosen){ cls = 'wrong'; mark = '<span class="mark no" aria-hidden="true">✗</span>'; }
         else cls = 'dimmed';
       }else if(chosen) cls = 'sel';
-      return `<button class="opt ${cls}" data-act="opt" data-v="${key}">
-        <span class="key">${key}</span><span class="txt">${esc(o)}</span></button>`;
+      return `<button class="opt ${cls}" data-act="opt" data-v="${key}" aria-pressed="${chosen}">
+        <span class="key">${key}</span><span class="txt">${esc(o)}</span>${mark}</button>`;
     }).join('') + '</div>' + confirmRow(ans, !!ans.submitted);
   }
   if(q.type==='tf'){
@@ -118,11 +120,14 @@ function questionBody(q, ans, showFb, s){
     return '<div class="tf-row">' + opts.map(o=>{
       const chosen = String(ans.v) === o.v;
       let cls = '';
+      let mark = '';
       if(showFb){
         const isAns = (q.ans ? '1' : '0') === o.v;
-        if(isAns) cls='correct'; else if(chosen) cls='wrong'; else cls='dimmed';
+        if(isAns){ cls='correct'; mark = '<span class="mark ok" aria-hidden="true">✓</span>'; }
+        else if(chosen){ cls='wrong'; mark = '<span class="mark no" aria-hidden="true">✗</span>'; }
+        else cls='dimmed';
       }else if(chosen) cls='sel';
-      return `<button class="opt ${cls}" data-act="tf" data-v="${o.v}"><span class="txt">${o.label}</span></button>`;
+      return `<button class="opt ${cls}" data-act="tf" data-v="${o.v}" aria-pressed="${chosen}"><span class="txt">${o.label}</span>${mark}</button>`;
     }).join('') + '</div>' + confirmRow(ans, !!ans.submitted);
   }
   if(q.type==='fill'){
@@ -134,7 +139,7 @@ function questionBody(q, ans, showFb, s){
   if(q.type==='output'){
     return `<div style="margin-top:18px">
       <textarea class="mono-input" id="ansInput" rows="4" placeholder="在这里写出程序的运行结果，多行结果请分行输入" ${showFb?'disabled':''} spellcheck="false">${esc(ans.v||'')}</textarea>
-      ${showFb?'':'<div class="answer-row"><button class="btn primary" data-act="submit">提交答案</button><span style="font-size:12px;color:var(--dim);align-self:center">回车换行 · Ctrl+Enter 提交 · 忽略空格与大小写</span></div>'}
+      ${showFb?'':'<div class="answer-row"><button class="btn primary" data-act="submit">提交答案</button><span style="font-size:12px;color:var(--dim);align-self:center">回车换行 · Ctrl+Enter 提交 · 忽略多余空格与大小写</span></div>'}
     </div>`;
   }
   if(q.type==='codefill'){
@@ -156,9 +161,9 @@ function feedback(q, ans, s){
   const ok = ans.ok;
   let ansHtml = '';
   if(q.type==='codefill'){
-    ansHtml = '<div class="fb-line">参考答案：</div><pre>' + q.blanks.map((b,i)=>
+    ansHtml = '<div class="fb-line">参考答案：</div><pre>' + esc(q.blanks.map((b,i)=>
       '空'+(CIRCLED[i]||(i+1))+'  '+b.a[0]
-    ).join('\n') + '</pre>';
+    ).join('\n')) + '</pre>';
   }else if(q.type==='output'){
     ansHtml = '<div class="fb-line">参考答案：</div><pre>'+esc(q.ans[0])+'</pre>';
   }else{

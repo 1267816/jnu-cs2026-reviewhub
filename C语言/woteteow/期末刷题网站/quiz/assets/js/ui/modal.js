@@ -2,7 +2,7 @@
 import { store, persist } from '../core/store.js';
 import { esc } from '../core/utils.js';
 import { openModal, closeModal, toast, copyText } from '../core/dom.js';
-import { exportCode, decodeSyncCode, mergeProgress } from '../domain/sync.js';
+import { exportCode, decodeSyncCode, mergeProgress, syncSignature } from '../domain/sync.js';
 import { emit } from '../core/bus.js';
 
 function showExport(){
@@ -53,6 +53,7 @@ function doImport(){
     toast('这段内容里没有可用的记录'); return;
   }
   const n = mergeProgress(data);
+  store.lastSyncSig = syncSignature();
   persist(); closeModal(); emit('render');
   toast('已导入 ' + n + ' 题练习记录');
 }

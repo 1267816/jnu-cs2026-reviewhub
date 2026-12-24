@@ -13,20 +13,24 @@ function mergeProgress(data){
   const prog = data.progress || data.p || {};
   const wrong = data.wrong || data.w || {};
   const fav = data.fav || data.f || {};
-  let n = 0;
+  const changed = new Set();
   /* 只升不降：旧链接不会把已经答对的题改回错，避免打开过期链接回退进度 */
   Object.keys(prog).forEach(k=>{
     if(!QMAP[k]) return;
     const v = prog[k] === 'ok' ? 'ok' : 'no';
     const cur = store.progress[k];
-    if(!cur){ store.progress[k] = v; n++; return; }
-    if(cur === 'no' && v === 'ok'){ store.progress[k] = 'ok'; n++; }
+    if(!cur){ store.progress[k] = v; changed.add(k); return; }
+    if(cur === 'no' && v === 'ok'){ store.progress[k] = 'ok'; changed.add(k); }
   });
   Object.keys(wrong).forEach(k=>{
-    if(QMAP[k]) store.wrong[k] = Math.max(store.wrong[k] || 0, wrong[k] || 1);
+    if(!QMAP[k] || store.progress[k] === 'ok') return;
+    const v = Math.max(1, wrong[k] || 1);
+    if((store.wrong[k] || 0) < v){ store.wrong[k] = v; changed.add(k); }
   });
-  Object.keys(fav).forEach(k=>{ if(QMAP[k]) store.fav[k] = 1; });
-  return n;
+  Object.keys(fav).forEach(k=>{
+    if(QMAP[k] && !store.fav[k]){ store.fav[k] = 1; changed.add(k); }
+  });
+  return changed.size;
 }
 
 function b64dec(str){
@@ -99,7 +103,9 @@ function buildSyncLink(){
 /* 记录指纹：用来判断“上次复制之后有没有新作答” */
 function syncSignature(){
   const keys = Object.keys(store.progress).sort();
-  const str = keys.map(k=>k + store.progress[k]).join('|') + '#' + Object.keys(store.fav).sort().join('|');
+  const str = keys.map(k=>k + store.progress[k]).join('|')
+    + '#' + Object.keys(store.fav).sort().join('|')
+    + '#' + Object.keys(store.wrong).sort().map(k=>k + (store.wrong[k]||0)).join('|');
   let h = 5381;
   for(let i=0;i<str.length;i++) h = (((h*33) ^ str.charCodeAt(i)) >>> 0);
   return keys.length + '.' + h.toString(36);

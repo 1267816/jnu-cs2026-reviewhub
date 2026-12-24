@@ -2,14 +2,14 @@
    所以"按钮点了干什么"永远只需要看这个文件。 */
 import { state } from './core/state.js';
 import { store, persist } from './core/store.js';
-import { SETS, QMAP, QUESTIONS, OBJ_IDS } from './data/index.js';
-import { TYPES, SET_NAMES, EXAM, RANDOM_COUNT } from './config.js';
+import { SETS, QMAP, QUESTIONS } from './data/index.js';
+import { TYPES, TYPE_ORDER, SET_NAMES, EXAM, RANDOM_COUNT } from './config.js';
 import { shuffle } from './core/utils.js';
-import { toast, closeModal, copyText, inputValue, blankValues } from './core/dom.js';
+import { toast, closeModal, copyText, inputValue, blankValues, syncThemeBtn } from './core/dom.js';
 import { emit } from './core/bus.js';
 import { fixSymbols } from './core/judge.js';
 import { curQ, resumeSaved, savedForSet, clearSession, persistSession,
-         answeredCount, startTimer, stopTimer, startSession } from './domain/session.js';
+         answeredCount, stopTimer, startTimer, startSession } from './domain/session.js';
 import { selectAnswer, confirmAnswer, submitText, submitCodefill,
          overrideCorrect, go, jump, finishExam } from './domain/quiz-flow.js';
 import { buildSyncLink, syncSignature } from './domain/sync.js';
@@ -39,11 +39,14 @@ document.addEventListener('click', function(e){
     setTimeout(()=>{ if(state.view==='home') viewHome(); }, 50);
     return;
   }
-  if(act === 'home'){ viewHome(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act === 'home'){ if(state.session) persistSession(); viewHome(); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(act === 'theme'){
     const html = document.documentElement;
     const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
-    html.dataset.theme = next; store.theme = next; persist();
+    html.dataset.theme = next; store.theme = next;
+    try{ localStorage.setItem('reviewhub.nav.theme', next); }catch(e){}
+    persist();
+    syncThemeBtn();
     emit('render');
     return;
   }
@@ -60,6 +63,7 @@ document.addEventListener('click', function(e){
   if(act === 'start:set'){
     const no = +el.dataset.set;
     const set = SETS.find(x=>x.no===no);
+    if(!set) return;
     if(savedForSet(no, set.ids) && resumeSaved()){ window.scrollTo({top:0, behavior:'smooth'}); return; }
     startSession({ids: set.ids, mode:'practice', title: set.name+' · 练习模式', set: no});
     return;
@@ -75,23 +79,28 @@ document.addEventListener('click', function(e){
   }
   if(act === 'start:random'){
     const ids = shuffle(QUESTIONS.map(q=>q.id)).slice(0, RANDOM_COUNT);
-    startSession({ids, mode:'practice', title:'随机 ' + RANDOM_COUNT + ' 题 · 快刷'});
+    startSession({ids, mode:'practice', title:'随机 ' + RANDOM_COUNT + ' 题 · 快刷', fresh:true});
     return;
   }
   if(act === 'start:exam'){
-    const pool = shuffle(OBJ_IDS.slice());
-    const choiceIds = shuffle(pool.filter(id=>QMAP[id].type==='choice')).slice(0, EXAM.choice);
-    const tfIds = shuffle(pool.filter(id=>QMAP[id].type==='tf')).slice(0, EXAM.tf);
-    const fillIds = shuffle(pool.filter(id=>QMAP[id].type==='fill')).slice(0, EXAM.fill);
-    const ids = shuffle([].concat(choiceIds, tfIds, fillIds));
-    const examTotal = EXAM.choice + EXAM.tf + EXAM.fill;
+    const counts = EXAM.counts || {};
+    let ids = [];
+    TYPE_ORDER.forEach(t=>{
+      const pool = shuffle(QUESTIONS.filter(q=>q.type===t).map(q=>q.id));
+      ids = ids.concat(pool.slice(0, counts[t] || 0));
+    });
+    ids = shuffle(ids);
+    const examTotal = ids.length;
     startSession({ids, mode:'exam', title:'模拟考试 · ' + examTotal + ' 题 / ' + EXAM.minutes + ' 分钟', duration: EXAM.minutes*60});
-    toast(EXAM.minutes + ' 分钟内完成 ' + examTotal + ' 道客观题');
+    toast(EXAM.minutes + ' 分钟内完成 ' + examTotal + ' 道题');
     return;
   }
-  if(act === 'view:wrong'){ viewList('wrong'); window.scrollTo({top:0,behavior:'smooth'}); return; }
-  if(act === 'view:fav'){ viewList('fav'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act === 'view:wrong'){ if(state.session) persistSession(); viewList('wrong'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(act === 'view:fav'){ if(state.session) persistSession(); viewList('fav'); window.scrollTo({top:0,behavior:'smooth'}); return; }
   if(act === 'exit'){
+    if(state.session && state.session.finished){
+      stopTimer(); viewHome(); window.scrollTo({top:0,behavior:'smooth'}); return;
+    }
     const a = state.session ? answeredCount(state.session) : 0;
     if(a > 0){ persistSession(); toast('进度已保存，下次进来可以继续'); }
     else { clearSession(); }
@@ -127,7 +136,7 @@ document.addEventListener('click', function(e){
     const q = curQ();
     if(q && state.session){
       delete state.session.answers[q.id];
-      persist(); emit('render'); toast('可以重新作答，作答后会自动更新这条记录');
+      persistSession(); emit('render'); toast('可以重新作答，作答后会自动更新这条记录');
     }
     return;
   }
@@ -135,9 +144,14 @@ document.addEventListener('click', function(e){
     if(!confirm('把这一卷的作答全部清空，从第 1 题重新做？错题本与其它卷的记录不受影响。')) return;
     clearSession();
     state.session.answers = {};
+    state.session.fresh = true;
     state.session.idx = 0;
     state.session.baseElapsed = 0;
     state.session.startAt = Date.now();
+    state.session.revealed = false;
+    state.session.finished = false;
+    state.session._lastSave = 0;
+    startTimer();
     emit('render'); window.scrollTo({top:0, behavior:'smooth'});
     toast('已重置，从第 1 题开始');
     return;
@@ -146,7 +160,7 @@ document.addEventListener('click', function(e){
   if(act === 'prev'){ go(-1); return; }
   if(act === 'jump'){ jump(+el.dataset.i); return; }
   if(act === 'finish'){
-    if(confirm('确定提前交卷？未作答的题会记为错误。')) finishExam();
+    if(confirm('确定提前交卷？未作答的题不计分，也不会进入错题本。')) finishExam();
     return;
   }
   if(act === 'fav'){
@@ -161,19 +175,19 @@ document.addEventListener('click', function(e){
   if(act === 'unwrong'){ delete store.wrong[el.dataset.id]; persist(); viewList('wrong'); return; }
   if(act === 'unfav'){ delete store.fav[el.dataset.id]; persist(); viewList('fav'); return; }
   if(act === 'practice:one'){
-    startSession({ids:[el.dataset.id], mode:'practice', title:'单题重练'});
+    startSession({ids:[el.dataset.id], mode:'practice', title:'单题重练', fresh:true});
     return;
   }
   if(act === 'practice:list'){
     const kind = el.dataset.kind;
     const ids = Object.keys(kind==='wrong'? store.wrong : store.fav).filter(id=>QMAP[id]);
     if(!ids.length) return;
-    startSession({ids, mode:'practice', title:(kind==='wrong'?'错题重练':'收藏重练')+' · '+ids.length+' 题'});
+    startSession({ids, mode:'practice', title:(kind==='wrong'?'错题重练':'收藏重练')+' · '+ids.length+' 题', fresh:true});
     return;
   }
   if(act === 'result:review'){
     if(!s) return;
-    s.idx = 0; s.revealed = true; state.view='quiz'; emit('render'); startTimer();
+    s.idx = 0; s.revealed = true; state.view='quiz'; stopTimer(); emit('render');
     return;
   }
   if(act === 'result:retrywrong'){
@@ -183,7 +197,12 @@ document.addEventListener('click', function(e){
       return a && a.submitted && !a.ok;
     });
     if(!ids.length) return;
-    startSession({ids, mode:'practice', title:'错题重练 · '+ids.length+' 题'});
+    startSession({ids, mode:'practice', title:'错题重练 · '+ids.length+' 题', fresh:true});
+    return;
+  }
+  if(act === 'sheet:jump'){
+    const side = document.querySelector('.quiz-side');
+    if(side) side.scrollIntoView({behavior:'smooth', block:'start'});
     return;
   }
 });
@@ -195,7 +214,8 @@ document.addEventListener('input', function(e){
   if(!q) return;
   if(e.target.id === 'ansInput'){
     const a = s.answers[q.id] || {};
-    if(a.submitted) return;
+    if(a.submitted && s.mode !== 'exam') return;
+    if(s.mode === 'exam' && s.revealed) return;
     const fixed = fixSymbols(e.target.value);
     if(fixed !== e.target.value){
       const pos = e.target.selectionStart;
@@ -207,7 +227,8 @@ document.addEventListener('input', function(e){
   }
   if(e.target.dataset && e.target.dataset.blank != null){
     const a = s.answers[q.id] || {};
-    if(a.submitted) return;
+    if(a.submitted && s.mode !== 'exam') return;
+    if(s.mode === 'exam' && s.revealed) return;
     const fixed = fixSymbols(e.target.value);
     if(fixed !== e.target.value){
       const pos = e.target.selectionStart;

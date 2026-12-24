@@ -1,18 +1,20 @@
 /* 进度域：对错记录、错题本、收藏、统计。 */
 import { store, persist } from '../core/store.js';
-import { QUESTIONS } from '../data/index.js';
+import { QUESTIONS, QMAP } from '../data/index.js';
 import { emit } from '../core/bus.js';
 
 /* ==================== 统计 ==================== */
 function stats(){
-  const ids = Object.keys(store.progress);
+  const ids = Object.keys(store.progress).filter(id=>QMAP[id]);
   let ok = 0;
   ids.forEach(id=>{ if(store.progress[id]==='ok') ok++; });
+  const wrong = Object.keys(store.wrong).filter(id=>QMAP[id]).length;
+  const fav = Object.keys(store.fav).filter(id=>QMAP[id]).length;
   return {
     done: ids.length,
     ok,
-    wrong: Object.keys(store.wrong).length,
-    fav: Object.keys(store.fav).length,
+    wrong,
+    fav,
     acc: ids.length ? ok / ids.length : 0,
     mastery: QUESTIONS.length ? ok / QUESTIONS.length : 0
   };
@@ -29,12 +31,12 @@ function typeStats(type){
   return {total:ids.length, done, ok, acc: done? ok/done : 0};
 }
 
-function record(q, ok){
+function record(q, ok, silent){
   store.progress[q.id] = ok ? 'ok' : 'no';
   if(ok){
     if(store.wrong[q.id]){
       delete store.wrong[q.id];
-      emit('toast', '已从错题本移除 ✓');
+      if(!silent) emit('toast', '已从错题本移除 ✓');
     }
   }else{
     store.wrong[q.id] = (store.wrong[q.id]||0) + 1;

@@ -15,15 +15,27 @@ function normAns(s){
     .replace(/[;]+$/,'')
     .toLowerCase();
 }
+/* 程序结果题：保留换行，行内连续空白压成一个空格，忽略每行首尾空白与空行 */
+function normOutput(s){
+  return fixSymbols(s)
+    .replace(/\r\n?/g,'\n')
+    .split('\n')
+    .map(line=>line.replace(/[ \t\u3000]+/g,' ').trim())
+    .filter((line,i,arr)=>line || (i>0 && i<arr.length-1))
+    .join('\n')
+    .toLowerCase();
+}
+function judgeCodefill(q, vals){
+  const arr = Array.isArray(vals) ? vals : [];
+  const parts = (q.blanks || []).map((b,i)=> b.a.some(a=>normAns(a)===normAns(arr[i]||'')));
+  return {ok: parts.length > 0 && parts.every(Boolean), parts};
+}
 function isRight(q, val){
   if(q.type==='choice') return val === q.ans;
   if(q.type==='tf') return (val==='1' || val===true || val===1) === (q.ans===true);
   if(q.type==='fill') return q.ans.some(a=>normAns(a)===normAns(val));
-  if(q.type==='output') return q.ans.some(a=>normAns(a)===normAns(val));
-  if(q.type==='codefill'){
-    const arr = Array.isArray(val) ? val : [];
-    return q.blanks.every((b,i)=> b.a.some(a=>normAns(a)===normAns(arr[i]||'')));
-  }
+  if(q.type==='output') return q.ans.some(a=>normOutput(a)===normOutput(val));
+  if(q.type==='codefill') return judgeCodefill(q, val).ok;
   return false;
 }
 function fmtAns(q){
@@ -35,4 +47,4 @@ function fmtAns(q){
   return '';
 }
 
-export { SYMBOL_FIX, fixSymbols, normAns, isRight, fmtAns };
+export { SYMBOL_FIX, fixSymbols, normAns, normOutput, judgeCodefill, isRight, fmtAns };

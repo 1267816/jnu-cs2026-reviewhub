@@ -40,7 +40,7 @@ function viewHome(){
     const resumeIdx = svs ? Math.min((svs.idx||0)+1, svs.ids.length) : 0;
     return `
     <article class="card set-card" data-act="start:set" data-set="${s.no}">
-      <div class="no">0${s.no}</div>
+      <div class="no">${String(s.no).padStart(2,'0')}</div>
       <h3>${s.name}</h3>
       <div class="sub">${s.total} 道题，含参考答案与解析</div>
       <div class="bar"><i style="width:${Math.round(ss.pct*100)}%"></i></div>

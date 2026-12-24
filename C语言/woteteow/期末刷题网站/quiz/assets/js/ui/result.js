@@ -1,9 +1,10 @@
 /* 结果视图：结算页与错题回看。 */
 import { state } from '../core/state.js';
 import { QMAP } from '../data/index.js';
-import { TYPES } from '../config.js';
+import { TYPES, CIRCLED } from '../config.js';
 import { esc, mmss } from '../core/utils.js';
 import { fmtAns } from '../core/judge.js';
+import { sessionElapsed } from '../domain/session.js';
 import { markNav } from './nav.js';
 import { viewHome } from './home.js';
 import { app } from '../core/dom.js';
@@ -16,7 +17,7 @@ function viewResult(note){
   const pct = r.total ? Math.round(r.ok/r.total*100) : 0;
   const circ = 2*Math.PI*72;
   const dash = circ*(1-pct/100);
-  const used = Math.round((Date.now()-s.startAt)/1000);
+  const used = r.elapsed != null ? r.elapsed : Math.round(sessionElapsed(s));
   const wrongItems = s.ids.map(id=>QMAP[id]).filter(q=>{
     const a = s.answers[q.id];
     return a && a.submitted && !a.ok;
@@ -75,8 +76,10 @@ function viewResult(note){
                 <span class="badge ${q.type}">${TYPES[q.type].name}</span>
                 <span style="font-size:12px;color:var(--dim);font-family:var(--mono)">${q.setLabel} 第 ${q.num} 题</span>
               </div>
-              <div class="q">${esc(q.q).slice(0,120)}${q.q.length>120?'…':''}</div>
-              <div class="ans">正确答案：<b>${q.type==='codefill'?'见解析':q.type==='output'? esc(q.ans[0]).replace(/\n/g,' / ') : esc(fmtAns(q))}</b></div>
+              <div class="q">${esc(q.q.slice(0,120))}${q.q.length>120?'…':''}</div>
+              <div class="ans">正确答案：<b>${q.type==='codefill'
+                ? q.blanks.map((b,i)=>'空'+(CIRCLED[i]||(i+1))+' '+esc(b.a[0])).join(' / ')
+                : q.type==='output' ? esc(q.ans[0]).replace(/\n/g,' / ') : esc(fmtAns(q))}</b></div>
               ${q.exp?`<div class="exp">解析：${esc(q.exp)}</div>`:''}
             </div>`).join('')}
         </div>

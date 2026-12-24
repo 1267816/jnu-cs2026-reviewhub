@@ -1,0 +1,33 @@
+/* 8. 响应式：断点覆盖，必须最后加载。 */
+/* ============ 响应式 ============ */
+@media(max-width:1040px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .type-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .quiz-wrap{grid-template-columns:1fr;padding-bottom:96px}
+  .quiz-side{position:static;order:2;grid-template-columns:1fr}
+  .sheet-grid{grid-template-columns:repeat(10,1fr)}
+  .sheet-fab{
+    display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:18px;z-index:90;
+    padding:10px 15px;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--bg-soft);color:var(--txt);font-family:inherit;font-size:13px;cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .sheet-fab b{font-family:var(--mono);color:var(--cyan);font-weight:600}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .topbar-in{height:58px;gap:10px}
+  .nav button{padding:7px 9px;font-size:12.5px}
+  .brand small{display:none}
+  .set-grid{grid-template-columns:1fr}
+  .type-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .mine-grid{grid-template-columns:1fr}
+  .qcard{padding:20px 18px}
+  .qstem{font-size:15.5px}
+  .sheet-grid{grid-template-columns:repeat(8,1fr)}
+  .result-head{padding:24px 20px;gap:22px}
+  .hero{padding-top:34px}
+  .hero-actions .btn{flex:1}
+  .code{font-size:12px;padding:13px 14px}
+  .tf-row{grid-template-columns:1fr}
+}

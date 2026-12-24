@@ -250,6 +250,13 @@ var SITES = [
     try { localStorage.setItem('reviewhub.nav.theme', next); } catch (e) {}
     label();
   });
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'reviewhub.nav.theme') return;
+    if (e.newValue === 'light' || e.newValue === 'dark') {
+      document.documentElement.dataset.theme = e.newValue;
+      label();
+    }
+  });
   label();
 })();
 </script>

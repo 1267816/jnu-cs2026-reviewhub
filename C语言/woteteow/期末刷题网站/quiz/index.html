@@ -1,12 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C语言期末冲刺题库</title>
-<meta name="description" content="高级语言程序设计期末刷题站：150 道题的整卷练习、专项训练、模拟考试与错题本，纯静态、无后端。">
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="description" content="高级语言程序设计期末刷题站：150道题的整卷练习、专项训练、模拟考试与错题本，纯静态、无后端。">
+<script>
+/* 主题：优先与导航页共用偏好，其次跟随系统；在样式前执行，避免闪烁 */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('reviewhub.nav.theme'); } catch(e){}
+  if (t !== 'light' && t !== 'dark') {
+    try {
+      var raw = localStorage.getItem('cquiz.v1');
+      if (raw && JSON.parse(raw).theme === 'light') t = 'light';
+    } catch(e){}
+  }
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = t;
+})();
+</script>
 <!-- 样式按层加载，顺序即级联顺序，不可调整 -->
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
@@ -28,13 +43,13 @@
       <button data-act="home" class="on">题库</button>
       <button data-act="view:wrong">错题本</button>
       <button data-act="view:fav">收藏</button>
-      <button class="icon-btn" data-act="theme" title="切换主题" style="margin-left:8px">◐</button>
+      <button class="icon-btn" data-act="theme" aria-label="切换主题" title="切换主题" style="margin-left:8px">◐</button>
     </nav>
   </div>
 </header>
 
 <div id="app"></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="modal"></div>
 <script>
 /* ES Module 在 file:// 下会被浏览器拦截，给出明确提示而不是白屏 */

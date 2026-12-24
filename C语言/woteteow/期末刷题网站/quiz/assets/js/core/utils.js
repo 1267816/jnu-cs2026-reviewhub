@@ -14,9 +14,9 @@ function timeAgo(ts){
   if(!ts) return '';
   const d = Math.max(0, Date.now() - ts);
   if(d < 60*1000) return '刚刚';
-  if(d < 3600*1000) return Math.floor(d/60000) + ' 分钟前';
-  if(d < 86400*1000) return Math.floor(d/3600000) + ' 小时前';
-  return Math.floor(d/86400000) + ' 天前';
+  if(d < 3600*1000) return Math.floor(d/60000) + '分钟前';
+  if(d < 86400*1000) return Math.floor(d/3600000) + '小时前';
+  return Math.floor(d/86400000) + '天前';
 }
 function shuffle(arr){
   const a = arr.slice();

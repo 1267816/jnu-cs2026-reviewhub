@@ -40,7 +40,7 @@ function viewList(kind){
       <div class="ft">
         <button class="btn sm" data-act="practice:one" data-id="${q.id}">单题重练</button>
         <button class="btn sm ghost" data-act="${kind==='wrong'?'unwrong':'unfav'}" data-id="${q.id}">移出${title}</button>
-        ${kind==='wrong'?`<button class="btn sm ghost" data-act="fav" data-id="${q.id}">${store.fav[q.id]?'★ 已收藏':'☆ 收藏'}</button>`:''}
+        ${kind==='wrong'?`<button class="btn sm ghost" data-act="fav" data-id="${q.id}" aria-pressed="${!!store.fav[q.id]}">${store.fav[q.id]?'★ 已收藏':'☆ 收藏'}</button>`:''}
       </div>
     </div>`;
   }).join('');

@@ -10,8 +10,11 @@ const TYPE_ORDER = ['choice','tf','fill','output','codefill'];
 const SET_NAMES = {1:'练习一',2:'练习二',3:'练习三'};
 const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
 
-/* 考试模式参数：改这里即可调整题量与时长 */
-export const EXAM = { minutes: 30, choice: 12, tf: 6, fill: 7 };
+/* 考试模式参数：改这里即可调整题量与时长。默认按50题整卷：15单选+10判断+10填空+8程序结果+7程序填空=50题，110分钟 */
+export const EXAM = {
+  minutes: 110,
+  counts: { choice: 15, tf: 10, fill: 10, output: 8, codefill: 7 }
+};
 /* 随机快刷题量 */
 export const RANDOM_COUNT = 20;
 

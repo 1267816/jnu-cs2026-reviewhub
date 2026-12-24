@@ -19,7 +19,8 @@ function seedAnswers(ids, mode){
     const ok = p === 'ok';
     const a = {submitted:true, ok, prev:true, v:null};
     if(ok){
-      if(q.type==='choice' || q.type==='tf' || q.type==='fill') a.v = q.ans;
+      if(q.type==='choice' || q.type==='tf') a.v = q.ans;
+      else if(q.type==='fill') a.v = Array.isArray(q.ans) ? q.ans[0] : q.ans;
       else if(q.type==='output') a.v = (q.ans && q.ans[0]) || '';
       else if(q.type==='codefill'){
         a.v = q.blanks.map(b=>b.a[0]);
@@ -32,11 +33,12 @@ function seedAnswers(ids, mode){
   });
   return out;
 }
-function makeSession({ids, mode, title, duration, baseElapsed, set, answers}){
+function makeSession({ids, mode, title, duration, baseElapsed, set, answers, fresh}){
   return {
     ids, mode, title, set: set || null,
     idx: 0,
-    answers: answers || seedAnswers(ids, mode),
+    answers: answers || (fresh ? {} : seedAnswers(ids, mode)),
+    fresh: !!fresh,
     startAt: Date.now(),
     baseElapsed: baseElapsed || 0,
     duration: duration || 0,
@@ -69,7 +71,7 @@ function persistSession(){
   if(answeredCount(s) === 0 && s.idx === 0) return;   // 一题没做就不占位
   store.session = {
     ids: s.ids, mode: s.mode, title: s.title, set: s.set || null, idx: s.idx, answers: s.answers,
-    duration: s.duration || 0, elapsed: Math.round(sessionElapsed(s)),
+    duration: s.duration || 0, fresh: !!s.fresh, elapsed: Math.round(sessionElapsed(s)),
     answered: answeredCount(s), savedAt: Date.now()
   };
   persist();
@@ -83,7 +85,8 @@ function resumeSaved(){
   const ids = sv.ids.filter(id=>QMAP[id]);
   if(!ids.length) return false;
   const mode = sv.mode || 'practice';
-  const answers = Object.assign({}, seedAnswers(ids, mode), sv.answers || {});
+  const fresh = !!sv.fresh;
+  const answers = Object.assign({}, fresh ? {} : seedAnswers(ids, mode), sv.answers || {});
   state.session = {
     ids,
     mode,
@@ -91,6 +94,7 @@ function resumeSaved(){
     set: sv.set || null,
     idx: Math.min(sv.idx || 0, ids.length - 1),
     answers,
+    fresh,
     startAt: Date.now(),
     baseElapsed: sv.elapsed || 0,
     duration: sv.duration || 0,
@@ -127,6 +131,7 @@ function stopTimer(){
 function tick(){
   const s = state.session;
   if(!s) return;
+  if(s.finished){ stopTimer(); return; }
   const used = sessionElapsed(s);
   if(s.mode==='exam' && s.duration){
     const left = s.duration - used;

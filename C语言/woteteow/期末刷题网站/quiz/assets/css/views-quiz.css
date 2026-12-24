@@ -60,6 +60,12 @@ html[data-theme="light"] .blank-ref{color:#FFD3E8}
   font-family:var(--mono);font-size:12.5px;font-weight:600;
   border:1px solid var(--line-strong);color:var(--txt-2);transition:.18s;
 }
+.opt .txt{flex:1;min-width:0}
+.opt .mark{flex:0 0 auto;font-size:14px;font-weight:700;line-height:1.6}
+.opt .mark.ok{color:var(--green)}
+.opt .mark.no{color:var(--red)}
+.tf-row .opt .txt{flex:0 0 auto}
+.tf-row .opt .mark{margin-left:8px}
 .opt.sel{border-color:rgba(62,233,255,.6);background:rgba(62,233,255,.09)}
 .opt.sel .key{background:var(--cyan);color:#04121A;border-color:transparent}
 .opt.correct{border-color:rgba(63,224,160,.65);background:rgba(63,224,160,.1)}
@@ -126,3 +132,4 @@ html[data-theme="light"] .fb-line pre{background:#0D1526;color:#DCE6F5}
 .sheet-grid button.cur{outline:2px solid var(--cyan);outline-offset:1px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:11px;color:var(--dim)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.sheet-fab{display:none}

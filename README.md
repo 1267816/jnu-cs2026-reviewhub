@@ -335,6 +335,8 @@ Issue标题示例：
 
 每门课程目录建议放一个README.md。单独下载目录时也能看到来源和免责声明。模板见 [templates/course-readme-template.md](templates/course-readme-template.md)，填写时请一并注明AI使用情况（如有）。
 
+在线习题集网站可参考 [templates/习题集网站框架/](templates/习题集网站框架/README.md)，复制到课程目录后按说明替换配置与题库。
+
 ## 免责声明
 
 本项目为学生自发维护的非官方仓库，不使用校徽或官方标识，不代表暨南大学或相关课程教师立场。

@@ -16,7 +16,7 @@ Object.keys(RAW).forEach(k=>{
   RAW[k].forEach(item=>{
     counters[item.type] = (counters[item.type]||0)+1;
     const q = {
-      id: 's'+setNo+'-'+item.type+'-'+counters[item.type],
+      id: item.id || ('s'+setNo+'-'+item.type+'-'+counters[item.type]),
       set: setNo,
       setLabel: SET_NAMES[setNo],
       type: item.type,
@@ -35,7 +35,7 @@ Object.keys(RAW).forEach(k=>{
   set.total = set.ids.length;
   SETS.push(set);
 });
-const QMAP = {};
+const QMAP = Object.create(null);
 QUESTIONS.forEach(q=>QMAP[q.id]=q);
 const OBJ_IDS = QUESTIONS.filter(q=>q.type==='choice'||q.type==='tf'||q.type==='fill').map(q=>q.id);
 
