@@ -1,9 +1,10 @@
-/* 题目检索面板：Ctrl/Cmd+K 唤起，按题干、考点、思路提示匹配，支持按题型与掌握状态筛选。 */
+/* 题目检索面板：Ctrl/Cmd+K 唤起，按题干、考点、思路提示匹配，支持按考点、题型与掌握状态筛选。 */
 import SEARCH_INDEX from '../data/search-index.js';
 import { QMAP } from '../data/index.js';
 import { TYPES } from '../config.js';
 import { store } from '../core/store.js';
 import { esc } from '../core/utils.js';
+import { rich } from '../core/format.js';
 import { openModal } from '../core/dom.js';
 
 const FILTERS = [
@@ -13,8 +14,16 @@ const FILTERS = [
 const LIMIT = 80;
 let filter = 'all';
 let keyword = '';
+let pointFilter = '';
 let shown = LIMIT;
 
+function allPoints() {
+  const set = new Set();
+  Object.values(QMAP).forEach(q => {
+    if (q.point && q.point[1]) set.add(q.point[1]);
+  });
+  return [...set].sort();
+}
 function hitFilter(item) {
   const id = item.id;
   if (filter === 'all') return true;
@@ -23,13 +32,18 @@ function hitFilter(item) {
   if (filter === 'fav') return !!store.fav[id];
   return store.progress[id] === filter;
 }
+function hitPoint(item) {
+  if (!pointFilter) return true;
+  const q = QMAP[item.id];
+  return !!(q && q.point && q.point.includes(pointFilter));
+}
 function hitKeyword(item) {
   if (!keyword) return true;
   const hay = (item.id + ' ' + item.t + ' ' + item.p + ' ' + item.e + ' ' + (item.o || '') + ' ' + (item.a || '')).toLowerCase();
   return keyword.toLowerCase().split(/\s+/).every(k => hay.indexOf(k) >= 0);
 }
 function matched() {
-  return SEARCH_INDEX.filter(item => QMAP[item.id] && hitFilter(item) && hitKeyword(item));
+  return SEARCH_INDEX.filter(item => QMAP[item.id] && hitFilter(item) && hitPoint(item) && hitKeyword(item));
 }
 function statusTag(id) {
   const st = store.progress[id];
@@ -38,18 +52,25 @@ function statusTag(id) {
   if (st === 'no') return '<span class="s-tag no">没答对</span>';
   return '<span class="s-tag">未练</span>';
 }
+function stemHtml(q) {
+  const s = String(q && q.q || '');
+  let cut = s.length > 160 ? s.slice(0, 160) : s;
+  if (s.length > 160 && (cut.match(/\$/g) || []).length % 2) cut = cut.slice(0, cut.lastIndexOf('$'));
+  return rich(cut.trim() + (s.length > 160 ? '…' : ''));
+}
 function resultHtml(list) {
   if (!list.length) return '<div class="search-empty">没有匹配的题目，换个关键词或筛选条件试试</div>';
   const rows = list.slice(0, shown).map(item => {
     const t = TYPES[item.y] || {short: item.y};
     const q = QMAP[item.id];
-    const pts = (q && q.point || []).join('、');
-    const stem = item.t.length > 130 ? item.t.slice(0, 130) + '…' : item.t;
-    return `<button type="button" class="search-item" data-act="search:open" data-id="${esc(item.id)}">
+    const pts = (q && q.point || []).map((p, i) => i === 0
+      ? `<span class="si-pt">${esc(p)}</span>`
+      : `<button type="button" class="si-pt" data-act="search:point" data-point="${esc(p)}">${esc(p)}</button>`).join('');
+    return `<div class="search-item" role="button" tabindex="0" data-act="search:open" data-id="${esc(item.id)}">
       <div class="si-top"><span class="si-id">${esc(item.id)}</span><span class="si-type">${esc(t.short)}</span>${statusTag(item.id)}${store.fav[item.id] ? '<span class="s-tag fav">★</span>' : ''}</div>
-      <div class="si-stem">${esc(stem)}</div>
-      <div class="si-pts">${esc(pts)}</div>
-    </button>`;
+      <div class="si-stem">${stemHtml(q)}</div>
+      <div class="si-pts">${pts}</div>
+    </div>`;
   }).join('');
   return rows + (list.length > shown
     ? `<button type="button" class="btn sm ghost search-more" data-act="search:more">加载更多（还有${list.length - shown}题）</button>`
@@ -59,8 +80,10 @@ function renderResults() {
   const list = matched();
   const cnt = document.getElementById('searchCount');
   const box = document.getElementById('searchResults');
+  const sel = document.getElementById('searchPoint');
   if (cnt) cnt.textContent = '匹配' + list.length + '题' + (list.length > shown ? '，已显示' + shown + '题' : '');
   if (box) box.innerHTML = resultHtml(list);
+  if (sel) sel.value = pointFilter;
   document.querySelectorAll('[data-act="search:filter"]').forEach(b => {
     b.classList.toggle('on', b.dataset.v === filter);
   });
@@ -68,10 +91,15 @@ function renderResults() {
 function openSearch() {
   filter = 'all';
   keyword = '';
+  pointFilter = '';
   shown = LIMIT;
   openModal(`<div class="search-panel">
     <div class="sp-head"><h3>搜索题目</h3><button class="btn sm ghost" data-act="closeModal">关闭</button></div>
     <input id="searchInput" class="sp-input" type="search" placeholder="输入题干、考点或知识点关键词，支持空格多词" autocomplete="off">
+    <div class="sp-bar">
+      <label class="sp-label" for="searchPoint">考点</label>
+      <select id="searchPoint" class="sp-select"><option value="">全部考点</option>${allPoints().map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
+    </div>
     <div class="sp-filters">${FILTERS.map(f => `<button type="button" class="btn sm ghost sp-filter" data-act="search:filter" data-v="${f.v}">${f.n}</button>`).join('')}</div>
     <div class="sp-count" id="searchCount"></div>
     <div class="sp-list" id="searchResults"></div>
@@ -80,10 +108,12 @@ function openSearch() {
   const mod = document.querySelector('#modal .modal');
   if (mod) mod.classList.add('modal-wide');
   const input = document.getElementById('searchInput');
+  const sel = document.getElementById('searchPoint');
   if (input) {
     input.focus();
     input.addEventListener('input', () => { keyword = input.value.trim(); shown = LIMIT; renderResults(); });
   }
+  if (sel) sel.addEventListener('change', () => { pointFilter = sel.value; shown = LIMIT; renderResults(); });
   renderResults();
 }
 function setFilter(v) {
@@ -91,8 +121,13 @@ function setFilter(v) {
   shown = LIMIT;
   renderResults();
 }
+function setPoint(p) {
+  pointFilter = p === pointFilter ? '' : (p || '');
+  shown = LIMIT;
+  renderResults();
+}
 function moreResults() {
   shown += LIMIT;
   renderResults();
 }
-export { openSearch, setFilter, moreResults, renderResults };
+export { openSearch, setFilter, setPoint, moreResults, renderResults };

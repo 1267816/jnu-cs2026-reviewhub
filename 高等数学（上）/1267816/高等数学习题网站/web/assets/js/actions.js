@@ -17,7 +17,7 @@ import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
 import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
-import { openSearch, setFilter, moreResults } from './ui/search.js';
+import { openSearch, setFilter, setPoint, moreResults } from './ui/search.js';
 
 export function bindEvents() {
   /* 记住最后聚焦的填空输入框与光标位置：Tab 到符号键按 Enter 时也能插回原输入框 */
@@ -82,6 +82,10 @@ export function bindEvents() {
     }
     if (act === 'search:filter') {
       setFilter(el.dataset.v);
+      return;
+    }
+    if (act === 'search:point') {
+      setPoint(el.dataset.point);
       return;
     }
     if (act === 'search:more') {
@@ -510,6 +514,11 @@ export function bindEvents() {
     }
     if (e.key === 'Escape' && document.getElementById('searchInput')) {
       closeModal();
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.search-item')) {
+      e.preventDefault();
+      e.target.click();
       return;
     }
     if (state.view !== 'quiz') return;
