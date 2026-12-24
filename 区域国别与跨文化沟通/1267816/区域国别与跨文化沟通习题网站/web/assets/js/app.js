@@ -674,7 +674,7 @@ function render() {
   else if (view === 'fav') html = listViewHTML('收藏', buildList('fav', '', 'all'), '暂无收藏。练习题右上角可收藏题目。');
   else if (view === 'search') html = searchHTML();
   else html = homeHTML();
-  app.innerHTML = `<main class="wrap">${html}<div class="footer"><span>区域国别与跨文化沟通期末题库</span></div></main>`;
+  app.innerHTML = `<main class="wrap">${html}</main>`;
 }
 
 /* ---------------- Events ---------------- */
