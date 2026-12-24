@@ -70,6 +70,7 @@ function viewHome(){
           <div class="hero-actions">
             <button class="btn primary" data-act="resume">${st.done? '继续上次进度':'开始第一套卷'} →</button>
             <button class="btn" data-act="start:random">🎲 随机 20 题</button>
+            <button class="btn" data-act="openSearch">🔍 搜索题目</button>
             <button class="btn" data-act="start:exam">⏱ 模拟考试</button>
           </div>
           <div class="hero-meta">
@@ -96,7 +97,7 @@ function viewHome(){
             </div>
             <div class="ring-info">
               <h3>${pct>=80?'状态很好，稳住 🚀': pct>=40? '进度过半，继续推进':'从第一题开始吧'}</h3>
-              <p>已掌握 ${st.ok} / ${QUESTIONS.length} 题<br>答对后错题会自动移出错题本</p>
+              <p>已掌握 ${st.ok} / ${QUESTIONS.length} 题<br>连续2次答对后错题会自动移出</p>
             </div>
           </div>
           <div class="mini-stats">
@@ -137,7 +138,7 @@ function viewHome(){
         <div class="mine-grid">
           <article class="card mine" data-act="view:wrong">
             <div class="big-ic" style="background:rgba(255,107,133,.12);color:var(--red)">✗</div>
-            <div><h4>错题本</h4><p>答错的题自动收集，重练答对后自动移出</p></div>
+            <div><h4>错题本</h4><p>答错的题自动收集，连续2次答对后自动移出</p></div>
             <div class="count">${st.wrong}</div>
           </article>
           <article class="card mine" data-act="view:fav">
@@ -149,7 +150,7 @@ function viewHome(){
       </section>
 
       <footer>
-        <p>快捷键：<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
+        <p>快捷键：<span class="kbd">Ctrl/Cmd+K</span> 搜索，<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
         <p class="credit">当前网站主要创作者为 woteteow，配合室友与 AI 共建所成</p>
       </footer>
     </div>

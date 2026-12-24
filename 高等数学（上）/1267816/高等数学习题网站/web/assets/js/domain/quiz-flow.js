@@ -125,7 +125,7 @@ function applyCalc(q, s, a, items, forced) {
     state.lastResult = {session: s, elapsed: Math.round(sessionElapsed(s)), ...sessionStats(s)};
   }
   emit('render');
-  emit('toast', status === 'ok' ? `已记满分 ${full} 分，移出错题本` : `已记 ${score} 分，留在错题本`);
+  emit('toast', status === 'ok' ? `已记满分 ${full} 分` : `已记 ${score} 分，留在错题本`);
 }
 
 /* 进入评分项勾选前，确保该题处于可自评状态：练习需先点开参考答案，考试交卷回看时可直接自评。 */

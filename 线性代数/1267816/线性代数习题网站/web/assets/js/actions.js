@@ -17,6 +17,7 @@ import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
 import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
 import { showExport, showImport, doImport, copyCode, downloadCode } from './ui/modal.js';
+import { openSearch, setFilter } from './ui/search.js';
 
 export function bindEvents() {
   document.addEventListener('click', function (e) {
@@ -26,6 +27,19 @@ export function bindEvents() {
     const act = el.dataset.act;
     const s = state.session;
 
+    if (act === 'openSearch') {
+      openSearch();
+      return;
+    }
+    if (act === 'search:filter') {
+      setFilter(el.dataset.v);
+      return;
+    }
+    if (act === 'search:open') {
+      closeModal();
+      startSession({ids: [el.dataset.id], mode: 'practice', title: '搜题练习', fresh: true});
+      return;
+    }
     if (act === 'transfer:export') {
       showExport();
       return;
@@ -299,6 +313,7 @@ export function bindEvents() {
     }
     if (act === 'unwrong') {
       delete store.wrong[el.dataset.id];
+      delete store.streak[el.dataset.id];
       persist();
       viewList('wrong');
       return;
@@ -447,6 +462,15 @@ export function bindEvents() {
   });
 
   document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === 'Escape' && document.getElementById('searchInput')) {
+      closeModal();
+      return;
+    }
     if (state.view !== 'quiz') return;
     const tag = (e.target.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea';

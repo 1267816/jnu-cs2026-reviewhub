@@ -1,0 +1,17 @@
+name: 静态检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 题库、共享文件、公式与配图校验
+        run: node scripts/check-all.mjs

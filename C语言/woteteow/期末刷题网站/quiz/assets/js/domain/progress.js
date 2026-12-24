@@ -31,14 +31,23 @@ function typeStats(type){
   return {total:ids.length, done, ok, acc: done? ok/done : 0};
 }
 
+/* 错题本需连续2次答对才移出，避免一次蒙对就消掉错题。 */
 function record(q, ok, silent){
   store.progress[q.id] = ok ? 'ok' : 'no';
   if(ok){
     if(store.wrong[q.id]){
-      delete store.wrong[q.id];
-      if(!silent) emit('toast', '已从错题本移除 ✓');
-    }
+      const n = (store.streak[q.id]||0) + 1;
+      if(n >= 2){
+        delete store.wrong[q.id];
+        delete store.streak[q.id];
+        if(!silent) emit('toast', '连续两次答对，已移出错题本 ✓');
+      }else{
+        store.streak[q.id] = n;
+        if(!silent) emit('toast', '答对1次，再答对1次移出错题本');
+      }
+    }else delete store.streak[q.id];
   }else{
+    delete store.streak[q.id];
     store.wrong[q.id] = (store.wrong[q.id]||0) + 1;
   }
   persist();

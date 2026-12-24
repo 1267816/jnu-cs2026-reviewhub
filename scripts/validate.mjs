@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = 'file:///D:/Github_Repo/jnu-cs2026-reviewhub/';
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = pathToFileURL(repoRoot + '/').href;
 const mem = {};
 globalThis.localStorage = {
   getItem: k => (k in mem ? mem[k] : null),
@@ -190,4 +193,64 @@ console.log('xiandai planExam OK');
 // Check source file untouched C judge logic (smoke): import judge
 const cjudge = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/core/judge.js');
 assert.equal(typeof cjudge.isRight, 'function');
+
+// C sync v3: id-based, order-independent; legacy v2 still decodes by fixed order
+const cstore = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/core/store.js')).store;
+const csync = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/domain/sync.js');
+cstore.progress = { 's1-choice-1': 'ok', 's1-choice-2': 'no', 's3-codefill-7': 'ok' };
+cstore.wrong = { 's1-choice-2': 3 };
+cstore.fav = { 's1-choice-1': 1 };
+const ccode = csync.encodeSyncCode();
+assert.ok(ccode.startsWith('3.'), 'C sync code is version 3');
+const cdec = csync.decodeSyncCode(ccode);
+assert.equal(cdec.p['s1-choice-1'], 'ok');
+assert.equal(cdec.p['s1-choice-2'], 'no');
+assert.equal(cdec.w['s1-choice-2'], 3);
+assert.equal(cdec.f['s1-choice-1'], 1);
+assert.equal(cdec.p['s3-codefill-7'], 'ok');
+const legacy = csync.decodeSyncCode('2.AQ..');
+assert.equal(legacy.p['s1-choice-1'], 'ok', 'v2 decodes by legacy order');
+console.log('C sync v3 & legacy v2 OK');
+
+// Search index matches question banks
+const gIdx = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/search-index.js')).default;
+const xIdx = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/search-index.js')).default;
+const cIdx = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/search-index.js')).default;
+const gSets = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/sets.js')).default;
+const xSets = (await import(root + '线性代数/1267816/线性代数习题网站/web/assets/js/data/sets.js')).default;
+const cData = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/index.js');
+assert.deepEqual(gIdx.map(e => e.id).sort(), gSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'gaoshu index');
+assert.deepEqual(xIdx.map(e => e.id).sort(), xSets.flatMap(s => s.questions.map(q => q.id)).sort(), 'xiandai index');
+assert.deepEqual(cIdx.map(e => e.id).sort(), cData.QUESTIONS.map(q => q.id).sort(), 'C index');
+console.log('search index OK', gIdx.length, xIdx.length, cIdx.length);
+
+// Wrong-book rule: 2 consecutive correct answers to clear
+const qTest = { id: 'ch1-1-q1', score: 10 };
+store.streak = {};
+store.progress = {};
+store.scores = {};
+store.wrong = { 'ch1-1-q1': 2 };
+progress.record(qTest, 'ok', 10, true, false);
+assert.equal(store.wrong['ch1-1-q1'], 2, 'one correct keeps wrong item');
+assert.equal(store.streak['ch1-1-q1'], 1);
+progress.record(qTest, 'ok', 10, true, false);
+assert.equal(store.wrong['ch1-1-q1'], undefined, 'two consecutive correct clears wrong item');
+assert.equal(store.streak['ch1-1-q1'], undefined);
+store.wrong = { 'ch1-1-q1': 1 };
+progress.record(qTest, 'ok', 10, true, false);
+progress.record(qTest, 'no', 0, true, false);
+assert.equal(store.streak['ch1-1-q1'], undefined, 'wrong answer resets streak');
+assert.equal(store.wrong['ch1-1-q1'], 2);
+
+const cprog = await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/domain/progress.js');
+cstore.streak = {};
+cstore.progress = {};
+cstore.wrong = { 's1-choice-1': 1 };
+cprog.record({ id: 's1-choice-1' }, true, true);
+assert.equal(cstore.wrong['s1-choice-1'], 1, 'C one correct keeps wrong item');
+assert.equal(cstore.streak['s1-choice-1'], 1);
+cprog.record({ id: 's1-choice-1' }, true, true);
+assert.equal(cstore.wrong['s1-choice-1'], undefined, 'C two consecutive correct clears');
+console.log('wrong-book streak rule OK');
+
 console.log('ALL TESTS PASSED');

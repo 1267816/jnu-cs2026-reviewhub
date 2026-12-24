@@ -98,7 +98,8 @@ function typeStats(type) {
   return {total: ids.length, done, ok, partial, acc: done ? ok / done : 0};
 }
 
-/* noBump 为真时只更新状态与得分，不重复累加错题次数（同一题反复勾选评分项时使用）。 */
+/* 错题本需连续2次完全答对才移出，避免一次蒙对就消掉错题；
+   noBump 为真时只更新状态与得分，不重复计次（同一题反复勾选评分项时使用）。 */
 function record(q, status, score, silent, noBump) {
   const st = normStatus(status);
   const own = Number(q && q.score) || 0;
@@ -110,11 +111,23 @@ function record(q, status, score, silent, noBump) {
   store.scores[q.id] = sv;
   if (st === 'ok') {
     if (store.wrong[q.id]) {
-      delete store.wrong[q.id];
-      if (!silent) emit('toast', '已从错题本移除');
+      if (!noBump) {
+        const n = (store.streak[q.id] || 0) + 1;
+        if (n >= 2) {
+          delete store.wrong[q.id];
+          delete store.streak[q.id];
+          if (!silent) emit('toast', '连续两次答对，已移出错题本');
+        } else {
+          store.streak[q.id] = n;
+          if (!silent) emit('toast', '答对1次，再答对1次移出错题本');
+        }
+      }
+    } else {
+      delete store.streak[q.id];
     }
-  } else if (!noBump) {
-    store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
+  } else {
+    delete store.streak[q.id];
+    if (!noBump) store.wrong[q.id] = (store.wrong[q.id] || 0) + 1;
   }
   persist();
 }

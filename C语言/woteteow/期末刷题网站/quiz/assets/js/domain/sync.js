@@ -1,7 +1,8 @@
 /* 同步域：把进度压成短码/链接，也负责反向解码与合并。
-   编码格式版本号写在字符串开头（当前 "2."），改动格式时必须升级版本号并保留旧版解码分支。 */
+   编码格式版本号写在字符串开头（当前 "3."，按题目id编码）；保留 "2." 与早期长链接解码分支。
+   旧版 "2." 位图按题目顺序编码，调序会错位，因此解码时按 legacyOrder() 固化的历史顺序还原。 */
 import { store } from '../core/store.js';
-import { QMAP, QUESTIONS } from '../data/index.js';
+import { QMAP } from '../data/index.js';
 
 function exportCode(){
   return JSON.stringify({app:'cquiz', v:1, ts:Date.now(),
@@ -38,8 +39,18 @@ function b64dec(str){
   while(str.length % 4) str += '=';
   return decodeURIComponent(escape(atob(str)));
 }
-/* 紧凑编码：每题 2 bit（未答/对/错）+ 每题 1 bit（收藏），150 题只有 ~80 个字符 */
-function syncOrder(){ return QUESTIONS.map(q=>q.id); }
+/* 固化 v2 链接的题目顺序，确保后续调整题库顺序时旧同步链接不会错位。 */
+function legacyOrder(){
+  const counts = {choice:15, tf:10, fill:10, output:8, codefill:7};
+  const ids = [];
+  for(let s=1;s<=3;s++){
+    for(const type of Object.keys(counts)){
+      for(let i=1;i<=counts[type];i++) ids.push('s'+s+'-'+type+'-'+i);
+    }
+  }
+  return ids;
+}
+/* v2 紧凑编码：每题 2 bit（未答/对/错）+ 每题 1 bit（收藏），150 题只有 ~80 个字符 */
 function packBits(arr, per){
   const bytes = []; let cur = 0, bits = 0;
   arr.forEach(v=>{
@@ -63,22 +74,53 @@ function unpackBits(str, per, count){
   }
   return out;
 }
+/* v3：按题目id自描述编码，只写有状态的题，增删或调整题目顺序都不会错位。
+   条目格式 id:状态[w错次数36进制][f]，状态 1=ok、2=no；单独收藏题写 id:f。 */
 function encodeSyncCode(){
-  const order = syncOrder();
-  const state = order.map(id=>{
+  const parts = [];
+  const put = (id, tag) => { if(QMAP[id]) parts.push(id + ':' + tag); };
+  Object.keys(store.progress).sort().forEach(id=>{
     const p = store.progress[id];
-    return p === 'ok' ? 1 : p === 'no' ? 2 : 0;
+    if(p !== 'ok' && p !== 'no') return;
+    let tag = p === 'ok' ? '1' : '2';
+    if(p === 'no' && (store.wrong[id] || 0) > 1) tag += 'w' + (store.wrong[id]).toString(36);
+    if(store.fav[id]) tag += 'f';
+    put(id, tag);
   });
-  const fav = order.map(id=>store.fav[id] ? 1 : 0);
-  const counts = [];
-  order.forEach((id,i)=>{ if(state[i] === 2) counts.push((store.wrong[id]||1).toString(36)); });
-  return '2.' + packBits(state, 2) + '.' + packBits(fav, 1) + '.' + counts.join(',');
+  Object.keys(store.wrong).sort().forEach(id=>{
+    if(store.progress[id]) return;
+    put(id, '2w' + Math.max(1, store.wrong[id] || 1).toString(36) + (store.fav[id] ? 'f' : ''));
+  });
+  Object.keys(store.fav).sort().forEach(id=>{
+    if(store.progress[id] || store.wrong[id]) return;
+    put(id, 'f');
+  });
+  return '3.' + parts.join(',');
 }
 function decodeSyncCode(code){
   code = (code || '').trim();
+  try{ code = decodeURIComponent(code); }catch(e){}
+  if(code.indexOf('3.') === 0){
+    const p = {}, w = {}, f = {};
+    (code.slice(2) || '').split(',').filter(Boolean).forEach(item=>{
+      const i = item.indexOf(':');
+      if(i < 0) return;
+      const id = item.slice(0, i), tag = item.slice(i + 1);
+      if(!QMAP[id]) return;
+      const st = tag.charAt(0);
+      if(st === '1') p[id] = 'ok';
+      else if(st === '2'){
+        p[id] = 'no';
+        const m = /w([0-9a-z]+)/.exec(tag);
+        w[id] = m ? Math.max(1, parseInt(m[1], 36) || 1) : 1;
+      }
+      if(tag.indexOf('f') >= 0) f[id] = 1;
+    });
+    return {p, w, f};
+  }
   if(code.indexOf('2.') === 0){
     const parts = code.split('.');
-    const order = syncOrder();
+    const order = legacyOrder();
     const state = unpackBits(parts[1], 2, order.length);
     const fav = unpackBits(parts[2], 1, order.length);
     const counts = (parts[3] || '').split(',').filter(Boolean);

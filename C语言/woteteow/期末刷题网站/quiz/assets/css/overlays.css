@@ -31,5 +31,28 @@ html[data-theme="light"] #toast{background:#101A2C}
 .modal-actions{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
 .modal-actions .btn.ghost{margin-right:auto}
 
+.modal.modal-wide{width:min(760px,100%);padding:20px 22px}
+.search-panel .sp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sp-input{width:100%;margin-top:12px;padding:11px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--txt);font-size:14px;outline:none}
+.sp-input:focus{border-color:var(--cyan)}
+.sp-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sp-filter.on{background:var(--cyan);color:#06121f;border-color:var(--cyan)}
+.sp-count{font-size:12px;color:var(--dim);margin:12px 0 6px}
+.sp-list{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.search-item{text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);cursor:pointer;transition:.15s}
+.search-item:hover{border-color:var(--cyan);background:var(--panel)}
+.si-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
+.si-id{font-family:var(--mono);color:var(--dim)}
+.si-type{padding:1px 6px;border-radius:5px;background:rgba(62,233,255,.12);color:var(--cyan)}
+.s-tag{padding:1px 6px;border-radius:5px;background:var(--panel);color:var(--dim)}
+.s-tag.ok{background:rgba(63,224,160,.14);color:var(--green)}
+.s-tag.partial{background:rgba(255,196,107,.14);color:var(--amber)}
+.s-tag.no{background:rgba(255,107,133,.14);color:var(--red)}
+.s-tag.fav{color:var(--amber)}
+.si-stem{font-size:13px;line-height:1.6;margin-top:6px}
+.si-pts{font-size:11px;color:var(--dim);margin-top:4px}
+.search-empty{padding:28px;text-align:center;color:var(--dim);font-size:13px}
+.sp-tip{font-size:11px;color:var(--dim);margin-top:10px}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .view{animation:fadeUp .4s ease both}

@@ -73,6 +73,7 @@ function viewHome() {
           <div class="hero-actions">
             <button class="btn primary" data-act="resume">${st.done ? '继续上次进度' : '开始第一章'} →</button>
             <button class="btn" data-act="start:random">随机${RANDOM_COUNT}题</button>
+            <button class="btn" data-act="openSearch">搜索题目</button>
             <button class="btn" data-act="view:exam">模拟考试</button>
           </div>
           <div class="hero-meta">
@@ -150,7 +151,7 @@ function viewHome() {
         <div class="mine-grid">
           <button type="button" class="card mine" data-act="view:wrong">
             <div class="big-ic" style="background:rgba(255,107,133,.12);color:var(--red)">✗</div>
-            <div><h4>错题本</h4><p>没答对和部分正确的题自动收集，完全正确后自动移出</p></div>
+            <div><h4>错题本</h4><p>没答对和部分正确的题自动收集，连续2次完全正确后自动移出</p></div>
             <div class="count">${st.wrong}</div>
           </button>
           <button type="button" class="card mine" data-act="view:fav">
@@ -162,7 +163,7 @@ function viewHome() {
       </section>
 
       <footer>
-        <p>快捷键：<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
+        <p>快捷键：<span class="kbd">Ctrl/Cmd+K</span> 搜索，<span class="kbd">1-4</span> / <span class="kbd">A-D</span> 选择，<span class="kbd">←</span> <span class="kbd">→</span> 切题，<span class="kbd">Enter</span> 下一题，<span class="kbd">F</span> 收藏</p>
         <p class="credit">${esc(SITE.footerCredit)}</p>
       </footer>
     </div>

@@ -115,7 +115,7 @@ function viewResult(note) {
 
       ${wrongItems.length ? `
       <section class="block">
-        <div class="sec-head"><div><h2>需要回看的题（${wrongItems.length}）</h2><p>没答对和部分正确会自动收进错题本，完全正确后自动移出</p></div></div>
+        <div class="sec-head"><div><h2>需要回看的题（${wrongItems.length}）</h2><p>没答对和部分正确会自动收进错题本，连续2次完全正确后自动移出</p></div></div>
         <div class="review-list">
           ${wrongItems.map(q => `
             <div class="review-item">

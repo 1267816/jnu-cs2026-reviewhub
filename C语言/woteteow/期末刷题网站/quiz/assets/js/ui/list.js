@@ -15,7 +15,7 @@ function viewList(kind){
   state.view = kind;
   const ids = Object.keys(kind==='wrong'? store.wrong : store.fav).filter(id=>QMAP[id]);
   const title = kind==='wrong' ? '错题本' : '收藏夹';
-  const sub = kind==='wrong' ? '答错的题会自动归入，重练答对后自动移出' : '你在答题时点星标收藏的题目';
+  const sub = kind==='wrong' ? '答错的题会自动归入，连续2次答对后自动移出' : '你在答题时点星标收藏的题目';
 
   const items = ids.map(id=>{
     const q = QMAP[id];

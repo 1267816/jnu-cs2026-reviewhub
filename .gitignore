@@ -1,0 +1,18 @@
+# 本地工作脚本、测试截图与记忆目录，永不提交
+.workbuddy/
+
+# 系统与编辑器生成的临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# 运行时缓存与依赖
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
