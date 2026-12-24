@@ -1,4 +1,4 @@
-/* 线性代数第1章题库：习题一与补充题 1.1–1.6。
+/* 线性代数题库：第1章习题一与补充题 1.1–1.6，第2章习题二。
    题目字段：
      id      固定且不重复
      type    choice（自动判分）| calc（查看参考答案后三档自评）
@@ -11,5 +11,6 @@
      fig     配图相对路径（可选） */
 import s1 from './ch1-1.js';
 import s2 from './ch1-2.js';
+import s3 from './ch2-1.js';
 
-export default [s1, s2];
+export default [s1, s2, s3];
