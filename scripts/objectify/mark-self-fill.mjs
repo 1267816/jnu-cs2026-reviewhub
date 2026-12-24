@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sites = {
-  gs: path.join(root, '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data'),
-  xd: path.join(root, '线性代数/1267816/线性代数习题网站/web/assets/js/data')
+  gs: path.join(root, '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/obj'),
+  xd: path.join(root, '线性代数/1267816/线性代数习题网站/web/assets/js/data/obj')
 };
 const LIMIT = 25;
 

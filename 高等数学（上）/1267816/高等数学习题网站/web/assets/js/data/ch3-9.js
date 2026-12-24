@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch3-9-q1',
-      point: ['第3章 微分中值定理与导数的应用', '函数零点个数（含参数）'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 8,
       q: String.raw`填空：
@@ -22,38 +22,60 @@ $$\lim_{x\to0^+}f(x)=-\infty,\quad\lim_{x\to+\infty}f(x)=-\infty,$$
     },
     {
       id: 'ch3-9-q2',
-      point: ['第3章 微分中值定理与导数的应用', '函数值与导数的大小比较（选择）'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`设在 $[0,1]$ 上 $f''(x)>0$，则（　）。`,
-      opts: [String.raw`$f'(1)>f'(0)>f(1)-f(0)$`, String.raw`$f'(1)>f(1)-f(0)>f'(0)$`, String.raw`$f(1)-f(0)>f'(1)>f'(0)$`, String.raw`$f'(1)>f(0)-f(1)>f'(0)$`],
-      ans: 'B',
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
+(1) 设在 $[0,1]$ 上 $f''(x)>0$，则 $f'(0),f'(1),f(1)-f(0)$ 或 $f(0)-f(1)$ 几个数的大小顺序为（　）；
+(A) $f'(1)>f'(0)>f(1)-f(0)$　　(B) $f'(1)>f(1)-f(0)>f'(0)$
+(C) $f(1)-f(0)>f'(1)>f'(0)$　　(D) $f'(1)>f(0)-f(1)>f'(0)$
+(2) 设 $f'(x_0)=f''(x_0)=0,f'''(x_0)>0$，则（　）。
+(A) $f'(x_0)$ 是 $f'(x)$ 的极大值　　(B) $f(x_0)$ 是 $f(x)$ 的极大值
+(C) $f(x_0)$ 是 $f(x)$ 的极小值　　(D) $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点`,
+      ans: String.raw`(1) 由拉格朗日中值定理知 $f(1)-f(0)=f'(\xi)$，其中 $\xi\in(0,1)$. 由于 $f''(x)>0$，$f'(x)$ 单调增加，故 $f'(0)<f'(\xi)<f'(1)$. 即
+$$f'(0)<f(1)-f(0)<f'(1).$$
+因此应填(B).
+(2) 解法一　取 $f(x)=x^3$，$f'(x)=3x^2$，$f''(x)=6x$，$f'''(x)=6>0$，$x_0=0$，符合题意，但明显排除(A)、(B)、(C). 因此应填(D).
+解法二　由已知条件及 $f'''(x_0)=\lim\limits_{x\to x_0}\dfrac{f''(x)-f''(x_0)}{x-x_0}=\lim\limits_{x\to x_0}\dfrac{f''(x)}{x-x_0}>0$ 知，在 $x_0$ 某邻域内，当 $x<x_0$ 时，$f''(x)<0$；当 $x>x_0$ 时，$f''(x)>0$，所以 $(x_0,f(x_0))$ 是曲线 $y=f(x)$ 的拐点.
+由此可知，在 $x_0$ 的某去心邻域内有 $f'(x)>f'(x_0)=0$，所以 $f(x)$ 在 $x_0$ 的某邻域内是单调增加的，从而 $f(x_0)$ 不是 $f(x)$ 的极值. 再由已知条件及极值的第二充分判别法知，$f'(x_0)$ 是 $f'(x)$ 的极小值. 综上所述，本题只能选(D).`,
       exp: String.raw`由 $f''>0$ 知 $f'$ 单调增，再用拉格朗日中值定理比较 $f(1)-f(0)$ 与 $f'(0),f'(1)$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 5},
+        {text: String.raw`第(2)小题正确`, score: 5}
+      ]
     },
     {
       id: 'ch3-9-q3',
-      point: ['第3章 微分中值定理与导数的应用', '中值定理结论反例的构造'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：$f(x)=|x|$ 在 $[-1,1]$ 上连续、在 $(-1,1)$ 内除 $x=0$ 外处处可导，且存在 $\xi\in(-1,1)$ 使 $f(1)-f(-1)=f'(\xi)\cdot2$。`,
-      ans: false,
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`列举一个函数 $f(x)$ 满足：$f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内除某一点外处处可导，但在 $(a,b)$ 内不存在点 $\xi$，使 $f(b)-f(a)=f'(\xi)(b-a)$。`,
+      ans: String.raw`取 $f(x)=|x|$，区间为 $[-1,1]$. 函数 $f(x)$ 在 $[-1,1]$ 上连续，在 $(-1,1)$ 内除点 $x=0$ 外处处可导，但 $f(x)$ 在 $(-1,1)$ 内不存在点 $\xi$，使 $f'(\xi)=0$，即不存在 $\xi\in(-1,1)$，使 $f(1)-f(-1)=f'(\xi)[1-(-1)]$.`,
       exp: String.raw`取在分段点不可导的分段函数（如折线），说明不存在满足结论的 $\xi$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch3-9-q4',
-      point: ['第3章 微分中值定理与导数的应用', '导数极限与函数差的极限'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，则 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]=$______。`,
-      ans: String.raw`$ka$`,
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\lim\limits_{x\to\infty}f'(x)=k$，求 $\lim\limits_{x\to\infty}[f(x+a)-f(x)]$。`,
+      ans: String.raw`由拉格朗日中值定理知
+$$f(x+a)-f(x)=f'(\xi)a,$$
+$\xi$ 介于 $x$ 与 $x+a$ 之间，当 $x\to\infty$ 时，$\xi\to\infty$. 故
+$$\lim_{x\to\infty}[f(x+a)-f(x)]=\lim_{\xi\to\infty}f'(\xi)a=ka.$$`,
       exp: String.raw`由 $f'(x)\to k$ 用拉格朗日中值定理或洛必达法则求差商极限 $\lim[f(x+a)-f(x)]$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch3-9-q5',
-      point: ['第3章 微分中值定理与导数的应用', '多项式零点个数（反证与罗尔）'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`证明多项式 $f(x)=x^3-3x+a$ 在 $[0,1]$ 上不可能有两个零点。`,
@@ -67,7 +89,7 @@ $$\lim_{x\to0^+}f(x)=-\infty,\quad\lim_{x\to+\infty}f(x)=-\infty,$$
     },
     {
       id: 'ch3-9-q6',
-      point: ['第3章 微分中值定理与导数的应用', '罗尔定理证明多项式零点'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $a_0+\dfrac{a_1}{2}+\cdots+\dfrac{a_n}{n+1}=0$，证明多项式
@@ -82,7 +104,7 @@ $$f(x)=a_0+a_1x+\cdots+a_nx^n$$
     },
     {
       id: 'ch3-9-q7',
-      point: ['第3章 微分中值定理与导数的应用', '构造辅助函数证明中值点'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $[0,a]$ 上连续，在 $(0,a)$ 内可导，且 $f(a)=0$，证明存在一点 $\xi\in(0,a)$，使 $f(\xi)+\xi f'(\xi)=0$。`,
@@ -96,7 +118,7 @@ $$F'(\xi)=[xf(x)]'\Big|_{x=\xi}=f(\xi)+\xi f'(\xi)=0.$$`,
     },
     {
       id: 'ch3-9-q8',
-      point: ['第3章 微分中值定理与导数的应用', '柯西中值定理证明含对数等式'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $0<a<b$，函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，试利用柯西中值定理，证明存在一点 $\xi\in(a,b)$，使
@@ -114,7 +136,7 @@ $$\frac{f(b)-f(a)}{\ln b-\ln a}=\frac{f'(\xi)}{\frac{1}{\xi}},$$
     },
     {
       id: 'ch3-9-q9',
-      point: ['第3章 微分中值定理与导数的应用', '导数绝对值不等式'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$、$g(x)$ 都是可导函数，且 $|f'(x)|<g'(x)$，证明：当 $x>a$ 时，$|f(x)-f(a)|<g(x)-g(a)$。`,
@@ -133,7 +155,7 @@ $$f(x)-g(x)<f(a)-g(a),f(x)+g(x)>f(a)+g(a)\quad(x>a).$$
     },
     {
       id: 'ch3-9-q10',
-      point: ['第3章 微分中值定理与导数的应用', '幂指函数与 $1^infty$ 型极限'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列极限：
@@ -168,7 +190,7 @@ $$=n\cdot\frac{1}{n}(\ln a_1+\ln a_2+\cdots+\ln a_n)=\ln(a_1a_2\cdots a_n),$$
     },
     {
       id: 'ch3-9-q11',
-      point: ['第3章 微分中值定理与导数的应用', '泰勒公式（指定阶与余项）'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数在指定点 $x_0$ 处具有指定阶数及余项的泰勒公式：
@@ -208,7 +230,7 @@ $$=-\frac{1}{2}x^2-\frac{1}{12}x^4-\frac{1}{45}x^6+o(x^6).$$`,
     },
     {
       id: 'ch3-9-q12',
-      point: ['第3章 微分中值定理与导数的应用', '用导数证明不等式'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 10,
       q: String.raw`证明下列不等式：
@@ -246,7 +268,7 @@ $$\frac{\ln \xi}{\xi}>\frac{\ln \mathrm{e}^2}{\mathrm{e}^2}=\frac{2}{\mathrm{e}^
     },
     {
       id: 'ch3-9-q13',
-      point: ['第3章 微分中值定理与导数的应用', '驻点函数的最值问题'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $a>1,f(x)=a^x-ax$ 在 $(-\infty,+\infty)$ 内的驻点为 $x(a)$。问 $a$ 为何值时，$x(a)$ 最小？并求出最小值。`,
@@ -265,7 +287,7 @@ $$x(\mathrm{e}^{\mathrm{e}})=1-\frac{1}{\mathrm{e}}$$
     },
     {
       id: 'ch3-9-q14',
-      point: ['第3章 微分中值定理与导数的应用', '条件极值（椭圆上的最值）'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 6,
       q: String.raw`求椭圆 $x^2-xy+y^2=3$ 上纵坐标最大和最小的点。`,
@@ -281,7 +303,7 @@ $$y'=\frac{y-2x}{2y-x}.$$
     },
     {
       id: 'ch3-9-q15',
-      point: ['第3章 微分中值定理与导数的应用', '数列的最大项'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`求数列 $\{\sqrt[n]{n}\}$ 的最大项。`,
@@ -299,7 +321,7 @@ $$\sqrt[3]{3}>\sqrt[4]{4}>\cdots>\sqrt[n]{n}>\cdots$$
     },
     {
       id: 'ch3-9-q16',
-      point: ['第3章 微分中值定理与导数的应用', '曲率半径的最小值'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 6,
       q: String.raw`曲线弧 $y=\sin x$（$0<x<\pi$）上哪一点处的曲率半径最小？求出该点处的曲率半径。`,
@@ -317,7 +339,7 @@ $$K=\frac{\sin x}{(1+\cos^2 x)^{\frac32}}\bigg|_{x=\frac{\pi}{2}}=1.$$
     },
     {
       id: 'ch3-9-q17',
-      point: ['第3章 微分中值定理与导数的应用', '方程根的唯一性与近似值'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`证明方程 $x^3-5x-2=0$ 只有一个正根，并求此正根的近似值，精确到 $10^{-3}$。`,
@@ -344,7 +366,7 @@ $$f(0)=-2<0,f\left(\sqrt{\frac{5}{3}}\right)=\left(\frac{5}{3}\right)^{\frac32}-
     },
     {
       id: 'ch3-9-q18',
-      point: ['第3章 微分中值定理与导数的应用', '二阶导数的极限表示'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f''(x_0)$ 存在，证明：
@@ -364,7 +386,7 @@ $$\lim\limits_{h\to0}\frac{f(x_0+h)+f(x_0-h)-2f(x_0)}{h^2}=f''(x_0).$$`,
     },
     {
       id: 'ch3-9-q19',
-      point: ['第3章 微分中值定理与导数的应用', '凸函数的定义证明'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $(a,b)$ 内二阶可导，且 $f''(x)\geqslant0$。证明对于 $(a,b)$ 内任意两点 $x_1$、$x_2$ 及 $0\leqslant t\leqslant1$，有
@@ -389,7 +411,7 @@ $$\begin{aligned}
     },
     {
       id: 'ch3-9-q20',
-      point: ['第3章 微分中值定理与导数的应用', '确定常数使给定阶无穷小'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 8,
       q: String.raw`试确定常数 $a$ 和 $b$，使 $f(x)=x-(a+b\cos x)\sin x$ 为当 $x\to0$ 时关于 $x$ 的 5 阶无穷小。`,

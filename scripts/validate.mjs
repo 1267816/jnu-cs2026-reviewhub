@@ -40,8 +40,8 @@ async function validateMath(label, base) {
       assert.ok(q.id && !ids.has(q.id), label + ' duplicate/missing id ' + q.id);
       ids.add(q.id);
       all.push(q);
-      assert.ok(['choice', 'fill', 'tf', 'calc'].includes(q.type), label + ' type ' + q.id);
-      assert.ok(q.auto === undefined || q.type === 'fill', label + ' auto only on fill ' + q.id);
+      assert.ok(['calc', 'choice'].includes(q.type), label + ' practice type ' + q.id);
+      assert.ok(q.auto === undefined, label + ' practice auto ' + q.id);
       assert.ok(Number.isFinite(q.score) && q.score > 0, label + ' score ' + q.id);
       sumScore += q.score;
       assert.ok(Array.isArray(q.point) && q.point.length >= 2, label + ' point ' + q.id);
@@ -79,12 +79,64 @@ async function validateMath(label, base) {
       for (const o of q.opts || []) assert.ok(balanced(o), label + ' opt $ ' + q.id);
     }
   }
-  console.log(label, 'sets', sets.length, 'questions', total, 'score', sumScore, 'OK');
+  console.log(label, 'practice', sets.length, 'questions', total, 'score', sumScore, 'OK');
+  return { total, sumScore, all };
+}
+
+async function validateExamBank(label, base, practice) {
+  const sets = (await import(root + base + 'data/obj/sets.js')).default;
+  const byId = new Map(practice.all.map(q => [q.id, q]));
+  const ids = new Set();
+  const all = [];
+  let total = 0, sumScore = 0;
+  for (const s of sets) {
+    assert.ok(s.id && s.name && Array.isArray(s.questions), label + ' exam set fields');
+    for (const q of s.questions) {
+      total++;
+      assert.ok(q.id && !ids.has(q.id) && !byId.has(q.id), label + ' exam id collision ' + q.id);
+      ids.add(q.id);
+      all.push(q);
+      assert.ok(['choice', 'fill', 'tf'].includes(q.type), label + ' exam type ' + q.id);
+      assert.ok(Number.isFinite(q.score) && q.score > 0, label + ' exam score ' + q.id);
+      sumScore += q.score;
+      assert.ok(Array.isArray(q.point) && q.point.length === 2, label + ' exam point ' + q.id);
+      assert.ok(typeof q.q === 'string' && q.q.trim() && balanced(q.q), label + ' exam q ' + q.id);
+      assert.ok(typeof q.exp === 'string' && balanced(q.exp), label + ' exam exp ' + q.id);
+      if (q.type === 'tf') assert.equal(typeof q.ans, 'boolean', label + ' exam tf ans ' + q.id);
+      else if (q.type === 'fill') {
+        assert.ok(typeof q.ans === 'string' && q.ans.trim() && judge.normAns(q.ans).trim(), label + ' exam fill ans ' + q.id);
+        assert.ok(q.opts === undefined, label + ' exam fill opts ' + q.id);
+      } else {
+        assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' exam opts ' + q.id);
+        assert.ok('ABCD'.slice(0, q.opts.length).includes(q.ans) && q.ans.length === 1, label + ' exam choice ans ' + q.id);
+        assert.equal(new Set(q.opts.map(o => judge.normAns(o))).size, q.opts.length, label + ' exam duplicate opts ' + q.id);
+      }
+      if (q.src) {
+        const src = byId.get(q.src);
+        assert.ok(src, label + ' exam src missing ' + q.id);
+        assert.ok(q.id.startsWith('o-'), label + ' exam id prefix ' + q.id);
+        assert.deepEqual(q.point, src.point, label + ' exam point matches src ' + q.id);
+      } else {
+        assert.ok(/^ex-xd-\d+$/.test(q.id), label + ' exam standalone id ' + q.id);
+      }
+    }
+  }
+  console.log(label, 'exam bank', sets.length, 'questions', total, 'score', sumScore, 'OK');
   return { total, sumScore, all };
 }
 
 const g = await validateMath('gaoshu', '高等数学（上）/1267816/高等数学习题网站/web/assets/js/');
 const x = await validateMath('xiandai', '线性代数/1267816/线性代数习题网站/web/assets/js/');
+const ge = await validateExamBank('gaoshu', '高等数学（上）/1267816/高等数学习题网站/web/assets/js/', g);
+const xe = await validateExamBank('xiandai', '线性代数/1267816/线性代数习题网站/web/assets/js/', x);
+assert.equal(g.total, 566); assert.equal(g.sumScore, 4310);
+assert.equal(x.total, 148); assert.equal(x.sumScore, 1187);
+assert.equal(ge.total, 158); assert.equal(ge.sumScore, 343);
+assert.equal(xe.total, 95); assert.equal(xe.sumScore, 204);
+assert.equal(new Set(g.all.map(q => q.point[1])).size, 28, 'gaoshu core 考点 count');
+assert.equal(new Set(x.all.map(q => q.point[1])).size, 17, 'xiandai core 考点 count');
+assert.equal(new Set(ge.all.map(q => q.point[1])).size, 22, 'gaoshu exam 考点 count');
+assert.equal(new Set(xe.all.map(q => q.point[1])).size, 17, 'xiandai exam 考点 count');
 
 // C bank
 const S1 = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/set1.js')).default;
@@ -148,10 +200,10 @@ assert.equal(progress.statusForScore(10, 10), 'ok');
 assert.equal(progress.statusForScore(7, 10), 'partial');
 assert.equal(progress.statusForScore(0, 10), 'no');
 // 自评填空题与解答题共用「查看参考答案→自评」通道，仍按 fill 计题型
-const gsSelfFills = g.all.filter(q => q.type === 'fill' && q.auto === false);
-const xdSelfFills = x.all.filter(q => q.type === 'fill' && q.auto === false);
-assert.equal(g.all.filter(q => q.type === 'fill').length, 107);
-assert.equal(x.all.filter(q => q.type === 'fill').length, 27);
+const gsSelfFills = ge.all.filter(q => q.type === 'fill' && q.auto === false);
+const xdSelfFills = xe.all.filter(q => q.type === 'fill' && q.auto === false);
+assert.equal(ge.all.filter(q => q.type === 'fill').length, 107);
+assert.equal(xe.all.filter(q => q.type === 'fill').length, 27);
 assert.equal(gsSelfFills.length, 64, 'gaoshu self-assess fills');
 assert.equal(xdSelfFills.length, 3, 'xiandai self-assess fills');
 assert.equal(judge.isSelfAssess(gsSelfFills[0]), true);
@@ -231,21 +283,23 @@ assert.equal(sync.decodeSyncCode('3.ch1-1-q1:f').f['ch1-1-q1'], 1, 'fav-only ent
 assert.equal(sync.decodeSyncCode('3.ch1-1-q1:3w2s6f').s['ch1-1-q1'], 3, 'partial score with fav');
 console.log('sync legacy decode OK');
 
-// Plan exam
-const QMAP_G = (await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js')).QMAP;
+// Plan exam: 只从改造的客观题考试库抽题，与章节练习原题库分离
+const dataG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/index.js');
+const QMAP_G = dataG.QMAP;
+const EXAM_IDS_G = new Set(ge.all.map(q => q.id));
 const examG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/exam.js');
 const pointsG = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/points.js');
 const rng = () => 0.37;
 const CH1 = '第1章 函数与极限';
 let p = examG.planExam({ mode: 'scope', chapters: [CH1], countMode: 'count', count: 10 }, rng);
 assert.ok(p.ok); assert.equal(p.count, 10); assert.equal(new Set(p.ids).size, 10);
-assert.ok(p.ids.every(id => g.total > 0));
+assert.ok(p.ids.every(id => EXAM_IDS_G.has(id)));
 p = examG.planExam({ mode: 'scope', chapters: [CH1], countMode: 'score', totalScore: 100 }, rng);
-assert.ok(p.ok); assert.equal(p.totalScore, 100);
-// 第6章无 cutoff 死链，56题全部可组卷
+assert.ok(p.ok && p.totalScore > 0 && p.totalScore <= 100);
+// 第6章无 cutoff 死链，9道客观题全部可组卷
 const CH6 = '第6章 定积分的应用';
-p = examG.planExam({ mode: 'scope', chapters: [CH6], countMode: 'count', count: 56 }, rng);
-assert.ok(p.ok); assert.equal(p.count, 56);
+p = examG.planExam({ mode: 'scope', chapters: [CH6], countMode: 'count', count: 9 }, rng);
+assert.ok(p.ok); assert.equal(p.count, 9);
 assert.ok(p.ids.every(id => (QMAP_G[id] || {}).point[0] === CH6));
 // 默认范围（1-6章）模板客观题栏位不被 calc 顶替
 const DEFAULT_CH = ['第1章 函数与极限', '第2章 导数与微分', '第3章 微分中值定理与导数的应用',
@@ -261,10 +315,11 @@ for (const tpl of ['gn-a', 'gn-b', 'wz']) {
 }
 p = examG.planExam({ mode: 'template', chapters: [CH1], templateId: 'gn-a' }, rng);
 assert.ok(p.ok); assert.equal(p.count, 22); assert.equal(p.totalScore, 100);
-// 单章客观题不足时明确报错
+assert.ok(p.ids.every(id => EXAM_IDS_G.has(id)), 'template draws only objective exam bank');
+// 单章题量不足时明确报错
 p = examG.planExam({ mode: 'template', chapters: ['第7章 微分方程'], templateId: 'gn-a' }, rng);
 assert.equal(p.ok, false);
-assert.ok(/客观题不足/.test(p.error), 'explicit objective shortage error: ' + p.error);
+assert.ok(/题量不足/.test(p.error), 'explicit shortage error: ' + p.error);
 
 // Weak weighting: seed weak points
 store.progress = {};
@@ -273,25 +328,26 @@ store.wrong = {};
 store.progress['ch1-1-q1'] = 'no'; store.scores['ch1-1-q1'] = 0; store.wrong['ch1-1-q1'] = 3;
 store.progress['ch1-2-q5'] = 'partial'; store.scores['ch1-2-q5'] = 4; store.wrong['ch1-2-q5'] = 1;
 const prof = pointsG.storePointStats();
-assert.ok(prof.get('函数自然定义域').weak > 0);
+assert.ok(prof.get('函数').weak > 0);
 const onlyWeak = examG.planExam({ mode: 'weak', chapters: [CH1], onlyWeak: true, countMode: 'count', count: 2 }, () => 0.01);
 assert.ok(onlyWeak.ok && onlyWeak.count <= 2);
-assert.ok(onlyWeak.ids.includes('ch1-1-q1') || onlyWeak.ids.includes('ch1-2-q5'));
+assert.ok(onlyWeak.ids.every(id => EXAM_IDS_G.has(id)), 'weak exam draws only objective bank');
+assert.ok(onlyWeak.ids.every(id => QMAP_G[id].point[1] === '函数'), 'weak profile selects weak 考点');
 const weighted = examG.planExam({ mode: 'weak', chapters: [CH1], onlyWeak: false, countMode: 'count', count: 5 }, rng);
 assert.ok(weighted.ok && weighted.count === 5);
 // point filtering
-const filterPoint = '函数自然定义域';
+const filterPoint = '函数';
 const fp = examG.planExam({ mode: 'scope', chapters: [CH1], points: [filterPoint], count: 5 }, rng);
-assert.ok(fp.ok && fp.ids.every(id => id === 'ch1-1-q1'));
+assert.ok(fp.ok && fp.ids.every(id => QMAP_G[id].point[1] === filterPoint));
 // point stats
 const sess = { ids: ['ch1-1-q1', 'ch1-1-q2'], answers: {
   'ch1-1-q1': { submitted: true, ok: true, status: 'ok', score: 10 },
   'ch1-1-q2': { submitted: true, ok: false, status: 'partial', score: 4 }
 }, meta: null };
 const ps = pointsG.pointStatsFor(sess);
-assert.equal(ps.length, 2);
-const p1 = ps.find(e => e.name === '函数自然定义域');
-assert.equal(p1.ok, 1); assert.equal(p1.rate, 1);
+assert.equal(ps.length, 1, 'two questions share one core 考点');
+const p1 = ps.find(e => e.name === '函数');
+assert.equal(p1.ok, 1); assert.ok(p1.rate > 0);
 console.log('planExam & point stats OK');
 
 // xiandai scope + insufficient template error
@@ -299,7 +355,7 @@ const examX = await import(root + '线性代数/1267816/线性代数习题网站
 let px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'count', count: 5 }, rng);
 assert.ok(px.ok && px.count === 5);
 px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'score', totalScore: 50 }, rng);
-assert.ok(px.ok && px.totalScore === 50);
+assert.ok(px.ok && px.totalScore > 0 && px.totalScore <= 50);
 px = examX.planExam({ mode: 'template', chapters: ['第1章 行列式'], templateId: 'gn-a' }, rng);
 assert.equal(px.ok, false);
 console.log('xiandai planExam OK');

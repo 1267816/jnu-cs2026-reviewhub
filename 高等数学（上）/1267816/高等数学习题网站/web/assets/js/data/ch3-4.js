@@ -5,29 +5,33 @@ export default {
   questions: [
     {
       id: 'ch3-4-q1',
-      point: ['第3章 微分中值定理与导数的应用', '函数单调性的判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内的单调性是（　）。`,
-      opts: [String.raw`单调增加`, String.raw`单调减少`, String.raw`先增后减`, String.raw`先减后增`],
-      ans: 'B',
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`判定函数 $f(x)=\arctan x-x$ 的单调性。`,
+      ans: String.raw`$f'(x)=\dfrac{1}{1+x^2}-1=-\dfrac{x^2}{1+x^2}\leqslant0$ 且 $f'(x)=0$ 仅在 $x=0$ 时成立. 因此函数 $f(x)=\arctan x-x$ 在 $(-\infty,+\infty)$ 内单调减少.`,
       exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-4-q2',
-      point: ['第3章 微分中值定理与导数的应用', '函数单调性的判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内的单调性是（　）。`,
-      opts: [String.raw`单调增加`, String.raw`单调减少`, String.raw`先增后减`, String.raw`先减后增`],
-      ans: 'A',
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`判定函数 $f(x)=x+\cos x$ 的单调性。`,
+      ans: String.raw`$f'(x)=1-\sin x\geqslant0$，且当 $x=2n\pi+\dfrac{\pi}{2}\ (n=0,\pm1,\pm2,\cdots)$ 时 $f'(x)=0$. 可以看出在 $(-\infty,+\infty)$ 的任一有限子区间上，使 $f'(x)=0$ 的点只有有限个. 因此函数 $f(x)=x+\cos x$ 在 $(-\infty,+\infty)$ 内单调增加.`,
       exp: String.raw`求导，解 $f'(x)>0$ 与 $f'(x)<0$ 得单调区间。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-4-q3',
-      point: ['第3章 微分中值定理与导数的应用', '函数单调性的判定'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 10,
       q: String.raw`确定下列函数的单调区间：
@@ -90,7 +94,7 @@ $$(n=0,\pm1,\pm2,\cdots).$$
     },
     {
       id: 'ch3-4-q4',
-      point: ['第3章 微分中值定理与导数的应用', '由函数图形判断导函数图形'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $f(x)$ 在定义域内可导，$y=f(x)$ 的图形如图 3-9 所示，则导函数 $f'(x)$ 的图形为图 3-10 中所示的四个图形中的哪一个？`,
@@ -103,7 +107,7 @@ $$(n=0,\pm1,\pm2,\cdots).$$
     },
     {
       id: 'ch3-4-q5',
-      point: ['第3章 微分中值定理与导数的应用', '用单调性证明不等式'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 10,
       q: String.raw`证明下列不等式：
@@ -152,7 +156,7 @@ $$x\ln 2-2\ln x>0,$$
     },
     {
       id: 'ch3-4-q6',
-      point: ['第3章 微分中值定理与导数的应用', '方程实根个数（单调性讨论）'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 6,
       q: String.raw`讨论方程 $\ln x=ax$（其中 $a>0$）有几个实根？`,
@@ -172,17 +176,21 @@ $$f'(x)=\frac{1}{x}-a.$$
     },
     {
       id: 'ch3-4-q7',
-      point: ['第3章 微分中值定理与导数的应用', '单调函数的导函数单调性辨析'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：单调函数的导函数必为单调函数。`,
-      ans: false,
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`单调函数的导函数是否必为单调函数？研究下面的例子：
+$$f(x)=x+\sin x.$$`,
+      ans: String.raw`单调函数的导函数不一定是单调函数. 例如函数 $f(x)=x+\sin x$，由于 $f'(x)=1+\cos x\geqslant0$，且 $f'(x)$ 在任何有限区间内只有有限个零点. 因此函数 $f(x)$ 在 $(-\infty,+\infty)$ 内为单调增加函数. 但它的导函数 $f'(x)=1+\cos x$ 在 $(-\infty,+\infty)$ 内却不是单调函数.`,
       exp: String.raw`求导说明 $f'(x)=1+\cos x\ge0$ 但 $f'(x)$ 不单调，由此否定。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-4-q8',
-      point: ['第3章 微分中值定理与导数的应用', '导数几乎处处非负推出单调'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $I$ 为任一无穷区间，函数 $f(x)$ 在区间 $I$ 上连续，$I$ 内可导。试证明：如果 $f(x)$ 在 $I$ 的任一有限的子区间上 $f'(x)\geqslant0$（或 $f'(x)\leqslant0$），且等号仅在有限多个点处成立，那么 $f(x)$ 在区间 $I$ 上单调增加（或单调减少）。`,
@@ -200,7 +208,7 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
     },
     {
       id: 'ch3-4-q9',
-      point: ['第3章 微分中值定理与导数的应用', '曲线的凹凸性与拐点'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 10,
       q: String.raw`判定下列曲线的凹凸性：
@@ -223,7 +231,7 @@ $$f(x_2)\geqslant f(x)\geqslant f(x_1)$$
     },
     {
       id: 'ch3-4-q10',
-      point: ['第3章 微分中值定理与导数的应用', '曲线的凹凸性与拐点'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数图形的拐点及凹或凸的区间：
@@ -257,7 +265,7 @@ $$y''=12x^2(12\ln x-4)+4x^3\cdot12\frac{1}{x}=144x^2\ln x(x>0).$$
     },
     {
       id: 'ch3-4-q11',
-      point: ['第3章 微分中值定理与导数的应用', '用凹凸性证明不等式'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 10,
       q: String.raw`利用函数图形的凹凸性，证明下列不等式：
@@ -284,7 +292,7 @@ $$x\ln x+y\ln y>(x+y)\ln\frac{x+y}{2}\quad(x\neq y).$$`,
     },
     {
       id: 'ch3-4-q12',
-      point: ['第3章 微分中值定理与导数的应用', '证明三个拐点共线'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`试证明曲线 $y=\dfrac{x-1}{x^2+1}$ 有三个拐点位于同一直线上。`,
@@ -309,7 +317,7 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
     },
     {
       id: 'ch3-4-q13',
-      point: ['第3章 微分中值定理与导数的应用', '由拐点条件确定参数'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`问 $a,b$ 为何值时，点 $(1,3)$ 为曲线 $y=ax^3+bx^2$ 的拐点？`,
@@ -327,7 +335,7 @@ $$\frac{\frac{1-\sqrt3}{4(2-\sqrt3)}-(-1)}{2-\sqrt3-(-1)}=\frac{\frac{1+\sqrt3}{
     },
     {
       id: 'ch3-4-q14',
-      point: ['第3章 微分中值定理与导数的应用', '由拐点条件确定参数'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 8,
       q: String.raw`试决定曲线 $y=ax^3+bx^2+cx+d$ 中的 $a,b,c,d$，使得 $x=-2$ 处曲线有水平切线，$(1,-10)$ 为拐点，且点 $(-2,44)$ 在曲线上。`,
@@ -343,7 +351,7 @@ $$\begin{cases}-8a+4b-2c+d=44,\\12a-4b+c=0,\\a+b+c+d=-10,\\6a+2b=0.\end{cases}$$
     },
     {
       id: 'ch3-4-q15',
-      point: ['第3章 微分中值定理与导数的应用', '由拐点条件确定参数'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`试决定 $y=k(x^2-3)^2$ 中 $k$ 的值，使曲线的拐点处的法线通过原点。`,
@@ -365,13 +373,16 @@ $$Y-4k=\frac{1}{8k}(X-1).$$
     },
     {
       id: 'ch3-4-q16',
-      point: ['第3章 微分中值定理与导数的应用', '三阶导数与拐点判定'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若 $f(x)$ 在 $x_0$ 某邻域内三阶连续可导，$f''(x_0)=0$ 且 $f'''(x_0)\ne0$，则 $(x_0,f(x_0))$ 是曲线的拐点。`,
-      ans: true,
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $y=f(x)$ 在 $x=x_0$ 的某邻域内具有三阶连续导数，如果 $f''(x_0)=0$，而 $f'''(x_0)\neq0$，试问 $(x_0,f(x_0))$ 是否为拐点？为什么？`,
+      ans: String.raw`已知 $f'''(x_0)\neq0$, 不妨设 $f'''(x_0)>0$, 由于 $f'''(x)$ 在 $x=x_0$ 的某个邻域内连续，因此必存在 $\delta>0$, 当 $x\in(x_0-\delta,x_0+\delta)$ 时 $f'''(x)>0$, 故在 $(x_0-\delta,x_0+\delta)$ 内 $f''(x)$ 单调增加. 又已知 $f''(x_0)=0$, 从而当 $x\in(x_0-\delta,x_0)$ 时 $f''(x)<f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0-\delta,x_0)$ 内的图形是凸的，当 $x\in(x_0,x_0+\delta)$ 时 $f''(x)>f''(x_0)=0$, 即函数 $f(x)$ 在 $(x_0,x_0+\delta)$ 内的图形是凹的，所以点 $(x_0,f(x_0))$ 为曲线的拐点.`,
       exp: String.raw`由 $f''(x_0)=0$、$f'''(x_0)\ne0$ 知 $f''$ 在 $x_0$ 两侧变号，故为拐点。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     }
   ]
 };

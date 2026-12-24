@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch2-4-q1',
-      point: ['第2章 导数与微分', '隐函数求导'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
@@ -33,7 +33,7 @@ $y'=-\mathrm{e}^y-x\mathrm{e}^yy'$，
     },
     {
       id: 'ch2-4-q2',
-      point: ['第2章 导数与微分', '隐函数曲线的切线法线'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`求曲线 $x^{\frac{2}{3}}+y^{\frac{2}{3}}=a^{\frac{2}{3}}$ 在点 $\left(\dfrac{\sqrt{2}}{4}a,\dfrac{\sqrt{2}}{4}a\right)$ 处的切线方程和法线方程。`,
@@ -55,7 +55,7 @@ $y-\dfrac{\sqrt2}{4}a=1\cdot\left(x-\dfrac{\sqrt2}{4}a\right)$，
     },
     {
       id: 'ch2-4-q3',
-      point: ['第2章 导数与微分', '隐函数二阶导数'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求由下列方程所确定的隐函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
@@ -92,7 +92,7 @@ $$=\frac{\mathrm{e}^yy'+\mathrm{e}^{2y}}{(1-x\mathrm{e}^y)^2}=\frac{\mathrm{e}^{
     },
     {
       id: 'ch2-4-q4',
-      point: ['第2章 导数与微分', '对数求导法'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`用对数求导法求下列函数的导数：
@@ -132,7 +132,7 @@ $y'=\dfrac{1}{2}\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}\left[\dfrac{1}{x}+\cot x-\df
     },
     {
       id: 'ch2-4-q5',
-      point: ['第2章 导数与微分', '参数方程求导'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列参数方程所确定的函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
@@ -147,7 +147,7 @@ $y'=\dfrac{1}{2}\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}\left[\dfrac{1}{x}+\cot x-\df
     },
     {
       id: 'ch2-4-q6',
-      point: ['第2章 导数与微分', '参数方程在一点的导数'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $\begin{cases}x=\mathrm{e}^t\sin t,\\[2pt]y=\mathrm{e}^t\cos t,\end{cases}$ 求当 $t=\dfrac{\pi}{3}$ 时 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 的值。`,
@@ -161,7 +161,7 @@ $y'=\dfrac{1}{2}\sqrt{x\sin x\sqrt{1-\mathrm{e}^x}}\left[\dfrac{1}{x}+\cot x-\df
     },
     {
       id: 'ch2-4-q7',
-      point: ['第2章 导数与微分', '参数方程曲线的切线法线'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`写出下列曲线在所给参数值相应的点处的切线方程和法线方程：
@@ -189,7 +189,7 @@ $y-\dfrac{12}{5}a=\dfrac{3}{4}\left(x-\dfrac{6}{5}a\right)$，
     },
     {
       id: 'ch2-4-q8',
-      point: ['第2章 导数与微分', '参数方程二阶导数'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列参数方程所确定的函数的二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
@@ -210,7 +210,7 @@ $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\dfrac{\mathrm{d}}{\mathrm{d}t}\lef
     },
     {
       id: 'ch2-4-q9',
-      point: ['第2章 导数与微分', '参数方程三阶导数'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列参数方程所确定的函数的三阶导数 $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}$：
@@ -229,7 +229,7 @@ $\dfrac{\mathrm{d}^3y}{\mathrm{d}x^3}=\dfrac{\dfrac{1}{4}\left(-\dfrac{1}{t^2}+1
     },
     {
       id: 'ch2-4-q10',
-      point: ['第2章 导数与微分', '相关变化率应用'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`落在平静水面上的石头，产生同心波纹。若最外一圈波半径的增大速率总是 $6\ \mathrm{m/s}$，问在 $2\ \mathrm{s}$ 末扰动水面面积增大的速率为多少？`,
@@ -245,7 +245,7 @@ $\left.\dfrac{\mathrm{d}S}{\mathrm{d}t}\right|_{t=2}=2\pi\cdot12\cdot6=144\pi\ (
     },
     {
       id: 'ch2-4-q11',
-      point: ['第2章 导数与微分', '相关变化率应用'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`注水入深 $8\ \mathrm{m}$、上顶直径 $8\ \mathrm{m}$ 的正圆锥形容器中，其速率为 $4\ \mathrm{m}^3/\mathrm{min}$。当水深为 $5\ \mathrm{m}$
@@ -263,7 +263,7 @@ $\left.\dfrac{\mathrm{d}h}{\mathrm{d}t}\right|_{h=5}=\dfrac{4}{25\pi}\cdot4=\dfr
     },
     {
       id: 'ch2-4-q12',
-      point: ['第2章 导数与微分', '相关变化率应用'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`溶液自深 $18\ \mathrm{cm}$ 顶直径 $12\ \mathrm{cm}$ 的正圆锥形漏斗中漏入一直径为 $10\ \mathrm{cm}$ 的圆柱形筒中。开始时漏斗中盛满了溶液。已知当溶液在漏斗中深为 $12\ \mathrm{cm}$ 时，其表面下降的速率为 $1\ \mathrm{cm/min}$。问此时圆柱形筒中溶液表面上升的速率为多少？`,

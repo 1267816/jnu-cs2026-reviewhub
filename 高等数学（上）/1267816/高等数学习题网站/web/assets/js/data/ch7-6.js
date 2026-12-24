@@ -5,18 +5,35 @@ export default {
   questions: [
     {
       id: 'ch7-6-q1',
-      point: ['第7章 微分方程', '函数组的线性无关性（朗斯基行列式）'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`下列函数组在其定义区间内线性相关的是（　）。`,
-      opts: [String.raw`$x,\ x^2$`, String.raw`$x,\ 2x$`, String.raw`$\mathrm{e}^{-x},\ \mathrm{e}^{x}$`, String.raw`$\cos 2x,\ \sin 2x$`],
-      ans: 'B',
+      point: ['第7章 微分方程', '线性微分方程解的结构'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`下列函数组在其定义区间内哪些是线性无关的？
+(1) $x,x^2$；　　　　(2) $x,2x$；
+(3) $\mathrm{e}^{2x},3\mathrm{e}^{2x}$；　　　　(4) $\mathrm{e}^{-x},\mathrm{e}^{x}$；
+(5) $\cos 2x,\sin 2x$；　　　　(6) $\mathrm{e}^{x^2},x\mathrm{e}^{x^2}$；
+(7) $\sin 2x,\cos x\sin x$；　　　　(8) $\mathrm{e}^{x}\cos 2x,\mathrm{e}^{x}\sin 2x$；
+(9) $\ln x,x\ln x$；　　　　(10) $\mathrm{e}^{ax},\mathrm{e}^{bx}\ (a\neq b)$.`,
+      ans: String.raw`对于两个函数构成的函数组，如果两个函数的比为常数，则它们是线性相关的，否则就线性无关，因此本题中除了
+(2) $\dfrac x{2x}=\dfrac12$；　(3) $\dfrac{\mathrm{e}^{2x}}{3\mathrm{e}^{2x}}=\dfrac13$；　(7) $\dfrac{\sin 2x}{\cos x\sin x}=2$，
+即(2)(3)(7)中的函数组线性相关外，其余的 $7$ 个函数组中两函数之比不是常数，从而线性无关.`,
       exp: String.raw`计算朗斯基行列式 $W$，恒不为零则线性无关；恒为零时需进一步讨论。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 1},
+        {text: String.raw`第(2)小题正确`, score: 1},
+        {text: String.raw`第(3)小题正确`, score: 1},
+        {text: String.raw`第(4)小题正确`, score: 1},
+        {text: String.raw`第(5)小题正确`, score: 1},
+        {text: String.raw`第(6)小题正确`, score: 1},
+        {text: String.raw`第(7)小题正确`, score: 1},
+        {text: String.raw`第(8)小题正确`, score: 1},
+        {text: String.raw`第(9)小题正确`, score: 1},
+        {text: String.raw`第(10)小题正确`, score: 1}
+      ]
     },
     {
       id: 'ch7-6-q2',
-      point: ['第7章 微分方程', '验证解并写通解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 8,
       q: String.raw`验证 $y_1=\cos\omega x$ 及 $y_2=\sin\omega x$ 都是方程 $y''+\omega^2y=0$ 的解，并写出该方程的通解.`,
@@ -33,7 +50,7 @@ $$y=C_1y_1+C_2y_2=C_1\cos\omega x+C_2\sin\omega x.$$`,
     },
     {
       id: 'ch7-6-q3',
-      point: ['第7章 微分方程', '验证解并写通解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 8,
       q: String.raw`验证 $y_1=\mathrm{e}^{x^2}$ 及 $y_2=x\mathrm{e}^{x^2}$ 都是方程 $y''-4xy'+(4x^2-2)y=0$ 的解，并写出该方程的通解.`,
@@ -51,7 +68,7 @@ $$y=C_1y_1+C_2y_2=(C_1+C_2x)\mathrm{e}^{x^2}.$$`,
     },
     {
       id: 'ch7-6-q4',
-      point: ['第7章 微分方程', '通解结构（齐次通解加非齐次特解）'],
+      point: ['第7章 微分方程', '线性微分方程解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`验证：
@@ -139,7 +156,7 @@ $$(2x-1)y''-(2x+1)y'+2y=0$$
     },
     {
       id: 'ch7-6-q5',
-      point: ['第7章 微分方程', '已知一个解求通解（降阶法与常数变易）'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $y_1(x)=\mathrm{e}^x$ 是齐次线性方程
@@ -170,7 +187,7 @@ $$y=C_1(2x+1)+C_2\mathrm{e}^x.$$
     },
     {
       id: 'ch7-6-q6',
-      point: ['第7章 微分方程', '已知一个解求通解（降阶法与常数变易）'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $y_1(x)=x$ 是齐次线性方程 $x^2y''-2xy'+2y=0$ 的一个解，求非齐次线性方程 $x^2y''-2xy'+2y=2x^3$ 的通解.`,
@@ -194,7 +211,7 @@ $$=C_1x+C_2x^2+x^3.$$
     },
     {
       id: 'ch7-6-q7',
-      point: ['第7章 微分方程', '已知一个解求通解（降阶法与常数变易）'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`已知齐次线性方程 $y''+y=0$ 的通解为 $Y(x)=C_1\cos x+C_2\sin x$，求非齐次线性方程 $y''+y=\sec x$ 的通解.`,
@@ -215,7 +232,7 @@ $$=C_1\cos x+C_2\sin x+\cos x\ln|\cos x|+x\sin x.$$
     },
     {
       id: 'ch7-6-q8',
-      point: ['第7章 微分方程', '已知一个解求通解（降阶法与常数变易）'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`已知齐次线性方程 $x^2y''-xy'+y=0$ 的通解为 $Y(x)=C_1x+C_2x\ln|x|$，求非齐次线性方程 $x^2y''-xy'+y=x$ 的通解.`,

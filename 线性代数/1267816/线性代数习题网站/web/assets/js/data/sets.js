@@ -15,6 +15,5 @@ import s4 from './ch3-1.js';
 import s5 from './ch4-1.js';
 import s6 from './ch5-1.js';
 import s7 from './ch6-1.js';
-import s8 from './ch-examples.js';
 
-export default [s1, s2, s3, s4, s5, s6, s7, s8];
+export default [s1, s2, s3, s4, s5, s6, s7];

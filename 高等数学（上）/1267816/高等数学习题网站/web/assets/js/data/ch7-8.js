@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-8-q1',
-      point: ['第7章 微分方程', '常系数非齐次线性微分方程'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列各微分方程的通解：
@@ -124,7 +124,7 @@ $$y=Y+y^*=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}-\frac12+\frac1{10}\cos 2x.$$`,
     },
     {
       id: 'ch7-8-q2',
-      point: ['第7章 微分方程', '常系数非齐次线性微分方程'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列各微分方程满足已给初值条件的特解：
@@ -206,7 +206,7 @@ $$y=\frac{11}{16}+\frac5{16}\mathrm{e}^{4x}-\frac54x.$$`,
     },
     {
       id: 'ch7-8-q3',
-      point: ['第7章 微分方程', '常系数非齐次线性方程的应用'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`大炮以仰角 $\alpha$、初速度 $v_0$ 发射炮弹，若不计空气阻力，求弹道曲线.`,
@@ -233,7 +233,7 @@ $$\begin{cases}x=v_0\cos\alpha\cdot t,\\y=v_0\sin\alpha\cdot t-\dfrac g2t^2.\end
     },
     {
       id: 'ch7-8-q4',
-      point: ['第7章 微分方程', '常系数非齐次线性方程的应用'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 8,
       q: String.raw`在 $RLC$ 含源串联电路中，电动势为 $E$ 的电源对电容器 $C$ 充电. 已知 $E=20\ \mathrm{V}$，$C=0.2\ \mu\mathrm{F},L=0.1\ \mathrm{H},R=1\,000\ \Omega$，试求合上开关 $S$ 后的电流 $i(t)$ 及电压 $u_c(t)$.`,
@@ -265,7 +265,7 @@ $$=4\times10^{-2}\mathrm{e}^{-5\times10^3t}\sin(5\times10^3t)(\mathrm{A}).$$`,
     },
     {
       id: 'ch7-8-q5',
-      point: ['第7章 微分方程', '常系数非齐次线性方程的应用'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 10,
       q: String.raw`一链条悬挂在一钉子上，起动时一端离开钉子 $8\ \mathrm{m}$ 另一端离开钉子 $12\ \mathrm{m}$，分别在以下两种情况下求链条滑下来所需要的时间：
@@ -310,7 +310,7 @@ $$t=\sqrt{\frac{10}{g}}\mathrm{arch}\,\frac{19}3(\mathrm{s}).$$`,
     },
     {
       id: 'ch7-8-q6',
-      point: ['第7章 微分方程', '常系数非齐次线性方程的应用'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $\varphi(x)$ 连续，且满足

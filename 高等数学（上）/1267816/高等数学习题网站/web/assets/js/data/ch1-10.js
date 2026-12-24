@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-10-q1',
-      point: ['第1章 函数与极限', '零点定理与不动点'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`*1. 假设函数 $f(x)$ 在闭区间 $[0,1]$ 上连续，并且对 $[0,1]$ 上任一点 $x$ 有 $0\le f(x)\le1$。试证明 $[0,1]$ 中必存在一点 $c$，使得 $f(c)=c$（$c$ 称为函数 $f(x)$ 的不动点）。`,
@@ -23,17 +23,23 @@ $$F(0)=f(0)\ge0,\quad F(1)=f(1)-1\le0.$$
     },
     {
       id: 'ch1-10-q2',
-      point: ['第1章 函数与极限', '零点定理证明方程有根'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：方程 $x^5-3x=1$ 至少有一个根介于 $1$ 和 $2$ 之间。`,
-      ans: true,
+      point: ['第1章 函数与极限', '连续与间断'],
+      type: 'calc',
+      score: 4,
+      q: String.raw`*2. 证明方程 $x^5-3x=1$ 至少有一个根介于 $1$ 和 $2$ 之间。`,
+      ans: String.raw`设 $f(x)=x^5-3x-1$，则 $f(x)$ 在闭区间 $[1,2]$ 上连续，且
+$$f(1)=1-3-1=-3<0,\quad f(2)=32-6-1=25>0.$$
+由零点定理，存在 $\xi\in(1,2)$ 使 $f(\xi)=0$，即 $\xi$ 是原方程的根。`,
       exp: String.raw`移项构造 $f(x)=x^5-3x-1$，验证 $f(1)$ 与 $f(2)$ 异号。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`设 $f(x)=x^5-3x-1$ 并指出在 $[1,2]$ 上连续，1分`, score: 1},
+        {text: String.raw`算出 $f(1)=-3<0$，$f(2)=25>0$，2分`, score: 2},
+        {text: String.raw`用零点定理得出结论，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-10-q3',
-      point: ['第1章 函数与极限', '零点定理与根的范围'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`*3. 证明方程 $x=a\sin x+b$，其中 $a>0$，$b>0$，至少有一个正根，并且它不超过 $a+b$。`,
@@ -53,7 +59,7 @@ $$f(0)=-b<0,\quad f(a+b)=a+b-a\sin(a+b)-b=a[1-\sin(a+b)].$$
     },
     {
       id: 'ch1-10-q4',
-      point: ['第1章 函数与极限', '奇次代数方程实根的存在性'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 5,
       q: String.raw`*4. 证明任一最高次幂的指数为奇数的代数方程
@@ -72,7 +78,7 @@ $$\lim_{x\to+\infty}f(x)=\lim_{x\to-\infty}f(x)\text{ 的符号相反（分别�
     },
     {
       id: 'ch1-10-q5',
-      point: ['第1章 函数与极限', '介值定理'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`*5. 若 $f(x)$ 在 $[a,b]$ 上连续，$a<x_1<x_2<\cdots<x_n<b\ (n\ge3)$，则在 $(x_1,x_n)$ 内至少有一点 $\xi$，使
@@ -91,7 +97,7 @@ $$m\le\frac{f(x_1)+f(x_2)+\cdots+f(x_n)}{n}\le M.$$
     },
     {
       id: 'ch1-10-q6',
-      point: ['第1章 函数与极限', '零点定理与连续性'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 6,
       q: String.raw`*6. 设函数 $f(x)$ 对于闭区间 $[a,b]$ 上的任意两点 $x,y$，恒有 $|f(x)-f(y)|\le L|x-y|$，其中 $L$ 为正常数，且 $f(a)\cdot f(b)<0$。证明：至少有一点 $\xi\in(a,b)$，使得 $f(\xi)=0$。`,
@@ -108,7 +114,7 @@ $$|f(x)-f(x_0)|\le L|x-x_0|<L\cdot\frac{\varepsilon}{L}=\varepsilon,$$
     },
     {
       id: 'ch1-10-q7',
-      point: ['第1章 函数与极限', '无穷区间上连续函数的有界性'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`*7. 证明：若 $f(x)$ 在 $(-\infty,+\infty)$ 内连续，且 $\lim\limits_{x\to\infty}f(x)$ 存在，则 $f(x)$ 必在 $(-\infty,+\infty)$ 内有界。`,
@@ -125,7 +131,7 @@ $$|f(x)|\le|f(x)-A|+|A|<|A|+1.$$
     },
     {
       id: 'ch1-10-q8',
-      point: ['第1章 函数与极限', '一致连续性的条件'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`*8. 在什么条件下，$(a,b)$ 内的连续函数 $f(x)$ 为一致连续？`,

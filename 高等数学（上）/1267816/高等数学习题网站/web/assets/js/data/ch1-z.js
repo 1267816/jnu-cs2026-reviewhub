@@ -5,18 +5,29 @@ export default {
   questions: [
     {
       id: 'ch1-z-q1',
-      point: ['第1章 函数与极限', '充分必要条件（极限与有界）'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`数列 $\{x_n\}$ 有界是数列 $\{x_n\}$ 收敛的（　）。`,
-      opts: [String.raw`充分而不必要条件`, String.raw`必要而不充分条件`, String.raw`充分必要条件`, String.raw`既不充分也不必要条件`],
-      ans: 'B',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`*1. 在“充分”“必要”和“充分必要”三者中选择一个正确的填入下列空格内：
+(1) 数列 $\{x_n\}$ 有界是数列 $\{x_n\}$ 收敛的______条件，数列 $\{x_n\}$ 收敛是数列 $\{x_n\}$ 有界的______条件；
+(2) $f(x)$ 在 $x_0$ 的某一去心邻域内有界是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件，$\lim\limits_{x\to x_0}f(x)$ 存在是 $f(x)$ 在 $x_0$ 的某一去心邻域内有界的______条件；
+(3) $f(x)$ 在 $x_0$ 的某一去心邻域内无界是 $\lim\limits_{x\to x_0}f(x)=\infty$ 的______条件，$\lim\limits_{x\to x_0}f(x)=\infty$ 是 $f(x)$ 在 $x_0$ 的某一去心邻域内无界的______条件；
+(4) $f(x)$ 当 $x\to x_0$ 时的右极限 $f(x_0^+)$ 及左极限 $f(x_0^-)$ 都存在且相等是 $\lim\limits_{x\to x_0}f(x)$ 存在的______条件。`,
+      ans: String.raw`(1) 必要，充分。
+(2) 必要，充分。
+(3) 必要，充分。
+(4) 充分必要。`,
       exp: String.raw`判断“$A$ 是 $B$ 的什么条件”：$B\Rightarrow A$ 则 $A$ 必要，$A\Rightarrow B$ 则 $A$ 充分。收敛 $\Rightarrow$ 有界，反之不成立；极限存在 $\Rightarrow$ 局部有界，反之不成立；无穷大 $\Rightarrow$ 局部无界，反之不成立。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 必要、充分，每空1分`, score: 2},
+        {text: String.raw`(2) 必要、充分，每空1分`, score: 2},
+        {text: String.raw`(3) 必要、充分，每空1分`, score: 2},
+        {text: String.raw`(4) 充分必要，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-z-q2',
-      point: ['第1章 函数与极限', '连续函数求参数与重要极限'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 4,
       q: String.raw`*2. 已知函数
@@ -36,7 +47,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q3a',
-      point: ['第1章 函数与极限', '无穷小阶的比较'],
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'choice',
       score: 4,
       q: String.raw`设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有（　）。`,
@@ -54,7 +65,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q3b',
-      point: ['第1章 函数与极限', '间断点类型的判定'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'choice',
       score: 4,
       q: String.raw`设 $f(x)=\dfrac{e^{\frac{1}{x}}-1}{e^{\frac{1}{x}}+1}$，则 $x=0$ 是 $f(x)$ 的（　）。`,
@@ -72,7 +83,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q4',
-      point: ['第1章 函数与极限', '抽象函数定义域（指数、对数、反三角、三角）'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 6,
       q: String.raw`*4. 设 $f(x)$ 的定义域是 $[0,1]$，求下列函数的定义域：
@@ -94,7 +105,7 @@ $$-x^2\ln\cos x\sim-x^2\cdot\left(-\frac{x^2}{2}\right)=\frac{x^4}{2}\to0.$$
     },
     {
       id: 'ch1-z-q5',
-      point: ['第1章 函数与极限', '分段函数的复合'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 6,
       q: String.raw`*5. 设
@@ -115,7 +126,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
     },
     {
       id: 'ch1-z-q6',
-      point: ['第1章 函数与极限', '三角函数图像变换'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 6,
       q: String.raw`*6. 利用 $y=\sin x$ 的图形作出下列函数的图形：
@@ -134,7 +145,7 @@ $g[f(x)]=\begin{cases}0,&f(x)\le0,\\-f^2(x),&f(x)>0,\end{cases}$：当 $x\le0$ �
     },
     {
       id: 'ch1-z-q7',
-      point: ['第1章 函数与极限', '函数建模：圆锥体积'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 6,
       q: String.raw`7. 把半径为 $R$ 的一圆形铁片，自圆心处剪去圆心角为 $\alpha$ 的一扇形后围成一无底圆锥。试建立这圆锥的体积 $V$ 与角 $\alpha$ 间的函数关系。`,
@@ -154,7 +165,7 @@ $$V=\frac{1}{3}\pi r^2h=\frac{1}{3}\pi\cdot\frac{(2\pi-\alpha)^2R^2}{4\pi^2}\cdo
     },
     {
       id: 'ch1-z-q8',
-      point: ['第1章 函数与极限', '用ε-δ定义证明函数极限'],
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 根据函数极限的定义证明 $\lim\limits_{x\to3}\dfrac{x^2-x-6}{x-3}=5$。`,
@@ -169,7 +180,7 @@ $$\left|\frac{x^2-x-6}{x-3}-5\right|=\left|\frac{(x-3)(x+2)}{x-3}-5\right|=|x+2-
     },
     {
       id: 'ch1-z-q9',
-      point: ['第1章 函数与极限', '极限综合计算（有理化、重要极限、无穷小替换）'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 10,
       q: String.raw`9. 求下列极限：
@@ -208,7 +219,7 @@ $$\lim_{x\to a}\frac{\ln x-\ln a}{x-a}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{a}\
     },
     {
       id: 'ch1-z-q10',
-      point: ['第1章 函数与极限', '分段函数连续性求参数'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 4,
       q: String.raw`10. 设
@@ -226,7 +237,7 @@ $$\lim_{x\to0^+}f(x)=\lim_{x\to0^+}x\sin\frac{1}{x}=0,\quad \lim_{x\to0^-}f(x)=\
     },
     {
       id: 'ch1-z-q11',
-      point: ['第1章 函数与极限', '含极限的函数间断点分类'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`11. 设
@@ -249,7 +260,7 @@ $x=1$ 处：左极限 $\lim\limits_{x\to1^-}(1+x)=2$，右极限 $0$，左右极
     },
     {
       id: 'ch1-z-q12',
-      point: ['第1章 函数与极限', '夹逼准则证明n项和极限'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 4,
       q: String.raw`12. 证明
@@ -267,7 +278,7 @@ $$\lim_{n\to\infty}\frac{n}{\sqrt{n^2+n}}=\lim_{n\to\infty}\frac{1}{\sqrt{1+\fra
     },
     {
       id: 'ch1-z-q13',
-      point: ['第1章 函数与极限', '零点定理证明方程有根'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 4,
       q: String.raw`13. 证明方程 $\sin x+x+1=0$ 在开区间 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 内至少有一个根。`,
@@ -283,7 +294,7 @@ $$f\left(-\frac{\pi}{2}\right)=-1-\frac{\pi}{2}+1=-\frac{\pi}{2}<0,\quad f\left(
     },
     {
       id: 'ch1-z-q14',
-      point: ['第1章 函数与极限', '斜渐近线的求法与证明'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 8,
       q: String.raw`14. 如果存在直线 $L:y=kx+b$，使得当 $x\to\infty$（或 $x\to+\infty$，$x\to-\infty$）时，曲线 $y=f(x)$ 上的动点 $M(x,y)$ 到直线 $L$ 的距离 $d(M,L)\to0$，则称 $L$ 为曲线 $y=f(x)$ 的渐近线。当直线 $L$ 的斜率 $k\ne0$ 时，称 $L$ 为斜渐近线。

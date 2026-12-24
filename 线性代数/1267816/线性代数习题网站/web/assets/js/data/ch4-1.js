@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch4-1-q1',
-      point: ['第4章 向量组的线性相关性', '向量组的线性表示与等价'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 8,
       q: String.raw`已知向量组
@@ -26,7 +26,7 @@ $$\boldsymbol{A}\overset{r}{\sim}\begin{pmatrix} 2 & 1 & 0 \\ 1 & 0 & -1 \\ -2 &
     },
     {
       id: 'ch4-1-q2',
-      point: ['第4章 向量组的线性相关性', '向量组的线性表示与等价'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 8,
       q: String.raw`已知向量组
@@ -43,29 +43,42 @@ $$(\boldsymbol{B},\boldsymbol{A})=\begin{pmatrix} -1 & 1 & 3 & 0 & 1 \\ 0 & 2 & 
     },
     {
       id: 'ch4-1-q3',
-      point: ['第4章 向量组的线性相关性', '向量组线性相关性的判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`向量组 $\begin{pmatrix}-1\\3\\1\end{pmatrix},\ \begin{pmatrix}2\\1\\0\end{pmatrix},\ \begin{pmatrix}1\\4\\1\end{pmatrix}$ 的线性相关性为（　）。`,
-      opts: [String.raw`线性相关`, String.raw`线性无关`, String.raw`仅前两个向量线性相关`, String.raw`无法判定`],
-      ans: 'A',
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`判定下列向量组是线性相关还是线性无关：
+$$(1)\ \begin{pmatrix} -1 \\ 3 \\ 1 \end{pmatrix},\ \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix},\ \begin{pmatrix} 1 \\ 4 \\ 1 \end{pmatrix};\qquad (2)\ \begin{pmatrix} 2 \\ 3 \\ 0 \end{pmatrix},\ \begin{pmatrix} -1 \\ 4 \\ 0 \end{pmatrix},\ \begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}.$$`,
+      ans: String.raw`记 (1)、(2) 中向量所构成的矩阵为 $\boldsymbol{A}$.
+(1) 由 $\det\boldsymbol{A}=\begin{vmatrix} -1 & 2 & 1 \\ 3 & 1 & 4 \\ 1 & 0 & 1 \end{vmatrix}=0\Rightarrow R(\boldsymbol{A})<3=$ 向量的个数
+$\Rightarrow$ 向量组 (1) 线性相关（由定理 4）；
+(2) 由 $\det\boldsymbol{A}=\begin{vmatrix} 2 & -1 & 0 \\ 3 & 4 & 0 \\ 0 & 0 & 2 \end{vmatrix}=22\neq0\Rightarrow R(\boldsymbol{A})=3=$ 向量的个数
+$\Rightarrow$ 向量组 (2) 线性无关（由定理 4）.`,
       exp: String.raw`把向量作列构成矩阵，化为行阶梯形看秩是否小于向量个数；含参数时按秩讨论。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 5},
+        {text: String.raw`第(2)小题正确`, score: 5}
+      ]
     },
     {
       id: 'ch4-1-q4',
-      point: ['第4章 向量组的线性相关性', '向量组线性相关性的判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`使向量组 $\boldsymbol{a}_1=(a,1,1)^{\mathrm{T}},\ \boldsymbol{a}_2=(1,a,-1)^{\mathrm{T}},\ \boldsymbol{a}_3=(1,-1,a)^{\mathrm{T}}$ 线性相关的 $a$ 为（　）。`,
-      opts: [String.raw`$a=-1$`, String.raw`$a=2$`, String.raw`$a=-1$ 或 $a=2$`, String.raw`$a=1$`],
-      ans: 'C',
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`问 $a$ 取什么值时下列向量组线性相关？
+$$\boldsymbol{a}_1=\begin{pmatrix} a \\ 1 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 1 \\ a \\ -1 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ -1 \\ a \end{pmatrix}.$$`,
+      ans: String.raw`记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)$，则
+$$\det\boldsymbol{A}=\begin{vmatrix} a & 1 & 1 \\ 1 & a & -1 \\ 1 & -1 & a \end{vmatrix}\xrightarrow{r_2+r_3} \begin{vmatrix} a & 1 & 1 \\ a+1 & a+1 & 0 \\ 1 & -1 & a \end{vmatrix}$$
+$$\xrightarrow{c_1-c_2} \begin{vmatrix} a-1 & 1 & 1 \\ 0 & a+1 & 0 \\ 2 & -1 & a \end{vmatrix}=(a+1)^2(a-2).$$
+于是当 $a=-1$ 或 $a=2$ 时 $\det\boldsymbol{A}=0$，即 $R(\boldsymbol{A})<3$. 由定理 4 知此时向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性相关.`,
       exp: String.raw`把向量作列构成矩阵，化为行阶梯形看秩是否小于向量个数；含参数时按秩讨论。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q5',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 10,
       q: String.raw`设矩阵 $\boldsymbol{A}=\boldsymbol{aa}^{\mathrm{T}}+\boldsymbol{bb}^{\mathrm{T}}$，这里 $\boldsymbol{a},\boldsymbol{b}$ 为 $n$ 维列向量. 证明 (1) $R(\boldsymbol{A})\leqslant2$；(2) 当 $\boldsymbol{a},\boldsymbol{b}$ 线性相关时，$R(\boldsymbol{A})\leqslant1$.`,
@@ -83,7 +96,7 @@ $$R(\boldsymbol{A})=R\big((1+\lambda^2)\boldsymbol{aa}^{\mathrm{T}}\big)=R(\bold
     },
     {
       id: 'ch4-1-q6',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性无关，$\boldsymbol{a}_1+\boldsymbol{b},\boldsymbol{a}_2+\boldsymbol{b}$ 线性相关，求向量 $\boldsymbol{b}$ 用 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性表示的表示式.`,
@@ -106,17 +119,22 @@ $$\boldsymbol{a}_2+\boldsymbol{b}=\lambda(\boldsymbol{a}_1-\boldsymbol{a}_2)\Rig
     },
     {
       id: 'ch4-1-q7',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性相关，$\boldsymbol{b}_1,\boldsymbol{b}_2$ 也线性相关，则 $\boldsymbol{a}_1+\boldsymbol{b}_1,\boldsymbol{a}_2+\boldsymbol{b}_2$ 必线性相关。`,
-      ans: false,
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\boldsymbol{a}_1,\boldsymbol{a}_2$ 线性相关，$\boldsymbol{b}_1,\boldsymbol{b}_2$ 也线性相关，问 $\boldsymbol{a}_1+\boldsymbol{b}_1,\boldsymbol{a}_2+\boldsymbol{b}_2$ 是否一定线性相关？试举例说明之.`,
+      ans: String.raw`向量组 $\boldsymbol{a}_1+\boldsymbol{b}_1,\boldsymbol{a}_2+\boldsymbol{b}_2$ 不一定线性相关. 例如令
+向量组 $\mathrm{I}:\boldsymbol{a}_1=\begin{pmatrix} 0 \\ 0 \end{pmatrix},\boldsymbol{a}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$；向量组 $\mathrm{II}:\boldsymbol{b}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{b}_2=\begin{pmatrix} 0 \\ 0 \end{pmatrix}$，
+则这两向量组均线性相关，但向量组 $\boldsymbol{a}_1+\boldsymbol{b}_1=\begin{pmatrix} 0 \\ 1 \end{pmatrix},\boldsymbol{a}_2+\boldsymbol{b}_2=\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 线性无关.`,
       exp: String.raw`用定义设线性组合为零，或利用矩阵秩的不等式 $R(AB)\le\min\{R(A),R(B)\}$；注意秩与极大无关组。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q8',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 10,
       q: String.raw`举例说明下列各命题是错误的：
@@ -157,37 +175,71 @@ $$\begin{pmatrix} 0 \\ 0 \end{pmatrix}=\lambda_1\boldsymbol{a}_1+\lambda_2\bolds
     },
     {
       id: 'ch4-1-q9',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：设 $\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2,\ \boldsymbol{b}_2=\boldsymbol{a}_2+\boldsymbol{a}_3,\ \boldsymbol{b}_3=\boldsymbol{a}_3+\boldsymbol{a}_4,\ \boldsymbol{b}_4=\boldsymbol{a}_4+\boldsymbol{a}_1$，则 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 恒线性相关。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2,\boldsymbol{b}_2=\boldsymbol{a}_2+\boldsymbol{a}_3,\boldsymbol{b}_3=\boldsymbol{a}_3+\boldsymbol{a}_4,\boldsymbol{b}_4=\boldsymbol{a}_4+\boldsymbol{a}_1$，证明向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.`,
+      ans: String.raw`$$\boldsymbol{b}_1-\boldsymbol{b}_2+\boldsymbol{b}_3-\boldsymbol{b}_4$$
+$$=(\boldsymbol{a}_1+\boldsymbol{a}_2)-(\boldsymbol{a}_2+\boldsymbol{a}_3)+(\boldsymbol{a}_3+\boldsymbol{a}_4)-(\boldsymbol{a}_4+\boldsymbol{a}_1)=\boldsymbol{0},$$
+由定义，知向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.
+证二　两向量组线性表示的矩阵形式为
+$$(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)\boldsymbol{K},$$
+其中 $\boldsymbol{K}=\begin{pmatrix} 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{pmatrix}$.
+因 $\det\boldsymbol{K}=\begin{vmatrix} 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{vmatrix}\xlongequal{\text{按 }r_1\text{ 展开}}1-1=0$，故 $R(\boldsymbol{K})<4$.
+由矩阵秩的性质 ⑦ 知
+$$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4)\leqslant R(\boldsymbol{K})<4,$$
+由定理 4，向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 线性相关.
+注　从证明可见，不管 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 是否线性相关，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3,\boldsymbol{b}_4$ 总是线性相关的.`,
       exp: String.raw`用定义设线性组合为零，或利用矩阵秩的不等式 $R(AB)\le\min\{R(A),R(B)\}$；注意秩与极大无关组。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q10',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性无关，$\boldsymbol{b}_i=\boldsymbol{a}_1+\cdots+\boldsymbol{a}_i$，则 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 也线性无关。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\boldsymbol{b}_1=\boldsymbol{a}_1,\boldsymbol{b}_2=\boldsymbol{a}_1+\boldsymbol{a}_2,\cdots,\boldsymbol{b}_r=\boldsymbol{a}_1+\boldsymbol{a}_2+\cdots+\boldsymbol{a}_r$，且向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性无关，证明向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 线性无关.`,
+      ans: String.raw`先把 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性表示的关系式写成矩阵形式：
+$$(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)\begin{pmatrix} 1 & 1 & \cdots & 1 \\ 0 & 1 & \cdots & 1 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \end{pmatrix}\triangleq(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)\boldsymbol{K}.$$
+因 $\det\boldsymbol{K}=1$，故 $\boldsymbol{K}$ 是可逆矩阵，由矩阵秩的性质 ④，知
+$$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r).$$
+又因 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r$ 线性无关，由定理 4 知 $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_r)=r$，从而有
+$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r)=r$. 再次应用定理 4 知向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 线性无关.`,
       exp: String.raw`用定义设线性组合为零，或利用矩阵秩的不等式 $R(AB)\le\min\{R(A),R(B)\}$；注意秩与极大无关组。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q11',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性无关，$\boldsymbol{b}_1=\boldsymbol{a}_1-\boldsymbol{a}_2,\ \boldsymbol{b}_2=2\boldsymbol{a}_2+\boldsymbol{a}_3,\ \boldsymbol{b}_3=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3$，则 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性相关。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`设向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性无关，判断向量组 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 的线性相关性：
+(1) $\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2,\boldsymbol{b}_2=2\boldsymbol{a}_2+3\boldsymbol{a}_3,\boldsymbol{b}_3=5\boldsymbol{a}_1+3\boldsymbol{a}_2$；
+(2) $\boldsymbol{b}_1=\boldsymbol{a}_1+2\boldsymbol{a}_2+3\boldsymbol{a}_3,\boldsymbol{b}_2=2\boldsymbol{a}_1+2\boldsymbol{a}_2+4\boldsymbol{a}_3,\boldsymbol{b}_3=3\boldsymbol{a}_1+\boldsymbol{a}_2+3\boldsymbol{a}_3$；
+(3) $\boldsymbol{b}_1=\boldsymbol{a}_1-\boldsymbol{a}_2,\boldsymbol{b}_2=2\boldsymbol{a}_2+\boldsymbol{a}_3,\boldsymbol{b}_3=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3$.`,
+      ans: String.raw`(1) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 0 & 5 \\ 1 & 2 & 3 \\ 0 & 3 & 0 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 0 & 5 \\ 1 & 2 & 3 \\ 0 & 3 & 0 \end{vmatrix}=6\neq0$，
+于是 $R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)=3$，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性无关；
+(2) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{vmatrix}=2\neq0$，
+于是，与 (1) 同理，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性无关；
+(3) $(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)\begin{pmatrix} 1 & 0 & 1 \\ -1 & 2 & 1 \\ 0 & 1 & 1 \end{pmatrix}$，而 $\begin{vmatrix} 1 & 0 & 1 \\ -1 & 2 & 1 \\ 0 & 1 & 1 \end{vmatrix}=0$，
+于是，$R(\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3)\leqslant2$，$\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性相关.
+注　本习题针对教材例 6. 尽管也可用其他方法求解，但无疑证三是最方便的，其好处在于可程式化处理这类问题.`,
       exp: String.raw`用定义设线性组合为零，或利用矩阵秩的不等式 $R(AB)\le\min\{R(A),R(B)\}$；注意秩与极大无关组。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 4},
+        {text: String.raw`第(2)小题正确`, score: 3},
+        {text: String.raw`第(3)小题正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q12',
-      point: ['第4章 向量组的线性相关性', '线性相关性的证明与反例'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'calc',
       score: 8,
       q: String.raw`设向量组 $B:\boldsymbol{b}_1,\boldsymbol{b}_2,\cdots,\boldsymbol{b}_r$ 能由向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_s$ 线性表示为
@@ -257,17 +309,27 @@ $$\boldsymbol{a}_4=\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \bo
     },
     {
       id: 'ch4-1-q15',
-      point: ['第4章 向量组的线性相关性', '含参数向量组的线性相关条件'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设向量组 $\boldsymbol{a}_1=(a,3,1)^{\mathrm{T}},\ \boldsymbol{a}_2=(2,b,3)^{\mathrm{T}},\ \boldsymbol{a}_3=(1,2,1)^{\mathrm{T}},\ \boldsymbol{a}_4=(2,3,1)^{\mathrm{T}}$ 的秩为 $2$，则 $a,b$ 满足______。`,
-      ans: String.raw`$a=2$ 且 $b=5$`,
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设向量组
+$$\boldsymbol{a}_1=\begin{pmatrix} a \\ 3 \\ 1 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} 2 \\ b \\ 3 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix},\ \boldsymbol{a}_4=\begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix}$$
+的秩为 2，求 $a,b$.`,
+      ans: String.raw`对含参数 $a$ 和 $b$ 的矩阵 $(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)$ 作初等行变换，以求其行阶梯形.
+$$(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)=\begin{pmatrix} 1 & 2 & a & 2 \\ 2 & 3 & 3 & b \\ 1 & 1 & 1 & 3 \end{pmatrix}\xrightarrow[r_3-r_1]{r_2-2r_1} \begin{pmatrix} 1 & 2 & a & 2 \\ 0 & -1 & 3-2a & b-4 \\ 0 & -1 & 1-a & 1 \end{pmatrix}$$
+$$\xrightarrow{r_3-r_2} \begin{pmatrix} 1 & 2 & a & 2 \\ 0 & -1 & 3-2a & b-4 \\ 0 & 0 & a-2 & 5-b \end{pmatrix},$$
+于是
+$$R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)=2\iff R(\boldsymbol{a}_3,\boldsymbol{a}_4,\boldsymbol{a}_1,\boldsymbol{a}_2)=2\iff a=2\ \text{且}\ b=5.$$
+注　把含参数的列放在不含参数的列后面，常可简化计算.`,
       exp: String.raw`以向量为列作行列式，令行列式为零求参数，注意讨论与验证。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q16',
-      point: ['第4章 向量组的线性相关性', '向量组秩的性质与矩阵表示'],
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
       type: 'calc',
       score: 8,
       q: String.raw`设向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2$；$B:\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$；$C:\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_4$ 的秩为 $R_A=R_B=2$，
@@ -285,27 +347,49 @@ $$(\boldsymbol{a}_1,\boldsymbol{a}_2,2\boldsymbol{a}_3-\boldsymbol{a}_4)=(\bolds
     },
     {
       id: 'ch4-1-q17',
-      point: ['第4章 向量组的线性相关性', '向量组秩的性质与矩阵表示'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：$n$ 维向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$ 线性无关的充分必要条件是任一 $n$ 维向量都可由它们线性表示。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设有 $n$ 维向量组 $A:\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n$，证明它们线性无关的充分必要条件是：任一 $n$ 维向量都可由它们线性表示.`,
+      ans: String.raw`必要性：任给 $n$ 维向量 $\boldsymbol{b}$，则 $n+1$ 个向量 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_n,\boldsymbol{b}$ 线性相关（因它所含向量个数大于向量的维数）. 又因 $A$ 组线性无关，由定理 5(3)，可知向量 $\boldsymbol{b}$ 必可由 $A$ 组（惟一地）线性表示.
+充分性：设任一 $n$ 维向量能由 $A$ 组线性表示，特别，$n$ 维单位坐标向量 $\boldsymbol{e}_1,\boldsymbol{e}_2,\cdots,\boldsymbol{e}_n$ 能由 $A$ 组线性表示.
+于是有
+$$n=R(\boldsymbol{E})\leqslant R(\boldsymbol{A})\leqslant n$$
+$$\Rightarrow R(\boldsymbol{A})=n\xrightarrow{\text{由定理 4}}\boldsymbol{A}\text{ 组线性无关}.$$
+证二　设 $A_0$ 为 $A$ 的一个最大无关组，则有
+$A$ 组线性无关$\iff A_0$ 组即为 $A$ 组$\iff A_0$ 组含 $n$ 个向量
+$\iff A_0$ 组为 $\mathbb{R}^n$ 的一个最大无关组
+$\iff$ 任一 $n$ 维向量可由 $A_0$ 组线性表示
+$\iff$ 任一 $n$ 维向量可由 $A$ 组线性表示（因 $A_0$ 组与 $A$ 组等价）.
+注　证一主要依据教材第二节内容，而证二则依据第三节内容，它借助最大无关组作为过渡，使证明显得相当简洁. 读者应对每一步的充分必要推理问个为什么.`,
       exp: String.raw`利用 $R(A)$ 与最大无关组、线性表示的关系，或构造矩阵 $P$ 使 $AP=PB$ 后用 $|A||P|=|B||P|$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q18',
-      point: ['第4章 向量组的线性相关性', '向量组秩的性质与矩阵表示'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关且 $\boldsymbol{a}_1\ne\boldsymbol{0}$，则存在某个 $\boldsymbol{a}_k$（$2\leqslant k\leqslant m$）可由 $\boldsymbol{a}_1,\cdots,\boldsymbol{a}_{k-1}$ 线性表示。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关，且 $\boldsymbol{a}_1\neq\boldsymbol{0}$，证明存在某个向量 $\boldsymbol{a}_k$（$2\leqslant k\leqslant m$），使 $\boldsymbol{a}_k$ 能由 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_{k-1}$ 线性表示.`,
+      ans: String.raw`因为向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m$ 线性相关，由定义知，存在不全为零的数 $\lambda_1,\lambda_2,\cdots,\lambda_m$ 使
+$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\cdots+\lambda_m\boldsymbol{a}_m=\boldsymbol{0}.$$
+按足标从大到小考察上式中系数 $\lambda_i$. 设其第一个不为零的数为 $\lambda_k$，也即 $\lambda_k\neq0$，但 $\lambda_{k+1}=\lambda_{k+2}=\cdots=\lambda_m=0$. 此足标 $k\geqslant2$. 如若不然，该式成为 $\lambda_1\boldsymbol{a}_1=\boldsymbol{0}$. 由 $\boldsymbol{a}_1\neq\boldsymbol{0}$ 知 $\lambda_1=0$，与这些系数不全为零矛盾. 这时 (4.5) 式成为
+$$\lambda_1\boldsymbol{a}_1+\lambda_2\boldsymbol{a}_2+\cdots+\lambda_k\boldsymbol{a}_k=\boldsymbol{0},\ \text{且}\ \lambda_k\neq0,\ k\geqslant2$$
+$$\Rightarrow\boldsymbol{a}_k=-\frac{\lambda_1}{\lambda_k}\boldsymbol{a}_1-\cdots-\frac{\lambda_{k-1}}{\lambda_k}\boldsymbol{a}_{k-1},$$
+于是上述向量 $\boldsymbol{a}_k$ 即满足要求.
+证二　记 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\cdots,\boldsymbol{a}_m)$. 由题设，$\boldsymbol{A}$ 的列向量组线性相关，故 $R(\boldsymbol{A})<m$. 设 $\widetilde{\boldsymbol{A}}$ 是 $\boldsymbol{A}$ 的行阶梯形，$\widetilde{\boldsymbol{A}}$ 中一定存在不含首非零元的列 $\widetilde{\boldsymbol{a}}_k$. 注意到 $\widetilde{\boldsymbol{A}}$ 的第 1 列含首非零元，故 $k\geqslant2$. 因 $\widetilde{\boldsymbol{a}}_k$ 能由 $\widetilde{\boldsymbol{a}}_1,\cdots,\widetilde{\boldsymbol{a}}_{k-1}$ 线性表示，故 $\boldsymbol{A}$ 中对应的 $\boldsymbol{a}_k$ 也能由 $\boldsymbol{a}_1,\cdots,\boldsymbol{a}_{k-1}$ 线性表示.`,
       exp: String.raw`利用 $R(A)$ 与最大无关组、线性表示的关系，或构造矩阵 $P$ 使 $AP=PB$ 后用 $|A||P|=|B||P|$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q19',
-      point: ['第4章 向量组的线性相关性', '向量组秩的性质与矩阵表示'],
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
       type: 'calc',
       score: 8,
       q: String.raw`设
@@ -325,7 +409,7 @@ $$\boldsymbol{K}=\begin{pmatrix} 0 & 1 & \cdots & 1 \\ 1 & 0 & \cdots & 1 \\ \vd
     },
     {
       id: 'ch4-1-q20',
-      point: ['第4章 向量组的线性相关性', '向量组秩的性质与矩阵表示'],
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
       type: 'calc',
       score: 10,
       q: String.raw`已知 3 阶矩阵 $\boldsymbol{A}$ 与 3 维列向量 $\boldsymbol{x}$ 满足 $\boldsymbol{A}^3\boldsymbol{x}=3\boldsymbol{Ax}-\boldsymbol{A}^2\boldsymbol{x}$，且向量组 $\boldsymbol{x},\boldsymbol{Ax},\boldsymbol{A}^2\boldsymbol{x}$ 线性无关.
@@ -346,7 +430,7 @@ $$\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}=\begin{pmatrix} 0 & 0 & 0 \\
     },
     {
       id: 'ch4-1-q21',
-      point: ['第4章 向量组的线性相关性', '齐次线性方程组的基础解系'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列齐次线性方程组的基础解系：
@@ -379,7 +463,7 @@ $$\boldsymbol{\xi}_1=\begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \\ -n \end{pmatrix},\
     },
     {
       id: 'ch4-1-q22',
-      point: ['第4章 向量组的线性相关性', '齐次线性方程组的基础解系'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix} 2 & -2 & 1 & 3 \\ 9 & -5 & 2 & 8 \end{pmatrix}$，求一个 $4\times2$ 矩阵 $\boldsymbol{B}$，使 $\boldsymbol{AB}=\boldsymbol{O}$，且 $R(\boldsymbol{B})=2$.`,
@@ -399,7 +483,7 @@ $$\boldsymbol{b}_1=(1,5,8,0)^{\mathrm{T}},\quad \boldsymbol{b}_2=(0,2,1,1)^{\mat
     },
     {
       id: 'ch4-1-q23',
-      point: ['第4章 向量组的线性相关性', '齐次线性方程组的基础解系'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`求一个齐次线性方程，使它的基础解系为
@@ -428,7 +512,7 @@ $$\begin{cases} x_1-2x_2+x_3=0, \\ 2x_1-3x_2+x_4=0. \end{cases}$$`,
     },
     {
       id: 'ch4-1-q24',
-      point: ['第4章 向量组的线性相关性', '齐次线性方程组的基础解系'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`设四元齐次线性方程组
@@ -459,28 +543,53 @@ $$\boldsymbol{x}=k\begin{pmatrix} -1 \\ 1 \\ 2 \\ 1 \end{pmatrix},\quad k\in\mat
     },
     {
       id: 'ch4-1-q25',
-      point: ['第4章 向量组的线性相关性', '矩阵秩与解空间维数的关系'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若 $n$ 阶矩阵 $\boldsymbol{A}$ 满足 $\boldsymbol{A}^2=\boldsymbol{A}$，则 $R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})=n$。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $n$ 阶矩阵 $\boldsymbol{A}$ 满足 $\boldsymbol{A}^2=\boldsymbol{A},\boldsymbol{E}$ 为 $n$ 阶单位矩阵，证明
+$$R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})=n.$$`,
+      ans: String.raw`利用矩阵秩的性质 ⑥ 和 ⑧.
+证
+$$\boldsymbol{A}^2=\boldsymbol{A}$$
+$$\Rightarrow\boldsymbol{A}(\boldsymbol{A}-\boldsymbol{E})=\boldsymbol{O}$$
+$$\Rightarrow R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})\leqslant n\quad(\text{矩阵秩的性质 ⑧}).$$
+另一方面，由矩阵秩的性质 ⑥，知
+$$R(\boldsymbol{A})+R(\boldsymbol{E}-\boldsymbol{A})\geqslant R(\boldsymbol{A}+(\boldsymbol{E}-\boldsymbol{A}))=R(\boldsymbol{E})=n,$$
+因 $R(\boldsymbol{E}-\boldsymbol{A})=R(\boldsymbol{A}-\boldsymbol{E})$，故由以上两个不等式知 $R(\boldsymbol{A})+R(\boldsymbol{A}-\boldsymbol{E})=n$.`,
       exp: String.raw`用 $R(A)+R(A-E)\le n$ 与 $R(A)+R(A-E)\ge R(E)$ 夹逼；伴随矩阵的秩按 $R(A)$ 分三种情形讨论。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q26',
-      point: ['第4章 向量组的线性相关性', '矩阵秩与解空间维数的关系'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`设 $A$ 为 $n$（$n\geqslant2$）阶矩阵，$A^*$ 为其伴随矩阵，若 $R(A)=n-1$，则 $R(A^*)=$（　）。`,
-      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$n-1$`, String.raw`$n$`],
-      ans: 'B',
+      point: ['第4章 向量组的线性相关性', '向量组的秩与最大无关组'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\boldsymbol{A}$ 为 $n$ 阶（$n\geqslant2$）矩阵，$\boldsymbol{A}^*$ 为 $\boldsymbol{A}$ 的伴随矩阵，证明
+$$R(\boldsymbol{A}^*)=\begin{cases} n, & \text{当 }R(\boldsymbol{A})=n, \\ 1, & \text{当 }R(\boldsymbol{A})=n-1, \\ 0, & \text{当 }R(\boldsymbol{A})\leqslant n-2. \end{cases}$$`,
+      ans: String.raw`(1) 当 $R(\boldsymbol{A})=n$ 时，$|\boldsymbol{A}|\neq0$. 由公式 $\boldsymbol{AA}^*=|\boldsymbol{A}|\boldsymbol{E}$，得
+$$n=R(\boldsymbol{E})=R(|\boldsymbol{A}|\boldsymbol{E})\leqslant R(\boldsymbol{A}^*)\leqslant n,$$
+从而 $R(\boldsymbol{A}^*)=n$；
+注　这里也可引用习题二题 24 的结论.
+(2) 当 $R(\boldsymbol{A})\leqslant n-2$ 时，由矩阵秩的定义知 $\boldsymbol{A}$ 的所有 $n-1$ 阶子式亦即 $\boldsymbol{A}^*$ 的所有元素均为零，即 $\boldsymbol{A}^*=\boldsymbol{O}$，从而 $R(\boldsymbol{A}^*)=0$；
+(3) 当 $R(\boldsymbol{A})=n-1$ 时，由矩阵秩的定义知 $\boldsymbol{A}$ 中至少有一个 $n-1$ 阶子式不为零，故 $\boldsymbol{A}^*$ 中至少有一个元素不为零，故 $R(\boldsymbol{A}^*)\geqslant1$.
+另一方面，因 $R(\boldsymbol{A})=n-1$，有 $|\boldsymbol{A}|=0$，由 $\boldsymbol{AA}^*=|\boldsymbol{A}|\boldsymbol{E}$ 知
+$\boldsymbol{AA}^*=\boldsymbol{O}$.
+由矩阵秩的性质 ⑧ 得
+$$R(\boldsymbol{A})+R(\boldsymbol{A}^*)\leqslant n,$$
+把 $R(\boldsymbol{A})=n-1$ 代入上式，得 $R(\boldsymbol{A}^*)\leqslant1$. 综合以上两个关于 $R(\boldsymbol{A}^*)$ 的不等式，便有 $R(\boldsymbol{A}^*)=1$.
+注　本题的结论很有用，值得记取.`,
       exp: String.raw`用 $R(A)+R(A-E)\le n$ 与 $R(A)+R(A-E)\ge R(E)$ 夹逼；伴随矩阵的秩按 $R(A)$ 分三种情形讨论。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q27',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列非齐次线性方程组的一个解及对应的齐次线性方程组的基础解系：
@@ -506,7 +615,7 @@ $$\boldsymbol{\xi}_1=\begin{pmatrix} -9 \\ 1 \\ 7 \\ 0 \end{pmatrix},\quad \bold
     },
     {
       id: 'ch4-1-q28',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`设四元非齐次线性方程组的系数矩阵的秩为 3，已知 $\boldsymbol{\eta}_1,\boldsymbol{\eta}_2,\boldsymbol{\eta}_3$ 是它的三个解向量，且
@@ -525,7 +634,7 @@ $$\boldsymbol{x}=k\boldsymbol{\xi}+\boldsymbol{\eta}_1=k\begin{pmatrix} 3 \\ 4 \
     },
     {
       id: 'ch4-1-q29',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`设有向量组 $A:\boldsymbol{a}_1=\begin{pmatrix} \alpha \\ 2 \\ 10 \end{pmatrix},\ \boldsymbol{a}_2=\begin{pmatrix} -2 \\ 1 \\ 5 \end{pmatrix},\ \boldsymbol{a}_3=\begin{pmatrix} -1 \\ 1 \\ 4 \end{pmatrix}$ 及向量 $\boldsymbol{b}=\begin{pmatrix} 1 \\ \beta \\ -1 \end{pmatrix}$，
@@ -559,7 +668,7 @@ $$\boldsymbol{b}=\boldsymbol{Ax}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{
     },
     {
       id: 'ch4-1-q30',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`设
@@ -579,7 +688,7 @@ $\iff$ 向量组 $\boldsymbol{a},\boldsymbol{b}$ 线性无关，且向量组 $\b
     },
     {
       id: 'ch4-1-q31',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`设矩阵 $\boldsymbol{A}=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4)$，其中 $\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 线性无关，$\boldsymbol{a}_1=2\boldsymbol{a}_2-\boldsymbol{a}_3$. 向量 $\boldsymbol{b}=\boldsymbol{a}_1+\boldsymbol{a}_2+\boldsymbol{a}_3+\boldsymbol{a}_4$，求方程 $\boldsymbol{Ax}=\boldsymbol{b}$ 的通解.`,
@@ -605,7 +714,7 @@ $$\boldsymbol{x}=c\begin{pmatrix} 1 \\ -2 \\ 1 \\ 0 \end{pmatrix}+\begin{pmatrix
     },
     {
       id: 'ch4-1-q32',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $\boldsymbol{\eta}^*$ 是非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的一个解，$\boldsymbol{\xi}_1,\boldsymbol{\xi}_2,\cdots,\boldsymbol{\xi}_{n-r}$ 是对应
@@ -633,17 +742,23 @@ $$(\lambda_0+\lambda_1+\cdots+\lambda_{n-r})\boldsymbol{\eta}^*+\lambda_1\boldsy
     },
     {
       id: 'ch4-1-q33',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：设 $\boldsymbol{\eta}_1,\cdots,\boldsymbol{\eta}_s$ 是非齐次线性方程组 $Ax=b$ 的解，若 $k_1+\cdots+k_s=1$，则 $k_1\boldsymbol{\eta}_1+\cdots+k_s\boldsymbol{\eta}_s$ 也是 $Ax=b$ 的解。`,
-      ans: true,
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $\boldsymbol{\eta}_1,\cdots,\boldsymbol{\eta}_s$ 是非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的 $s$ 个解，$k_1,\cdots,k_s$ 为实数，满足 $k_1+k_2+\cdots+k_s=1$. 证明 $\boldsymbol{x}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s$ 也是它的解.`,
+      ans: String.raw`因 $\boldsymbol{Ax}=\boldsymbol{A}(k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s)$
+$$=k_1(\boldsymbol{A\eta}_1)+k_2(\boldsymbol{A\eta}_2)+\cdots+k_s(\boldsymbol{A\eta}_s)$$
+$$=k_1\boldsymbol{b}+k_2\boldsymbol{b}+\cdots+k_s\boldsymbol{b}=(k_1+k_2+\cdots+k_s)\boldsymbol{b}=\boldsymbol{b},$$
+故 $\boldsymbol{x}=k_1\boldsymbol{\eta}_1+k_2\boldsymbol{\eta}_2+\cdots+k_s\boldsymbol{\eta}_s$ 也是方程 $\boldsymbol{Ax}=\boldsymbol{b}$ 的解.`,
       exp: String.raw`先求特解，再求对应的齐次方程基础解系，通解为特解加齐次通解；解的性质用 $A\eta=b$ 验证。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q34',
-      point: ['第4章 向量组的线性相关性', '非齐次线性方程组的解的结构'],
+      point: ['第4章 向量组的线性相关性', '线性方程组解的结构'],
       type: 'calc',
       score: 8,
       q: String.raw`设非齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{b}$ 的系数矩阵的秩为 $r$，向量 $\boldsymbol{\eta}_1,\cdots,\boldsymbol{\eta}_{n-r+1}$ 是它的 $n-r+1$ 个线性无关的解（见 32 题之注）. 试证它的任一解可表示为
@@ -664,17 +779,33 @@ $$=\lambda_1\boldsymbol{\eta}_1+\cdots+\lambda_{n-r}\boldsymbol{\eta}_{n-r}+(1-\
     },
     {
       id: 'ch4-1-q35',
-      point: ['第4章 向量组的线性相关性', '向量空间、基与坐标'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：集合 $V=\{\boldsymbol{x}=(x_1,\cdots,x_n)^{\mathrm{T}}\mid x_1+\cdots+x_n=1\}$ 对向量加法和数乘封闭，构成向量空间。`,
-      ans: false,
+      point: ['第4章 向量组的线性相关性', '向量空间'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $V_1=\{\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}}\mid x_1,\cdots,x_n\in\mathbb{R}$ 满足 $x_1+\cdots+x_n=0\}$，
+$$V_2=\{\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}}\mid x_1,\cdots,x_n\in\mathbb{R}\text{ 满足 }x_1+\cdots+x_n=1\},$$
+问 $V_1,V_2$ 是不是向量空间？为什么？`,
+      ans: String.raw`(1) $V_1$ 是向量空间，理由是
+(i) $V_1$ 非空：$(0,0,\cdots,0)^{\mathrm{T}}\in V_1$；
+(ii) $V_1$ 对于向量的加法和数乘封闭. 事实上，
+$\forall\boldsymbol{x}=(x_1,x_2,\cdots,x_n)^{\mathrm{T}},\boldsymbol{y}=(y_1,y_2,\cdots,y_n)^{\mathrm{T}}\in V_1$，
+则有 $\boldsymbol{x}+\boldsymbol{y}=(x_1+y_1,x_2+y_2,\cdots,x_n+y_n)^{\mathrm{T}}$，$\lambda\boldsymbol{x}=(\lambda x_1,\lambda x_2,\cdots,\lambda x_n)^{\mathrm{T}}$.
+因
+$$\sum_{k=1}^{n}(x_k+y_k)=\sum_{k=1}^{n}x_k+\sum_{k=1}^{n}y_k=0+0=0,$$
+$$\sum_{k=1}^{n}(\lambda x_k)=\lambda\sum_{k=1}^{n}x_k=\lambda\cdot0=0,$$
+故 $\boldsymbol{x}+\boldsymbol{y}\in V_1,\ \lambda\boldsymbol{x}\in V_1$.
+(2) $V_2$ 不是向量空间. 事实上，取
+$$\boldsymbol{a}=(1,0,\cdots,0)^{\mathrm{T}},\quad \boldsymbol{b}=(0,1,\cdots,0)^{\mathrm{T}}\in V_2,$$
+那么 $\boldsymbol{a}+\boldsymbol{b}=(1,1,\cdots,0)^{\mathrm{T}}\notin V_2$，即 $V_2$ 对向量加法不封闭.`,
       exp: String.raw`验证基需证明线性无关且能生成；求坐标解线性方程组，基变换用过渡矩阵 $P$ 与 $P^{-1}$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch4-1-q36',
-      point: ['第4章 向量组的线性相关性', '向量空间、基与坐标'],
+      point: ['第4章 向量组的线性相关性', '向量空间'],
       type: 'calc',
       score: 8,
       q: String.raw`由 $\boldsymbol{a}_1=(1,1,0,0)^{\mathrm{T}},\boldsymbol{a}_2=(1,0,1,1)^{\mathrm{T}}$ 所生成的向量空间记作 $L_1$，由 $\boldsymbol{b}_1=(2,-1,3,3)^{\mathrm{T}},\boldsymbol{b}_2=(0,1,-1,-1)^{\mathrm{T}}$ 所生成的向量空间记作 $L_2$，试证 $L_1=L_2$.`,
@@ -690,7 +821,7 @@ $L_1=L_2$.`,
     },
     {
       id: 'ch4-1-q37',
-      point: ['第4章 向量组的线性相关性', '向量空间、基与坐标'],
+      point: ['第4章 向量组的线性相关性', '向量空间'],
       type: 'calc',
       score: 8,
       q: String.raw`验证 $\boldsymbol{a}_1=(1,-1,0)^{\mathrm{T}},\boldsymbol{a}_2=(2,1,3)^{\mathrm{T}},\boldsymbol{a}_3=(3,1,2)^{\mathrm{T}}$ 为 $\mathbb{R}^3$ 的一个基，并把 $\boldsymbol{v}_1=(5,0,7)^{\mathrm{T}},\boldsymbol{v}_2=(-9,-8,-13)^{\mathrm{T}}$ 用这个基线性表示.`,
@@ -709,7 +840,7 @@ $$\boldsymbol{v}_1=2\boldsymbol{a}_1+3\boldsymbol{a}_2-\boldsymbol{a}_3,\quad \b
     },
     {
       id: 'ch4-1-q38',
-      point: ['第4章 向量组的线性相关性', '向量空间、基与坐标'],
+      point: ['第4章 向量组的线性相关性', '向量空间'],
       type: 'calc',
       score: 10,
       q: String.raw`已知 $\mathbb{R}^3$ 的两个基为

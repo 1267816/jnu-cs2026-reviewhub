@@ -2,7 +2,7 @@
 import { state } from './core/state.js';
 import { store, persist } from './core/store.js';
 import { SETS, QMAP, QUESTIONS } from './data/index.js';
-import { SITE, TYPES, TYPE_ORDER, EXAM, RANDOM_COUNT } from './config.js';
+import { SITE, EXAM, RANDOM_COUNT } from './config.js';
 import { shuffle } from './core/utils.js';
 import { toast, closeModal, copyText, inputValue, blankValues, syncThemeBtn } from './core/dom.js';
 import { emit } from './core/bus.js';
@@ -13,7 +13,6 @@ import { selectAnswer, toggleMulti, confirmAnswer, submitText, submitFill,
          revealCalc, toggleCalcItem, setCalcAll, overrideCorrect, go, jump, finishExam, sessionStats } from './domain/quiz-flow.js';
 import { buildSyncLink, syncSignature } from './domain/sync.js';
 import { planExam, examSessionOpts } from './domain/exam.js';
-import { chapterOf, pointsOf } from './domain/points.js';
 import { viewHome } from './ui/home.js';
 import { viewList } from './ui/list.js';
 import { viewExam, examDraft, ensureDraft, pointsOfChapters, selectedPool } from './ui/exam.js';
@@ -176,39 +175,6 @@ export function bindEvents() {
         return;
       }
       startSession({ids: set.ids, mode: 'practice', title: set.name + ' · 练习模式', set: no});
-      return;
-    }
-    if (act === 'point:chapter') {
-      state.pointChapter = el.dataset.ch || '';
-      viewHome();
-      return;
-    }
-    if (act === 'start:point') {
-      const ch = el.dataset.ch || '';
-      const name = el.dataset.point || '';
-      const ids = QUESTIONS.filter(q => chapterOf(q) === ch && pointsOf(q).includes(name)).map(q => q.id);
-      if (!ids.length) return;
-      const title = name + '，专项练习';
-      const sv = store.session;
-      if (sv && sv.mode === 'practice' && sv.title === title && resumeSaved()) {
-        window.scrollTo({top: 0, behavior: 'smooth'});
-        return;
-      }
-      startSession({ids, mode: 'practice', title});
-      return;
-    }
-    if (act === 'start:type') {
-      const t = el.dataset.type;
-      if (!TYPES[t]) return;
-      const ids = QUESTIONS.filter(q => q.type === t).map(q => q.id);
-      if (!ids.length) return;
-      const title = TYPES[t].name + ' · 专项练习';
-      const sv = store.session;
-      if (sv && sv.mode === 'practice' && sv.title === title && resumeSaved()) {
-        window.scrollTo({top: 0, behavior: 'smooth'});
-        return;
-      }
-      startSession({ids, mode: 'practice', title});
       return;
     }
     if (act === 'start:random') {

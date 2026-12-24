@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-1-q1',
-      point: ['第5章 定积分', '定积分的定义与和式极限'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`利用定积分的定义计算由抛物线 $y=x^2+1$、两直线 $x=a$、$x=b\ (b>a)$ 及 $x$ 轴所围成的图形的面积.`,
@@ -25,7 +25,7 @@ $$(b-a)(a^2+1)+a(b-a)^2+\frac{1}{3}(b-a)^3=\frac{b^3-a^3}{3}+b-a,$$
     },
     {
       id: 'ch5-1-q2',
-      point: ['第5章 定积分', '定积分的定义与和式极限'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`利用定积分的定义计算下列积分：
@@ -44,7 +44,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
     },
     {
       id: 'ch5-1-q3',
-      point: ['第5章 定积分', '定积分的几何意义'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`利用定积分的几何意义，证明下列等式：
@@ -64,7 +64,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
     },
     {
       id: 'ch5-1-q4',
-      point: ['第5章 定积分', '定积分的几何意义'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`利用定积分的几何意义，求下列积分：
@@ -85,7 +85,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
     },
     {
       id: 'ch5-1-q5',
-      point: ['第5章 定积分', '定积分的最值（积分区间选择）'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $a<b$，问 $a,b$ 取什么值时，积分 $\displaystyle\int_a^b(x-x^2)\mathrm{d}x$ 取得最大值？`,
@@ -98,7 +98,7 @@ $$=\frac{\lim\limits_{n\to\infty}\left(\mathrm{e}^{\frac{n+1}{n}}-1\right)}{\lim
     },
     {
       id: 'ch5-1-q6',
-      point: ['第5章 定积分', '抛物线法（辛普森公式）近似积分'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $\ln 2=\displaystyle\int_0^1\frac{1}{1+x}\mathrm{d}x$，试用抛物线法公式(1-6)，求出 $\ln 2$ 的近似值（取 $n=10$，计算时取 4 位小数）.`,
@@ -118,7 +118,7 @@ $$\approx 0.6931.$$`,
     },
     {
       id: 'ch5-1-q7',
-      point: ['第5章 定积分', '定积分的线性运算性质'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $\displaystyle\int_{-1}^1 3f(x)\mathrm{d}x=18$，$\displaystyle\int_{-1}^3 f(x)\mathrm{d}x=4$，$\displaystyle\int_{-1}^3 g(x)\mathrm{d}x=3$. 求
@@ -138,7 +138,7 @@ $$\approx 0.6931.$$`,
     },
     {
       id: 'ch5-1-q8',
-      point: ['第5章 定积分', '定积分的物理应用（水压力）'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`水利工程中要计算拦水闸门所受的水压力. 已知闸门上水的压强 $p$ 与水深 $h$ 存在函数关系，且有 $p=9.8h\ \mathrm{kN/m^2}$. 若闸门高 $H=3\ \mathrm{m}$，宽 $L=2\ \mathrm{m}$，求水面与闸门顶相齐时闸门所受的水压力 $P$.`,
@@ -156,7 +156,7 @@ $$P=19.6\int_0^3 h\mathrm{d}h=88.2\ (\mathrm{kN}).$$`,
     },
     {
       id: 'ch5-1-q9',
-      point: ['第5章 定积分', '定积分性质的证明'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`证明定积分的性质：
@@ -173,7 +173,7 @@ $$P=19.6\int_0^3 h\mathrm{d}h=88.2\ (\mathrm{kN}).$$`,
     },
     {
       id: 'ch5-1-q10',
-      point: ['第5章 定积分', '定积分估值'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`估计下列各积分的值：
@@ -198,7 +198,7 @@ $$2\mathrm{e}^{-\frac{1}{4}}=\int_0^2\mathrm{e}^{-\frac{1}{4}}\mathrm{d}x\le\int
     },
     {
       id: 'ch5-1-q11',
-      point: ['第5章 定积分', '定积分不等式证明'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $[0,1]$ 上连续，证明 $\displaystyle\int_0^1 f^2(x)\mathrm{d}x\geqslant\left(\int_0^1 f(x)\mathrm{d}x\right)^2$.`,
@@ -216,7 +216,7 @@ $$=\int_0^1 f^2(x)\mathrm{d}x-2a^2+a^2=\int_0^1 f^2(x)\mathrm{d}x-\left[\int_0^1
     },
     {
       id: 'ch5-1-q12',
-      point: ['第5章 定积分', '定积分不等式证明'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $f(x)$ 及 $g(x)$ 在 $[a,b]$ 上连续，证明：
@@ -243,14 +243,28 @@ $$h(x)=0,$$
     },
     {
       id: 'ch5-1-q13',
-      point: ['第5章 定积分', '比较定积分大小'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`下列各对定积分中，前者小于后者的是（　）。`,
-      opts: [String.raw`$\displaystyle\int_0^1 x^2\mathrm{d}x$ 与 $\displaystyle\int_0^1 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2 x^2\mathrm{d}x$ 与 $\displaystyle\int_1^2 x^3\mathrm{d}x$`, String.raw`$\displaystyle\int_1^2\ln x\mathrm{d}x$ 与 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$`, String.raw`以上都不对`],
-      ans: 'B',
+      point: ['第5章 定积分', '定积分概念与性质'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`根据定积分的性质及第 12 题的结论，说明下列各对积分中哪一个的值较大：
+(1)$\displaystyle\int_0^1 x^2\mathrm{d}x$ 还是 $\displaystyle\int_0^1 x^3\mathrm{d}x$？
+(2)$\displaystyle\int_1^2 x^2\mathrm{d}x$ 还是 $\displaystyle\int_1^2 x^3\mathrm{d}x$？
+(3)$\displaystyle\int_1^2\ln x\mathrm{d}x$ 还是 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$？
+(4)$\displaystyle\int_0^1 x\mathrm{d}x$ 还是 $\displaystyle\int_0^1\ln(1+x)\mathrm{d}x$？
+(5)$\displaystyle\int_0^1 e^x\mathrm{d}x$ 还是 $\displaystyle\int_0^1(1+x)\mathrm{d}x$？`,
+      ans: String.raw`(1) 在区间 $[0,1]$ 上 $x^2\ge x^3$，因此 $\displaystyle\int_0^1 x^2\mathrm{d}x$ 比 $\displaystyle\int_0^1 x^3\mathrm{d}x$ 大.
+(2) 在区间 $[1,2]$ 上 $x^2\le x^3$，因此 $\displaystyle\int_1^2 x^3\mathrm{d}x$ 比 $\displaystyle\int_1^2 x^2\mathrm{d}x$ 大.
+(3) 在区间 $[1,2]$ 上由于 $0\le\ln x\le1$，得 $\ln x\ge(\ln x)^2$，因此 $\displaystyle\int_1^2\ln x\mathrm{d}x$ 比 $\displaystyle\int_1^2(\ln x)^2\mathrm{d}x$ 大.
+(4) 由教材第三章第一节例 1 可知，当 $x>0$ 时，$\ln(1+x)<x$，因此 $\displaystyle\int_0^1 x\mathrm{d}x$ 比 $\displaystyle\int_0^1\ln(1+x)\mathrm{d}x$ 大.
+(5) 由于当 $x>0$ 时 $\ln(1+x)<x$，故此时有 $1+x<\mathrm{e}^x$，因此 $\displaystyle\int_0^1\mathrm{e}^x\mathrm{d}x$ 比 $\displaystyle\int_0^1(1+x)\mathrm{d}x$ 大.`,
       exp: String.raw`比较区间上被积函数的大小，或利用对称性、奇偶性判断。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 2},
+        {text: String.raw`第(2)小题正确`, score: 2},
+        {text: String.raw`第(3)小题正确`, score: 2},
+        {text: String.raw`第(4)小题正确`, score: 2},
+        {text: String.raw`第(5)小题正确`, score: 2}
+      ]
     }
   ]
 };

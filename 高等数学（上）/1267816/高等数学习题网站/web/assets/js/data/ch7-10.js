@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-10-q1',
-      point: ['第7章 微分方程', '常系数线性微分方程组的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列微分方程组的通解：
@@ -94,7 +94,7 @@ $$=-\frac43C_1\mathrm{e}^{-5t}+C_2\mathrm{e}^{-\frac13t}+\frac{61\sin t-33\cos t
     },
     {
       id: 'ch7-10-q2',
-      point: ['第7章 微分方程', '常系数线性微分方程组的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列微分方程组满足所给初值条件的特解：

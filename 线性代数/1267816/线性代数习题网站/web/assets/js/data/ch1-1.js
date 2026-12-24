@@ -5,49 +5,117 @@ export default {
   questions: [
     {
       id: 'ch1-1-q1',
-      point: ['第1章 行列式', '三阶行列式的对角线法则'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`利用对角线法则计算三阶行列式 $\begin{vmatrix}2&0&1\\1&-4&-1\\-1&8&3\end{vmatrix}=$______。`,
-      ans: String.raw`$-4$`,
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`1. 利用对角线法则计算下列三阶行列式：
+(1) $\begin{vmatrix}2&0&1\\1&-4&-1\\-1&8&3\end{vmatrix}$；
+(2) $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}$；
+(3) $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$；
+(4) $\begin{vmatrix}x&y&x+y\\y&x+y&x\\x+y&x&y\end{vmatrix}$。`,
+      ans: String.raw`(1) 主对角线三项之和减去副对角线三项之和：
+$$2\times(-4)\times3+0\times(-1)\times(-1)+1\times1\times8-\left[1\times(-4)\times(-1)+0\times1\times3+2\times(-1)\times8\right]$$
+$$=-24+0+8-(4+0-16)=-16+12=-4.$$
+(2) 主对角线方向三项都是 $abc$，副对角线方向三项都是 $c^3$ 或 $a^3$ 或 $b^3$：
+$$D=acb+bac+cba-c^3-a^3-b^3=3abc-a^3-b^3-c^3.$$
+(3) 对角线法则展开：
+$$D=1\cdot b\cdot c^2+1\cdot c\cdot a^2+1\cdot a\cdot b^2-1\cdot b\cdot a^2-1\cdot c\cdot b^2-1\cdot a\cdot c^2$$
+$$=c^2(b-a)+ab(b-a)-c(b^2-a^2)=(a-b)(b-c)(c-a).$$
+(4) 对角线法则展开：
+$$D=x(x+y)y+yx(x+y)+(x+y)yx-(x+y)^3-x^3-y^3$$
+$$=3xy(x+y)-(x^3+3x^2y+3xy^2+y^3)-x^3-y^3=-2(x^3+y^3).$$`,
       exp: String.raw`三阶行列式的对角线法则：$a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 结果 $-4$，2分`, score: 2},
+        {text: String.raw`(2) 结果 $3abc-a^3-b^3-c^3$，2分`, score: 2},
+        {text: String.raw`(3) 结果 $(a-b)(b-c)(c-a)$，2分`, score: 2},
+        {text: String.raw`(4) 结果 $-2(x^3+y^3)$，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-1-q2',
-      point: ['第1章 行列式', '排列的逆序数'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`排列 $4\ 1\ 3\ 2$ 的逆序数为______。`,
-      ans: String.raw`$4$`,
+      point: ['第1章 行列式', '行列式概念与性质'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`2. 按自然数从小到大为标准次序，求下列各排列的逆序数：
+(1) $1\ 2\ 3\ 4$；
+(2) $4\ 1\ 3\ 2$；
+(3) $3\ 4\ 2\ 1$；
+(4) $2\ 4\ 1\ 3$；
+(5) $1\ 3\ \cdots\ (2n-1)\ 2\ 4\ \cdots\ (2n)$；
+(6) $1\ 3\ \cdots\ (2n-1)\ (2n)\ (2n-2)\ \cdots\ 2$。`,
+      ans: String.raw`(1) 标准排列，逆序数为 $0$。
+(2) 各元素的逆序数依次为 $0,1,1,2$，逆序数为 $0+1+1+2=4$。
+(3) 各元素的逆序数依次为 $0,0,2,3$，逆序数为 $5$。
+(4) 各元素的逆序数依次为 $0,0,2,1$，逆序数为 $3$。
+(5) 前 $n$ 位奇数逆序数均为 $0$；后面偶数 $2,4,\cdots,2n$ 的逆序数依次为 $n-1,n-2,\cdots,0$，故逆序数为
+$$(n-1)+(n-2)+\cdots+0=\frac{n(n-1)}{2}.$$
+(6) 前 $n$ 位奇数与第 $n+1$ 位的 $2n$ 逆序数均为 $0$；之后的 $2n-2,2n-4,\cdots,2$ 的逆序数依次为 $2,4,\cdots,2(n-1)$，故逆序数为
+$$2+4+\cdots+2(n-1)=n(n-1).$$`,
       exp: String.raw`一个元素的逆序数等于它前面比它大的数的个数，总逆序数为各元素逆序数之和。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) $0$，1分`, score: 1},
+        {text: String.raw`(2) $4$，1分`, score: 1},
+        {text: String.raw`(3) $5$，1分`, score: 1},
+        {text: String.raw`(4) $3$，1分`, score: 1},
+        {text: String.raw`(5) $\dfrac{n(n-1)}{2}$，1分`, score: 1},
+        {text: String.raw`(6) $n(n-1)$，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-1-q3',
-      point: ['第1章 行列式', '四阶行列式的项与排列符号'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`四阶行列式中含有因子 $a_{11}a_{23}$ 的项是（　）。`,
-      opts: [String.raw`$-a_{11}a_{23}a_{32}a_{44}$`, String.raw`$a_{11}a_{23}a_{34}a_{42}$`, String.raw`$-a_{11}a_{23}a_{32}a_{44}$ 与 $a_{11}a_{23}a_{34}a_{42}$`, String.raw`$a_{11}a_{23}a_{32}a_{44}$ 与 $-a_{11}a_{23}a_{34}a_{42}$`],
-      ans: 'C',
+      point: ['第1章 行列式', '行列式概念与性质'],
+      type: 'calc',
+      score: 4,
+      q: String.raw`3. 写出四阶行列式中含有因子 $a_{11}a_{23}$ 的项。`,
+      ans: String.raw`四阶行列式的项由取自不同行、不同列的四个元素相乘，并附以符号 $(-1)^{t}$，其中 $t$ 为列标排列的逆序数。已取 $a_{11},a_{23}$，剩下第 $3,4$ 行只能取第 $2,4$ 列的元素，有两种取法：
+取 $a_{32}a_{44}$ 时，列标排列为 $1324$，逆序数为 $1$，符号为负，项为 $-a_{11}a_{23}a_{32}a_{44}$；
+取 $a_{34}a_{42}$ 时，列标排列为 $1342$，逆序数为 $2$，符号为正，项为 $a_{11}a_{23}a_{34}a_{42}$。
+所以含有 $a_{11}a_{23}$ 的项为 $-a_{11}a_{23}a_{32}a_{44}$ 与 $a_{11}a_{23}a_{34}a_{42}$。`,
       exp: String.raw`确定剩余行、列后枚举取法，再用列标排列的逆序数定符号。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`写出项 $-a_{11}a_{23}a_{32}a_{44}$ 并说明符号，2分`, score: 2},
+        {text: String.raw`写出项 $a_{11}a_{23}a_{34}a_{42}$ 并说明符号，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-1-q4',
-      point: ['第1章 行列式', '用行列式性质化简计算'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`计算四阶行列式 $\begin{vmatrix}4&1&2&4\\1&2&0&2\\10&5&2&0\\0&1&1&7\end{vmatrix}=$（　）。`,
-      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$-1$`, String.raw`$2$`],
-      ans: 'A',
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 12,
+      q: String.raw`4. 计算下列各行列式：
+(1) $\begin{vmatrix}4&1&2&4\\1&2&0&2\\10&5&2&0\\0&1&1&7\end{vmatrix}$；
+(2) $\begin{vmatrix}2&1&4&1\\3&-1&2&1\\1&2&3&2\\5&0&6&2\end{vmatrix}$；
+(3) $\begin{vmatrix}-ab&ac&ae\\bd&-cd&de\\bf&cf&-ef\end{vmatrix}$；
+(4) $\begin{vmatrix}1&1&1\\a&b&c\\b+c&c+a&a+b\end{vmatrix}$；
+(5) $\begin{vmatrix}a&1&0&0\\-1&b&1&0\\0&-1&c&1\\0&0&-1&d\end{vmatrix}$；
+(6) $\begin{vmatrix}1&2&3&4\\1&3&4&1\\1&4&1&2\\1&1&2&3\end{vmatrix}$。`,
+      ans: String.raw`(1) 交换第 $1,2$ 行并提出负号，再把第 $1$ 列下方消为零：
+$$D=-\begin{vmatrix}1&2&0&2\\0&-7&2&-4\\0&-15&2&-20\\0&1&1&7\end{vmatrix}.$$
+交换第 $2,4$ 行消去负号，再以第 $2$ 行消元得第 $3,4$ 行分别为 $(0,0,17,85)$ 与 $(0,0,9,45)$，两行成比例，所以 $D=0$。
+(2) 把第 $1$ 行加到第 $2$ 行，第 $2$ 行变为 $(5,0,6,2)$，与第 $4$ 行相同，所以 $D=0$。
+(3) 第 $1,2,3$ 行分别提取公因子 $a,d,f$，第 $1,2,3$ 列再分别提取 $b,c,e$：
+$$D=abcdef\begin{vmatrix}-1&1&1\\1&-1&1\\1&1&-1\end{vmatrix}.$$
+把第 $1$ 行加到第 $2,3$ 行，得 $\begin{vmatrix}-1&1&1\\0&0&2\\0&2&0\end{vmatrix}=4$，所以 $D=4abcdef$。
+(4) 把第 $3$ 行加到第 $2$ 行，第 $2$ 行变为 $(a+b+c)(1,1,1)$，与第 $1$ 行成比例，所以 $D=0$。
+(5) 作 $r_1+ar_2$，第 $1$ 行变为 $(0,1+ab,a,0)$，再按第 $1$ 列展开（该列只有 $(2,1)$ 元为 $-1$）：
+$$D=\begin{vmatrix}1+ab&a&0\\-1&c&1\\0&-1&d\end{vmatrix}=(1+ab)\begin{vmatrix}c&1\\-1&d\end{vmatrix}-a\begin{vmatrix}-1&1\\0&d\end{vmatrix}$$
+$$=(1+ab)(1+cd)+ad.$$
+(6) 作 $r_2-r_1$、$r_3-r_1$、$r_4-r_1$，再按第 $1$ 列展开：
+$$D=\begin{vmatrix}1&1&-3\\2&-2&-2\\-1&-1&-1\end{vmatrix}=1\cdot(2-2)-1\cdot(-2-2)+(-3)\cdot(-2-2)=16.$$`,
       exp: String.raw`用行（列）变换把行列式化为上三角形或出现成比例的行（列）；提出公因子、交换两行要变号。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 化为成比例的两行，结果 $0$，2分`, score: 2},
+        {text: String.raw`(2) 发现两行相同，结果 $0$，2分`, score: 2},
+        {text: String.raw`(3) 提出 $abcdef$ 并算出结果 $4abcdef$，2分`, score: 2},
+        {text: String.raw`(4) 说明第 $2$ 行与第 $1$ 行成比例，结果 $0$，2分`, score: 2},
+        {text: String.raw`(5) 结果 $(1+ab)(1+cd)+ad$，2分`, score: 2},
+        {text: String.raw`(6) 结果 $16$，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-1-q5',
-      point: ['第1章 行列式', '行列式方程与范德蒙德行列式'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'calc',
       score: 8,
       q: String.raw`5. 求解下列方程：
@@ -71,7 +139,7 @@ $$(x-a)(x-b)(x-c)(a-b)(a-c)(b-c).$$
     },
     {
       id: 'ch1-1-q6',
-      point: ['第1章 行列式', '行列式恒等式的证明'],
+      point: ['第1章 行列式', '行列式概念与性质'],
       type: 'calc',
       score: 15,
       q: String.raw`6. 证明：
@@ -108,18 +176,26 @@ $$D=(b-a)(c-a)(d-a)(c-b)(d-b)(d-c)(a+b+c+d),$$
     },
     {
       id: 'ch1-1-q7',
-      point: ['第1章 行列式', '行列式翻转与旋转的符号规律'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`设 $n$ 阶行列式 $D=\det(a_{ij})$，将其行序与列序同时颠倒得到 $D_3$，则 $D_3$ 与 $D$ 的关系是（　）。`,
-      opts: [String.raw`$D_3=D$`, String.raw`$D_3=-D$`, String.raw`$D_3=(-1)^{\frac{n(n-1)}{2}}D$`, String.raw`$D_3=(-1)^{n}D$`],
-      ans: 'A',
+      point: ['第1章 行列式', '行列式概念与性质'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`7. 设 $n$ 阶行列式 $D=\det(a_{ij})$，把 $D$ 上下翻转、或逆时针旋转 $90^\circ$、或依副对角线翻转，依次得
+$$D_1=\begin{vmatrix}a_{n1}&\cdots&a_{nn}\\\vdots&&\vdots\\a_{11}&\cdots&a_{1n}\end{vmatrix},\quad D_2=\begin{vmatrix}a_{1n}&\cdots&a_{nn}\\\vdots&&\vdots\\a_{11}&\cdots&a_{n1}\end{vmatrix},\quad D_3=\begin{vmatrix}a_{nn}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{11}\end{vmatrix},$$
+证明 $D_1=D_2=(-1)^{\frac{n(n-1)}{2}}D$，$D_3=D$。`,
+      ans: String.raw`记 $s=\dfrac{n(n-1)}{2}$。把一列（行）次序完全颠倒，可以通过相邻两列（行）对换实现，共需 $(n-1)+(n-2)+\cdots+1=s$ 次对换，所以每颠倒一次行序或列序，行列式乘以 $(-1)^s$。
+$D_1$ 是把 $D$ 的行序颠倒所得，故 $D_1=(-1)^sD$。
+$D_2$ 的行依次是 $D$ 的第 $n,n-1,\cdots,1$ 列，即先转置再把行序颠倒：$D_2=(-1)^sD^{\mathrm{T}}=(-1)^sD$。
+$D_3$ 是把 $D$ 的行序与列序同时颠倒（相当于旋转 $180^\circ$）：$D_3=(-1)^s\cdot(-1)^sD=(-1)^{2s}D=D$。`,
       exp: String.raw`数清把顺序完全颠倒需要多少次相邻对换；$D^{\mathrm{T}}=D$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`说明颠倒行序需 $\dfrac{n(n-1)}{2}$ 次对换并得 $D_1=(-1)^{\frac{n(n-1)}{2}}D$，3分`, score: 3},
+        {text: String.raw`说明 $D_2$ 先转置再颠倒行序并得 $D_2=(-1)^{\frac{n(n-1)}{2}}D$，3分`, score: 3},
+        {text: String.raw`说明 $D_3$ 行列同时颠倒并得 $D_3=D$，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-1-q8',
-      point: ['第1章 行列式', '递推法与加边法计算n阶行列式'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'calc',
       score: 21,
       q: String.raw`8. 计算下列各行列式（$D_k$ 为 $k$ 阶行列式）：
@@ -170,13 +246,21 @@ $$D_n=ba_2\cdots a_n=a_1a_2\cdots a_n\left(1+\sum_{i=1}^{n}\frac{1}{a_i}\right).
     },
     {
       id: 'ch1-1-q9',
-      point: ['第1章 行列式', '代数余子式的线性组合'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $D=\begin{vmatrix}3&1&-1&2\\-5&1&3&-4\\2&0&1&-1\\1&-5&3&-3\end{vmatrix}$，其 $(i,j)$ 元的代数余子式记作 $A_{ij}$，则 $A_{31}+3A_{32}-2A_{33}+2A_{34}=$______。`,
-      ans: String.raw`$24$`,
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 5,
+      q: String.raw`9. 设 $D=\begin{vmatrix}3&1&-1&2\\-5&1&3&-4\\2&0&1&-1\\1&-5&3&-3\end{vmatrix}$，$D$ 的 $(i,j)$ 元的代数余子式记作 $A_{ij}$，求
+$$A_{31}+3A_{32}-2A_{33}+2A_{34}.$$`,
+      ans: String.raw`把 $D$ 的第 $3$ 行换成 $1,3,-2,2$，其余行不变，所得行列式按第 $3$ 行展开恰好就是 $A_{31}+3A_{32}-2A_{33}+2A_{34}$。记该行列式为 $D'$，作 $c_4+c_3$：
+$$D'=\begin{vmatrix}3&1&-1&1\\-5&1&3&-1\\1&3&-2&0\\1&-5&3&0\end{vmatrix}.$$
+按第 $4$ 列展开：
+$$D'=1\cdot(-1)^{1+4}\begin{vmatrix}-5&1&3\\1&3&-2\\1&-5&3\end{vmatrix}+(-1)\cdot(-1)^{2+4}\begin{vmatrix}3&1&-1\\1&3&-2\\1&-5&3\end{vmatrix}.$$
+第一个三阶行列式为 $-5(9-10)-(3+2)+3(-5-3)=5-5-24=-24$，第二个为 $3(9-10)-(3+2)-(-5-3)=-3-5+8=0$。所以 $D'=24$，即 $A_{31}+3A_{32}-2A_{33}+2A_{34}=24$。`,
       exp: String.raw`按某行展开的逆用：组合系数 $1,3,-2,2$ 替换第 $3$ 行后作行列式，再计算该行列式。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`说明该式等于把第 $3$ 行换成 $1,3,-2,2$ 所得的行列式，2分`, score: 2},
+        {text: String.raw`正确计算该行列式，结果 $24$，3分`, score: 3}
+      ]
     }
   ]
 };

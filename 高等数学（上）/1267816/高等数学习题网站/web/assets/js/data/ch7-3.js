@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-3-q1',
-      point: ['第7章 微分方程', '齐次方程的通解与特解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列齐次方程的通解：
@@ -81,7 +81,7 @@ $$y(u+2\mathrm{e}^u)=\pm C_1.$$
     },
     {
       id: 'ch7-3-q2',
-      point: ['第7章 微分方程', '齐次方程的通解与特解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列齐次方程满足所给初值条件的特解：
@@ -128,7 +128,7 @@ $$\frac{x+y}{x^2+y^2}=1.$$`,
     },
     {
       id: 'ch7-3-q3',
-      point: ['第7章 微分方程', '齐次方程与可化为齐次的方程'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 8,
       q: String.raw`设有联结 $O(0,0)$ 和 $A(1,1)$ 的一段向上凸的曲线弧 $\overset{\frown}{OA}$，对于 $\overset{\frown}{OA}$ 上任一点 $P(x,y)$，曲线弧 $\overset{\frown}{OP}$ 与直线段 $\overline{OP}$ 所围图形的面积为 $x^2$，求曲线弧 $\overset{\frown}{OA}$ 的方程.`,
@@ -154,7 +154,7 @@ $$y=x(1-4\ln x).$$`,
     },
     {
       id: 'ch7-3-q4',
-      point: ['第7章 微分方程', '齐次方程与可化为齐次的方程'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`化下列方程为齐次方程，并求出通解：

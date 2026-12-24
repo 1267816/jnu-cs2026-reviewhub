@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-2-q1',
-      point: ['第5章 定积分', '变上限积分的导数'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`试求函数 $y=\displaystyle\int_0^x\sin t\mathrm{d}t$ 当 $x=0$ 及 $x=\dfrac{\pi}{4}$ 时的导数.`,
@@ -18,37 +18,46 @@ export default {
     },
     {
       id: 'ch5-2-q2',
-      point: ['第5章 定积分', '参数方程/隐函数与变上限积分求导'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`由 $x=\displaystyle\int_0^t\sin u\mathrm{d}u,\ y=\int_0^t\cos u\mathrm{d}u$ 所确定的函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$______。`,
-      ans: String.raw`$\cot t$`,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`求由参数表达式 $x=\displaystyle\int_0^t\sin u\mathrm{d}u,\ y=\int_0^t\cos u\mathrm{d}u$ 所确定的函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
+      ans: String.raw`$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\dfrac{\cos t}{\sin t}=\cot t$.`,
       exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-2-q3',
-      point: ['第5章 定积分', '参数方程/隐函数与变上限积分求导'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`由 $\displaystyle\int_0^y \mathrm{e}^t\mathrm{d}t+\int_0^x\cos t\mathrm{d}t=0$ 所确定的隐函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$______。`,
-      ans: String.raw`$-\mathrm{e}^{-y}\cos x$`,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`求由 $\displaystyle\int_0^y e^t\mathrm{d}t+\int_0^x\cos t\mathrm{d}t=0$ 所确定的隐函数对 $x$ 的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$.`,
+      ans: String.raw`方程两端分别对 $x$ 求导，得 $\mathrm{e}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}+\cos x=0$，故 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\mathrm{e}^{-y}\cos x$.`,
       exp: String.raw`两边对 $x$ 求导：参数式用 $\dfrac{y'_t}{x'_t}$，隐式两边求导解 $y'$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-2-q4',
-      point: ['第5章 定积分', '变上限积分函数的极值'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`函数 $I(x)=\displaystyle\int_0^x t\mathrm{e}^{-t^2}\mathrm{d}t$ 的极值点 $x=$______。`,
-      ans: String.raw`$0$`,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`当 $x$ 为何值时，函数 $I(x)=\displaystyle\int_0^x te^{-t^2}\mathrm{d}t$ 有极值？`,
+      ans: String.raw`容易知道 $I(x)$ 可导，而 $I'(x)=x\mathrm{e}^{-x^2}=0$ 只有惟一解 $x=0$. 当 $x<0$ 时 $I'(x)<0$，当 $x>0$ 时 $I'(x)>0$，故 $x=0$ 为函数 $I(x)$ 的惟一的极值点（极小值点）.`,
       exp: String.raw`求导令 $I'(x)=0$，再讨论导数符号确定极值。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-2-q5',
-      point: ['第5章 定积分', '变上下限积分求导（复合）'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列各导数：
@@ -70,7 +79,7 @@ $$=(\sin x-\cos x)\cos(\pi\sin^2x).$$`,
     },
     {
       id: 'ch5-2-q6',
-      point: ['第5章 定积分', '变上限积分的单调性与反函数导数'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`证明 $f(x)=\displaystyle\int_1^x\sqrt{1+t^3}\mathrm{d}t$ 在 $[-1,+\infty)$ 上是单调增加函数，并求 $(f^{-1})'(0)$.`,
@@ -84,7 +93,7 @@ $$=(\sin x-\cos x)\cos(\pi\sin^2x).$$`,
     },
     {
       id: 'ch5-2-q7',
-      point: ['第5章 定积分', '定积分的图形判断（选择）'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 具有三阶连续导数，$y=f(x)$ 的图形如图 5-8 所示. 问下列积分中的哪一个积分值为负？
@@ -104,7 +113,7 @@ $$\int_{-1}^{3}f''(x)\mathrm{d}x=f'(3)-f'(-1)<0,\quad \int_{-1}^{3}f'''(x)\mathr
     },
     {
       id: 'ch5-2-q8',
-      point: ['第5章 定积分', '牛顿-莱布尼茨公式计算定积分'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列各定积分：
@@ -142,7 +151,7 @@ $$=\left[\frac{x^2}{2}+x\right]_0^1+\left[\frac{x^3}{6}\right]_1^2=\frac{8}{3}.$
     },
     {
       id: 'ch5-2-q9',
-      point: ['第5章 定积分', '牛顿-莱布尼茨公式计算定积分'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $k\in\mathbf{N}_+$. 试证下列各题：
@@ -162,7 +171,7 @@ $$=\left[\frac{x^2}{2}+x\right]_0^1+\left[\frac{x^3}{6}\right]_1^2=\frac{8}{3}.$
     },
     {
       id: 'ch5-2-q10',
-      point: ['第5章 定积分', '牛顿-莱布尼茨公式计算定积分'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $k,l\in\mathbf{N}_+$，且 $k\neq l$. 证明：
@@ -189,7 +198,7 @@ $$=0,$$
     },
     {
       id: 'ch5-2-q11',
-      point: ['第5章 定积分', '变上限积分的极限（洛必达）'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列极限：
@@ -204,7 +213,7 @@ $$=0,$$
     },
     {
       id: 'ch5-2-q12',
-      point: ['第5章 定积分', '分段函数的变上限积分'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设
@@ -224,7 +233,7 @@ $$\Phi(x)=\begin{cases}\dfrac{x^3}{3}, & x\in[0,1),\\ \dfrac{x^2}{2}-\dfrac{1}{6
     },
     {
       id: 'ch5-2-q13',
-      point: ['第5章 定积分', '分段函数的变上限积分'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设
@@ -244,7 +253,7 @@ $$\Phi(x)=\begin{cases}0, & x<0,\\ \dfrac{1-\cos x}{2}, & 0\le x\le\pi,\\ 1, & x
     },
     {
       id: 'ch5-2-q14',
-      point: ['第5章 定积分', '变上限积分与微分方程/不等式'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导且 $f'(x)\leqslant 0$，
@@ -262,17 +271,21 @@ $$=\frac{x-\xi}{x-a}f'(\eta)\quad(\eta\in(\xi,x)\subset(a,b)),$$
     },
     {
       id: 'ch5-2-q15',
-      point: ['第5章 定积分', '变上限积分与微分方程/不等式'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $F(x)=\displaystyle\int_0^x\dfrac{\sin t}{t}\mathrm{d}t$，则 $F'(0)=$______。`,
-      ans: String.raw`$1$`,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $F(x)=\displaystyle\int_0^x\frac{\sin t}{t}\mathrm{d}t$，求 $F'(0)$.`,
+      ans: String.raw`$F'(0)=\displaystyle\lim_{x\to0}\frac{F(x)-F(0)}{x}=\lim_{x\to0}\frac{\int_0^x\frac{\sin t}{t}\mathrm{d}t}{x}$
+$$=\lim_{x\to0}\frac{\frac{\sin x}{x}}{1}=1.$$`,
       exp: String.raw`求导把积分关系化为微分方程或判断导数符号，结合初始条件求解或证明。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-2-q16',
-      point: ['第5章 定积分', '变上限积分与微分方程/不等式'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $[0,+\infty)$ 内连续，且 $\displaystyle\lim\limits_{x\to+\infty}f(x)=1$. 证明函数

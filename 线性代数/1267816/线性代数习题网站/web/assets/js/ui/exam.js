@@ -1,7 +1,7 @@
 /* 模拟考试组卷页：按范围、薄弱点或试卷结构模板组卷。 */
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
-import { QUESTIONS } from '../data/index.js';
+import { EXAM_QUESTIONS } from '../data/index.js';
 import { CHAPTERS, EXAM, EXAM_TEMPLATES } from '../config.js';
 import { esc } from '../core/utils.js';
 import { catalog, chapterOf, pointsOf, kindOf, storePointStats } from '../domain/points.js';
@@ -24,17 +24,17 @@ const draft = {
 
 function catalogMap() {
   const m = new Map();
-  catalog().forEach(c => m.set(c.chapter, c));
+  catalog(EXAM_QUESTIONS).forEach(c => m.set(c.chapter, c));
   return m;
 }
 
 function defaultChapters() {
-  const avail = new Set(catalog().map(c => c.chapter));
+  const avail = new Set(catalog(EXAM_QUESTIONS).map(c => c.chapter));
   return CHAPTERS.filter(c => EXAM.defaultChapters.includes(c.no) && avail.has(c.name)).map(c => c.name);
 }
 
 function pointsOfChapters(chs) {
-  const cat = catalog();
+  const cat = catalog(EXAM_QUESTIONS);
   const out = [];
   cat.forEach(c => {
     if (!chs.includes(c.chapter)) return;
@@ -49,7 +49,7 @@ function ensureDraft() {
 }
 
 function selectedPool() {
-  return QUESTIONS.filter(q => inScope(q, draft.chapters, draft.points));
+  return EXAM_QUESTIONS.filter(q => inScope(q, draft.chapters, draft.points));
 }
 
 function viewExam() {
@@ -130,7 +130,7 @@ function viewExam() {
         <div class="spacer"></div>
         <button class="btn ghost" data-act="home">返回题库</button>
       </div>
-      <p class="exam-lead">组卷后可中途退出，进度保存在本机；交卷后自动判分题即时判分，解答题与长答案填空题看参考答案后自评，未满分的题进入错题本。模板按分值结构与题量抽题，并均衡覆盖不同考点。</p>
+      <p class="exam-lead">模拟考试从教材课后习题改造的客观题版本抽题，与章节练习原题库相互独立；组卷后可中途退出，进度保存在本机。交卷后短答案题自动判分，长答案填空题看参考答案后自评，未满分的题进入错题本。模板按分值结构与题量抽题，并均衡覆盖不同考点。</p>
 
       <div class="card exam-builder">
         <section class="exam-step">
@@ -160,7 +160,7 @@ function viewExam() {
             </div>
             <div class="exam-sub">章节范围</div>
             <div class="exam-grid chapters">${chapterRows}</div>` : ''}
-          ${draft.mode === 'template' ? `<div class="exam-sub">章节范围</div><div class="exam-grid chapters">${chapterRows}</div><div class="exam-sub">当前范围题型分布</div><p class="exam-note">${esc(kindText)}，按题干特征归类；短答案客观题自动判分，长答案填空题与解答题看参考答案后自评，单题分值按模板对齐</p><div class="exam-sub">试卷结构模板</div><div class="template-list">${templateRows}</div>` : ''}
+          ${draft.mode === 'template' ? `<div class="exam-sub">章节范围</div><div class="exam-grid chapters">${chapterRows}</div><div class="exam-sub">当前范围题型分布</div><p class="exam-note">${esc(kindText)}，按题干特征归类；短答案客观题自动判分，长答案填空题看参考答案后自评，单题分值按模板对齐</p><div class="exam-sub">试卷结构模板</div><div class="template-list">${templateRows}</div>` : ''}
         </section>
 
         <section class="exam-step">

@@ -5,17 +5,22 @@ export default {
   questions: [
     {
       id: 'ch6-2-q1',
-      point: ['第6章 定积分的应用', '变力做功'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`弹簧在拉伸过程中需要的力 $F=ks$（$k$ 为比例常数），将弹簧由原长拉伸 $6\ \mathrm{cm}$ 所作的功为______$\ \mathrm{J}$。`,
-      ans: String.raw`$0.18k$`,
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`由实验知道，弹簧在拉伸过程中，需要的力 $F$（单位：$\mathrm{N}$）与伸长量 $s$（单位：$\mathrm{cm}$）成正比，即
+$$F=ks$$
+（$k$ 是比例常数）. 如果把弹簧由原长拉伸 $6\ \mathrm{cm}$，计算所作的功.`,
+      ans: String.raw`$W=\displaystyle\int_0^6ks\mathrm{d}s=18k\ (\mathrm{N\cdot cm})=0.18k\ (\mathrm{J})$.`,
       exp: String.raw`取位移（或深度）微元，写微元功 $\mathrm{d}W=F(s)\mathrm{d}s$，积分并代入已知量。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch6-2-q2',
-      point: ['第6章 定积分的应用', '变力做功'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`直径为 $20\ \mathrm{cm}$、高为 $80\ \mathrm{cm}$ 的圆筒内充满压强为 $10\ \mathrm{N/cm^2}$ 的蒸汽. 设温度保持不变，要使蒸汽体积缩小一半，问需要作多少功？`,
@@ -29,7 +34,7 @@ $$W=\int_0^{0.4}\frac{800\pi}{0.8-h}\mathrm{d}h=800\pi\left[-\ln(0.8-h)\right]_0
     },
     {
       id: 'ch6-2-q3',
-      point: ['第6章 定积分的应用', '变力做功'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 10,
       q: String.raw`(1)证明：把质量为 $m$ 的物体从地球表面升高到 $h$ 处所作的功是
@@ -47,7 +52,7 @@ $$W=\int_R^{R+h}\frac{mgR^2}{x^2}\mathrm{d}x=mgR^2\left(\frac1R-\frac1{R+h}\righ
     },
     {
       id: 'ch6-2-q4',
-      point: ['第6章 定积分的应用', '变力做功'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`一物体按规律 $x=ct^3$ 做直线运动，介质的阻力与速度的平方成正比. 计算物体由 $x=0$ 移至 $x=a$ 时，克服介质阻力所作的功.`,
@@ -63,7 +68,7 @@ $$W=\int_0^T27kc^3t^6\mathrm{d}t=\frac{27kc^3}{7}T^7=\frac{27}{7}kc^{\frac23}a^{
     },
     {
       id: 'ch6-2-q5',
-      point: ['第6章 定积分的应用', '变力做功'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`用铁锤将一铁钉击入木板，设木板对铁钉的阻力与铁钉击入木板的深度成正比，在击第一次时，将铁钉击入木板 $1\ \mathrm{cm}$. 如果铁锤每次锤击铁钉所作的功相等，问锤击第二次时，铁钉又击入木板多少？`,
@@ -83,7 +88,7 @@ $$W_2=\int_1^{1+h_0}R\mathrm{d}h=\int_1^{1+h_0}kh\mathrm{d}h=\frac k2\left[(1+h_
     },
     {
       id: 'ch6-2-q6',
-      point: ['第6章 定积分的应用', '变力做功'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`设一圆锥形贮水池，深 $15\ \mathrm{m}$，口径 $20\ \mathrm{m}$，盛满水，今以泵将水吸尽，问要作多少功？`,
@@ -99,7 +104,7 @@ $$\approx5.76975\times10^7(\mathrm{J}).$$`,
     },
     {
       id: 'ch6-2-q7',
-      point: ['第6章 定积分的应用', '水压力'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 6,
       q: String.raw`有一闸门，它的形状和尺寸如图6-32所示，水面超过门顶 $2\ \mathrm{m}$. 求闸门上所受的水压力.`,
@@ -118,7 +123,7 @@ $$F=\int_2^5 2\,000gx\mathrm{d}x=1\,000g\left[x^2\right]_2^5=21\,000g\ (\mathrm{
     },
     {
       id: 'ch6-2-q8',
-      point: ['第6章 定积分的应用', '水压力'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 6,
       q: String.raw`洒水车上的水箱是一个横放的椭圆柱体，尺寸如图6-33所示. 当水箱装满水时，计算水箱的一个端面所受的压力.`,
@@ -139,7 +144,7 @@ $$F=\int_{-0.75}^{0.75}2\,000g(0.75-y)\sqrt{1-\frac{y^2}{0.75^2}}\mathrm{d}y\app
     },
     {
       id: 'ch6-2-q9',
-      point: ['第6章 定积分的应用', '水压力'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`有一等腰梯形闸门，它的两条底边各长 $10\ \mathrm{m}$ 和 $6\ \mathrm{m}$，高为 $20\ \mathrm{m}$. 较长的底边与水面相齐. 计算闸门的一侧所受的水压力.`,
@@ -153,7 +158,7 @@ $$P=\int_{-20}^0\left(\frac{y}{5}+10\right)(-y)\gamma g\mathrm{d}y=1.4373\times1
     },
     {
       id: 'ch6-2-q10',
-      point: ['第6章 定积分的应用', '水压力'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`一底为 $8\ \mathrm{cm}$、高为 $6\ \mathrm{cm}$ 的等腰三角形片，铅直地沉没在水中，顶在上，底在下且与水面平行，而顶离水面 $3\ \mathrm{m}$，试求它每面所受的压力.`,
@@ -171,7 +176,7 @@ $$F=\int_0^{0.06}1\,000g(x+0.03)\cdot\frac43x\mathrm{d}x=0.168g\approx1.65\ (\ma
     },
     {
       id: 'ch6-2-q11',
-      point: ['第6章 定积分的应用', '引力（细棒与圆弧对质点）'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`设有一长度为 $l$、线密度为 $\mu$ 的均匀细直棒，在与棒的一端垂直距离为 $a$ 单位处有一质量为 $m$ 的质点 $M$，试求这细棒对质点 $M$ 的引力.`,
@@ -191,7 +196,7 @@ $$F_y=\int_0^lG\frac{m\mu x}{(a^2+x^2)^{3/2}}\mathrm{d}x=\left[-G\frac{m\mu}{(a^
     },
     {
       id: 'ch6-2-q12',
-      point: ['第6章 定积分的应用', '引力（细棒与圆弧对质点）'],
+      point: ['第6章 定积分的应用', '定积分的物理应用'],
       type: 'calc',
       score: 8,
       q: String.raw`设有一半径为 $R$、中心角为 $\varphi$ 的圆弧形细棒，其线密度为常数 $\mu$. 在圆心处有一质量为 $m$ 的质点 $M$. 试求这细棒对质点 $M$ 的引力.`,

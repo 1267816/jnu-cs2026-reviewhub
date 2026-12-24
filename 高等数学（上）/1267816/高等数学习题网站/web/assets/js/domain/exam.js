@@ -1,6 +1,6 @@
 /* 模拟考试组卷域：按范围、薄弱点或试卷结构模板抽题。
    纯逻辑，不碰 DOM；随机源可注入，便于 Node 测试。 */
-import { QUESTIONS, QMAP } from '../data/index.js';
+import { EXAM_QUESTIONS, QMAP } from '../data/index.js';
 import { store } from '../core/store.js';
 import { EXAM_TEMPLATES } from '../config.js';
 import { chapterOf, pointsOf, kindOf, storePointStats } from './points.js';
@@ -24,6 +24,11 @@ function inScope(q, chapters, points) {
   return true;
 }
 
+/* 客观题的 src 指向原课后习题，薄弱画像沿用原题的练习记录。 */
+function originId(q) {
+  return q.src || q.id;
+}
+
 /* 单题薄弱权重：题目涉及的考点越弱、错题次数越多，权重越高。 */
 function weakWeight(q, profile) {
   let w = 1;
@@ -31,10 +36,11 @@ function weakWeight(q, profile) {
     const e = profile.get(p);
     if (e) w += e.weak * 1.5;
   });
-  const st = store.progress[q.id];
+  const oid = originId(q);
+  const st = store.progress[oid];
   if (st === 'partial') w += 1.2;
   else if (st === 'no') w += 1.8;
-  w += Math.min(2, (Number(store.wrong[q.id]) || 0) * 0.5);
+  w += Math.min(2, (Number(store.wrong[oid]) || 0) * 0.5);
   return w;
 }
 
@@ -43,7 +49,7 @@ function isWeakQuestion(q, profile) {
     const e = profile.get(p);
     return e && e.weak > 0;
   })) return true;
-  const st = store.progress[q.id];
+  const st = store.progress[originId(q)];
   return st === 'partial' || st === 'no';
 }
 
@@ -172,7 +178,7 @@ function planExam(opts, rng) {
     mode: 'scope', chapters: [], points: [], templateId: '', countMode: 'count',
     count: 20, totalScore: 100, onlyWeak: false, weightByWeak: true
   }, opts || {});
-  const all = QUESTIONS.filter(q => inScope(q, o.chapters, o.points));
+  const all = EXAM_QUESTIONS.filter(q => inScope(q, o.chapters, o.points));
   if (!all.length) return {ok: false, error: '当前筛选范围内没有题目，请调整章节或考点'};
 
   if (o.mode === 'template') return planTemplate(o, all, rng);

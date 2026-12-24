@@ -5,7 +5,7 @@ export const SITE = {
   brand: '高等数学（上）',
   logo: '高',
   heroTitle: '{total}道课后题，按步骤自评。',
-  heroLead: '按节练习，先自己写，再看参考答案与评分标准，对照评分标准逐项勾选得分；也可以按范围、薄弱点或试卷结构模板组一份模拟卷。',
+  heroLead: '按节练习，先自己写，再看参考答案与评分标准，对照评分标准逐项勾选得分；也可以用课后习题改造的客观题版本按范围、薄弱点或试卷结构模板组一份模拟卷。',
   setsTitle: '章节练习',
   setsSub: '含参考答案与评分标准',
   footerCredit: '题目来自同济《高等数学》第七版上册课后习题；参考答案整理自教材习题答案与《习题全解指南》，评分标准由AI整理，仅供学习交流。',
@@ -24,7 +24,6 @@ export const TYPES = {
   tf:     {name: '判断对错', short: '判断', color: 'var(--green)', bg: 'rgba(88,230,160,.12)', auto: true},
   calc:   {name: '解答题（自评）', short: '解答', color: 'var(--red)', bg: 'rgba(255,107,133,.12)', auto: false}
 };
-export const TYPE_ORDER = ['choice', 'fill', 'tf', 'calc'];
 
 /* 教材章节 */
 export const CHAPTERS = [

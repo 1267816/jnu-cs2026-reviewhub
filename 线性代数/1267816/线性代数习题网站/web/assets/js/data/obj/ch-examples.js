@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ex-xd-1',
-      point: ['第1章 行列式', '三阶行列式的对角线法则'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'fill', score: 2,
       q: String.raw`计算三阶行列式 $\begin{vmatrix}1&2&-4\\-2&2&1\\-3&4&-2\end{vmatrix}=$______。`,
       ans: String.raw`$-14$`,
@@ -14,7 +14,7 @@ export default {
     },
     {
       id: 'ex-xd-2',
-      point: ['第1章 行列式', '行列式方程'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'choice', score: 3,
       q: String.raw`方程 $\begin{vmatrix}1&1&1\\2&3&x\\4&9&x^2\end{vmatrix}=0$ 的解是（　）。`,
       opts: [String.raw`$x=1$ 或 $x=2$`, String.raw`$x=2$ 或 $x=3$`, String.raw`$x=1$ 或 $x=3$`, String.raw`$x=3$ 或 $x=4$`],
@@ -24,7 +24,7 @@ export default {
     },
     {
       id: 'ex-xd-3',
-      point: ['第1章 行列式', '排列的逆序数'],
+      point: ['第1章 行列式', '行列式概念与性质'],
       type: 'fill', score: 2,
       q: String.raw`排列 $3\ 2\ 5\ 1\ 4$ 的逆序数为______。`,
       ans: String.raw`$5$`,
@@ -33,7 +33,7 @@ export default {
     },
     {
       id: 'ex-xd-4',
-      point: ['第1章 行列式', '行列式性质与化上三角'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'fill', score: 2,
       q: String.raw`四阶行列式 $\begin{vmatrix}3&1&1&1\\1&3&1&1\\1&1&3&1\\1&1&1&3\end{vmatrix}=$______。`,
       ans: String.raw`$48$`,
@@ -42,7 +42,7 @@ export default {
     },
     {
       id: 'ex-xd-5',
-      point: ['第1章 行列式', '范德蒙德行列式'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'choice', score: 3,
       q: String.raw`范德蒙德行列式 $D_n=\begin{vmatrix}1&1&\cdots&1\\x_1&x_2&\cdots&x_n\\x_1^2&x_2^2&\cdots&x_n^2\\\vdots&\vdots&&\vdots\\x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}\end{vmatrix}=$（　）。`,
       opts: [
@@ -57,7 +57,7 @@ export default {
     },
     {
       id: 'ex-xd-6',
-      point: ['第1章 行列式', '三角与对角行列式'],
+      point: ['第1章 行列式', '行列式概念与性质'],
       type: 'tf', score: 2,
       q: String.raw`判断：下三角行列式的值等于其主对角线元素的乘积。`,
       ans: true,
@@ -66,7 +66,7 @@ export default {
     },
     {
       id: 'ex-xd-7',
-      point: ['第2章 矩阵及其运算', '矩阵乘法不交换'],
+      point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'choice', score: 3,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}-2&4\\1&-2\end{pmatrix}$，$\boldsymbol{B}=\begin{pmatrix}2&4\\-3&-6\end{pmatrix}$，则（　）。`,
       opts: [
@@ -81,7 +81,7 @@ export default {
     },
     {
       id: 'ex-xd-8',
-      point: ['第2章 矩阵及其运算', '二阶矩阵求逆'],
+      point: ['第2章 矩阵及其运算', '逆矩阵与伴随矩阵'],
       type: 'choice', score: 3,
       q: String.raw`设 $\boldsymbol{A}=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 且 $ad-bc\ne0$，则 $\boldsymbol{A}^{-1}=$（　）。`,
       opts: [
@@ -96,7 +96,7 @@ export default {
     },
     {
       id: 'ex-xd-9',
-      point: ['第2章 矩阵及其运算', '转置与内积'],
+      point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'tf', score: 2,
       q: String.raw`判断：对任意实矩阵 $\boldsymbol{A}$，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}=\boldsymbol{O}$ 的充分必要条件是 $\boldsymbol{A}=\boldsymbol{O}$。`,
       ans: true,
@@ -105,7 +105,7 @@ export default {
     },
     {
       id: 'ex-xd-10',
-      point: ['第2章 矩阵及其运算', '矩阵转置的运算性质'],
+      point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'fill', score: 2,
       q: String.raw`设 $\boldsymbol{A},\boldsymbol{B}$ 为可乘矩阵，则 $(\boldsymbol{AB})^{\mathrm{T}}=$______。`,
       ans: String.raw`$\boldsymbol{B}^{\mathrm{T}}\boldsymbol{A}^{\mathrm{T}}$`,
@@ -114,7 +114,7 @@ export default {
     },
     {
       id: 'ex-xd-11',
-      point: ['第2章 矩阵及其运算', '对称与正交矩阵'],
+      point: ['第2章 矩阵及其运算', '矩阵运算与转置'],
       type: 'tf', score: 2,
       q: String.raw`判断：设 $\boldsymbol{X}^{\mathrm{T}}\boldsymbol{X}=1$，则 $\boldsymbol{H}=\boldsymbol{E}-2\boldsymbol{XX}^{\mathrm{T}}$ 是对称的正交矩阵。`,
       ans: true,
@@ -123,7 +123,7 @@ export default {
     },
     {
       id: 'ex-xd-12',
-      point: ['第3章 矩阵的初等变换与线性方程组', '矩阵秩的不等式'],
+      point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'fill', score: 2,
       q: String.raw`设 $\boldsymbol{A}$ 为 $n$ 阶矩阵，$\boldsymbol{E}$ 为单位矩阵，则 $R(\boldsymbol{A}+\boldsymbol{E})+R(\boldsymbol{A}-\boldsymbol{E})\geqslant$______。`,
       ans: String.raw`$n$`,
@@ -132,7 +132,7 @@ export default {
     },
     {
       id: 'ex-xd-13',
-      point: ['第3章 矩阵的初等变换与线性方程组', '列满秩与秩的传递'],
+      point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'tf', score: 2,
       q: String.raw`判断：若 $\boldsymbol{A}_{m\times n}\boldsymbol{B}_{n\times l}=\boldsymbol{C}$ 且 $R(\boldsymbol{A})=n$，则 $R(\boldsymbol{B})=R(\boldsymbol{C})$。`,
       ans: true,
@@ -141,7 +141,7 @@ export default {
     },
     {
       id: 'ex-xd-14',
-      point: ['第3章 矩阵的初等变换与线性方程组', '矩阵乘积为零与秩'],
+      point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'fill', score: 2,
       q: String.raw`设 $\boldsymbol{A}_{m\times n}\boldsymbol{B}_{n\times l}=\boldsymbol{O}$，则 $R(\boldsymbol{A})+R(\boldsymbol{B})\leqslant$______。`,
       ans: String.raw`$n$`,
@@ -150,7 +150,7 @@ export default {
     },
     {
       id: 'ex-xd-15',
-      point: ['第3章 矩阵的初等变换与线性方程组', '同解方程组与秩'],
+      point: ['第3章 矩阵的初等变换与线性方程组', '线性方程组的解'],
       type: 'tf', score: 2,
       q: String.raw`判断：若 $n$ 元齐次线性方程组 $\boldsymbol{Ax}=\boldsymbol{0}$ 与 $\boldsymbol{Bx}=\boldsymbol{0}$ 同解，则 $R(\boldsymbol{A})=R(\boldsymbol{B})$。`,
       ans: true,
@@ -159,7 +159,7 @@ export default {
     },
     {
       id: 'ex-xd-16',
-      point: ['第3章 矩阵的初等变换与线性方程组', '转置乘积的秩'],
+      point: ['第3章 矩阵的初等变换与线性方程组', '初等变换与矩阵的秩'],
       type: 'fill', score: 2,
       q: String.raw`对任意实矩阵 $\boldsymbol{A}$，$R(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A})=$______。`,
       ans: String.raw`$R(\boldsymbol{A})$`,
@@ -168,7 +168,7 @@ export default {
     },
     {
       id: 'ex-xd-17',
-      point: ['第4章 向量组的线性相关性', '单位坐标向量组的表示'],
+      point: ['第4章 向量组的线性相关性', '向量空间'],
       type: 'fill', score: 2,
       q: String.raw`设 $n$ 维向量组 $\boldsymbol{A}=(\boldsymbol{a}_1,\cdots,\boldsymbol{a}_m)$，则 $n$ 维单位坐标向量组 $\boldsymbol{e}_1,\cdots,\boldsymbol{e}_n$ 能由 $\boldsymbol{A}$ 线性表示的充分必要条件是 $R(\boldsymbol{A})=$______。`,
       ans: String.raw`$n$`,
@@ -177,7 +177,7 @@ export default {
     },
     {
       id: 'ex-xd-18',
-      point: ['第4章 向量组的线性相关性', '线性无关的判定'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'tf', score: 2,
       q: String.raw`判断：若 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性无关，$\boldsymbol{b}_1=\boldsymbol{a}_1+\boldsymbol{a}_2$，$\boldsymbol{b}_2=\boldsymbol{a}_2+\boldsymbol{a}_3$，$\boldsymbol{b}_3=\boldsymbol{a}_3+\boldsymbol{a}_1$，则 $\boldsymbol{b}_1,\boldsymbol{b}_2,\boldsymbol{b}_3$ 线性无关。`,
       ans: true,
@@ -186,7 +186,7 @@ export default {
     },
     {
       id: 'ex-xd-19',
-      point: ['第4章 向量组的线性相关性', '线性相关与线性表示'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'tf', score: 2,
       q: String.raw`判断：若向量组 $\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性相关，而 $\boldsymbol{a}_2,\boldsymbol{a}_3,\boldsymbol{a}_4$ 线性无关，则 $\boldsymbol{a}_1$ 能由 $\boldsymbol{a}_2,\boldsymbol{a}_3$ 线性表示。`,
       ans: true,
@@ -195,7 +195,7 @@ export default {
     },
     {
       id: 'ex-xd-20',
-      point: ['第4章 向量组的线性相关性', '向量空间的秩'],
+      point: ['第4章 向量组的线性相关性', '向量空间'],
       type: 'fill', score: 2,
       q: String.raw`全体 $n$ 维向量构成的向量组 $\mathbb{R}^n$ 的秩为______。`,
       ans: String.raw`$n$`,
@@ -204,7 +204,7 @@ export default {
     },
     {
       id: 'ex-xd-21',
-      point: ['第4章 向量组的线性相关性', '向量组等价'],
+      point: ['第4章 向量组的线性相关性', '向量组的线性相关性'],
       type: 'tf', score: 2,
       q: String.raw`判断：若向量组 $\boldsymbol{B}$ 能由向量组 $\boldsymbol{A}$ 线性表示，且 $R_A=R_B$，则 $\boldsymbol{A}$ 与 $\boldsymbol{B}$ 等价。`,
       ans: true,
@@ -228,7 +228,7 @@ export default {
     },
     {
       id: 'ex-xd-23',
-      point: ['第5章 相似矩阵及二次型', '矩阵多项式的特征值'],
+      point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'choice', score: 3,
       q: String.raw`设 3 阶矩阵 $\boldsymbol{A}$ 的特征值为 $1,-1,2$，则 $\boldsymbol{A}^*+3\boldsymbol{A}-2\boldsymbol{E}$ 的特征值为（　）。`,
       opts: [
@@ -243,7 +243,7 @@ export default {
     },
     {
       id: 'ex-xd-24',
-      point: ['第5章 相似矩阵及二次型', '特征值的性质'],
+      point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'tf', score: 2,
       q: String.raw`判断：若 $\lambda$ 是方阵 $\boldsymbol{A}$ 的特征值，则 $\lambda^2$ 是 $\boldsymbol{A}^2$ 的特征值；当 $\boldsymbol{A}$ 可逆时 $\dfrac{1}{\lambda}$ 是 $\boldsymbol{A}^{-1}$ 的特征值。`,
       ans: true,
@@ -252,7 +252,7 @@ export default {
     },
     {
       id: 'ex-xd-25',
-      point: ['第5章 相似矩阵及二次型', '不同特征值的特征向量'],
+      point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'tf', score: 2,
       q: String.raw`判断：设 $\lambda_1\ne\lambda_2$ 是矩阵 $\boldsymbol{A}$ 的两个特征值，对应特征向量依次为 $\boldsymbol{p}_1,\boldsymbol{p}_2$，则 $\boldsymbol{p}_1+\boldsymbol{p}_2$ 也是 $\boldsymbol{A}$ 的特征向量。`,
       ans: false,
@@ -261,7 +261,7 @@ export default {
     },
     {
       id: 'ex-xd-26',
-      point: ['第5章 相似矩阵及二次型', '对称矩阵的特征值'],
+      point: ['第5章 相似矩阵及二次型', '特征值与特征向量'],
       type: 'choice', score: 3,
       q: String.raw`对称矩阵 $\boldsymbol{A}=\begin{pmatrix}0&-1&1\\-1&0&1\\1&1&0\end{pmatrix}$ 的特征值为（　）。`,
       opts: [
@@ -276,7 +276,7 @@ export default {
     },
     {
       id: 'ex-xd-27',
-      point: ['第5章 相似矩阵及二次型', '对称矩阵对角化'],
+      point: ['第5章 相似矩阵及二次型', '相似矩阵与对角化'],
       type: 'choice', score: 3,
       q: String.raw`矩阵 $\boldsymbol{A}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ 的特征值为（　）。`,
       opts: [String.raw`$1,\ 3$`, String.raw`$2,\ 2$`, String.raw`$-1,\ 3$`, String.raw`$1,\ 2$`],
@@ -286,7 +286,7 @@ export default {
     },
     {
       id: 'ex-xd-28',
-      point: ['第5章 相似矩阵及二次型', '正交变换化标准形'],
+      point: ['第5章 相似矩阵及二次型', '二次型与正定性'],
       type: 'choice', score: 3,
       q: String.raw`二次型 $f=-2x_1x_2+2x_1x_3+2x_2x_3$ 经正交变换化成的标准形为（　）。`,
       opts: [
@@ -301,7 +301,7 @@ export default {
     },
     {
       id: 'ex-xd-29',
-      point: ['第5章 相似矩阵及二次型', '二次型正定性'],
+      point: ['第5章 相似矩阵及二次型', '二次型与正定性'],
       type: 'tf', score: 2,
       q: String.raw`判断：二次型 $f=-5x^2-6y^2-4z^2+4xy+4xz$ 是负定的。`,
       ans: true,

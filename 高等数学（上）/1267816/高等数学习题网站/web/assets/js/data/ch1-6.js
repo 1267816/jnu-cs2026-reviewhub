@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch1-6-q1',
-      point: ['第1章 函数与极限', '重要极限：sinx/x'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 6,
       q: String.raw`1. 计算下列极限：
@@ -34,7 +34,7 @@ $$\lim_{n\to\infty}2^n\sin\frac{x}{2^n}=\lim_{n\to\infty}\left(x\cdot\frac{\sin\
     },
     {
       id: 'ch1-6-q2',
-      point: ['第1章 函数与极限', '重要极限：(1+x)^(1/x)'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 4,
       q: String.raw`2. 计算下列极限：
@@ -56,7 +56,7 @@ $$\lim_{n\to\infty}2^n\sin\frac{x}{2^n}=\lim_{n\to\infty}\left(x\cdot\frac{\sin\
     },
     {
       id: 'ch1-6-q3',
-      point: ['第1章 函数与极限', '夹逼准则的证明'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 6,
       q: String.raw`*3. 根据函数极限的定义，证明极限存在的准则Ⅰ′。
@@ -80,7 +80,7 @@ $$A-\varepsilon<g(x)\le f(x)\le h(x)<A+\varepsilon,$$
     },
     {
       id: 'ch1-6-q4',
-      point: ['第1章 函数与极限', '夹逼准则与单调有界准则'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 10,
       q: String.raw`4. 利用极限存在准则证明：

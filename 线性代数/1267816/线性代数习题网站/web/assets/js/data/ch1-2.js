@@ -5,37 +5,65 @@ export default {
   questions: [
     {
       id: 'ch1-2-q1',
-      point: ['第1章 行列式', '列差提出公因子计算行列式'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`计算行列式 $\begin{vmatrix}1823&823&23&3\\1549&549&49&9\\1667&667&67&7\\1986&986&86&6\end{vmatrix}=$______。`,
-      ans: String.raw`$-4\times10^{7}$`,
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`1.1　计算行列式
+$$D=\begin{vmatrix}1823&823&23&3\\1549&549&49&9\\1667&667&67&7\\1986&986&86&6\end{vmatrix}.$$`,
+      ans: String.raw`作列变换：$c_1-c_2$ 得 $1000(1,1,1,1)^{\mathrm{T}}$，$c_2-c_3$ 得 $100(8,5,6,9)^{\mathrm{T}}$，$c_3-c_4$ 得 $20(1,2,3,4)^{\mathrm{T}}$，所以
+$$D=1000\times100\times20\begin{vmatrix}1&8&1&3\\1&5&2&9\\1&6&3&7\\1&9&4&6\end{vmatrix}.$$
+对右边行列式作 $r_2-r_1$、$r_3-r_1$、$r_4-r_1$，再按第 $1$ 列展开：
+$$D=2\times10^6\begin{vmatrix}-3&1&6\\-2&2&4\\1&3&3\end{vmatrix}.$$
+计算三阶行列式：
+$$-3(6-12)-1(-6-4)+6(-6-2)=18+10-48=-20.$$
+所以 $D=2\times10^6\times(-20)=-4\times10^7$。`,
       exp: String.raw`先观察相邻两列之差是否为常数向量，提出公因子后降为三阶行列式。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`通过列差提出 $1000\times100\times20$ 并写出对应四阶行列式，3分`, score: 3},
+        {text: String.raw`化为三阶行列式并算出 $-20$，2分`, score: 2},
+        {text: String.raw`得出 $D=-4\times10^7$，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-2-q2',
-      point: ['第1章 行列式', '列变换与降阶计算行列式'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`计算四阶行列式 $\begin{vmatrix}1+a&1&1&1\\1&1-a&1&1\\1&1&1+b&1\\1&1&1&1-b\end{vmatrix}=$______。`,
-      ans: String.raw`$a^2b^2$`,
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`1.2　计算四阶行列式
+$$D=\begin{vmatrix}1+a&1&1&1\\1&1-a&1&1\\1&1&1+b&1\\1&1&1&1-b\end{vmatrix}.$$`,
+      ans: String.raw`作 $c_2-c_1$ 与 $c_4-c_3$：
+$$c_2-c_1=\begin{pmatrix}-a\\-a\\0\\0\end{pmatrix},\quad c_4-c_3=\begin{pmatrix}0\\0\\-b\\-b\end{pmatrix},$$
+提出公因子后
+$$D=ab\begin{vmatrix}1+a&1&1&0\\1&1&1&0\\1&0&1+b&1\\1&0&1&1\end{vmatrix}.$$
+再作 $c_1-c_2$ 与 $c_3-c_2-c_4$：
+$$D=ab\begin{vmatrix}a&1&0&0\\0&1&0&0\\1&0&b&1\\1&0&0&1\end{vmatrix}.$$
+按第 $3$ 列展开，得 $D=ab\cdot b\cdot\begin{vmatrix}a&1&0\\0&1&0\\1&0&1\end{vmatrix}=ab\cdot b\cdot a=a^2b^2$。`,
       exp: String.raw`用列差分离出因子 $a$ 与 $b$，再把矩阵化为容易展开的稀疏形式。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`作列差提出 $ab$ 并写出化简后的行列式，2分`, score: 2},
+        {text: String.raw`继续作列变换化为稀疏形式，2分`, score: 2},
+        {text: String.raw`展开算出 $D=a^2b^2$，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-2-q3',
-      point: ['第1章 行列式', '按行展开解行列式方程'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`满足方程 $\begin{vmatrix}1&x&y&z\\x&1&0&0\\y&0&1&0\\z&0&0&1\end{vmatrix}=1$ 的实数解为______。`,
-      ans: String.raw`$x=y=z=0$`,
+      point: ['第1章 行列式', '行列式计算'],
+      type: 'calc',
+      score: 5,
+      q: String.raw`1.3　求满足下列方程的实数 $x,y,z$：
+$$\begin{vmatrix}1&x&y&z\\x&1&0&0\\y&0&1&0\\z&0&0&1\end{vmatrix}=1.$$`,
+      ans: String.raw`按第 $1$ 行展开：
+$$D=1\cdot1-x\cdot x+y\cdot(-y)-z\cdot z=1-x^2-y^2-z^2.$$
+由 $1-x^2-y^2-z^2=1$ 得 $x^2+y^2+z^2=0$。因为 $x,y,z$ 为实数，所以 $x=y=z=0$。`,
       exp: String.raw`按含未知量最多的第 $1$ 行展开，其余三个代数余子式都只有一个非零元。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`按第 $1$ 行展开得到 $1-x^2-y^2-z^2$，3分`, score: 3},
+        {text: String.raw`化为 $x^2+y^2+z^2=0$ 并得出 $x=y=z=0$，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-2-q4',
-      point: ['第1章 行列式', '按最后一行展开与递推公式'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'calc',
       score: 7,
       q: String.raw`1.4　计算 $n$ 阶行列式
@@ -54,7 +82,7 @@ $$D_n=a_{n-1}(a_{n-2}D_{n-2}+b_{n-2})+b_{n-1}=\cdots=a_0a_1\cdots a_{n-1}+b_1a_2
     },
     {
       id: 'ch1-2-q5',
-      point: ['第1章 行列式', '加边法计算n阶行列式'],
+      point: ['第1章 行列式', '行列式计算'],
       type: 'calc',
       score: 7,
       q: String.raw`1.5　计算 $n$ 阶行列式
@@ -75,7 +103,7 @@ $$D_n=1+\sum_{i=1}^{n}a_i^2.$$`,
     },
     {
       id: 'ch1-2-q6',
-      point: ['第1章 行列式', '行列式定义与最高次项'],
+      point: ['第1章 行列式', '行列式概念与性质'],
       type: 'calc',
       score: 6,
       q: String.raw`1.6　已知多项式

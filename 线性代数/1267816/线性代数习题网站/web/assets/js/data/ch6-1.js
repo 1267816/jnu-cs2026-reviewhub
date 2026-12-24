@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch6-1-q1',
-      point: ['第6章 线性空间与线性变换', '线性空间的定义与验证'],
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
       q: String.raw`验证：
@@ -49,17 +49,22 @@ $$\boldsymbol{A}=a\boldsymbol{E}_{11}+b\widetilde{\boldsymbol{E}_{12}}+d\boldsym
     },
     {
       id: 'ch6-1-q2',
-      point: ['第6章 线性空间与线性变换', '线性空间的定义与验证'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：与向量 $(0,0,1)^{\mathrm{T}}$ 不平行的全体 $3$ 维数组向量，对于数组向量的加法和数乘运算不构成线性空间。`,
-      ans: true,
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`验证：与向量 $(0,0,1)^{\mathrm{T}}$ 不平行的全体 3 维数组向量,对于数组向量的加法和数乘运算不构成线性空间.`,
+      ans: String.raw`事实上，$\begin{pmatrix}1\\0\\1\end{pmatrix}$ 与 $\begin{pmatrix}-1\\0\\1\end{pmatrix}$ 均是 $\mathbb{R}^3$ 中与向量 $\begin{pmatrix}0\\0\\1\end{pmatrix}$ 不平行的向量，但它们的和
+$$\begin{pmatrix}1\\0\\1\end{pmatrix}+\begin{pmatrix}-1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\0\\2\end{pmatrix}$$
+平行于 $(0,0,1)^{\mathrm{T}}$，即该集合对于向量的加法不封闭，故不构成向量空间.`,
       exp: String.raw`逐条验证加法与数乘的封闭性及八条运算律；不构成线性空间时举出反例说明某条不成立。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch6-1-q3',
-      point: ['第6章 线性空间与线性变换', '线性空间的基与维数'],
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
       q: String.raw`在线性空间 $P[x]_{3}$ 中,下列向量组是否为一个基?
@@ -82,17 +87,24 @@ $$\begin{cases}-k_1+k_2-2k_3=0,\\k_1+2k_3=0,\\-k_2+k_3=0,\\k_4=0,\end{cases}\tex
     },
     {
       id: 'ch6-1-q4',
-      point: ['第6章 线性空间与线性变换', '基变换与坐标变换'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`在 $\mathbb{R}^{3}$ 中，向量 $\boldsymbol{\alpha}=(7,3,1)^{\mathrm{T}}$ 在基 $\boldsymbol{\alpha}_1=(1,3,5)^{\mathrm{T}},\ \boldsymbol{\alpha}_2=(6,3,2)^{\mathrm{T}},\ \boldsymbol{\alpha}_3=(3,1,0)^{\mathrm{T}}$ 中的坐标为______。`,
-      ans: String.raw`$(1,-2,6)^{\mathrm{T}}$`,
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`在 $\mathbb{R}^{3}$ 中求向量 $\boldsymbol{\alpha}=(7,3,1)^{\mathrm{T}}$ 在基
+$$\boldsymbol{\alpha}_{1}=(1,3,5)^{\mathrm{T}},\ \boldsymbol{\alpha}_{2}=(6,3,2)^{\mathrm{T}},\ \boldsymbol{\alpha}_{3}=(3,1,0)^{\mathrm{T}}$$
+中的坐标.`,
+      ans: String.raw`由定义，向量 $\boldsymbol{\alpha}$ 在基 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 中的坐标就是 $\boldsymbol{\alpha}$ 由向量组 $\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3$ 线性表示式中的系数，也就是方程 $(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)\boldsymbol{x}=\boldsymbol{\alpha}$ 的解. 由于
+$$\begin{aligned}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3,\boldsymbol{\alpha})&=\begin{pmatrix}1&6&3&7\\3&3&1&3\\5&2&0&1\end{pmatrix}\xlongequal[r_2\leftrightarrow r_3]{r_1-3r_2}\begin{pmatrix}-8&-3&0&-2\\5&2&0&1\\3&3&1&3\end{pmatrix}\\&\xlongequal[r_1+2r_2,\ r_2-2r_1]{r_3+r_1}\begin{pmatrix}2&1&0&0\\1&0&0&1\\-5&0&1&1\end{pmatrix}\xlongequal[r_3+5r_2]{r_1-2r_2,\ r_1\leftrightarrow r_2}\begin{pmatrix}1&0&0&1\\0&1&0&-2\\0&0&1&6\end{pmatrix},\end{aligned}$$
+于是，$\boldsymbol{\alpha}$ 在所给基中的坐标为 $(1,-2,6)^{\mathrm{T}}$.`,
       exp: String.raw`由旧基线性表示新基得过渡矩阵 $P$，坐标关系为 $x=Px'$，解线性方程组求坐标。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch6-1-q5',
-      point: ['第6章 线性空间与线性变换', '基变换与坐标变换'],
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 8,
       q: String.raw`在 $\mathbb{R}^{3}$ 中,取两个基
@@ -118,7 +130,7 @@ $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}13&19&43\\-9&-13&-
     },
     {
       id: 'ch6-1-q6',
-      point: ['第6章 线性空间与线性变换', '基变换与坐标变换'],
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
       q: String.raw`在 $\mathbb{R}^{4}$ 中取两个基
@@ -159,7 +171,7 @@ $$k(1,1,1,-1)^{\mathrm{T}},k\ \text{为任意常数}.$$`,
     },
     {
       id: 'ch6-1-q7',
-      point: ['第6章 线性空间与线性变换', '基变换与坐标变换'],
+      point: ['第6章 线性空间与线性变换', '线性空间与基'],
       type: 'calc',
       score: 10,
       q: String.raw`设线性空间 $S_{1}$(习题六第 1 题(1))中向量
@@ -183,18 +195,27 @@ $R(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{b}_2)=3>R(\boldsymbol{a}_1,\bol
     },
     {
       id: 'ch6-1-q8',
-      point: ['第6章 线性空间与线性变换', '线性变换的几何意义与证明'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`平面上线性变换 $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$ 的几何意义是（　）。`,
-      opts: [String.raw`关于 $y$ 轴反射`, String.raw`关于 $x$ 轴反射`, String.raw`向 $y$ 轴投影`, String.raw`关于直线 $y=x$ 反射`],
-      ans: 'A',
+      point: ['第6章 线性空间与线性变换', '线性变换及其矩阵'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`说明 $xOy$ 平面上变换 $T\begin{pmatrix}x\\y\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$ 的几何意义,其中
+(1)$A=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$；　　　（2）$A=\begin{pmatrix}0&0\\0&1\end{pmatrix}$；
+(3)$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$；　　　（4）$A=\begin{pmatrix}1&0\\-1&1\end{pmatrix}$.`,
+      ans: String.raw`(1) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-x\\y\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 关于 $y$ 轴反射；
+(2) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\y\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 向 $y$ 轴投影；
+(3) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 关于直线 $y=x$ 反射；
+(4) $T\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}y\\-x\end{pmatrix}$，故 $T$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 先关于直线 $y=x$ 反射，再关于 $x$ 轴反射；或者把向量绕原点顺时针方向旋转 $90^\circ$.`,
       exp: String.raw`写出变换对基向量的作用，判断是否为投影、反射、旋转等；验证线性变换满足 $T(kA+lB)=kT(A)+lT(B)$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 3},
+        {text: String.raw`第(2)小题正确`, score: 3},
+        {text: String.raw`第(3)小题正确`, score: 2},
+        {text: String.raw`第(4)小题正确`, score: 2}
+      ]
     },
     {
       id: 'ch6-1-q9',
-      point: ['第6章 线性空间与线性变换', '线性变换的几何意义与证明'],
+      point: ['第6章 线性空间与线性变换', '线性变换及其矩阵'],
       type: 'calc',
       score: 8,
       q: String.raw`$n$ 阶对称矩阵的全体 $V$ 对于矩阵的线性运算构成一个 $\dfrac{n(n+1)}{2}$ 维线性空间. 给出 $n$ 阶可逆矩阵 $P$,以 $A$ 表示 $V$ 中的任一元素,试证合同变换
@@ -215,7 +236,7 @@ $$T(k\boldsymbol{A})=\boldsymbol{P}^{\mathrm{T}}(k\boldsymbol{A})\boldsymbol{P}=
     },
     {
       id: 'ch6-1-q10',
-      point: ['第6章 线性空间与线性变换', '线性变换的矩阵表示'],
+      point: ['第6章 线性空间与线性变换', '线性变换及其矩阵'],
       type: 'calc',
       score: 8,
       q: String.raw`函数集合
@@ -238,7 +259,7 @@ $$\mathrm{D}(\boldsymbol{\alpha}_1,\boldsymbol{\alpha}_2,\boldsymbol{\alpha}_3)=
     },
     {
       id: 'ch6-1-q11',
-      point: ['第6章 线性空间与线性变换', '线性变换的矩阵表示'],
+      point: ['第6章 线性空间与线性变换', '线性变换及其矩阵'],
       type: 'calc',
       score: 8,
       q: String.raw`2 阶对称矩阵的全体

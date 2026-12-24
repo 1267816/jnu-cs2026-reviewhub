@@ -5,40 +5,51 @@ export default {
   questions: [
     {
       id: 'ch1-7-q1',
-      point: ['第1章 函数与极限', '无穷小阶的比较'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`当 $x\to0$ 时，$2x-x^2$ 与 $x^2-x^3$ 相比，哪一个是高阶无穷小？`,
-      opts: [String.raw`$2x-x^2$`, String.raw`$x^2-x^3$`, String.raw`两者同阶但非等价`, String.raw`两者等价`],
-      ans: 'B',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'calc',
+      score: 3,
+      q: String.raw`1. 当 $x\to0$ 时，$2x-x^2$ 与 $x^2-x^3$ 相比，哪一个是高阶无穷小？`,
+      ans: String.raw`因为
+$$\lim_{x\to0}\frac{x^2-x^3}{2x-x^2}=\lim_{x\to0}\frac{x(1-x)}{2-x}=0,$$
+所以当 $x\to0$ 时，$x^2-x^3$ 是比 $2x-x^2$ 高阶的无穷小。`,
       exp: String.raw`求两者之比的极限，极限为 $0$ 则分子是分母的高阶无穷小。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`正确作比并求出极限为 $0$，2分`, score: 2},
+        {text: String.raw`结论：$x^2-x^3$ 是高阶无穷小，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-7-q2',
-      point: ['第1章 函数与极限', '无穷小阶的比较与等价无穷小'],
-      type: 'choice',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'calc',
       score: 3,
-      q: String.raw`当 $x\to0$ 时，$(1-\cos x)^2$ 与 $\sin^2x$ 相比（　）。`,
-      opts: [String.raw`前者是比后者高阶的无穷小`, String.raw`后者是比前者高阶的无穷小`, String.raw`两者同阶但不等价`, String.raw`两者等价`],
-      ans: 'A',
+      q: String.raw`2. 当 $x\to0$ 时，$(1-\cos x)^2$ 与 $\sin^2x$ 相比，哪一个是高阶无穷小？`,
+      ans: String.raw`因为当 $x\to0$ 时 $1-\cos x\sim\dfrac{1}{2}x^2$，$\sin x\sim x$，所以
+$$\lim_{x\to0}\frac{(1-\cos x)^2}{\sin^2x}=\lim_{x\to0}\frac{\left(\frac{1}{2}x^2\right)^2}{x^2}=\lim_{x\to0}\frac{x^2}{4}=0.$$
+所以 $(1-\cos x)^2$ 是比 $\sin^2x$ 高阶的无穷小。`,
       exp: String.raw`用等价无穷小代换 $\dfrac{1-\cos x}{x^2/2}\to1$ 与 $\dfrac{\sin x}{x}\to1$，再求比值极限。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`正确作比并用等价无穷小化简，2分`, score: 2},
+        {text: String.raw`结论：$(1-\cos x)^2$ 是高阶无穷小，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-7-q3',
-      point: ['第1章 函数与极限', '同阶无穷小与等价无穷小判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`当 $x\to1$ 时，$1-x$ 与 $1-x^3$ 的关系是（　）。`,
-      opts: [String.raw`同阶且等价`, String.raw`同阶但不等价`, String.raw`等价但不同阶`, String.raw`既不同阶也不等价`],
-      ans: 'B',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'calc',
+      score: 4,
+      q: String.raw`3. 当 $x\to1$ 时，无穷小 $1-x$ 和 (1) $1-x^3$，(2) $\dfrac{1}{2}(1-x^2)$ 是否同阶，是否等价？`,
+      ans: String.raw`(1) $\lim\limits_{x\to1}\dfrac{1-x}{1-x^3}=\lim\limits_{x\to1}\dfrac{1}{1+x+x^2}=\dfrac{1}{3}$，是同阶无穷小，但不等价。
+(2) $\lim\limits_{x\to1}\dfrac{1-x}{\frac{1}{2}(1-x^2)}=\lim\limits_{x\to1}\dfrac{2}{1+x}=1$，是同阶无穷小，也是等价无穷小。`,
       exp: String.raw`同阶看比值极限是否为非零常数，等价看比值极限是否为 $1$；先因式分解再约分。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 比值极限为 $\dfrac{1}{3}$，判断同阶不等价，2分`, score: 2},
+        {text: String.raw`(2) 比值极限为 $1$，判断同阶且等价，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-7-q4',
-      point: ['第1章 函数与极限', '等价无穷小的证明'],
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`4. 证明：当 $x\to0$ 时，有
@@ -60,7 +71,7 @@ $$\lim_{x\to0}\frac{\sec x-1}{\frac{x^2}{2}}=\lim_{x\to0}\frac{1-\cos x}{\frac{x
     },
     {
       id: 'ch1-7-q5',
-      point: ['第1章 函数与极限', '等价无穷小替换求极限'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 8,
       q: String.raw`5. 利用等价无穷小的性质，求下列极限：
@@ -85,7 +96,7 @@ $$\lim_{x\to0}\frac{\sin(x^n)}{(\sin x)^m}=\lim_{x\to0}\frac{x^n}{x^m}=\begin{ca
     },
     {
       id: 'ch1-7-q6',
-      point: ['第1章 函数与极限', '等价无穷小关系的性质'],
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`6. 证明无穷小的等价关系具有下列性质：

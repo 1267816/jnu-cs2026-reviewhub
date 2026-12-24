@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-4-q1',
-      point: ['第7章 微分方程', '一阶线性微分方程通解与特解'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列微分方程的通解：
@@ -62,7 +62,7 @@ $$=y^3\left(\frac1{2y}+C\right)=\frac{y^2}{2}+Cy^3.$$`,
     },
     {
       id: 'ch7-4-q2',
-      point: ['第7章 微分方程', '一阶线性微分方程通解与特解'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列微分方程满足所给初值条件的特解：
@@ -103,7 +103,7 @@ $$y=\frac{x^3}{2}\left(1-\mathrm{e}^{\frac1{x^2}-1}\right).$$`,
     },
     {
       id: 'ch7-4-q3',
-      point: ['第7章 微分方程', '一阶线性方程的应用'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求一曲线的方程，这曲线通过原点，并且它在点 $(x,y)$ 处的切线斜率等于 $2x+y$.`,
@@ -121,7 +121,7 @@ $$y=2(\mathrm{e}^x-x-1).$$`,
     },
     {
       id: 'ch7-4-q4',
-      point: ['第7章 微分方程', '一阶线性方程的应用'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`设有一质量为 $m$ 的质点做直线运动. 从速度等于零的时刻起，有一个与运动方向一致、大小与时间成正比（比例系数为 $k_1$）的力作用于它，此外还受一与速度成正比（比例系数为 $k_2$）的阻力作用. 求质点运动的速度与时间的函数关系.`,
@@ -142,7 +142,7 @@ $$v=\frac{k_1}{k_2}t-\frac{k_1m}{k_2^2}\left(1-\mathrm{e}^{-\frac{k_2}{m}t}\righ
     },
     {
       id: 'ch7-4-q5',
-      point: ['第7章 微分方程', '一阶线性方程的应用'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`设有一个由电阻 $R=10\ \Omega$、电感 $L=2\ \mathrm{H}$ 和电源电压 $E=20\sin 5t\ \mathrm{V}$ 串联组成的电路. 开
@@ -170,7 +170,7 @@ $$i=\mathrm{e}^{-5t}+\sqrt2\sin\left(5t-\frac\pi4\right).$$`,
     },
     {
       id: 'ch7-4-q6',
-      point: ['第7章 微分方程', '变量代换化为一阶线性或可分离方程'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 8,
       q: String.raw`验证形如 $yf(xy)\mathrm{d}x+xg(xy)\mathrm{d}y=0$ 的微分方程可经变量代换 $v=xy$ 化为可分离变量的方程，并求其通解.`,
@@ -189,7 +189,7 @@ $$\int\frac{g(v)\mathrm{d}v}{v[f(v)-g(v)]}+\ln|x|=C,$$
     },
     {
       id: 'ch7-4-q7',
-      point: ['第7章 微分方程', '变量代换化为一阶线性或可分离方程'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 10,
       q: String.raw`用适当的变量代换将下列方程化为可分离变量的方程，然后求出通解：
@@ -228,7 +228,7 @@ $$2x^2y^2\ln|y|-2xy-1=Cx^2y^2\ (C=2C_1).$$`,
     },
     {
       id: 'ch7-4-q8',
-      point: ['第7章 微分方程', '伯努利方程'],
+      point: ['第7章 微分方程', '一阶线性微分方程'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列伯努利方程的通解：

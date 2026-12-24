@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch2-2-q1',
-      point: ['第2章 导数与微分', '余切、余割导数公式推导'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 8,
       q: String.raw`推导余切函数及余割函数的导数公式：$(\cot x)'=-\csc^2 x,\quad(\csc x)'=-\csc x\cot x.$`,
@@ -19,7 +19,7 @@ $(\csc x)'=\left(\dfrac{1}{\sin x}\right)'=\dfrac{-\cos x}{\sin^2 x}=-\csc x\cot
     },
     {
       id: 'ch2-2-q2',
-      point: ['第2章 导数与微分', '基本初等函数求导法则'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -55,7 +55,7 @@ $=2x\ln x\cos x+x\cos x-x^2\ln x\sin x$.
     },
     {
       id: 'ch2-2-q3',
-      point: ['第2章 导数与微分', '求函数在给定点的导数'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数在给定点处的导数：
@@ -76,28 +76,40 @@ $\left.\dfrac{\mathrm{d}\rho}{\mathrm{d}\theta}\right|_{\theta=\frac{\pi}{4}}=\d
     },
     {
       id: 'ch2-2-q4',
-      point: ['第2章 导数与微分', '导数在运动学中的应用'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`以初速 $v_0$ 竖直上抛的物体，上升高度 $s=v_0t-\dfrac{1}{2}gt^2$，则达到最高点的时刻为______。`,
-      ans: String.raw`$\dfrac{v_0}{g}$`,
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`以初速 $v_0$ 竖直上抛的物体，其上升高度 $s$ 与时间 $t$ 的关系是 $s=v_0t-\dfrac{1}{2}gt^2$. 求：
+(1) 该物体的速度 $v(t)$；(2) 该物体达到最高点的时刻.`,
+      ans: String.raw`(1) $v(t)=\dfrac{\mathrm{d}s}{\mathrm{d}t}=v_0-gt$.
+(2) 物体达到最高点的时刻 $v=0$，即 $v_0-gt=0$，故 $t=\dfrac{v_0}{g}$.`,
       exp: String.raw`对位移函数求导得速度，令速度为零求到达最高点的时刻。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 5},
+        {text: String.raw`第(2)小题正确`, score: 5}
+      ]
     },
     {
       id: 'ch2-2-q5',
-      point: ['第2章 导数与微分', '切线与法线方程'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`曲线 $y=2\sin x+x^2$ 在 $x=0$ 对应点处的切线方程为（　）。`,
-      opts: [String.raw`$2x-y=0$`, String.raw`$x+2y=0$`, String.raw`$y-2x=0$`, String.raw`$x-2y=0$`],
-      ans: 'A',
+      point: ['第2章 导数与微分', '导数概念与可导性'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`求曲线 $y=2\sin x+x^2$ 上横坐标为 $x=0$ 的点处的切线方程和法线方程.`,
+      ans: String.raw`$y'=2\cos x+2x, y'|_{x=0}=2, y|_{x=0}=0$，
+因此曲线在点 $(0,0)$ 处的切线方程为
+$y-0=2(x-0)$，
+即 $2x-y=0$，法线方程为
+$y-0=-\dfrac{1}{2}(x-0)$，
+即 $x+2y=0$.`,
       exp: String.raw`求导得斜率，代入横坐标得切点，写点斜式切线，法线斜率取负倒数。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch2-2-q6',
-      point: ['第2章 导数与微分', '复合函数求导（一次复合）'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -132,7 +144,7 @@ $\left.\dfrac{\mathrm{d}\rho}{\mathrm{d}\theta}\right|_{\theta=\frac{\pi}{4}}=\d
     },
     {
       id: 'ch2-2-q7',
-      point: ['第2章 导数与微分', '复合函数求导（反三角与指数三角）'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -169,7 +181,7 @@ $=\dfrac{1}{\sqrt{a^2+x^2}}$.
     },
     {
       id: 'ch2-2-q8',
-      point: ['第2章 导数与微分', '复合函数求导（多层复合）'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -212,7 +224,7 @@ $$=-\frac{1}{\sqrt{2x(1+x)}\sqrt{1-x}}=-\frac{1}{(1+x)\sqrt{2x(1-x)}}.$$`,
     },
     {
       id: 'ch2-2-q9',
-      point: ['第2章 导数与微分', '抽象函数的复合求导'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $f(x)$ 和 $g(x)$ 可导，且 $f^2(x)+g^2(x)\neq0$，试求函数 $y=\sqrt{f^2(x)+g^2(x)}$ 的导数.`,
@@ -226,7 +238,7 @@ $=\dfrac{f(x)f'(x)+g(x)g'(x)}{\sqrt{f^2(x)+g^2(x)}}$.`,
     },
     {
       id: 'ch2-2-q10',
-      point: ['第2章 导数与微分', '抽象函数求导'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $f(x)$ 可导，求下列函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$：
@@ -242,7 +254,7 @@ $=\sin 2x[f'(\sin^2 x)-f'(\cos^2 x)]$.`,
     },
     {
       id: 'ch2-2-q11',
-      point: ['第2章 导数与微分', '乘积与复合求导综合'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -283,7 +295,7 @@ $$=\begin{cases}\dfrac{2}{1+t^2}, & |t|<1,\\[4pt]-\dfrac{2}{1+t^2}, & |t|>1.\end
     },
     {
       id: 'ch2-2-q12',
-      point: ['第2章 导数与微分', '双曲函数求导'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -321,7 +333,7 @@ $=\dfrac{2}{(x+1)^2}\mathrm{sh}\left(2\cdot\dfrac{x-1}{x+1}\right)$.`,
     },
     {
       id: 'ch2-2-q13',
-      point: ['第2章 导数与微分', '可导与连续函数的乘积可导性'],
+      point: ['第2章 导数与微分', '导数概念与可导性'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $f(x)$ 和 $g(x)$ 均在点 $x_0$ 的某一邻域内有定义，$f(x)$ 在 $x_0$ 处可导，$f(x_0)=0$，$g(x)$ 在 $x_0$ 处连续，试讨论 $f(x)g(x)$ 在 $x_0$ 处的可导性.`,
@@ -338,7 +350,7 @@ $$\lim_{x\to x_0}\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}=\lim_{x\to x_0}\frac{f(x)}{
     },
     {
       id: 'ch2-2-q14',
-      point: ['第2章 导数与微分', '函数方程确定的函数求导'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`设函数 $f(x)$ 满足下列条件：

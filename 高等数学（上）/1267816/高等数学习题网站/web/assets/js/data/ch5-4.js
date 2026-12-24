@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-4-q1',
-      point: ['第5章 定积分', '反常积分收敛性判断与计算'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`判定下列各反常积分的收敛性，如果收敛，计算反常积分的值：
@@ -51,17 +51,26 @@ $$=[\arctan(x+1)]_{-\infty}^0+[\arctan(x+1)]_0^{+\infty}=\pi.$$
     },
     {
       id: 'ch5-4-q2',
-      point: ['第5章 定积分', '含参数的反常积分敛散性'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`反常积分 $\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x(\ln x)^k}$ 收敛的充要条件是______。`,
-      ans: String.raw`$k>1$`,
-      exp: String.raw`令 $u=\ln x$，化为 $\displaystyle\int_{\ln 2}^{+\infty}\frac{\mathrm{d}u}{u^k}$，由 $p$ 积分判敛得 $k>1$。`,
-      rubric: []
+      point: ['第5章 定积分', '反常积分'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`当 $k$ 为何值时，反常积分 $\displaystyle\int_2^{+\infty}\frac{\mathrm{d}x}{x(\ln x)^k}$ 收敛？当 $k$ 为何值时，这反常积分发散？又当 $k$ 为何值时，这反常积分取得最小值？`,
+      ans: String.raw`$\displaystyle\int\frac{\mathrm{d}x}{x(\ln x)^k}=\int\frac{\mathrm{d}(\ln x)}{(\ln x)^k}=\begin{cases}\ln\ln x+C, & k=1,\\[4pt] -\dfrac{1}{(k-1)\ln^{k-1}x}+C, & k\neq1,\end{cases}$
+因此当 $k\leqslant1$ 时，反常积分发散；当 $k>1$ 时，该反常积分收敛，此时
+$$\int_2^{+\infty}\frac{\mathrm{d}x}{x(\ln x)^k}=\left[-\frac{1}{(k-1)\ln^{k-1}x}\right]_2^{+\infty}=\frac{1}{(k-1)(\ln 2)^{k-1}}.$$
+记 $f(k)=\dfrac{1}{(k-1)(\ln 2)^{k-1}}$，则
+$$f'(k)=-\frac{1}{(k-1)^2(\ln 2)^{2k-2}}\left[(\ln 2)^{k-1}+(k-1)(\ln 2)^{k-1}\ln\ln 2\right]$$
+$$=-\frac{1+(k-1)\ln\ln 2}{(k-1)^2(\ln 2)^{k-1}},$$
+令 $f'(k)=0$，得 $k=1-\dfrac{1}{\ln\ln 2}$. 当 $1<k<1-\dfrac{1}{\ln\ln 2}$ 时 $f'(k)<0$，当 $k>1-\dfrac{1}{\ln\ln 2}$ 时 $f'(k)>0$，故 $k=1-\dfrac{1}{\ln\ln 2}$ 为函数 $f(k)$ 的最小值点，即当 $k=1-\dfrac{1}{\ln\ln 2}$ 时所给反常积分取得最小值.`,
+      exp: String.raw`写原函数，按 $k$ 讨论无穷远处极限，再求积分值的最小值。`,
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-4-q3',
-      point: ['第5章 定积分', '反常积分的递推公式'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 8,
       q: String.raw`利用递推公式计算反常积分 $I_n=\displaystyle\int_0^{+\infty}x^n\mathrm{e}^{-x}\mathrm{d}x\ (n\in\mathbf{N})$.`,
@@ -77,13 +86,18 @@ $$I_n=-\int_0^{+\infty}x^n\mathrm{d}(\mathrm{e}^{-x})=-\left[x^n\mathrm{e}^{-x}\
     },
     {
       id: 'ch5-4-q4',
-      point: ['第5章 定积分', '反常积分计算'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`计算反常积分 $\displaystyle\int_0^1\ln x\mathrm{d}x=$______。`,
-      ans: String.raw`$-1$`,
+      point: ['第5章 定积分', '反常积分'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`计算反常积分 $\displaystyle\int_0^1\ln x\mathrm{d}x$.`,
+      ans: String.raw`$\displaystyle\int\ln x\mathrm{d}x=x\ln x-\int x\cdot\frac{1}{x}\mathrm{d}x=x\ln x-x+C,$
+因此
+$$\int_0^1\ln x\mathrm{d}x=[x\ln x-x]_0^1=-1-\lim_{x\to0^+}(x\ln x-x)=-1.$$`,
       exp: String.raw`找出瑕点，写成极限形式，用换元或分部积分后求极限。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     }
   ]
 };

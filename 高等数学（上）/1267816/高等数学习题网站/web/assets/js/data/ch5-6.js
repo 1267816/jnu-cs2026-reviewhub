@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-6-q1',
-      point: ['第5章 定积分', '定积分概念与可积性'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`填空：
@@ -32,18 +32,34 @@ $$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-
     },
     {
       id: 'ch5-6-q2',
-      point: ['第5章 定积分', '定积分概念与可积性'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`设 $F(x)$ 是连续函数 $f(x)$ 的一个原函数，则必有（　）。`,
-      opts: [String.raw`$F(x)$ 是偶函数 $\Longleftrightarrow$ $f(x)$ 是奇函数`, String.raw`$F(x)$ 是奇函数 $\Longleftrightarrow$ $f(x)$ 是偶函数`, String.raw`$F(x)$ 是周期函数 $\Longleftrightarrow$ $f(x)$ 是周期函数`, String.raw`$F(x)$ 是单调函数 $\Longleftrightarrow$ $f(x)$ 是单调函数`],
-      ans: 'A',
+      point: ['第5章 定积分', '定积分概念与性质'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
+(1)设 $I=\displaystyle\int_0^1\frac{x^4}{\sqrt{1+x}}\mathrm{d}x$，则估计 $I$ 值的大致范围为（　　）；
+(A) $0\leqslant I\leqslant\dfrac{\sqrt{2}}{10}$　　　(B) $\dfrac{\sqrt{2}}{10}\leqslant I\leqslant\dfrac{1}{5}$
+(C) $\dfrac{1}{5}<I<1$　　　(D) $I\geqslant1$
+(2)设 $F(x)$ 是连续函数 $f(x)$ 的一个原函数，则必有（　　）.
+(A) $F(x)$ 是偶函数 $\Longleftrightarrow$ $f(x)$ 是奇函数
+(B) $F(x)$ 是奇函数 $\Longleftrightarrow$ $f(x)$ 是偶函数
+(C) $F(x)$ 是周期函数 $\Longleftrightarrow$ $f(x)$ 是周期函数
+(D) $F(x)$ 是单调函数 $\Longleftrightarrow$ $f(x)$ 是单调函数`,
+      ans: String.raw`(1) 当 $0\leqslant x\leqslant1$ 时，$\dfrac{1}{\sqrt2}x^4\leqslant\dfrac{x^4}{\sqrt{1+x}}\leqslant x^4$，因此
+$$\frac{\sqrt2}{10}=\int_0^1\frac{1}{\sqrt2}x^4\mathrm{d}x\leqslant\int_0^1\frac{x^4}{\sqrt{1+x}}\mathrm{d}x\leqslant\int_0^1x^4\mathrm{d}x=\frac15,$$
+故选(B).
+(2) 记 $G(x)=\displaystyle\int_0^xf(t)\mathrm{d}t$，则 $G(x)$ 是 $f(x)$ 的一个原函数，且
+$G(x)$ 是奇（偶）函数 $\Leftrightarrow f(x)$ 是偶（奇）函数，
+又 $F(x)=G(x)+C$，其中 $C$ 是一常数，而常数是偶函数，故由奇、偶函数的性质知应选(A).
+取周期函数 $f(x)=\cos x+1$，则 $F(x)=\sin x+x+C$ 不是周期函数，故(C)不成立；取单调增加函数 $f(x)=2x,x\in\mathbf{R}$，则 $F(x)=x^2+C$ 在 $\mathbf{R}$ 上不是单调函数，故(D)不成立.`,
       exp: String.raw`回顾可积的充分条件（连续、有界且只有有限个间断点）与定积分的几何意义。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 5},
+        {text: String.raw`第(2)小题正确`, score: 5}
+      ]
     },
     {
       id: 'ch5-6-q3',
-      point: ['第5章 定积分', '定积分概念与可积性'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`回答下列问题：
@@ -68,7 +84,7 @@ $$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-
     },
     {
       id: 'ch5-6-q4',
-      point: ['第5章 定积分', '定积分定义求和式极限'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`利用定积分的定义计算下列极限：
@@ -83,7 +99,7 @@ $$\frac{\mathrm{d}}{\mathrm{d}x}\int_0^xtf(t^2-x^2)\mathrm{d}t=-\frac12f(-x^2)(-
     },
     {
       id: 'ch5-6-q5',
-      point: ['第5章 定积分', '变上限积分求极限'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列极限：
@@ -103,17 +119,30 @@ $$\lim_{x\to+\infty}\frac{\int_0^x(\arctan t)^2\mathrm{d}t}{\sqrt{x^2+1}}=\lim_{
     },
     {
       id: 'ch5-6-q6',
-      point: ['第5章 定积分', '定积分计算中的错误辨析'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：作代换 $u=\dfrac{1}{x}$ 可得 $\displaystyle\int_{-1}^1\frac{\mathrm{d}x}{1+x^2}=-\left[-\arctan\frac{1}{x}\right]_{-1}^1=-\dfrac{\pi}{2}$。`,
-      ans: false,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`下列计算是否正确，试说明理由：
+(1)$\displaystyle\int_{-1}^1\frac{\mathrm{d}x}{1+x^2}=-\int_{-1}^1\frac{\mathrm{d}\left(\frac{1}{x}\right)}{1+\left(\frac{1}{x}\right)^2}=\left[-\arctan\frac{1}{x}\right]_{-1}^1=-\frac{\pi}{2}$；
+(2)因为 $\displaystyle\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}\xlongequal{x=\frac{1}{t}}-\int_{-1}^1\frac{\mathrm{d}t}{t^2+t+1}$，所以
+$$\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}=0;$$
+(3)$\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\mathrm{d}x=\lim\limits_{A\to+\infty}\int_{-A}^A\frac{x}{1+x^2}\mathrm{d}x=0$.`,
+      ans: String.raw`(1) 不对. 因为 $u=\dfrac1x$ 在 $[-1,1]$ 上有间断点 $x=0$，不符合换元法的要求. 而由习题 5-1 的第 12 题可知该积分一定为正，因此该积分计算不对. 事实上，
+$$\int_{-1}^1\frac{\mathrm{d}x}{1+x^2}=\left[\arctan x\right]_{-1}^1=\frac{\pi}{2}.$$
+(2) 不对. 原因与(1)相同. 事实上，
+$$\int_{-1}^1\frac{\mathrm{d}x}{x^2+x+1}=\int_{-1}^1\frac{1}{\left(x+\frac12\right)^2+\left(\frac{\sqrt3}{2}\right)^2}\mathrm{d}\left(x+\frac12\right)$$
+$$=\left[\frac{2}{\sqrt3}\arctan\frac{2x+1}{\sqrt3}\right]_{-1}^1=\frac{\pi}{\sqrt3}.$$
+(3) 不对. 因为 $\displaystyle\int_0^A\frac{x}{1+x^2}\mathrm{d}x=\frac12\ln(1+A^2)$，当 $A\to+\infty$ 时极限不存在，故 $\displaystyle\int_0^{+\infty}\frac{x}{1+x^2}\mathrm{d}x$ 发散，也就得到 $\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\mathrm{d}x$ 发散.`,
       exp: String.raw`检查换元时是否同时换上下限、被积函数是否连续、是否忽略绝对值。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 4},
+        {text: String.raw`第(2)小题正确`, score: 3},
+        {text: String.raw`第(3)小题正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-6-q7',
-      point: ['第5章 定积分', '定积分恒等式证明（倒数代换）'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $x>0$，证明：
@@ -131,7 +160,7 @@ $$f(x)\equiv C\quad(x>0).$$
     },
     {
       id: 'ch5-6-q8',
-      point: ['第5章 定积分', '定积分估值证明'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $p>0$，证明：
@@ -147,7 +176,7 @@ $$1-\int_0^1\frac{\mathrm{d}x}{1+x^p}=\int_0^1\frac{x^p\mathrm{d}x}{1+x^p}<\int_
     },
     {
       id: 'ch5-6-q9',
-      point: ['第5章 定积分', '定积分不等式（柯西-施瓦茨等）'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $f(x),g(x)$ 在区间 $[a,b]$ 上均连续，证明：
@@ -171,7 +200,7 @@ $$=\left[\left(\int_a^b f^2(x)\mathrm{d}x\right)^{\frac12}+\left(\int_a^b g^2(x)
     },
     {
       id: 'ch5-6-q10',
-      point: ['第5章 定积分', '定积分不等式（柯西-施瓦茨等）'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$. 证明：
@@ -188,7 +217,7 @@ $$\int_a^b f(x)\mathrm{d}x\cdot\int_a^b\frac{1}{f(x)}\mathrm{d}x\geqslant(b-a)^2
     },
     {
       id: 'ch5-6-q11',
-      point: ['第5章 定积分', '定积分计算（换元化简）'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列积分：
@@ -260,7 +289,7 @@ $$\int_0^x\max\{|t^3|,t^2,1\}\mathrm{d}t=\begin{cases}\dfrac13x^3-\dfrac23, & x<
     },
     {
       id: 'ch5-6-q12',
-      point: ['第5章 定积分', '变上限积分等式证明'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 为连续函数，证明：
@@ -280,7 +309,7 @@ $$G'(x)=\int_0^xf(u)\mathrm{d}u=\int_0^xf(t)\mathrm{d}t,$$
     },
     {
       id: 'ch5-6-q13',
-      point: ['第5章 定积分', '变上限积分函数的单调性与根'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$，
@@ -299,7 +328,7 @@ $$F(x)=\int_a^xf(t)\mathrm{d}t+\int_b^x\frac{\mathrm{d}t}{f(t)},\ x\in[a,b].$$
     },
     {
       id: 'ch5-6-q14',
-      point: ['第5章 定积分', '分段函数与定积分换元'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`求 $\displaystyle\int_0^1f(x-1)\mathrm{d}x$，其中
@@ -318,7 +347,7 @@ $$=\left[-\ln(1+\mathrm{e}^{-u})\right]_{-1}^0+\ln2=\ln(1+\mathrm{e}).$$`,
     },
     {
       id: 'ch5-6-q15',
-      point: ['第5章 定积分', '积分中值定理'],
+      point: ['第5章 定积分', '定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在区间 $[a,b]$ 上连续，$g(x)$ 在区间 $[a,b]$ 上连续且不变号. 证明至少存在一点 $\xi\in[a,b]$，使下式成立
@@ -342,7 +371,7 @@ $$f(\xi)=\frac{\displaystyle\int_a^bf(x)g(x)\mathrm{d}x}{\displaystyle\int_a^bg(
     },
     {
       id: 'ch5-6-q16',
-      point: ['第5章 定积分', '含参递推反常积分与伽马函数'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 8,
       q: String.raw`证明：$\displaystyle\int_0^{+\infty}x^n\mathrm{e}^{-x^2}\mathrm{d}x=\frac{n-1}{2}\int_0^{+\infty}x^{n-2}\mathrm{e}^{-x^2}\mathrm{d}x\ (n>1)$，并用它证明：
@@ -365,7 +394,7 @@ $$=\frac12n!=\frac12\Gamma(n+1).$$`,
     },
     {
       id: 'ch5-6-q17',
-      point: ['第5章 定积分', '反常积分审敛'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`判定下列反常积分的收敛性：
@@ -391,7 +420,7 @@ $$\lim_{x\to0^+}x^{\frac23}f(x)=\frac{1}{\sqrt[3]{2}},\lim_{x\to1}(x-1)^{\frac13
     },
     {
       id: 'ch5-6-q18',
-      point: ['第5章 定积分', '反常积分计算'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列反常积分：

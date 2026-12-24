@@ -1,11 +1,10 @@
-/* 首页视图：题库总览、章节/套卷卡片、题型专项、我的数据。 */
+/* 首页视图：题库总览、章节/套卷卡片、模拟考试入口、我的数据。 */
 import { state } from '../core/state.js';
 import { store } from '../core/store.js';
 import { SETS, QMAP, QUESTIONS } from '../data/index.js';
-import { SITE, TYPES, TYPE_ORDER, RANDOM_COUNT, CHAPTERS, EXAM } from '../config.js';
+import { SITE, RANDOM_COUNT } from '../config.js';
 import { esc, timeAgo } from '../core/utils.js';
-import { catalog, chapterOf, pointsOf } from '../domain/points.js';
-import { stats, setStats, typeStats } from '../domain/progress.js';
+import { stats, setStats } from '../domain/progress.js';
 import { savedForSet, stopTimer } from '../domain/session.js';
 import { syncSignature } from '../domain/sync.js';
 import { markNav } from './nav.js';
@@ -48,27 +47,6 @@ function viewHome() {
       <div class="set-foot"><span>已练${ss.done}/${s.total}</span><span>得分${ss.score}/${ss.maxScore}</span></div>
       <button class="btn ${(ss.done || resumeIdx) ? '' : 'primary'}">${resumeIdx ? '继续练习（第' + resumeIdx + '题）' : (ss.done ? '继续练习' : '开始练习')}</button>
     </article>`;
-  }).join('');
-
-  const cat = catalog();
-  const chapterList = cat.filter(c => c.points.length);
-  if (!chapterList.some(c => c.chapter === state.pointChapter)) {
-    const first = CHAPTERS.find(c => EXAM.defaultChapters.includes(c.no) && cat.some(x => x.chapter === c.name));
-    state.pointChapter = first ? first.name : (chapterList[0] ? chapterList[0].chapter : '');
-  }
-  const curChapter = cat.find(c => c.chapter === state.pointChapter);
-  const chapterTabs = chapterList.map(c => `<button type="button" class="btn sm ${c.chapter === state.pointChapter ? 'primary' : 'ghost'}" data-act="point:chapter" data-ch="${esc(c.chapter)}">${esc(c.chapter.split(' ')[0])}（${c.points.length}考点）</button>`).join('');
-  const pointCards = (curChapter ? curChapter.points : []).map(name => {
-    const ids = QUESTIONS.filter(q => chapterOf(q) === state.pointChapter && pointsOf(q).includes(name)).map(q => q.id);
-    const done = ids.filter(id => store.progress[id]).length;
-    const ok = ids.filter(id => store.progress[id] === 'ok').length;
-    return `
-    <button type="button" class="type-card" data-act="start:point" data-ch="${esc(state.pointChapter)}" data-point="${esc(name)}">
-      <span class="acc">${done ? Math.round(ok / done * 100) + '%' : '—'}</span>
-      <div class="ic" style="background:${TYPES.calc.bg};color:${TYPES.calc.color}">${ids.length}</div>
-      <h4>${esc(name)}</h4>
-      <div class="n">${ids.length}题，已练${done}</div>
-    </button>`;
   }).join('');
 
   const heroTitle = esc(SITE.heroTitle.replace('{total}', QUESTIONS.length));
@@ -126,7 +104,7 @@ function viewHome() {
         <div class="card exam-entry">
           <div>
             <h3>模拟考试</h3>
-            <p>按章节考点、薄弱点或试卷结构模板组卷，限时答题，交卷后看总分、各考点正确率与错题回看。</p>
+            <p>从课后习题改造的客观题版本按章节考点、薄弱点或试卷结构模板组卷，限时答题，交卷后看总分、各考点正确率与错题回看。</p>
           </div>
           <button class="btn primary" data-act="view:exam">组一份模拟卷 →</button>
         </div>
@@ -139,15 +117,6 @@ function viewHome() {
         </div>
         <div class="set-grid">${setCards}</div>
       </section>
-
-      ${pointCards ? `<section class="block">
-        <div class="sec-head">
-          <div><h2>专项突破</h2></div>
-        </div>
-        <p class="exam-lead">按章节下的具体考点定向练习，卡片数字为该考点题量，右上角为已练正确率。</p>
-        <div class="hero-actions" style="margin-bottom:14px">${chapterTabs}</div>
-        <div class="type-grid">${pointCards}</div>
-      </section>` : ''}
 
       <section class="block">
         <div class="sec-head">

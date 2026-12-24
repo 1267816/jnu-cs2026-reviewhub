@@ -5,17 +5,28 @@ export default {
   questions: [
     {
       id: 'ch1-9-q1',
-      point: ['第1章 函数与极限', '有理函数的连续区间与极限'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $f(x)=\dfrac{x^3+3x^2-x-3}{x^2+x-6}$，则 $\lim\limits_{x\to0}f(x)=$______。`,
-      ans: String.raw`$\dfrac{1}{2}$`,
+      point: ['第1章 函数与极限', '连续与间断'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`1. 求函数 $f(x)=\dfrac{x^3+3x^2-x-3}{x^2+x-6}$ 的连续区间，并求极限 $\lim\limits_{x\to0}f(x)$，$\lim\limits_{x\to-3}f(x)$ 及 $\lim\limits_{x\to2}f(x)$。`,
+      ans: String.raw`分母 $x^2+x-6=(x+3)(x-2)$，函数在 $x=-3$ 与 $x=2$ 处无定义，其余点处由初等函数的连续性知连续。所以连续区间为 $(-\infty,-3)$、$(-3,2)$、$(2,+\infty)$。
+又
+$$f(x)=\frac{(x+3)(x^2-1)}{(x+3)(x-2)}=\frac{x^2-1}{x-2}\quad(x\ne-3,2),$$
+所以
+$$\lim_{x\to0}f(x)=\frac{0-1}{0-2}=\frac{1}{2},\quad \lim_{x\to-3}f(x)=\frac{9-1}{-3-2}=-\frac{8}{5}.$$
+当 $x\to2$ 时分子 $x^2-1\to3\ne0$，分母 $x-2\to0$，所以 $\lim\limits_{x\to2}f(x)=\infty$。`,
       exp: String.raw`初等函数在定义区间内连续，间断点就是分母为零的点；求极限前先约去公因式 $(x+3)$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`求出连续区间 $(-\infty,-3)$、$(-3,2)$、$(2,+\infty)$，2分`, score: 2},
+        {text: String.raw`约分化简为 $\dfrac{x^2-1}{x-2}$，1分`, score: 1},
+        {text: String.raw`$\lim\limits_{x\to0}f(x)=\dfrac{1}{2}$，1分`, score: 1},
+        {text: String.raw`$\lim\limits_{x\to-3}f(x)=-\dfrac{8}{5}$，1分`, score: 1},
+        {text: String.raw`$\lim\limits_{x\to2}f(x)=\infty$，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-9-q2',
-      point: ['第1章 函数与极限', '连续函数的max/min运算'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 5,
       q: String.raw`2. 设函数 $f(x)$ 与 $g(x)$ 在点 $x_0$ 连续，证明函数
@@ -34,7 +45,7 @@ $f,g$ 在 $x_0$ 连续，所以 $f+g$ 与 $f-g$ 在 $x_0$ 连续；又 $|f-g|$ �
     },
     {
       id: 'ch1-9-q3',
-      point: ['第1章 函数与极限', '复合函数的极限与连续性'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 8,
       q: String.raw`3. 求下列极限：
@@ -71,7 +82,7 @@ $$\lim_{x\to+\infty}\frac{(x^2+x)-(x^2-x)}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\lim_{x\to
     },
     {
       id: 'ch1-9-q4',
-      point: ['第1章 函数与极限', '初等函数的极限'],
+      point: ['第1章 函数与极限', '函数'],
       type: 'calc',
       score: 8,
       q: String.raw`4. 求下列极限：
@@ -110,7 +121,7 @@ $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\righ
     },
     {
       id: 'ch1-9-q5',
-      point: ['第1章 函数与极限', '连续函数运算性质的辨析'],
+      point: ['第1章 函数与极限', '连续与间断'],
       type: 'calc',
       score: 6,
       q: String.raw`5. 设 $f(x)$ 在 $\mathbf{R}$ 上连续，且 $f(x)\ne0$，$\varphi(x)$ 在 $\mathbf{R}$ 上有定义，且有间断点，则下列陈述中，哪些是对的，哪些是错的？如果是对的，试说明理由；如果是错的，试给出一个反例。
@@ -132,13 +143,21 @@ $$\lim_{x\to e}\frac{\ln x-1}{x-e}=\lim_{t\to0}\frac{\ln\left(1+\frac{t}{e}\righ
     },
     {
       id: 'ch1-9-q6',
-      point: ['第1章 函数与极限', '分段函数连续性求参数'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $f(x)=\begin{cases}e^x,&x<0,\\a+x,&x\ge0.\end{cases}$ 若 $f(x)$ 在 $(-\infty,+\infty)$ 内连续，则 $a=$______。`,
-      ans: String.raw`$1$`,
+      point: ['第1章 函数与极限', '连续与间断'],
+      type: 'calc',
+      score: 4,
+      q: String.raw`6. 设函数
+$$f(x)=\begin{cases}e^x,&x<0,\\a+x,&x\ge0.\end{cases}$$
+应当怎样选择数 $a$，才能使得 $f(x)$ 成为在 $(-\infty,+\infty)$ 内的连续函数。`,
+      ans: String.raw`在 $(-\infty,0)$ 与 $(0,+\infty)$ 内 $f(x)$ 是初等函数，连续，所以只需使 $f(x)$ 在 $x=0$ 处连续。
+$$\lim_{x\to0^-}f(x)=\lim_{x\to0^-}e^x=1,\quad \lim_{x\to0^+}f(x)=\lim_{x\to0^+}(a+x)=a,\quad f(0)=a.$$
+要连续须 $a=1$。所以取 $a=1$ 时，$f(x)$ 在 $(-\infty,+\infty)$ 内连续。`,
       exp: String.raw`分段点处连续 $\iff$ 左极限 $=$ 右极限 $=$ 函数值。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`说明只需考察 $x=0$ 处，1分`, score: 1},
+        {text: String.raw`求出左极限为 $1$、右极限与函数值为 $a$，2分`, score: 2},
+        {text: String.raw`得出 $a=1$，1分`, score: 1}
+      ]
     }
   ]
 };

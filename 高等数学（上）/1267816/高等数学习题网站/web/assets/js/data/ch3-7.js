@@ -5,18 +5,21 @@ export default {
   questions: [
     {
       id: 'ch3-7-q1',
-      point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率为（　）。`,
-      opts: [String.raw`$2$`, String.raw`$1$`, String.raw`$\dfrac{1}{2}$`, String.raw`$4$`],
-      ans: 'A',
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`求椭圆 $4x^2+y^2=4$ 在点 $(0,2)$ 处的曲率。`,
+      ans: String.raw`由 $8x+2yy'=0$ 知 $y'=\dfrac{-4x}{y},y''=\dfrac{-16}{y^3}$. 故 $y'\Big|_{x=0}=0,y''\Big|_{x=0}=-2$，故在点 $(0,2)$ 处的曲率为
+$$K=\frac{|y''|}{(1+y'^2)^{\frac{3}{2}}}\Big|_{(0,2)}=2.$$`,
       exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-7-q2',
-      point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`求曲线 $y=\ln\sec x$ 在点 $(x,y)$ 处的曲率及曲率半径。`,
@@ -31,17 +34,23 @@ $$K=\frac{|y''|}{(1+y'^2)^{3/2}}=\frac{\sec^2 x}{(1+\tan^2 x)^{3/2}}=|\cos x|,$$
     },
     {
       id: 'ch3-7-q3',
-      point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`抛物线 $y=x^2-4x+3$ 在其顶点处的曲率为______。`,
-      ans: String.raw`$2$`,
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`求抛物线 $y=x^2-4x+3$ 在其顶点处的曲率及曲率半径。`,
+      ans: String.raw`抛物线的顶点为 $(2,-1)$，$y'=2x-4,y''=2$.
+抛物线 $y=x^2-4x+3$ 在其顶点处的曲率
+$$K=\frac{|y''|}{(1+y'^2)^{3/2}}\Big|_{(2,-1)}=2,$$
+曲率半径 $\rho=\dfrac{1}{K}=\dfrac{1}{2}$.`,
       exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-7-q4',
-      point: ['第3章 微分中值定理与导数的应用', '曲率与曲率半径计算'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`求曲线 $x=a\cos^3 t,y=a\sin^3 t$ 在 $t=t_0$ 相应的点处的曲率。`,
@@ -57,7 +66,7 @@ $$K=\frac{|y''|}{(1+y'^2)^{3/2}}\Big|_{t=t_0}=\frac{\left|\dfrac{1}{3a\sin t\cos
     },
     {
       id: 'ch3-7-q5',
-      point: ['第3章 微分中值定理与导数的应用', '曲率半径的最值与证明'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 6,
       q: String.raw`对数曲线 $y=\ln x$ 上哪一点处的曲率半径最小？求出该点处的曲率半径。`,
@@ -76,7 +85,7 @@ $$\rho\Big|_{x=\frac{\sqrt2}{2}}=\frac{\left(1+\dfrac{1}{2}\right)^{\frac{3}{2}}
     },
     {
       id: 'ch3-7-q6',
-      point: ['第3章 微分中值定理与导数的应用', '曲率半径的最值与证明'],
+      point: ['第3章 微分中值定理与导数的应用', '单调性、极值与最值'],
       type: 'calc',
       score: 8,
       q: String.raw`证明曲线 $y=a\operatorname{ch}\dfrac{x}{a}$ 在点 $(x,y)$ 处的曲率半径为 $\dfrac{y^2}{a}$。`,
@@ -91,7 +100,7 @@ $$K=\frac{|y''|}{(1+y'^2)^{\frac{3}{2}}}=\frac{\left|\dfrac{1}{a}\mathrm{ch}\dfr
     },
     {
       id: 'ch3-7-q7',
-      point: ['第3章 微分中值定理与导数的应用', '曲率在物理问题中的应用'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 8,
       q: String.raw`一飞机沿抛物线路径 $y=\dfrac{x^2}{10\ 000}$（$y$ 轴铅直向上，单位为 $\mathrm{m}$）做俯冲飞行。在坐标原点 $O$ 处飞机的速度为 $v=200\ \mathrm{m/s}$。飞行员体重 $G=70\ \mathrm{kg}$。求飞机俯冲至最低点即原点 $O$ 处时座椅对飞行员的反力。`,
@@ -109,7 +118,7 @@ $$F=mg+F_1=70\times9.8+560=1\,246\ (\mathrm{N}).$$`,
     },
     {
       id: 'ch3-7-q8',
-      point: ['第3章 微分中值定理与导数的应用', '曲率在物理问题中的应用'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 8,
       q: String.raw`汽车连同载重共 $5\ \mathrm{t}$，在抛物线拱桥上行驶，速度为 $21.6\ \mathrm{km/h}$，桥的跨度为 $10\ \mathrm{m}$，拱的矢高为 $0.25\ \mathrm{m}$（图3-37）。求汽车越过桥顶时对桥的压力。`,
@@ -131,7 +140,7 @@ $$F=mg-\frac{mv^2}{\rho}=5\times10^3\times9.8-\frac{5\times10^3\times\left(\dfra
     },
     {
       id: 'ch3-7-q9',
-      point: ['第3章 微分中值定理与导数的应用', '曲率圆方程'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`求曲线 $y=\ln x$ 在与 $x$ 轴交点处的曲率圆方程。`,
@@ -151,7 +160,7 @@ $$\rho=\frac{1}{K}\Big|_{x=1}=\frac{(1+y'^2)^{\frac{3}{2}}}{|y''|}\Big|_{x=1}=\f
     },
     {
       id: 'ch3-7-q10',
-      point: ['第3章 微分中值定理与导数的应用', '曲率圆方程'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`求曲线 $y=\tan x$ 在点 $\left(\dfrac{\pi}{4},1\right)$ 处的曲率圆方程。`,
@@ -170,7 +179,7 @@ $$\rho=\frac{1}{K}\Big|_{x=\frac{\pi}{4}}=\frac{(1+y'^2)^{\frac{3}{2}}}{|y''|}\B
     },
     {
       id: 'ch3-7-q11',
-      point: ['第3章 微分中值定理与导数的应用', '渐屈线方程'],
+      point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
       type: 'calc',
       score: 6,
       q: String.raw`求抛物线 $y^2=2px$ 的渐屈线方程。`,

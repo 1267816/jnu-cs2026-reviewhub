@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-9-q1',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -23,7 +23,7 @@ $$y=C_1\mathrm{e}^t+C_2\mathrm{e}^{-t},$$
     },
     {
       id: 'ch7-9-q2',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -46,7 +46,7 @@ $$y=x(C_1+C_2\ln x)+x\ln^2x.$$`,
     },
     {
       id: 'ch7-9-q3',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -65,7 +65,7 @@ $$y=x(C_1+C_2\ln x)+\frac{C_3}{x^2}.$$`,
     },
     {
       id: 'ch7-9-q4',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -89,7 +89,7 @@ $$y=C_1x+C_2x^2+\frac12\ln^2x+\frac12\ln x+\frac14.$$`,
     },
     {
       id: 'ch7-9-q5',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -108,7 +108,7 @@ $$y=Y+y^*=C_1x^2+\frac{C_2}{x^2}+\frac15x^3.$$`,
     },
     {
       id: 'ch7-9-q6',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -131,7 +131,7 @@ $$y=x[C_1\cos(\sqrt3\ln x)+C_2\sin(\sqrt3\ln x)]+\frac x2\sin(\ln x).$$`,
     },
     {
       id: 'ch7-9-q7',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：
@@ -156,7 +156,7 @@ $$y=x^2(C_1+C_2\ln x)+x+\frac{x^2}6\ln^3x.$$`,
     },
     {
       id: 'ch7-9-q8',
-      point: ['第7章 微分方程', '欧拉方程的解法'],
+      point: ['第7章 微分方程', '常系数线性微分方程与欧拉方程'],
       type: 'calc',
       score: 6,
       q: String.raw`求下列欧拉方程的通解：

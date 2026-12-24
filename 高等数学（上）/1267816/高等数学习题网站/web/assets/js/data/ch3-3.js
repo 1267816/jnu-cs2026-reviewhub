@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch3-3-q1',
-      point: ['第3章 微分中值定理与导数的应用', '泰勒公式展开（多项式）'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 6,
       q: String.raw`按 $(x-4)$ 的幂展开多项式 $f(x)=x^4-5x^3+x^2-3x+4$。`,
@@ -29,7 +29,7 @@ x^4-5x^3+x^2-3x+4
     },
     {
       id: 'ch3-3-q2',
-      point: ['第3章 微分中值定理与导数的应用', '泰勒公式展开（多项式）'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 6,
       q: String.raw`应用麦克劳林公式，按 $x$ 的幂展开函数 $f(x)=(x^2-3x+1)^3$。`,
@@ -57,7 +57,7 @@ $$\begin{aligned}
     },
     {
       id: 'ch3-3-q3',
-      point: ['第3章 微分中值定理与导数的应用', '带拉格朗日余项的泰勒公式'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`求函数 $f(x)=\sqrt{x}$ 按 $(x-4)$ 的幂展开的带有拉格朗日余项的 3 阶泰勒公式。`,
@@ -77,7 +77,7 @@ $$\begin{aligned}
     },
     {
       id: 'ch3-3-q4',
-      point: ['第3章 微分中值定理与导数的应用', '带拉格朗日余项的泰勒公式'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`求函数 $f(x)=\ln x$ 按 $(x-2)$ 的幂展开的带有佩亚诺余项的 $n$ 阶泰勒公式。`,
@@ -96,7 +96,7 @@ $$\begin{aligned}
     },
     {
       id: 'ch3-3-q5',
-      point: ['第3章 微分中值定理与导数的应用', '带拉格朗日余项的泰勒公式'],
+      point: ['第3章 微分中值定理与导数的应用', '微分中值定理'],
       type: 'calc',
       score: 6,
       q: String.raw`求函数 $f(x)=\dfrac{1}{x}$ 按 $(x+1)$ 的幂展开的带有拉格朗日余项的 $n$ 阶泰勒公式。`,
@@ -116,18 +116,29 @@ $$\begin{aligned}
     },
     {
       id: 'ch3-3-q6',
-      point: ['第3章 微分中值定理与导数的应用', '带佩亚诺余项的麦克劳林公式'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`$f(x)=\tan x$ 带佩亚诺余项的 3 阶麦克劳林公式为（　）。`,
-      opts: [String.raw`$x+\dfrac{x^3}{3}+o(x^3)$`, String.raw`$x-\dfrac{x^3}{3}+o(x^3)$`, String.raw`$x+\dfrac{x^3}{6}+o(x^3)$`, String.raw`$x+x^3+o(x^3)$`],
-      ans: 'A',
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`求函数 $f(x)=\tan x$ 的带有佩亚诺余项的 3 阶麦克劳林公式。`,
+      ans: String.raw`因为
+$$f(x)=\tan x,\quad f'(x)=\sec^2 x,\quad f''(x)=2\sec^2 x\tan x,$$
+$$\begin{aligned}
+f'''(x)&=4\sec^2 x\tan^2 x+2\sec^4 x,\\
+f^{(4)}(x)&=8\sec^2 x\tan^3 x+8\sec^4 x\tan x+8\sec^4 x\tan x\\
+&=8\sec^2 x\tan^3 x+16\sec^4 x\tan x\\
+&=\frac{8(\sin^2 x+2)\sin x}{\cos^5 x},\\
+f(0)&=0,\quad f'(0)=1,\quad f''(0)=0,\quad f'''(0)=2,
+\end{aligned}$$
+故 $f(x)=x+\dfrac{x^3}{3}+o(x^3)$.`,
       exp: String.raw`用已知展开式运算到 $x^n$ 项，余项写 $o(x^n)$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch3-3-q7',
-      point: ['第3章 微分中值定理与导数的应用', '带佩亚诺余项的麦克劳林公式'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 6,
       q: String.raw`求函数 $f(x)=x\mathrm{e}^x$ 的带有佩亚诺余项的 $n$ 阶麦克劳林公式。`,
@@ -144,7 +155,7 @@ x\mathrm{e}^x&=f(0)+f'(0)x+\frac{1}{2!}f''(0)x^2+\cdots+\frac{1}{n!}f^{(n)}(0)x^
     },
     {
       id: 'ch3-3-q8',
-      point: ['第3章 微分中值定理与导数的应用', '泰勒公式近似与误差估计'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 8,
       q: String.raw`验证当 $0<x\leqslant\dfrac{1}{2}$ 时，按公式 $\mathrm{e}^x\approx1+x+\dfrac{x^2}{2}+\dfrac{x^3}{6}$ 计算 $\mathrm{e}^x$ 的近似值时，所产生的误差小于 $0.01$，并求 $\sqrt{\mathrm{e}}$ 的近似值，使误差小于 $0.01$。`,
@@ -162,7 +173,7 @@ $$\sqrt{\mathrm{e}}\approx1+\frac{1}{2}+\frac{1}{2}\left(\frac{1}{2}\right)^2+\f
     },
     {
       id: 'ch3-3-q9',
-      point: ['第3章 微分中值定理与导数的应用', '三阶泰勒公式求近似值'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 10,
       q: String.raw`应用 3 阶泰勒公式求下列各数的近似值，并估计误差：
@@ -193,7 +204,7 @@ $$|R_4|\leqslant\frac{1}{5!}\left(\frac{\pi}{10}\right)^5\approx2.55\times10^{-5
     },
     {
       id: 'ch3-3-q10',
-      point: ['第3章 微分中值定理与导数的应用', '泰勒公式求极限'],
+      point: ['第3章 微分中值定理与导数的应用', '洛必达法则与泰勒公式'],
       type: 'calc',
       score: 10,
       q: String.raw`利用泰勒公式求下列极限：

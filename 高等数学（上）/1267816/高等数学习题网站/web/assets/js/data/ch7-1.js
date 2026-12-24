@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch7-1-q1',
-      point: ['第7章 微分方程', '微分方程的阶'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`试说出下列各微分方程的阶数：
@@ -25,17 +25,43 @@ export default {
     },
     {
       id: 'ch7-1-q2',
-      point: ['第7章 微分方程', '验证函数是微分方程的解'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：$y=x^2\mathrm{e}^x$ 是微分方程 $y''-2y'+y=0$ 的解。`,
-      ans: false,
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`指出下列各题中的函数是否为所给微分方程的解：
+(1) $xy'=2y,y=5x^2$；
+(2) $y''+y=0,y=3\sin x-4\cos x$；
+(3) $y''-2y'+y=0,y=x^2\mathrm{e}^x$；
+(4) $y''-(\lambda_1+\lambda_2)y'+\lambda_1\lambda_2y=0,y=C_1\mathrm{e}^{\lambda_1x}+C_2\mathrm{e}^{\lambda_2x}$.`,
+      ans: String.raw`(1) 由 $y=5x^2$，得 $y'=10x$，$xy'=10x^2=2y$，故 $y=5x^2$ 是所给微分方程的解.
+(2) 由 $y=3\sin x-4\cos x$，得 $y'=3\cos x+4\sin x$，进而得
+$$y''=-3\sin x+4\cos x,$$
+于是
+$$y''+y=(-3\sin x+4\cos x)+(3\sin x-4\cos x)=0,$$
+故 $y=3\sin x-4\cos x$ 是所给微分方程的解.
+(3) 由 $y=x^2\mathrm{e}^x$，得 $y'=2x\mathrm{e}^x+x^2\mathrm{e}^x=(2x+x^2)\mathrm{e}^x$，进而得
+$$y''=(2+2x)\mathrm{e}^x+(2x+x^2)\mathrm{e}^x=(2+4x+x^2)\mathrm{e}^x,$$
+于是
+$$y''-2y'+y=\left[(2+4x+x^2)-2(2x+x^2)+x^2\right]\mathrm{e}^x=2\mathrm{e}^x\neq0,$$
+故 $y=x^2\mathrm{e}^x$ 不是所给微分方程的解.
+(4) 由 $y=C_1\mathrm{e}^{\lambda_1x}+C_2\mathrm{e}^{\lambda_2x}$，得 $y'=\lambda_1C_1\mathrm{e}^{\lambda_1x}+\lambda_2C_2\mathrm{e}^{\lambda_2x}$，进而得
+$$y''=\lambda_1^2C_1\mathrm{e}^{\lambda_1x}+\lambda_2^2C_2\mathrm{e}^{\lambda_2x},$$
+于是
+$$y''-(\lambda_1+\lambda_2)y'+\lambda_1\lambda_2y$$
+$$=\lambda_1^2C_1\mathrm{e}^{\lambda_1x}+\lambda_2^2C_2\mathrm{e}^{\lambda_2x}-\lambda_1(\lambda_1+\lambda_2)C_1\mathrm{e}^{\lambda_1x}-\lambda_2(\lambda_1+\lambda_2)C_2\mathrm{e}^{\lambda_2x}+$$
+$$\lambda_1\lambda_2C_1\mathrm{e}^{\lambda_1x}+\lambda_1\lambda_2C_2\mathrm{e}^{\lambda_2x}=0,$$
+故 $y=C_1\mathrm{e}^{\lambda_1x}+C_2\mathrm{e}^{\lambda_2x}$ 是所给微分方程的解.`,
       exp: String.raw`求所需阶数的导数代入方程左右两边化简验证。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 3},
+        {text: String.raw`第(2)小题正确`, score: 3},
+        {text: String.raw`第(3)小题正确`, score: 2},
+        {text: String.raw`第(4)小题正确`, score: 2}
+      ]
     },
     {
       id: 'ch7-1-q3',
-      point: ['第7章 微分方程', '验证函数是微分方程的解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`在下列各题中，验证所给二元方程所确定的函数为所给微分方程的解：
@@ -57,7 +83,7 @@ $$(y+xy'-1)y'+(xy-x)y''-y'=0,$$
     },
     {
       id: 'ch7-1-q4',
-      point: ['第7章 微分方程', '由初值条件确定通解中的参数'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`在下列各题中，确定函数关系式中所含的参数，使函数满足所给的初值条件：
@@ -87,7 +113,7 @@ $$y=\sin\left(x-2k\pi-\frac\pi2\right)=-\cos x.$$
     },
     {
       id: 'ch7-1-q5',
-      point: ['第7章 微分方程', '由几何/物理条件建立微分方程'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 10,
       q: String.raw`写出由下列条件确定的曲线所满足的微分方程：
@@ -108,18 +134,21 @@ $$\frac{y-0}{x-(-x)}=-\frac1{y'},$$
     },
     {
       id: 'ch7-1-q6',
-      point: ['第7章 微分方程', '由几何/物理条件建立微分方程'],
-      type: 'fill',
-      auto: false,
-      score: 2,
-      q: String.raw`某种气体的压强 $p$ 对温度 $T$ 的变化率与压强成正比、与温度的平方成反比（比例系数 $k$），用微分方程表示为______。`,
-      ans: String.raw`$\dfrac{\mathrm{d}p}{\mathrm{d}T}=k\dfrac{p}{T^2}$`,
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`用微分方程表示一物理命题：某种气体的压强 $p$ 对于温度 $T$ 的变化率与压强成正比，与温度的平方成反比.`,
+      ans: String.raw`因 $\dfrac{\mathrm{d}P}{\mathrm{d}T}$ 与 $P$ 成正比，与 $T^2$ 成反比，若比例系数为 $k$，则有
+$$\frac{\mathrm{d}P}{\mathrm{d}T}=k\frac{P}{T^2}.$$`,
       exp: String.raw`把切线斜率、法线条件或变化率翻译成 $y'$ 的等式，注意符号与坐标。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch7-1-q7',
-      point: ['第7章 微分方程', '由变化率建立微分方程并求解'],
+      point: ['第7章 微分方程', '微分方程基本概念与可分离变量方程'],
       type: 'calc',
       score: 8,
       q: String.raw`一个半球体形状的雪堆，其体积融化率与半球面面积 $A$ 成正比，比例系数 $k>0$. 假设在融化过程中雪堆始终保持半球体形状，已知半径为 $r_0$ 的雪堆在开始融化的 3 小时内，融化了其体积的 $\dfrac{7}{8}$，问雪堆全部融化需要多少小时？`,

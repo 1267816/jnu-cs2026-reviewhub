@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch2-5-q1',
-      point: ['第2章 导数与微分', '增量与微分的计算'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $y=x^3-x$，计算在 $x=2$ 处当 $\Delta x$ 分别等于 $1,0.1,0.01$ 时的 $\Delta y$ 及 $\mathrm{d}y$。`,
@@ -26,7 +26,7 @@ $\left.\mathrm{d}y\right|_{\substack{x=2\\\Delta x=0.01}}=11\cdot(0.01)=0.11$.`,
     },
     {
       id: 'ch2-5-q2',
-      point: ['第2章 导数与微分', '微分的几何意义（图）'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设函数 $y=f(x)$ 的图形如图 2-12，试在图 2-12(a)、(b)、(c)、(d) 中分别标出在点 $x_0$ 的 $\mathrm{d}y$、$\Delta y$ 及 $\Delta y-\mathrm{d}y$，并说明其正负。`,
@@ -42,7 +42,7 @@ $\left.\mathrm{d}y\right|_{\substack{x=2\\\Delta x=0.01}}=11\cdot(0.01)=0.11$.`,
     },
     {
       id: 'ch2-5-q3',
-      point: ['第2章 导数与微分', '求函数的微分'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的微分：
@@ -78,18 +78,38 @@ $$=\begin{cases}\dfrac{\mathrm{d}x}{\sqrt{1-x^2}},-1<x<0,\\[4pt]-\dfrac{\mathrm{
     },
     {
       id: 'ch2-5-q4',
-      point: ['第2章 导数与微分', '凑微分'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`使 $\mathrm{d}(\quad)=3x\mathrm{d}x$ 成立的是（　）。`,
-      opts: [String.raw`$\dfrac{3}{2}x^2+C$`, String.raw`$3x^2+C$`, String.raw`$x^2+C$`, String.raw`$\dfrac{3}{2}x+C$`],
-      ans: 'A',
+      point: ['第2章 导数与微分', '微分与近似计算'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`将适当的函数填入下列括号内，使等式成立：
+(1) $\mathrm{d}(\quad)=2\mathrm{d}x$；　(2) $\mathrm{d}(\quad)=3x\mathrm{d}x$；
+(3) $\mathrm{d}(\quad)=\cos t\mathrm{d}t$；　(4) $\mathrm{d}(\quad)=\sin\omega x\mathrm{d}x$（$\omega\neq0$）；
+(5) $\mathrm{d}(\quad)=\dfrac{1}{1+x}\mathrm{d}x$；　(6) $\mathrm{d}(\quad)=\mathrm{e}^{-2x}\mathrm{d}x$；
+(7) $\mathrm{d}(\quad)=\dfrac{1}{\sqrt{x}}\mathrm{d}x$；　(8) $\mathrm{d}(\quad)=\sec^2 3x\mathrm{d}x$。`,
+      ans: String.raw`(1) $\mathrm{d}(2x+C)=2\mathrm{d}x$.
+(2) $\mathrm{d}\left(\dfrac{3}{2}x^2+C\right)=3x\mathrm{d}x$.
+(3) $\mathrm{d}(\sin t+C)=\cos t\mathrm{d}t$.
+(4) $\mathrm{d}\left(-\dfrac{1}{\omega}\cos\omega x+C\right)=\sin\omega x\mathrm{d}x$.
+(5) $\mathrm{d}(\ln(1+x)+C)=\dfrac{1}{1+x}\mathrm{d}x$.
+(6) $\mathrm{d}\left(-\dfrac{1}{2}\mathrm{e}^{-2x}+C\right)=\mathrm{e}^{-2x}\mathrm{d}x$.
+(7) $\mathrm{d}(2\sqrt{x}+C)=\dfrac{1}{\sqrt{x}}\mathrm{d}x$.
+(8) $\mathrm{d}\left(\dfrac{1}{3}\tan 3x+C\right)=\sec^2 3x\mathrm{d}x$.
+上述 $C$ 均为任意常数.`,
       exp: String.raw`把 $\mathrm{d}(\cdot)$ 内的函数求导与左边比较系数，凑成 $f'(x)\mathrm{d}x=\mathrm{d}f(x)$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 2},
+        {text: String.raw`第(2)小题正确`, score: 2},
+        {text: String.raw`第(3)小题正确`, score: 1},
+        {text: String.raw`第(4)小题正确`, score: 1},
+        {text: String.raw`第(5)小题正确`, score: 1},
+        {text: String.raw`第(6)小题正确`, score: 1},
+        {text: String.raw`第(7)小题正确`, score: 1},
+        {text: String.raw`第(8)小题正确`, score: 1}
+      ]
     },
     {
       id: 'ch2-5-q5',
-      point: ['第2章 导数与微分', '微分在近似计算中的应用'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`如图 2-13 所示的电缆 $\widehat{AOB}$ 的长为 $s$，跨度为 $2l$，电缆的最低点 $O$ 与杆顶连线 $AB$ 的距离为 $f$，则电缆长可按下面公式计算
@@ -104,7 +124,7 @@ $$s=2l\left(1+\frac{2f^2}{3l^2}\right),$$
     },
     {
       id: 'ch2-5-q6',
-      point: ['第2章 导数与微分', '微分在近似计算中的应用'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设扇形的圆心角 $\alpha=60^\circ$，半径 $R=100\ \mathrm{cm}$（图 2-14）。如果 $R$ 不变，$\alpha$ 减少 $30'$，问扇形面积大约改变了多少？又如果 $\alpha$ 不变，$R$ 增加 $1\ \mathrm{cm}$，问扇形面积大约改变了多少？`,
@@ -124,7 +144,7 @@ $$\Delta S\approx\dfrac{\pi}{3}\cdot100\cdot1\approx104.72\ \mathrm{cm}^2.$$`,
     },
     {
       id: 'ch2-5-q7',
-      point: ['第2章 导数与微分', '三角函数与反三角函数近似值'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列三角函数值的近似值：
@@ -142,7 +162,7 @@ $$\tan 136^\circ\approx\tan\dfrac{3}{4}\pi+\sec^2 x\big|_{x=\frac{3}{4}\pi}\cdot
     },
     {
       id: 'ch2-5-q8',
-      point: ['第2章 导数与微分', '三角函数与反三角函数近似值'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列反三角函数值的近似值：
@@ -161,7 +181,7 @@ $$\approx60^\circ2'.$$`,
     },
     {
       id: 'ch2-5-q9',
-      point: ['第2章 导数与微分', '近似公式的证明与应用'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 10,
       q: String.raw`当 $|x|$ 较小时，证明下列近似公式：
@@ -183,7 +203,7 @@ $\tan 45'=\tan 0.01309\approx0.01309,\ln(1.002)\approx0.002$.`,
     },
     {
       id: 'ch2-5-q10',
-      point: ['第2章 导数与微分', '根式近似值'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列各根式的近似值：
@@ -199,7 +219,7 @@ $\tan 45'=\tan 0.01309\approx0.01309,\ln(1.002)\approx0.002$.`,
     },
     {
       id: 'ch2-5-q11',
-      point: ['第2章 导数与微分', '误差估计与相对误差'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 6,
       q: String.raw`计算球体体积时，要求精确度在 $2\%$ 以内。问这时测量直径 $D$ 的相对误差不能超过多少？`,
@@ -215,7 +235,7 @@ $$\left|\dfrac{\Delta D}{D}\right|\leqslant\dfrac{0.02}{3}\approx0.667\%.$$`,
     },
     {
       id: 'ch2-5-q12',
-      point: ['第2章 导数与微分', '测量误差引起的角度误差'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`某厂生产如图 2-15 所示的扇形板，半径 $R=200\ \mathrm{mm}$，要求中心角 $\alpha$ 为 $55^\circ$。产品检验时，一般用测量弦长 $l$ 的办法来间接测量中心角 $\alpha$。如果测量弦长 $l$ 时的误差 $\delta_l=0.1\ \mathrm{mm}$，问由此而引起的中心角测量误差 $\delta_\alpha$ 是多少？`,

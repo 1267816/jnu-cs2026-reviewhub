@@ -5,39 +5,61 @@ export default {
   questions: [
     {
       id: 'ch2-6-q1',
-      point: ['第2章 导数与微分', '可导与连续的关系（填空）'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`$f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 连续的（　）。`,
-      opts: [String.raw`充分而不必要条件`, String.raw`必要而不充分条件`, String.raw`充分必要条件`, String.raw`既不充分也不必要条件`],
-      ans: 'A',
+      point: ['第2章 导数与微分', '导数概念与可导性'],
+      type: 'calc',
+      score: 10,
+      q: String.raw`在“充分”“必要”和“充分必要”三者中选择一个正确的填入下列空格内：
+(1) $f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 连续的________条件。$f(x)$ 在点 $x_0$ 连续是 $f(x)$ 在点 $x_0$ 可导的________条件。
+(2) $f(x)$ 在点 $x_0$ 的左导数 $f'_-(x_0)$ 及右导数 $f'_+(x_0)$ 都存在且相等是 $f(x)$ 在点 $x_0$ 可导的________条件。
+(3) $f(x)$ 在点 $x_0$ 可导是 $f(x)$ 在点 $x_0$ 可微的________条件。`,
+      ans: String.raw`(1) 充分，必要.
+(2) 充分必要.
+(3) 充分必要.`,
       exp: String.raw`可导必连续，连续不一定可导；结合具体条件判断充分、必要或充分必要。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`第(1)小题正确`, score: 4},
+        {text: String.raw`第(2)小题正确`, score: 3},
+        {text: String.raw`第(3)小题正确`, score: 3}
+      ]
     },
     {
       id: 'ch2-6-q2',
-      point: ['第2章 导数与微分', '导数定义与乘积求导'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`设 $f(x)=x(x+1)(x+2)\cdots(x+n)$（$n\geqslant2$），则 $f'(0)=$______。`,
-      ans: String.raw`$n!$`,
+      point: ['第2章 导数与微分', '导数概念与可导性'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $f(x)=x(x+1)(x+2)\cdots(x+n)$（$n\geqslant2$），则 $f'(0)=$________。`,
+      ans: String.raw`$f'(0)=\lim\limits_{x\to0}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0}[(x+1)(x+2)\cdots(x+n)]=n!$.`,
       exp: String.raw`用乘积求导公式或导数定义，注意含因子 $x$ 时在 $x=0$ 处的值。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch2-6-q3',
-      point: ['第2章 导数与微分', '导数的充分条件（选择）'],
-      type: 'choice',
-      score: 3,
-      q: String.raw`设 $f(x)$ 在 $x=a$ 的某邻域内有定义，则 $f(x)$ 在 $x=a$ 处可导的一个充分条件是（　）。`,
-      opts: [String.raw`$\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a+2h)-f(a+h)}{h}$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a+h)-f(a-h)}{2h}$ 存在`, String.raw`$\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}$ 存在`],
-      ans: 'D',
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`下述题中给出了四个结论，从中选出一个正确的结论：
+设 $f(x)$ 在 $x=a$ 的某个邻域内有定义，则 $f(x)$ 在 $x=a$ 处可导的一个充分条件是
+(　)。
+(A) $\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]$ 存在
+(B) $\lim\limits_{h\to0}\dfrac{f(a+2h)-f(a+h)}{h}$ 存在
+(C) $\lim\limits_{h\to0}\dfrac{f(a+h)-f(a-h)}{2h}$ 存在
+(D) $\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}$ 存在`,
+      ans: String.raw`由 $\lim\limits_{h\to+\infty}h\left[f\left(a+\dfrac{1}{h}\right)-f(a)\right]=\lim\limits_{h\to+\infty}\dfrac{f\left(a+\frac{1}{h}\right)-f(a)}{\frac{1}{h}}$ 存在，仅可知 $f'_+(a)$ 存在，故不能选（A）.
+取 $f(x)=\begin{cases}1,&x\neq0,\\0,&x=0.\end{cases}$ 显然，$\lim\limits_{h\to0}\dfrac{f(0+2h)-f(0+h)}{h}=0$，但 $f(x)$ 在 $x=0$ 处不可导，故不能选（B）.
+取 $f(x)=|x|$，显然，$\lim\limits_{h\to0}\dfrac{f(0+h)-f(0-h)}{2h}=0$. 但 $f(x)$ 在 $x=0$ 处不可导，故不能选（C）.
+而 $\lim\limits_{h\to0}\dfrac{f(a)-f(a-h)}{h}=\lim\limits_{h\to0}\dfrac{f(a+(-h))-f(a)}{-h}$ 存在，按导数定义知 $f'(a)$ 存在，故选择（D）.`,
       exp: String.raw`用导数定义判断哪个极限能推出 $\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$ 存在。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch2-6-q4',
-      point: ['第2章 导数与微分', '导数的实际意义（线密度）'],
+      point: ['第2章 导数与微分', '导数概念与可导性'],
       type: 'calc',
       score: 8,
       q: String.raw`设有一根细棒，取棒的一端作为原点，棒上任意点的坐标为 $x$，于是分布在区间 $[0,x]$ 上细棒的质量 $m$ 与 $x$ 存在函数关系 $m=m(x)$。应怎样确定细棒在点 $x_0$ 处的线密度（对于均匀细棒来说，单位长度细棒的质量叫做这细棒的线密度）？`,
@@ -53,7 +75,7 @@ $$\rho(x_0)=\lim_{\Delta x\to0}\dfrac{m(x_0+\Delta x)-m(x_0)}{\Delta x}=\left.\d
     },
     {
       id: 'ch2-6-q5',
-      point: ['第2章 导数与微分', '按导数定义求导数'],
+      point: ['第2章 导数与微分', '导数概念与可导性'],
       type: 'calc',
       score: 6,
       q: String.raw`根据导数的定义，求 $f(x)=\dfrac{1}{x}$ 的导数。`,
@@ -67,7 +89,7 @@ $$\left(\dfrac{1}{x}\right)'=\lim_{\Delta x\to0}\dfrac{\frac{1}{x+\Delta x}-\fra
     },
     {
       id: 'ch2-6-q6',
-      point: ['第2章 导数与微分', '分段函数的左右导数'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数 $f(x)$ 的 $f'_+(0)$ 及 $f'_-(0)$，又 $f'(0)$ 是否存在：
@@ -93,7 +115,7 @@ $f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^+}\dfrac
     },
     {
       id: 'ch2-6-q7',
-      point: ['第2章 导数与微分', '连续性与可导性讨论'],
+      point: ['第2章 导数与微分', '导数概念与可导性'],
       type: 'calc',
       score: 8,
       q: String.raw`讨论函数
@@ -114,7 +136,7 @@ $$f'(0)=\lim_{x\to0}\dfrac{f(x)-f(0)}{x-0}=\lim_{x\to0}\dfrac{x\sin\frac{1}{x}}{
     },
     {
       id: 'ch2-6-q8',
-      point: ['第2章 导数与微分', '求导法则综合'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的导数：
@@ -141,7 +163,7 @@ $$y'=x^{\frac{1}{x}-2}(1-\ln x).$$`,
     },
     {
       id: 'ch2-6-q9',
-      point: ['第2章 导数与微分', '求导法则综合'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的二阶导数：
@@ -159,7 +181,7 @@ $$y''=-\frac{3}{2}\cdot(1-x^2)^{-\frac{5}{2}}\cdot(-2x)=\frac{3x}{(1-x^2)^{5/2}}
     },
     {
       id: 'ch2-6-q10',
-      point: ['第2章 导数与微分', '求导法则综合'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列函数的 $n$ 阶导数：
@@ -177,7 +199,7 @@ $$=\frac{2\cdot(-1)^n n!}{(1+x)^{n+1}}.$$`,
     },
     {
       id: 'ch2-6-q11',
-      point: ['第2章 导数与微分', '隐函数求导与求值'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 6,
       q: String.raw`设函数 $y=y(x)$ 由方程 $\mathrm{e}^y+xy=\mathrm{e}$ 所确定，求 $y'(0)$。`,
@@ -194,7 +216,7 @@ $$\mathrm{e}^y y'^2+\mathrm{e}^y y''+y'+y'+xy''=0.$$
     },
     {
       id: 'ch2-6-q12',
-      point: ['第2章 导数与微分', '参数方程求导与切线法线'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列由参数方程所确定的函数的一阶导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 及二阶导数 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$：
@@ -211,7 +233,7 @@ $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\dfrac{\mathrm{d}}{\mathrm{d}t}\left
     },
     {
       id: 'ch2-6-q13',
-      point: ['第2章 导数与微分', '参数方程求导与切线法线'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`求曲线 $\begin{cases}x=2\mathrm{e}^t,\\[2pt]y=\mathrm{e}^{-t}\end{cases}$ 在 $t=0$ 相应的点处的切线方程及法线方程。`,
@@ -227,7 +249,7 @@ $$y-1=-\frac{1}{2}(x-2),$$
     },
     {
       id: 'ch2-6-q14',
-      point: ['第2章 导数与微分', '抽象函数可导性与切线方程'],
+      point: ['第2章 导数与微分', '导数概念与可导性'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $f(x)$ 是周期为 $5$ 的连续函数，它在 $x=0$ 的某个邻域内满足关系式
@@ -256,7 +278,7 @@ $$y-0=2(x-6),$$
     },
     {
       id: 'ch2-6-q15',
-      point: ['第2章 导数与微分', '三次函数拟合下降路径'],
+      point: ['第2章 导数与微分', '导数运算与高阶导数'],
       type: 'calc',
       score: 8,
       q: String.raw`当正在高度 $H$ 水平飞行的飞机开始向机场跑道下降时，如图2-16所示从飞机到机场的水平地面距离为 $L$。假设飞机下降的路径为三次函数 $y=ax^3+bx^2+cx+d$ 的图形，其中 $y|_{x=-L}=H,\ y|_{x=0}=0$。试确定飞机的降落路径。`,
@@ -277,7 +299,7 @@ $$y=H\left[2\left(\frac{x}{L}\right)^3+3\left(\frac{x}{L}\right)^2\right].$$`,
     },
     {
       id: 'ch2-6-q16',
-      point: ['第2章 导数与微分', '相关变化率（两船距离）'],
+      point: ['第2章 导数与微分', '隐函数与参数方程求导'],
       type: 'calc',
       score: 8,
       q: String.raw`甲船以 $6\ \mathrm{km/h}$ 的速率向东行驶，乙船以 $8\ \mathrm{km/h}$ 的速率向南行驶。在中午十二点整，乙船位于甲船之北 $16\ \mathrm{km}$ 处。问下午一点整两船相离的速率为多少？`,
@@ -295,17 +317,21 @@ $$\left.v\right|_{t=1}=\frac{-128+72}{20}=-2.8\ (\mathrm{km/h}).$$`,
     },
     {
       id: 'ch2-6-q17',
-      point: ['第2章 导数与微分', '微分近似计算'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`利用函数的微分代替函数的增量，$\sqrt[3]{1.02}\approx$______。`,
-      ans: String.raw`$1.007$`,
+      point: ['第2章 导数与微分', '微分与近似计算'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`利用函数的微分代替函数的增量求 $\sqrt[3]{1.02}$ 的近似值。`,
+      ans: String.raw`利用 $\sqrt[3]{1+x}\approx1+\dfrac{1}{3}x$，取 $x=0.02$，得
+$$\sqrt[3]{1.02}\approx1+\frac{1}{3}\times(0.02)=1.007.$$`,
       exp: String.raw`用 $\sqrt[3]{1+x}\approx1+\dfrac{x}{3}$，取 $x=0.02$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch2-6-q18',
-      point: ['第2章 导数与微分', '微分在物理中的应用（单摆周期）'],
+      point: ['第2章 导数与微分', '微分与近似计算'],
       type: 'calc',
       score: 8,
       q: String.raw`已知单摆的振动周期 $T=2\pi\sqrt{\dfrac{l}{g}}$，其中 $g=980\ \mathrm{cm/s^2}$，$l$ 为摆长（单位为 $\mathrm{cm}$）。设原摆长为 $20\ \mathrm{cm}$，为使周期 $T$ 增大 $0.05\ \mathrm{s}$，摆长约需加长多少？`,

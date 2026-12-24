@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-5-q1',
-      point: ['第5章 定积分', '反常积分审敛法（比较判别）'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`判定下列反常积分的收敛性：
@@ -35,7 +35,7 @@ export default {
     },
     {
       id: 'ch5-5-q2',
-      point: ['第5章 定积分', '绝对收敛与不等式'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 8,
       q: String.raw`设反常积分 $\displaystyle\int_1^{+\infty}f^2(x)\mathrm{d}x$ 收敛，证明反常积分 $\displaystyle\int_1^{+\infty}\frac{f(x)}{x}\mathrm{d}x$ 绝对收敛.`,
@@ -49,7 +49,7 @@ $\displaystyle\int_1^{+\infty}\left|\frac{f(x)}{x}\right|\mathrm{d}x$ 收敛，�
     },
     {
       id: 'ch5-5-q3',
-      point: ['第5章 定积分', '用伽马函数表示积分'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`用 $\Gamma$ 函数表示下列积分，并指出这些积分的收敛范围：
@@ -74,7 +74,7 @@ $$\int_0^1\left(\ln\frac{1}{x}\right)^p\mathrm{d}x=\int_{+\infty}^0-u^p\mathrm{e
     },
     {
       id: 'ch5-5-q4',
-      point: ['第5章 定积分', '伽马函数的递推公式与倍量公式'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 8,
       q: String.raw`证明 $\Gamma\left(\dfrac{2k+1}{2}\right)=\dfrac{1\cdot3\cdot5\cdot\cdots\cdot(2k-1)\sqrt{\pi}}{2^k}$，其中 $k\in\mathbf{N}_+$.`,
@@ -88,7 +88,7 @@ $$=\frac{2k-1}{2}\cdot\frac{2k-3}{2}\cdot\cdots\cdot\frac{1}{2}\Gamma\left(\frac
     },
     {
       id: 'ch5-5-q5',
-      point: ['第5章 定积分', '伽马函数的递推公式与倍量公式'],
+      point: ['第5章 定积分', '反常积分'],
       type: 'calc',
       score: 10,
       q: String.raw`证明以下各式（其中 $n\in\mathbf{N}_+$）：

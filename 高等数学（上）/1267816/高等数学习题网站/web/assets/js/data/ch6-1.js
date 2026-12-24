@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch6-1-q1',
-      point: ['第6章 定积分的应用', '由图形识别积分区域求面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`求图6-20中各阴影部分的面积.`,
@@ -38,7 +38,7 @@ $$A=\int_{-1}^3(2x+3-x^2)\mathrm{d}x=\left[x^2+3x-\frac13x^3\right]_{-1}^3=\frac
     },
     {
       id: 'ch6-1-q2',
-      point: ['第6章 定积分的应用', '直角坐标下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 10,
       q: String.raw`求由下列各组曲线所围成的图形的面积：
@@ -67,7 +67,7 @@ $$A=\int_{\ln a}^{\ln b}\mathrm{e}^y\mathrm{d}y=\left[\mathrm{e}^y\right]_{\ln a
     },
     {
       id: 'ch6-1-q3',
-      point: ['第6章 定积分的应用', '直角坐标下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`求抛物线 $y=-x^2+4x-3$ 及其在点 $(0,-3)$ 和 $(3,0)$ 处的切线所围成的图形的面积.`,
@@ -82,7 +82,7 @@ $$=\frac94.$$`,
     },
     {
       id: 'ch6-1-q4',
-      point: ['第6章 定积分的应用', '直角坐标下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`求抛物线 $y^2=2px$ 及其在点 $\left(\dfrac{p}{2},p\right)$ 处的法线所围成的图形的面积.`,
@@ -98,7 +98,7 @@ $$A=\int_{-3p}^p\left(-y+\frac32p-\frac1{2p}y^2\right)\mathrm{d}y=\left[-\frac12
     },
     {
       id: 'ch6-1-q5',
-      point: ['第6章 定积分的应用', '极坐标与参数方程下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 10,
       q: String.raw`求由下列各曲线所围成的图形的面积：
@@ -120,7 +120,7 @@ $$=2a^2\int_0^{2\pi}(4+\cos^2\theta)\mathrm{d}\theta=8a^2\int_0^{\frac\pi2}(4+\c
     },
     {
       id: 'ch6-1-q6',
-      point: ['第6章 定积分的应用', '极坐标与参数方程下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`求由摆线 $x=a(t-\sin t),y=a(1-\cos t)$ 的一拱（$0\leqslant t\leqslant2\pi$）与横轴所围成的图形的面积.`,
@@ -137,7 +137,7 @@ $$=4a^2\int_0^{\frac\pi2}(1+\cos^2t)\mathrm{d}t=3\pi a^2.$$`,
     },
     {
       id: 'ch6-1-q7',
-      point: ['第6章 定积分的应用', '极坐标与参数方程下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`求对数螺线 $\rho=\mathrm{e}^{a\theta}$（$-\pi\leqslant\theta\leqslant\pi$）及射线 $\theta=\pi$ 所围成的图形的面积.`,
@@ -150,7 +150,7 @@ $$=4a^2\int_0^{\frac\pi2}(1+\cos^2t)\mathrm{d}t=3\pi a^2.$$`,
     },
     {
       id: 'ch6-1-q8',
-      point: ['第6章 定积分的应用', '极坐标与参数方程下平面图形面积'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列各曲线所围成图形的公共部分的面积：
@@ -167,7 +167,7 @@ $$A=2\left[\int_0^{\frac\pi6}\frac12(\sqrt2\sin\theta)^2\mathrm{d}\theta+\int_{\
     },
     {
       id: 'ch6-1-q9',
-      point: ['第6章 定积分的应用', '面积综合应用（切线与最值）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`求位于曲线 $y=\mathrm{e}^x$ 下方、该曲线过原点的切线的左方以及 $x$ 轴上方之间的图形的面积.`,
@@ -186,7 +186,7 @@ $$=\left[\mathrm{e}^x\right]_{-\infty}^0+\left[\mathrm{e}^x-\frac{\mathrm{e}}2x^
     },
     {
       id: 'ch6-1-q10',
-      point: ['第6章 定积分的应用', '面积综合应用（切线与最值）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`求由抛物线 $y^2=4ax$ 与过焦点的弦所围成的图形面积的最小值.`,
@@ -203,7 +203,7 @@ $$\frac83a^2.$$`,
     },
     {
       id: 'ch6-1-q11',
-      point: ['第6章 定积分的应用', '面积综合应用（切线与最值）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`已知抛物线 $y=px^2+qx$（其中 $p<0,q>0$）在第一象限内与直线 $x+y=5$ 相切，且此抛物线与 $x$ 轴所围成的图形的面积为 $A$. 问 $p$ 和 $q$ 为何值时，$A$ 达到最大值，并求出此最大值.`,
@@ -225,7 +225,7 @@ $$A=\frac{225}{32}.$$`,
     },
     {
       id: 'ch6-1-q12',
-      point: ['第6章 定积分的应用', '旋转体体积（绕坐标轴）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`由 $y=x^3,x=2,y=0$ 所围成的图形分别绕 $x$ 轴及 $y$ 轴旋转，计算所得两个旋转体的体积.`,
@@ -241,7 +241,7 @@ $$V=\pi\cdot2^2\cdot8-\int_0^8\pi(\sqrt[3]{y})^2\mathrm{d}y=\frac{64}{5}\pi.$$`,
     },
     {
       id: 'ch6-1-q13',
-      point: ['第6章 定积分的应用', '旋转体体积（绕坐标轴）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`把星形线 $x^{2/3}+y^{2/3}=a^{2/3}$ 所围成的图形绕 $x$ 轴旋转（图6-21），计算所得旋转体的体积.`,
@@ -258,7 +258,7 @@ $$V=\int_\pi^0\pi(a\sin^3t)^2(a\cos^3t)'\mathrm{d}t=\frac{32}{105}\pi a^3.$$`,
     },
     {
       id: 'ch6-1-q14',
-      point: ['第6章 定积分的应用', '旋转体体积（绕坐标轴）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`用积分方法证明图6-22中球缺的体积为
@@ -275,7 +275,7 @@ $$=\pi H^2\left(R-\frac{H}{3}\right).$$`,
     },
     {
       id: 'ch6-1-q15',
-      point: ['第6章 定积分的应用', '旋转体体积（绕坐标轴）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列已知曲线所围成的图形按指定的轴旋转所产生的旋转体的体积：
@@ -306,7 +306,7 @@ $$=8\pi^2a^3-4\pi a^3\int_0^{\frac\pi2}\sin^2t\mathrm{d}t=7\pi^2a^3.$$`,
     },
     {
       id: 'ch6-1-q16',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`求圆盘 $x^2+y^2\leqslant a^2$ 绕 $x=-b\ (b>a>0)$ 旋转所成旋转体的体积.`,
@@ -322,7 +322,7 @@ $$=8\pi a^2b\int_0^{\frac\pi2}\cos^2t\mathrm{d}t=2\pi^2a^2b.$$`,
     },
     {
       id: 'ch6-1-q17',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`设有一截锥体，其高为 $h$，上、下底均为椭圆，椭圆的轴长分别为 $2a,2b$ 和 $2A,2B$，求这截锥体的体积.`,
@@ -339,19 +339,23 @@ $$=\frac16\pi h\left[2(ab+AB)+aB+bA\right].$$`,
     },
     {
       id: 'ch6-1-q18',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`底面是半径为 $R$ 的圆，垂直于底面上一条固定直径的所有截面都是等边三角形的立体体积为（　）。`,
-      opts: [String.raw`$\dfrac{4\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{2\sqrt{3}}{3}R^3$`, String.raw`$\dfrac{4}{3}\pi R^3$`, String.raw`$\sqrt{3}R^3$`],
-      ans: 'A',
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`计算底面是半径为 $R$ 的圆，而垂直于底面上一条固定直径的所有截面都是等边三角形的立体体积（图6-23）.`,
+      ans: String.raw`以 $x$ 为积分变量，则 $x$ 的变化范围为 $[-R,R]$，相应的截面等边三角形边长为
+$2\sqrt{R^2-x^2}$，面积为 $\dfrac{\sqrt3}{4}\left(2\sqrt{R^2-x^2}\right)^2=\sqrt3(R^2-x^2)$，因此体积为
+$$V=\int_{-R}^R\sqrt3(R^2-x^2)\mathrm{d}x=\frac{4\sqrt3}{3}R^3.$$`,
       exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。`,
       fig: 'assets/img/fig6-23.png',
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch6-1-q19',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`证明：由平面图形 $0\leqslant a\leqslant x\leqslant b,0\leqslant y\leqslant f(x)$ 绕 $y$ 轴旋转所成的旋转体的体积为
@@ -365,17 +369,21 @@ $$V=2\pi\int_a^b xf(x)\mathrm{d}x.$$`,
     },
     {
       id: 'ch6-1-q20',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`曲线 $y=\sin x\ (0\leqslant x\leqslant\pi)$ 与 $x$ 轴所围图形绕 $y$ 轴旋转所得旋转体的体积为______。`,
-      ans: String.raw`$2\pi^2$`,
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`利用题 19 的结论，计算曲线 $y=\sin x\ (0\leqslant x\leqslant\pi)$ 和 $x$ 轴所围成的图形绕 $y$ 轴旋转所得旋转体的体积.`,
+      ans: String.raw`$V=2\pi\displaystyle\int_0^\pi x\sin x\mathrm{d}x=\pi^2\int_0^\pi\sin x\mathrm{d}x=2\pi^2$.
+注　在计算积分时，这里利用了教材第五章第三节中的例 6 的结论 $\displaystyle\int_0^\pi xf(\sin x)\mathrm{d}x=\frac\pi2\int_0^\pi f(\sin x)\mathrm{d}x$.`,
       exp: String.raw`选择柱壳法、截面法或一般微元法写体积积分，注意旋转轴位置确定半径与限。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch6-1-q21',
-      point: ['第6章 定积分的应用', '旋转体体积（柱壳法、截面法及其他）'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 10,
       q: String.raw`设由抛物线 $y=2x^2$ 和直线 $x=a,x=2$ 及 $y=0$ 所围成的平面图形为 $D_1$，由抛物线 $y=2x^2$ 和直线 $x=a$ 及 $y=0$ 所围成的平面图形为 $D_2$，其中 $0<a<2$（图6-24）.
@@ -396,7 +404,7 @@ $$V=V_1+V_2=\frac{4\pi}{5}(32-a^5)+\pi a^4,$$
     },
     {
       id: 'ch6-1-q22',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`计算曲线 $y=\ln x$ 上相应于 $\sqrt{3}\leqslant x\leqslant\sqrt{8}$ 的一段弧的长度.`,
@@ -410,7 +418,7 @@ $$=\left[u+\frac12\ln\left|\frac{u-1}{u+1}\right|\right]_2^3=1+\frac12\ln\frac32
     },
     {
       id: 'ch6-1-q23',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`计算半立方抛物线 $y^2=\dfrac{2}{3}(x-1)^3$ 被抛物线 $y^2=\dfrac{x}{3}$ 截得的一段弧的长度.`,
@@ -424,7 +432,7 @@ $$s=2\int_1^2\sqrt{1+\frac32(x-1)}\mathrm{d}x=\sqrt6\left[\frac23\left(x-\frac13
     },
     {
       id: 'ch6-1-q24',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`计算抛物线 $y^2=2px$ 从顶点到这曲线上的一点 $M(x,y)$ 的弧长.`,
@@ -440,18 +448,22 @@ $$=\frac{1}{2p}y\sqrt{p^2+y^2}+\frac12p\ln\frac{y+\sqrt{p^2+y^2}}{p}.$$`,
     },
     {
       id: 'ch6-1-q25',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`星形线 $x=a\cos^3 t,\ y=a\sin^3 t$ 的全长为______。`,
-      ans: String.raw`$6a$`,
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`计算星形线 $x=a\cos^3 t,y=a\sin^3 t$（图6-25）的全长.`,
+      ans: String.raw`$s=4\displaystyle\int_0^{\frac\pi2}\sqrt{(-3a\cos^2t\sin t)^2+(3a\sin^2t\cos t)^2}\mathrm{d}t$
+$$=12a\int_0^{\frac\pi2}\sin t\cos t\mathrm{d}t=6a.$$`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
       fig: 'assets/img/fig6-25.png',
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     },
     {
       id: 'ch6-1-q26',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`将绕在圆（半径为 $a$）上的细线放开拉直，使细线与圆周始终相切（图6-26），细线端点画出的轨迹叫做圆的渐伸线，它的方程为
@@ -471,7 +483,7 @@ $$s=\int_0^\pi\sqrt{\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)^2+\left(\frac{\
     },
     {
       id: 'ch6-1-q27',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 6,
       q: String.raw`在摆线 $x=a(t-\sin t),y=a(1-\cos t)$ 上求分摆线第一拱成 $1:3$ 的点的坐标.`,
@@ -488,18 +500,20 @@ $t_0=\dfrac{2\pi}{3}$，从而得到点的坐标为 $\left(\left(\dfrac{2\pi}{3}
     },
     {
       id: 'ch6-1-q28',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'fill',
-      auto: false,
-      score: 2,
-      q: String.raw`对数螺线 $\rho=\mathrm{e}^{a\theta}$ 相应于 $0\leqslant\theta\leqslant\varphi$ 的一段弧长为______。`,
-      ans: String.raw`$\dfrac{\sqrt{1+a^2}}{a}\left(\mathrm{e}^{a\varphi}-1\right)$`,
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`求对数螺线 $\rho=\mathrm{e}^{a\theta}$ 相应于 $0\leqslant\theta\leqslant\varphi$ 的一段弧长.`,
+      ans: String.raw`$s=\displaystyle\int_0^\varphi\sqrt{\rho^2+\rho'^2}\mathrm{d}\theta=\int_0^\varphi\sqrt{1+a^2}\mathrm{e}^{a\theta}\mathrm{d}\theta=\frac{\sqrt{1+a^2}}{a}(\mathrm{e}^{a\varphi}-1)$.`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch6-1-q29',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
       type: 'calc',
       score: 8,
       q: String.raw`求曲线 $\rho\theta=1$ 相应于 $\dfrac{3}{4}\leqslant\theta\leqslant\dfrac{4}{3}$ 的一段弧长.`,
@@ -514,13 +528,16 @@ $$=\ln\frac32+\frac5{12}.$$`,
     },
     {
       id: 'ch6-1-q30',
-      point: ['第6章 定积分的应用', '平面曲线弧长'],
-      type: 'fill',
-      score: 2,
-      q: String.raw`心形线 $\rho=a(1+\cos\theta)$ 的全长为______。`,
-      ans: String.raw`$8a$`,
+      point: ['第6章 定积分的应用', '定积分的几何应用'],
+      type: 'calc',
+      score: 6,
+      q: String.raw`求心形线 $\rho=a(1+\cos\theta)$ 的全长.`,
+      ans: String.raw`$s=\displaystyle\int_0^{2\pi}\sqrt{a^2(1+\cos\theta)^2+a^2\sin^2\theta}\mathrm{d}\theta=\int_0^{2\pi}2a\left|\cos\frac\theta2\right|\mathrm{d}\theta=8a$.`,
       exp: String.raw`直角坐标 $s=\int\sqrt{1+y'^2}\,\mathrm{d}x$，参数方程 $s=\int\sqrt{x'^2+y'^2}\,\mathrm{d}t$，极坐标 $s=\int\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 4},
+        {text: String.raw`最终结果正确`, score: 2}
+      ]
     }
   ]
 };

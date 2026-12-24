@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch4-1-q1',
-      point: ['第4章 不定积分', '原函数与不定积分的验证'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`利用求导运算验证下列等式：
@@ -33,7 +33,7 @@ export default {
     },
     {
       id: 'ch4-1-q2',
-      point: ['第4章 不定积分', '用基本积分表计算不定积分'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列不定积分：
@@ -109,7 +109,7 @@ $=\int\csc^2x\mathrm{d}x-\int\sec^2x\mathrm{d}x=-(\cot x+\tan x)+C$.
     },
     {
       id: 'ch4-1-q3',
-      point: ['第4章 不定积分', '原函数概念与微分方程'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`含有未知函数的导数的方程称为微分方程，例如方程 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=f(x)$，其中 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 为未知函数的导数，$f(x)$ 为已知函数。如果将函数 $y=\varphi(x)$ 代入微分方程，使微分方程成为恒等式，那么函数 $y=\varphi(x)$ 就称为该微分方程的解。求下列微分方程满足所给条件的解：
@@ -131,7 +131,7 @@ $$x=\int\left(-\frac{1}{t^2}+2\right)\mathrm{d}t=\frac{1}{t}+2t+C_2,$$
     },
     {
       id: 'ch4-1-q4',
-      point: ['第4章 不定积分', '由加速度求运动规律'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`汽车以 20 m/s 的速度在直道上行驶，刹车后匀减速行驶了 50 m 停住，求刹车加速度。可执行下列步骤：
@@ -157,7 +157,7 @@ $$-\frac{1}{2}k\left(\frac{20}{k}\right)^2+\frac{400}{k}=50,$$
     },
     {
       id: 'ch4-1-q5',
-      point: ['第4章 不定积分', '已知切线斜率求曲线方程'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 6,
       q: String.raw`一曲线通过点 $(\mathrm{e}^2,3)$，且在任一点处的切线的斜率等于该点横坐标的倒数，求该曲线的方程。`,
@@ -174,7 +174,7 @@ $$y=\ln x+1.$$`,
     },
     {
       id: 'ch4-1-q6',
-      point: ['第4章 不定积分', '由速度求路程与时间'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`一物体由静止开始运动，经 $t$ s 后的速度是 $3t^2$ m/s，问
@@ -192,7 +192,7 @@ $$s(t)=\int v(t)\mathrm{d}t=\int 3t^2\mathrm{d}t=t^3+C,$$
     },
     {
       id: 'ch4-1-q7',
-      point: ['第4章 不定积分', '证明多个函数为同一被积函数的原函数'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`证明函数 $\arcsin(2x-1)$，$\arccos(1-2x)$ 和 $2\arctan\sqrt{\dfrac{x}{1-x}}$ 都是 $\dfrac{1}{\sqrt{x-x^2}}$ 的原函数。`,

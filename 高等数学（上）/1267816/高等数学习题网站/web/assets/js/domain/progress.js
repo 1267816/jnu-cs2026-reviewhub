@@ -51,7 +51,8 @@ function statusForScore(score, full) {
 }
 
 function stats() {
-  const ids = Object.keys(store.progress).filter(id => QMAP[id]);
+  const own = new Set(QUESTIONS.map(q => q.id));
+  const ids = Object.keys(store.progress).filter(id => own.has(id));
   let ok = 0, partial = 0, no = 0, score = 0, maxScore = 0;
   ids.forEach(id => {
     const st = store.progress[id];
@@ -62,8 +63,8 @@ function stats() {
     score += Number(store.scores[id]) || 0;
     maxScore += Number(q.score) || 0;
   });
-  const wrong = Object.keys(store.wrong).filter(id => QMAP[id]).length;
-  const fav = Object.keys(store.fav).filter(id => QMAP[id]).length;
+  const wrong = Object.keys(store.wrong).filter(id => own.has(id)).length;
+  const fav = Object.keys(store.fav).filter(id => own.has(id)).length;
   return {
     done: ids.length,
     ok,

@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch4-2-q1',
-      point: ['第4章 不定积分', '凑微分（填系数）'],
+      point: ['第4章 不定积分', '换元积分法'],
       type: 'calc',
       score: 10,
       q: String.raw`在下列各式等号右端的横线处填入适当的系数，使等式成立（例如：$\mathrm{d}x=\dfrac14\mathrm{d}(4x+7)$）：
@@ -37,7 +37,7 @@ export default {
     },
     {
       id: 'ch4-2-q2',
-      point: ['第4章 不定积分', '第一类换元法（凑微分）求不定积分'],
+      point: ['第4章 不定积分', '换元积分法'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列不定积分（其中 $a,b,\omega,\varphi$ 均为常数）：

@@ -27,10 +27,10 @@ function kindOf(q) {
   return 'calc';
 }
 
-/* 题库里实际出现的章节与考点（保持出现顺序）。 */
-function catalog() {
+/* 指定题库里实际出现的章节与考点（保持出现顺序）。 */
+function catalog(list = QUESTIONS) {
   const map = new Map();
-  QUESTIONS.forEach(q => {
+  list.forEach(q => {
     const ch = chapterOf(q);
     if (!map.has(ch)) map.set(ch, {chapter: ch, total: 0, points: new Map()});
     const entry = map.get(ch);
@@ -46,8 +46,8 @@ function catalog() {
   }));
 }
 
-function chapterNames() {
-  return catalog().map(c => c.chapter);
+function chapterNames(list = QUESTIONS) {
+  return catalog(list).map(c => c.chapter);
 }
 
 /* 学习记录按考点汇总：用于薄弱点组卷与首页/结果页统计。 */

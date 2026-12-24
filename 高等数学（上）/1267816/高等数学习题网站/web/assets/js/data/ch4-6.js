@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch4-6-q1',
-      point: ['第4章 不定积分', '基本积分与分部积分（填空）'],
+      point: ['第4章 不定积分', '分部积分法'],
       type: 'calc',
       score: 10,
       q: String.raw`填空：
@@ -27,7 +27,7 @@ $$=\frac{1}{2}\ln(x^2-6x+13)+4\arctan\frac{x-3}{2}+C,$$
     },
     {
       id: 'ch4-6-q2',
-      point: ['第4章 不定积分', '原函数与不定积分的概念辨析'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`以下两题中给出了四个结论，从中选出一个正确的结论：
@@ -54,7 +54,7 @@ $$\mathrm{d}\int f(x)\mathrm{d}x=\left(\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\m
     },
     {
       id: 'ch4-6-q3',
-      point: ['第4章 不定积分', '原函数与分部积分'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 8,
       q: String.raw`已知 $\dfrac{\sin x}{x}$ 是 $f(x)$ 的一个原函数，求 $\displaystyle\int x^3 f'(x)\mathrm{d}x$.`,
@@ -70,7 +70,7 @@ $$=x^2\cos x-4x\sin x-6\cos x+C.$$`,
     },
     {
       id: 'ch4-6-q4',
-      point: ['第4章 不定积分', '不定积分综合'],
+      point: ['第4章 不定积分', '不定积分概念与性质'],
       type: 'calc',
       score: 10,
       q: String.raw`求下列不定积分（其中 $a,b$ 为常数）：

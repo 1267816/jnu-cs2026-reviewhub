@@ -5,38 +5,76 @@ export default {
   questions: [
     {
       id: 'ch1-2-q1',
-      point: ['第1章 函数与极限', '数列收敛与发散判定'],
-      type: 'choice',
-      score: 2,
-      q: String.raw`下列数列中发散的是（　）。`,
-      opts: [String.raw`$\left\{\dfrac{1}{2^n}\right\}$`, String.raw`$\left\{(-1)^n\dfrac{1}{n}\right\}$`, String.raw`$\{n(-1)^n\}$`, String.raw`$\left\{2+\dfrac{1}{n^2}\right\}$`],
-      ans: 'C',
+      point: ['第1章 函数与极限', '数列极限'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`下列各题中，哪些数列收敛，哪些数列发散？对收敛数列，通过观察 $\{x_n\}$ 的变化趋势，写出它们的极限：
+(1) $\left\{\dfrac{1}{2^n}\right\}$；
+(2) $\left\{(-1)^n\dfrac{1}{n}\right\}$；
+(3) $\left\{2+\dfrac{1}{n^2}\right\}$；
+(4) $\left\{\dfrac{n-1}{n+1}\right\}$；
+(5) $\{n(-1)^n\}$；
+(6) $\left\{\dfrac{2^n-1}{3^n}\right\}$；
+(7) $\left\{n-\dfrac{1}{n}\right\}$；
+(8) $\left\{[(-1)^n+1]\dfrac{n+1}{n}\right\}$。`,
+      ans: String.raw`(1) 收敛，$\lim\limits_{n\to\infty}\dfrac{1}{2^n}=0$。
+(2) 收敛，$\lim\limits_{n\to\infty}(-1)^n\dfrac{1}{n}=0$。
+(3) 收敛，$\lim\limits_{n\to\infty}\left(2+\dfrac{1}{n^2}\right)=2$。
+(4) 收敛，$\lim\limits_{n\to\infty}\dfrac{n-1}{n+1}=\lim\limits_{n\to\infty}\dfrac{1-\frac{1}{n}}{1+\frac{1}{n}}=1$。
+(5) 发散：$n$ 为偶数时 $n(-1)^n=n\to+\infty$，$n$ 为奇数时 $n(-1)^n=-n\to-\infty$。
+(6) 收敛，$\lim\limits_{n\to\infty}\dfrac{2^n-1}{3^n}=\lim\limits_{n\to\infty}\left[\left(\dfrac{2}{3}\right)^n-\left(\dfrac{1}{3}\right)^n\right]=0$。
+(7) 发散：$n-\dfrac{1}{n}\to+\infty$。
+(8) 发散：$n$ 为奇数时通项为 $0$；$n$ 为偶数时通项为 $2\cdot\dfrac{n+1}{n}\to2$，两个子列极限不同。`,
       exp: String.raw`先看通项随 $n$ 增大的趋势；含 $(-1)^n$ 时分别考察奇、偶子列，两个子列极限不同则发散。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1)(2)(3)(4)(6) 判断收敛且极限正确，每问1分`, score: 5},
+        {text: String.raw`(5)(7) 判断发散，每问1分`, score: 2},
+        {text: String.raw`(8) 判断发散并说明奇偶子列极限不同，1分`, score: 1}
+      ]
     },
     {
       id: 'ch1-2-q2',
-      point: ['第1章 函数与极限', '收敛数列的有界性'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：无界数列一定发散。`,
-      ans: true,
+      point: ['第1章 函数与极限', '数列极限'],
+      type: 'calc',
+      score: 4,
+      q: String.raw`(1) 数列的有界性是数列收敛的什么条件？
+(2) 无界数列是否一定发散？
+(3) 有界数列是否一定收敛？`,
+      ans: String.raw`(1) 必要条件。收敛数列必有界，但有界数列未必收敛。
+(2) 一定发散。因为收敛必有界，所以无界数列不可能收敛。
+(3) 不一定。例如 $\{(-1)^n\}$ 有界，但在 $-1$ 与 $1$ 之间摆动，发散。`,
       exp: String.raw`收敛 $\Rightarrow$ 有界，反之不成立；举反例用 $(-1)^n$。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 答“必要条件”，1分`, score: 1},
+        {text: String.raw`(2) 答“一定发散”，1分`, score: 1},
+        {text: String.raw`(3) 答“不一定”并举出正确反例，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-2-q3',
-      point: ['第1章 函数与极限', '数列极限的ε-N定义辨析'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：若对任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时 $x_n-a<\varepsilon$，则 $\lim\limits_{n\to\infty}x_n=a$。`,
-      ans: false,
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`下列关于数列 $\{x_n\}$ 的极限是 $a$ 的定义，哪些是对的，哪些是错的？如果是对的，试说明理由；如果是错的，试给出一个反例。
+(1) 对于任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，不等式 $x_n-a<\varepsilon$ 成立；
+(2) 对于任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，有无穷多项 $x_n$，使不等式 $|x_n-a|<\varepsilon$ 成立；
+(3) 对于任意给定的 $\varepsilon>0$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，不等式 $|x_n-a|<c\varepsilon$ 成立，其中 $c$ 为某个正常数；
+(4) 对于任意给定的 $m\in\mathbf{N}_+$，存在 $N\in\mathbf{N}_+$，当 $n>N$ 时，不等式 $|x_n-a|<\dfrac{1}{m}$ 成立。`,
+      ans: String.raw`(1) 错。少了绝对值，只限制了 $x_n$ 不超过 $a+\varepsilon$。反例：$x_n=(-1)^n+\dfrac{1}{n}$，取 $a=1$。对任意 $\varepsilon>0$，当 $n$ 充分大时 $x_n-1=(-1)^n+\dfrac{1}{n}-1<\varepsilon$ 总成立，但 $\{x_n\}$ 的极限不存在。
+(2) 错。“有无穷多项”不等于“从某项起所有项”。反例：$x_n=\begin{cases}n, & n\text{为奇数},\\ 1-\dfrac{1}{n}, & n\text{为偶数},\end{cases}$ 取 $a=1$。对任意 $\varepsilon>0$，当 $n$ 为充分大的偶数时 $|x_n-1|=\dfrac{1}{n}<\varepsilon$，这样的项有无穷多项，但奇数项趋于 $+\infty$，数列极限不存在。
+(3) 对。对任意给定的 $\varepsilon_0>0$，取 $\varepsilon=\dfrac{\varepsilon_0}{c}>0$，按假设存在 $N$，当 $n>N$ 时 $|x_n-a|<c\cdot\dfrac{\varepsilon_0}{c}=\varepsilon_0$，符合极限定义。
+(4) 对。对任意给定的 $\varepsilon>0$，取正整数 $m>\dfrac{1}{\varepsilon}$，则 $\dfrac{1}{m}<\varepsilon$。按假设存在 $N$，当 $n>N$ 时 $|x_n-a|<\dfrac{1}{m}<\varepsilon$，符合极限定义。`,
       exp: String.raw`对照定义：对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时所有项都满足 $|x_n-a|<\varepsilon$。逐条检查“绝对值”“所有项”“任意小”三处。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`(1) 判断错误并给出有效反例，2分`, score: 2},
+        {text: String.raw`(2) 判断错误并给出有效反例，2分`, score: 2},
+        {text: String.raw`(3) 判断正确并用 $\varepsilon=\varepsilon_0/c$ 说明，2分`, score: 2},
+        {text: String.raw`(4) 判断正确并说明 $\dfrac{1}{m}$ 可任意小，2分`, score: 2}
+      ]
     },
     {
       id: 'ch1-2-q4',
-      point: ['第1章 函数与极限', '按数列极限定义求N'],
+      point: ['第1章 函数与极限', '极限运算与重要极限'],
       type: 'calc',
       score: 5,
       q: String.raw`设数列 $\{x_n\}$ 的一般项 $x_n=\dfrac{1}{n}\cos\dfrac{n\pi}{2}$。问 $\lim\limits_{n\to\infty}x_n=$？求出 $N$，使当 $n>N$ 时，$x_n$ 与其极限之差的绝对值小于正数 $\varepsilon$。当 $\varepsilon=0.001$ 时，求出数 $N$。`,
@@ -54,7 +92,7 @@ $$|x_n-0|=\left|\frac{1}{n}\cos\frac{n\pi}{2}\right|\le\frac{1}{n}.$$
     },
     {
       id: 'ch1-2-q5',
-      point: ['第1章 函数与极限', '用ε-N定义证明数列极限'],
+      point: ['第1章 函数与极限', '数列极限'],
       type: 'calc',
       score: 8,
       q: String.raw`根据数列极限的定义证明：
@@ -82,7 +120,7 @@ $$\left|0.\underbrace{999\cdots9}_{n\text{个}}-1\right|=\frac{1}{10^n}.$$
     },
     {
       id: 'ch1-2-q6',
-      point: ['第1章 函数与极限', '绝对值数列的极限'],
+      point: ['第1章 函数与极限', '数列极限'],
       type: 'calc',
       score: 5,
       q: String.raw`*6. 若 $\lim\limits_{n\to\infty}u_n=a$，证明 $\lim\limits_{n\to\infty}|u_n|=|a|$。并举例说明：如果数列 $\{|u_n|\}$ 有极限，但数列 $\{u_n\}$ 未必有极限。`,
@@ -98,7 +136,7 @@ $$\big||u_n|-|a|\big|\le|u_n-a|<\varepsilon,$$
     },
     {
       id: 'ch1-2-q7',
-      point: ['第1章 函数与极限', '有界数列乘无穷小'],
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
       type: 'calc',
       score: 4,
       q: String.raw`*7. 设数列 $\{x_n\}$ 有界，又 $\lim\limits_{n\to\infty}y_n=0$，证明：$\lim\limits_{n\to\infty}x_ny_n=0$。`,
@@ -115,7 +153,7 @@ $$|x_ny_n-0|=|x_n||y_n|<M\cdot\frac{\varepsilon}{M}=\varepsilon,$$
     },
     {
       id: 'ch1-2-q8',
-      point: ['第1章 函数与极限', '奇偶子数列与数列极限'],
+      point: ['第1章 函数与极限', '数列极限'],
       type: 'calc',
       score: 4,
       q: String.raw`*8. 对于数列 $\{x_n\}$，若 $x_{2k-1}\to a\ (k\to\infty)$，$x_{2k}\to a\ (k\to\infty)$，证明：$x_n\to a\ (n\to\infty)$。`,

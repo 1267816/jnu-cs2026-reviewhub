@@ -5,7 +5,7 @@ export default {
   questions: [
     {
       id: 'ch5-3-q1',
-      point: ['第5章 定积分', '定积分的换元法计算'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列定积分：
@@ -90,17 +90,23 @@ $$\stackrel{u=\cos x}{=}-2\int_1^0\sqrt{u}\mathrm{d}u=\frac{4}{3}.$$
     },
     {
       id: 'ch5-3-q2',
-      point: ['第5章 定积分', '定积分换元公式证明（对称性）'],
-      type: 'tf',
-      score: 2,
-      q: String.raw`判断：设 $f(x)$ 在 $[a,b]$ 上连续，则 $\displaystyle\int_a^b f(x)\mathrm{d}x=\int_a^b f(a+b-x)\mathrm{d}x$。`,
-      ans: true,
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
+      type: 'calc',
+      score: 8,
+      q: String.raw`设 $f(x)$ 在 $[a,b]$ 上连续，证明：
+$$\int_a^b f(x)\mathrm{d}x=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
+      ans: String.raw`令 $x=a+b-u$，则
+$$\int_a^b f(x)\mathrm{d}x=-\int_b^a f(a+b-u)\mathrm{d}u=\int_a^b f(a+b-u)\mathrm{d}u$$
+$$=\int_a^b f(a+b-x)\mathrm{d}x.$$`,
       exp: String.raw`令 $t=a+b-x$，则 $\mathrm{d}t=-\mathrm{d}x$，换限后整理。`,
-      rubric: []
+      rubric: [
+        {text: String.raw`主要步骤与变形正确`, score: 5},
+        {text: String.raw`最终结果正确`, score: 3}
+      ]
     },
     {
       id: 'ch5-3-q3',
-      point: ['第5章 定积分', '换元法与对称性证明积分等式'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`证明：$\displaystyle\int_x^1\frac{\mathrm{d}t}{1+t^2}=\int_1^{\frac{1}{x}}\frac{\mathrm{d}t}{1+t^2}\ (x>0)$.`,
@@ -113,7 +119,7 @@ $$\stackrel{u=\cos x}{=}-2\int_1^0\sqrt{u}\mathrm{d}u=\frac{4}{3}.$$
     },
     {
       id: 'ch5-3-q4',
-      point: ['第5章 定积分', '换元法与对称性证明积分等式'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`证明：$\displaystyle\int_0^1 x^m(1-x)^n\mathrm{d}x=\int_0^1 x^n(1-x)^m\mathrm{d}x\ (m,n\in\mathbf{N})$.`,
@@ -127,7 +133,7 @@ $$\int_0^1 x^m(1-x)^n\mathrm{d}x=\int_1^0-(1-u)^m u^n\mathrm{d}u=\int_0^1 x^n(1-
     },
     {
       id: 'ch5-3-q5',
-      point: ['第5章 定积分', '周期与对称区间上的积分性质'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`设 $f(x)$ 在 $[0,1]$ 上连续，$n\in\mathbf{Z}$，证明：
@@ -146,7 +152,7 @@ $$=\begin{cases}\displaystyle\int_0^{\frac{\pi}{2}}f(\cos u)\mathrm{d}u, & 当 n
     },
     {
       id: 'ch5-3-q6',
-      point: ['第5章 定积分', '奇偶函数的变上限积分性质'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 8,
       q: String.raw`若 $f(t)$ 是连续的奇函数，证明 $\displaystyle\int_0^x f(t)\mathrm{d}t$ 是偶函数；若 $f(t)$ 是连续的偶函数，证明 $\displaystyle\int_0^x f(t)\mathrm{d}t$ 是奇函数.`,
@@ -162,7 +168,7 @@ $$F(-x)=\int_0^{-x}f(t)\mathrm{d}t\stackrel{t=-u}{=}-\int_0^xf(-u)\mathrm{d}u,$$
     },
     {
       id: 'ch5-3-q7',
-      point: ['第5章 定积分', '定积分的分部积分法'],
+      point: ['第5章 定积分', '微积分基本公式与定积分计算'],
       type: 'calc',
       score: 10,
       q: String.raw`计算下列定积分：
