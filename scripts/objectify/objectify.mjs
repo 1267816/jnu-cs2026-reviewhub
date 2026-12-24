@@ -2,8 +2,8 @@
    客观题独立放在 data/obj/，用 o- 前缀新 id 并以 src 指回原题，两套题库进度互不冲突。
    用法：node scripts/objectify/objectify.mjs && node scripts/objectify/mark-self-fill.mjs
    多小题按 (1)(2)... 拆成独立小题（split-subquestions.mjs），保留原题题干、解答、思路与配图。
-   然后运行 node scripts/objectify/consolidate-points.mjs、node scripts/build-search-index.mjs
-   与 node scripts/check-all.mjs。 */
+   然后运行 node scripts/objectify/mark-self-fill.mjs、node scripts/objectify/consolidate-points.mjs、
+   node scripts/build-search-index.mjs 与 node scripts/check-all.mjs。 */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

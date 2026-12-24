@@ -46,3 +46,4 @@ for (const [site, dir] of Object.entries(sites)) {
   }
 }
 console.log('self-assess fills marked', marked, 'cleared', cleared);
+await import('./bundle-data.mjs');

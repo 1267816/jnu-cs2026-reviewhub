@@ -21,7 +21,7 @@ function tex(src, display) {
 
 function rich(s) {
   const str = String(s == null ? '' : s);
-  const re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
+  const re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$]+?)\$/g;
   let out = '';
   let i = 0;
   let m;

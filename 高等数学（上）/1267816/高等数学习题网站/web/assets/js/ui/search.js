@@ -1,5 +1,4 @@
 /* 题目检索面板：Ctrl/Cmd+K 唤起，按题干、考点、思路提示匹配，支持按考点、题型与掌握状态筛选。 */
-import SEARCH_INDEX from '../data/search-index.js';
 import { QMAP } from '../data/index.js';
 import { TYPES } from '../config.js';
 import { store } from '../core/store.js';
@@ -16,6 +15,7 @@ let filter = 'all';
 let keyword = '';
 let pointFilter = '';
 let shown = LIMIT;
+let INDEX = null;
 
 function allPoints() {
   const set = new Set();
@@ -43,7 +43,7 @@ function hitKeyword(item) {
   return keyword.toLowerCase().split(/\s+/).every(k => hay.indexOf(k) >= 0);
 }
 function matched() {
-  return SEARCH_INDEX.filter(item => QMAP[item.id] && hitFilter(item) && hitPoint(item) && hitKeyword(item));
+  return (INDEX || []).filter(item => QMAP[item.id] && hitFilter(item) && hitPoint(item) && hitKeyword(item));
 }
 function statusTag(id) {
   const st = store.progress[id];
@@ -54,9 +54,22 @@ function statusTag(id) {
 }
 function stemHtml(q) {
   const s = String(q && q.q || '');
-  let cut = s.length > 160 ? s.slice(0, 160) : s;
-  if (s.length > 160 && (cut.match(/\$/g) || []).length % 2) cut = cut.slice(0, cut.lastIndexOf('$'));
-  return rich(cut.trim() + (s.length > 160 ? '…' : ''));
+  const MAX = 180;
+  if (s.length <= MAX) return rich(s);
+  /* 按完整公式块截断，避免把$...$或$$...$$切断导致公式渲染失败 */
+  const re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$]+?)\$/g;
+  let out = '', len = 0, i = 0, m;
+  while ((m = re.exec(s))) {
+    const plain = s.slice(i, m.index);
+    if (len + plain.length > MAX) return rich((out + plain).slice(0, MAX)) + '…';
+    out += plain; len += plain.length;
+    if (len + m[0].length > MAX) return rich(out || m[0]) + '…';
+    out += m[0]; len += m[0].length;
+    i = re.lastIndex;
+  }
+  const tail = s.slice(i);
+  if (len + tail.length > MAX) return rich(out + tail.slice(0, MAX - len)) + '…';
+  return rich(s);
 }
 function resultHtml(list) {
   if (!list.length) return '<div class="search-empty">没有匹配的题目，换个关键词或筛选条件试试</div>';
@@ -88,7 +101,14 @@ function renderResults() {
     b.classList.toggle('on', b.dataset.v === filter);
   });
 }
-function openSearch() {
+async function openSearch() {
+  if (!INDEX) {
+    try {
+      INDEX = (await import('../data/search-index.js')).default;
+    } catch (e) {
+      INDEX = [];
+    }
+  }
   filter = 'all';
   keyword = '';
   pointFilter = '';

@@ -1,7 +1,7 @@
-/* 题库装配：章节练习用教材原题（sets.js），模拟考试用改造的客观题版本（obj/sets.js）。
+/* 题库装配：章节练习用教材原题（all.js），模拟考试用改造的客观题版本（obj/all.js）。
    两套题独立 id，客观题的 src 指向对应原题；QMAP 合并两者供会话按 id 取题。 */
-import RAW_SETS from './sets.js';
-import RAW_EXAM_SETS from './obj/sets.js';
+import RAW_SETS from './all.js';
+import RAW_EXAM_SETS from './obj/all.js';
 
 function build(rawSets) {
   const questions = [];

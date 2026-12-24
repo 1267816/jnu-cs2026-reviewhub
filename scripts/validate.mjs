@@ -465,4 +465,16 @@ for (const base of [
 }
 console.log('neutral wording OK');
 
+for (const [name, dir] of [
+  ['gaoshu', '高等数学（上）/1267816/高等数学习题网站/web/assets/js/data/'],
+  ['xiandai', '线性代数/1267816/线性代数习题网站/web/assets/js/data/']
+]) {
+  for (const [src, out] of [['sets.js', 'all.js'], ['obj/sets.js', 'obj/all.js']]) {
+    const a = (await import(root + dir + src)).default;
+    const b = (await import(root + dir + out)).default;
+    assert.deepEqual(b, a, name + ' bundle ' + out);
+  }
+}
+console.log('data bundle OK');
+
 console.log('ALL TESTS PASSED');
