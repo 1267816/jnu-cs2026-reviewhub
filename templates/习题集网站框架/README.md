@@ -27,12 +27,12 @@
 1. 复制整个`习题集网站框架/`目录到`<课程>/<github-username>/<站点名>/`。
 2. 改`quiz/assets/js/config.js`：
    - `SITE.id`：站点唯一标识，决定localStorage key，不同站点不能重复
-   - `SITE.title`、`brand`、`logo`、`heroTitle`、`heroLead`、`setsTitle`、`setsSub`、`footerCredit`、`downloadName`
+   - `SITE.title`、`brand`、`heroTitle`、`heroLead`、`setsTitle`、`setsSub`、`footerCredit`、`downloadName`
    - `SITE.themeKey`：默认与仓库导航页共用`reviewhub.nav.theme`，独立站点可改为`null`
    - `TYPES`、`TYPE_ORDER`：保留用到的题型即可，首页会自动隐藏0题的题型
    - `EXAM`、`RANDOM_COUNT`：模拟考试时长、各题型抽题数、随机题量
 3. 改`quiz/assets/js/data/sets.js`：按章节或套卷放题，替换示例题。
-4. 改`quiz/index.html`：`<title>`、顶栏品牌文字和`logo`；如果改了`SITE.id`或`SITE.themeKey`，同步改文件开头内联脚本里的localStorage key。
+4. 改`quiz/index.html`：`<title>`与顶栏品牌文字（顶栏只放文字，不放logo徽标）；如果改了`SITE.id`或`SITE.themeKey`，同步改文件开头内联脚本里的localStorage key。
 5. 改`index.html`：入口页标题、说明、链接。
 6. 在站点目录写一份README，按仓库`templates/course-readme-template.md`注明资料来源、AI使用情况、版权与边界。
 

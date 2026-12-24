@@ -38,3 +38,7 @@ section.block{margin-top:54px}
 .sec-head p{color:var(--dim);font-size:13px}
 .hl{color:var(--cyan)}
 .hl-v{color:var(--violet)}
+
+/* 页面文字不可选定，输入区域除外 */
+body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;-moz-user-select:text;user-select:text}

@@ -8,12 +8,6 @@
 }
 .topbar-in{display:flex;align-items:center;gap:18px;height:66px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.4px;font-size:16px}
-.logo{
-  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(140deg,#3EE9FF,#A08CFF);color:#04121A;
-  font-family:var(--mono);font-weight:700;font-size:15px;
-  box-shadow:0 10px 26px -12px rgba(62,233,255,.9);
-}
 .brand small{display:block;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:1.6px}
 .nav{display:flex;gap:6px;margin-left:auto;align-items:center}
 .nav button{

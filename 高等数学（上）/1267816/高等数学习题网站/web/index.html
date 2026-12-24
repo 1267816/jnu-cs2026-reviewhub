@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高等数学（上）习题集</title>
+<meta name="description" content="同济《高等数学》第七版上册课后习题，按节练习、三档自评，纯静态无后端。">
+<script>
+/* 主题：优先与导航页共用偏好，其次跟随系统；在样式前执行，避免闪烁。
+   如果改了SITE.id或SITE.themeKey，这里对应的localStorage key也要同步修改。 */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('reviewhub.nav.theme'); } catch(e){}
+  if (t !== 'light' && t !== 'dark') {
+    try {
+      var raw = localStorage.getItem('gaoshu.v1');
+      if (raw) {
+        var v = JSON.parse(raw).theme;
+        if (v === 'light' || v === 'dark') t = v;
+      }
+    } catch(e){}
+  }
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<!-- 本地KaTeX样式与脚本，用于渲染题目和答案中的公式 -->
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<!-- 样式按层加载，顺序即级联顺序，不可调整 -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/views-home.css">
+<link rel="stylesheet" href="assets/css/views-quiz.css">
+<link rel="stylesheet" href="assets/css/views-result.css">
+<link rel="stylesheet" href="assets/css/overlays.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div>高等数学（上）</div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-act="home" class="on">题库</button>
+      <button data-act="view:wrong">错题本</button>
+      <button data-act="view:fav">收藏</button>
+      <button class="icon-btn" data-act="theme" aria-label="切换主题" title="切换主题" style="margin-left:8px">◐</button>
+    </nav>
+  </div>
+</header>
+
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+<script>
+/* ES Module在file://下会被浏览器拦截，给出提示而不是白屏 */
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('app').innerHTML =
+      '<div class="wrap" style="padding:70px 0;max-width:720px">' +
+      '<h2 style="margin-bottom:12px">请用本地服务器打开</h2>' +
+      '<p style="color:var(--dim);line-height:1.9">本页使用ES Module，双击打开（file://）会被浏览器安全策略拦截。<br>' +
+      '在站点根目录执行 <code style="font-family:var(--mono)">python3 -m http.server 8000</code>，' +
+      '然后访问 <code style="font-family:var(--mono)">http://localhost:8000/web/</code> 即可。</p></div>';
+  });
+}
+</script>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -77,7 +77,7 @@ export default [
         id: 'demo2-choice-1',
         type: 'choice',
         q: '示例单选题：每个站点必须使用唯一的什么，避免同域名下记录串用？',
-        opts: ['SITE.id', 'SITE.logo', 'SITE.title', 'SITE.footerCredit'],
+        opts: ['SITE.id', 'SITE.brand', 'SITE.title', 'SITE.footerCredit'],
         ans: 'A',
         exp: 'localStorage按域名共享，不同站点的SITE.id必须不同。'
       },
