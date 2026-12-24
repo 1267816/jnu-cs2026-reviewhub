@@ -19,28 +19,30 @@ function pngSize(buf) {
 let refs = 0, missing = 0, bad = 0;
 for (const site of sites) {
   const base = path.join(repoRoot, site.dir);
-  const sets = (await import(pathToFileURL(path.join(base, 'assets/js/data/sets.js')).href)).default;
-  for (const s of sets) {
-    for (const q of s.questions) {
-      if (!q.fig) continue;
-      refs++;
-      const abs = path.join(base, q.fig);
-      if (!fs.existsSync(abs)) {
-        missing++;
-        console.error('配图缺失', site.label, q.id, q.fig);
-        continue;
-      }
-      try {
-        const { w, h } = pngSize(fs.readFileSync(abs));
-        const ratio = w / h;
-        /* 整页截图通常高度>1200；水印条带仍需在人工审核中抽检。 */
-        if (w < 100 || h < 80 || w > 2000 || h > 1200 || ratio > 8 || ratio < 0.1) {
-          bad++;
-          console.error('配图尺寸异常，可能含整页截图或水印条带', site.label, q.id, q.fig, w + 'x' + h);
+  for (const rel of ['sets.js', 'obj/sets.js']) {
+    const sets = (await import(pathToFileURL(path.join(base, 'assets/js/data', rel)).href)).default;
+    for (const s of sets) {
+      for (const q of s.questions) {
+        if (!q.fig) continue;
+        refs++;
+        const abs = path.join(base, q.fig);
+        if (!fs.existsSync(abs)) {
+          missing++;
+          console.error('配图缺失', site.label, q.id, q.fig);
+          continue;
         }
-      } catch (e) {
-        bad++;
-        console.error('配图损坏', site.label, q.id, q.fig, e.message);
+        try {
+          const { w, h } = pngSize(fs.readFileSync(abs));
+          const ratio = w / h;
+          /* 整页截图通常高度>1200；水印条带仍需在人工审核中抽检。 */
+          if (w < 100 || h < 80 || w > 2000 || h > 1200 || ratio > 8 || ratio < 0.1) {
+            bad++;
+            console.error('配图尺寸异常，可能含整页截图或水印条带', site.label, q.id, q.fig, w + 'x' + h);
+          }
+        } catch (e) {
+          bad++;
+          console.error('配图损坏', site.label, q.id, q.fig, e.message);
+        }
       }
     }
   }

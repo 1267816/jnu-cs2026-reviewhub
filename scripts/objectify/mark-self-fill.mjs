@@ -30,7 +30,9 @@ for (const [site, dir] of Object.entries(sites)) {
       const am = block.match(/ans: (?:String\.raw`([\s\S]*?)`|'([^']*)')/);
       if (!am) return block;
       const ans = am[1] != null ? am[1] : am[2];
-      const selfAssess = cleanLen(ans) > LIMIT;
+      /* 单个公式答案不因长度转自评：判分器按 LaTeX 归一化等价比较 */
+      const singleFormula = /^\$[^$]+\$\.?$/.test(String(ans).trim());
+      const selfAssess = !singleFormula && cleanLen(ans) > LIMIT;
       const has = /auto: false,?\s*\n/.test(block);
       if (selfAssess === has) return block;
       if (selfAssess) {

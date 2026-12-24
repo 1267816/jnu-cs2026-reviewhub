@@ -19,10 +19,11 @@ export default {
       id: 'o-ch3-7-q3',
       src: 'ch3-7-q3',
       point: ['第3章 微分中值定理与导数的应用', '函数图形与曲率'],
-      type: 'fill',
+      type: 'choice',
       score: 2,
       q: String.raw`抛物线 $y=x^2-4x+3$ 在其顶点处的曲率为______。`,
-      ans: String.raw`$2$`,
+      opts: [String.raw`$2$`, String.raw`$0$`, String.raw`$1$`, String.raw`$-1$`],
+      ans: 'A',
       exp: String.raw`用 $K=\dfrac{|y''|}{(1+y'^2)^{3/2}}$ 或参数式公式，再取倒数得曲率半径。`,
       rubric: []
     }

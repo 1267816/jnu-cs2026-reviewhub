@@ -17,26 +17,28 @@ let total = 0, errors = 0;
 for (const site of sites) {
   const base = path.join(repoRoot, site.dir);
   const katex = require(path.join(base, 'assets/vendor/katex/katex.min.js'));
-  const sets = (await import(pathToFileURL(path.join(base, 'assets/js/data/sets.js')).href)).default;
-  for (const s of sets) {
-    for (const q of s.questions) {
-      const fields = [q.q, q.ans, q.exp, ...(q.rubric || []).map(r => r.text), ...(q.opts || [])];
-      for (const raw of fields) {
-        const text = String(raw || '').replace(/\\\$/g, '');
-        const re = /\$\$?([\s\S]*?)\$\$?/g;
-        let m;
-        while ((m = re.exec(text))) {
-          const expr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
-          total++;
-          try {
-            katex.renderToString(expr, {
-              throwOnError: true,
-              strict: 'ignore',
-              displayMode: /\$\$/.test(m[0])
-            });
-          } catch (e) {
-            errors++;
-            console.error('KaTeX error', site.label, q.id, JSON.stringify(expr), e.message);
+  for (const rel of ['sets.js', 'obj/sets.js']) {
+    const sets = (await import(pathToFileURL(path.join(base, 'assets/js/data', rel)).href)).default;
+    for (const s of sets) {
+      for (const q of s.questions) {
+        const fields = [q.q, q.ans, q.exp, ...(q.rubric || []).map(r => r.text), ...(q.opts || [])];
+        for (const raw of fields) {
+          const text = String(raw || '').replace(/\\\$/g, '');
+          const re = /\$\$?([\s\S]*?)\$\$?/g;
+          let m;
+          while ((m = re.exec(text))) {
+            const expr = /\$\$/.test(m[0]) ? m[0].slice(2, -2) : m[0].slice(1, -1);
+            total++;
+            try {
+              katex.renderToString(expr, {
+                throwOnError: true,
+                strict: 'ignore',
+                displayMode: /\$\$/.test(m[0])
+              });
+            } catch (e) {
+              errors++;
+              console.error('KaTeX error', site.label, rel, q.id, JSON.stringify(expr), e.message);
+            }
           }
         }
       }

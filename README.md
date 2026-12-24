@@ -1,6 +1,6 @@
 # 暨南大学计科/软工复习笔记与经验共享库
 
-> 在线导航站：[暨南大学计科/软工复习资料导航](https://1267816.github.io/jnu-cs2026-reviewhub/)（校内非官方，由贡献者维护；导航页由AI辅助编写）
+> 在线导航站：[暨南大学计科/软工复习资料导航](https://jnu-cs2026-reviewhub-team.github.io/jnu-cs2026-reviewhub/)（校内非官方，由贡献者维护；导航页由AI辅助编写）
 
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -158,7 +158,7 @@
 
 适合只会用浏览器的同学。不用安装Git，也不用命令行。
 
-1. 点[Fork仓库](https://github.com/1267816/jnu-cs2026-reviewhub/fork)创建你的副本
+1. 点[Fork仓库](https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/fork)创建你的副本
 2. 在副本里进入目标目录，点击**Add file**→**Upload files**上传文件；目标目录不存在时，在上传时把路径写进文件名（如`目录名/文件名`）即可新建，规则见「内容组织」
 3. 填一句提交说明，例如`新增：数据结构笔记`
 4. 点**Commit changes**
@@ -203,7 +203,7 @@
 1. 安装并登录GitHub Desktop。
 2. 添加仓库：
    - 已克隆：`File`→`Add Local Repository`，选择仓库目录。
-   - 未克隆：`File`→`Clone repository`，选择自己的Fork（`<你的用户名>/jnu-cs2026-reviewhub`）或粘贴自己的Fork地址；仓库所有者可直接选择`1267816/jnu-cs2026-reviewhub`。
+   - 未克隆：`File`→`Clone repository`，选择自己的Fork（`<你的用户名>/jnu-cs2026-reviewhub`）或粘贴自己的Fork地址；仓库所有者可直接选择`jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub`。
 3. 在本地编辑文件，GitHub Desktop左侧会列出变更。
 4. 在`Summary`填写提交说明，`Description`可补充细节。
 5. 点击`Commit to main`。
@@ -230,7 +230,7 @@ git push origin add-your-topic
 
 适合不方便Fork或上传文件的同学。
 
-1. 打开[资料投稿Issue](https://github.com/1267816/jnu-cs2026-reviewhub/issues/new?template=contribute.md)
+1. 打开[资料投稿Issue](https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/issues/new?template=contribute.md)
 2. 按模板填写课程、内容类型、来源、是否原创等信息
 3. 上传文件或贴出网盘链接和提取方式
 4. 维护者检查后代为提交
@@ -244,7 +244,7 @@ Fork落后主分支时：
 2. 不熟悉Git：先备份自己的文件；仅当Fork中没有需要保留的提交时，才删除旧Fork后重新Fork（会丢失未合并的改动）
 
 ```bash
-git remote add upstream https://github.com/1267816/jnu-cs2026-reviewhub.git
+git remote add upstream https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub.git
 git fetch upstream
 git checkout main
 git pull --rebase upstream main
@@ -327,7 +327,7 @@ Issue标题示例：
 
 感谢所有贡献者。头像墙按GitHub提交记录自动生成，Pull Request合并后会自动出现，随新贡献自动更新。
 
-[![贡献者](https://contrib.rocks/image?repo=1267816/jnu-cs2026-reviewhub)](https://github.com/1267816/jnu-cs2026-reviewhub/graphs/contributors)
+[![贡献者](https://contrib.rocks/image?repo=jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub)](https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/graphs/contributors)
 
 如需展示真实姓名或项目角色，可在个人GitHub资料中补充，或通过Issue告知维护者。
 
@@ -358,7 +358,7 @@ Issue标题示例：
 
 ## 侵权处理
 
-若你认为仓库中某些内容侵犯权益，请通过[侵权下架Issue](https://github.com/1267816/jnu-cs2026-reviewhub/issues/new?template=takedown.md)提交，或在普通Issue中写明：
+若你认为仓库中某些内容侵犯权益，请通过[侵权下架Issue](https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub/issues/new?template=takedown.md)提交，或在普通Issue中写明：
 
 1. 你的姓名或名称
 2. 联系方式

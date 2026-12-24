@@ -131,12 +131,19 @@ const ge = await validateExamBank('gaoshu', '高等数学（上）/1267816/高�
 const xe = await validateExamBank('xiandai', '线性代数/1267816/线性代数习题网站/web/assets/js/', x);
 assert.equal(g.total, 566); assert.equal(g.sumScore, 4310);
 assert.equal(x.total, 148); assert.equal(x.sumScore, 1187);
-assert.equal(ge.total, 158); assert.equal(ge.sumScore, 343);
-assert.equal(xe.total, 95); assert.equal(xe.sumScore, 204);
+assert.equal(ge.total, 729); assert.equal(ge.sumScore, 1486);
+assert.equal(xe.total, 187); assert.equal(xe.sumScore, 553);
 assert.equal(new Set(g.all.map(q => q.point[1])).size, 28, 'gaoshu core 考点 count');
 assert.equal(new Set(x.all.map(q => q.point[1])).size, 17, 'xiandai core 考点 count');
-assert.equal(new Set(ge.all.map(q => q.point[1])).size, 22, 'gaoshu exam 考点 count');
+assert.equal(new Set(ge.all.map(q => q.point[1])).size, 27, 'gaoshu exam 考点 count');
 assert.equal(new Set(xe.all.map(q => q.point[1])).size, 17, 'xiandai exam 考点 count');
+const gSplits = ge.all.filter(q => /-s\d+$/.test(q.id));
+const xSplits = xe.all.filter(q => /-s\d+$/.test(q.id));
+assert.ok(gSplits.length >= 500 && xSplits.length >= 50, 'multi-subquestion split coverage');
+for (const q of [...gSplits, ...xSplits]) {
+  assert.ok(q.src && ['choice', 'fill', 'tf'].includes(q.type), 'split subquestion fields ' + q.id);
+  assert.ok(q.q.includes(q.type === 'choice' ? '（　）' : q.type === 'tf' ? '判断对错' : '______'), 'split subquestion marker ' + q.id);
+}
 
 // C bank
 const S1 = (await import(root + 'C语言/woteteow/期末刷题网站/quiz/assets/js/data/set1.js')).default;
@@ -202,10 +209,17 @@ assert.equal(progress.statusForScore(0, 10), 'no');
 // 自评填空题与解答题共用「查看参考答案→自评」通道，仍按 fill 计题型
 const gsSelfFills = ge.all.filter(q => q.type === 'fill' && q.auto === false);
 const xdSelfFills = xe.all.filter(q => q.type === 'fill' && q.auto === false);
-assert.equal(ge.all.filter(q => q.type === 'fill').length, 107);
-assert.equal(xe.all.filter(q => q.type === 'fill').length, 27);
-assert.equal(gsSelfFills.length, 64, 'gaoshu self-assess fills');
-assert.equal(xdSelfFills.length, 3, 'xiandai self-assess fills');
+assert.equal(ge.all.filter(q => q.type === 'fill').length, 348);
+assert.equal(ge.all.filter(q => q.type === 'choice').length, 347);
+assert.equal(ge.all.filter(q => q.type === 'tf').length, 34);
+assert.equal(xe.all.filter(q => q.type === 'fill').length, 72);
+assert.equal(xe.all.filter(q => q.type === 'choice').length, 72);
+assert.equal(xe.all.filter(q => q.type === 'tf').length, 43);
+assert.equal(gsSelfFills.length, 288, 'gaoshu self-assess fills');
+assert.equal(xdSelfFills.length, 61, 'xiandai self-assess fills');
+assert.ok(Math.abs(ge.all.filter(q => q.type === 'choice').length - ge.all.filter(q => q.type === 'fill').length) <= 1, 'gaoshu choice:fill ~1:1');
+assert.ok(Math.abs(xe.all.filter(q => q.type === 'choice').length - xe.all.filter(q => q.type === 'fill').length) <= 1, 'xiandai choice:fill ~1:1');
+assert.ok(ge.all.filter(q => q.type !== 'fill' || q.auto !== false).length / ge.total > 0.35, 'gaoshu auto-judge ratio');
 assert.equal(judge.isSelfAssess(gsSelfFills[0]), true);
 assert.equal(judge.isRight(gsSelfFills[0], judge.fmtAns(gsSelfFills[0])), false, 'self-assess fill never auto-judges');
 const sessionMod = await import(root + '高等数学（上）/1267816/高等数学习题网站/web/assets/js/domain/session.js');
@@ -296,10 +310,10 @@ assert.ok(p.ok); assert.equal(p.count, 10); assert.equal(new Set(p.ids).size, 10
 assert.ok(p.ids.every(id => EXAM_IDS_G.has(id)));
 p = examG.planExam({ mode: 'scope', chapters: [CH1], countMode: 'score', totalScore: 100 }, rng);
 assert.ok(p.ok && p.totalScore > 0 && p.totalScore <= 100);
-// 第6章无 cutoff 死链，9道客观题全部可组卷
+// 第6章无 cutoff 死链，27道客观题（含拆分小题）全部可组卷
 const CH6 = '第6章 定积分的应用';
-p = examG.planExam({ mode: 'scope', chapters: [CH6], countMode: 'count', count: 9 }, rng);
-assert.ok(p.ok); assert.equal(p.count, 9);
+p = examG.planExam({ mode: 'scope', chapters: [CH6], countMode: 'count', count: 27 }, rng);
+assert.ok(p.ok); assert.equal(p.count, 27);
 assert.ok(p.ids.every(id => (QMAP_G[id] || {}).point[0] === CH6));
 // 默认范围（1-6章）模板客观题栏位不被 calc 顶替
 const DEFAULT_CH = ['第1章 函数与极限', '第2章 导数与微分', '第3章 微分中值定理与导数的应用',
@@ -316,10 +330,9 @@ for (const tpl of ['gn-a', 'gn-b', 'wz']) {
 p = examG.planExam({ mode: 'template', chapters: [CH1], templateId: 'gn-a' }, rng);
 assert.ok(p.ok); assert.equal(p.count, 22); assert.equal(p.totalScore, 100);
 assert.ok(p.ids.every(id => EXAM_IDS_G.has(id)), 'template draws only objective exam bank');
-// 单章题量不足时明确报错
+// 拆分后高数各单章均可组出模板；线代第3章题量不足时明确报错
 p = examG.planExam({ mode: 'template', chapters: ['第7章 微分方程'], templateId: 'gn-a' }, rng);
-assert.equal(p.ok, false);
-assert.ok(/题量不足/.test(p.error), 'explicit shortage error: ' + p.error);
+assert.ok(p.ok && p.totalScore === 100, 'CH7 template after split');
 
 // Weak weighting: seed weak points
 store.progress = {};
@@ -357,7 +370,10 @@ assert.ok(px.ok && px.count === 5);
 px = examX.planExam({ mode: 'scope', chapters: ['第1章 行列式'], countMode: 'score', totalScore: 50 }, rng);
 assert.ok(px.ok && px.totalScore > 0 && px.totalScore <= 50);
 px = examX.planExam({ mode: 'template', chapters: ['第1章 行列式'], templateId: 'gn-a' }, rng);
+assert.ok(px.ok && px.totalScore === 100, 'xiandai CH1 template after split');
+px = examX.planExam({ mode: 'template', chapters: ['第6章 线性空间与线性变换'], templateId: 'gn-a' }, rng);
 assert.equal(px.ok, false);
+assert.ok(/题量不足/.test(px.error), 'explicit shortage error: ' + px.error);
 console.log('xiandai planExam OK');
 
 // Check source file untouched C judge logic (smoke): import judge

@@ -15,13 +15,42 @@ export default {
       rubric: []
     },
     {
+      id: 'o-ch1-4-q2-s1',
+      src: 'ch1-4-q2',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'fill',
+      auto: false,
+      score: 2,
+      q: String.raw`*2. 根据定义证明：
+$y=\dfrac{x^2-9}{x+3}$ 为当 $x\to3$ 时的无穷小
+______`,
+      ans: String.raw`当 $x\ne-3$ 时，$\left|\dfrac{x^2-9}{x+3}\right|=|x-3|$。对任意 $\varepsilon>0$，取 $\delta=\varepsilon$，当 $0<|x-3|<\delta$ 时 $\left|\dfrac{x^2-9}{x+3}\right|<\varepsilon$，所以它是 $x\to3$ 时的无穷小。`,
+      exp: String.raw`按无穷小的定义：证明函数绝对值可以小于任意给定的 $\varepsilon$；第(2)题用 $|\sin|\le1$ 放大。`,
+      rubric: []
+    },
+    {
+      id: 'o-ch1-4-q2-s2',
+      src: 'ch1-4-q2',
+      point: ['第1章 函数与极限', '函数极限与无穷小'],
+      type: 'choice',
+      score: 2,
+      q: String.raw`*2. 根据定义证明：
+$y=x\sin\dfrac{1}{x}$ 为当 $x\to0$ 时的无穷小
+（　）`,
+      opts: [String.raw`$x\to0$`, String.raw`$x\to3$`, String.raw`$\dfrac{1}{2}$`, String.raw`$-4$`],
+      ans: 'A',
+      exp: String.raw`按无穷小的定义：证明函数绝对值可以小于任意给定的 $\varepsilon$；第(2)题用 $|\sin|\le1$ 放大。`,
+      rubric: []
+    },
+    {
       id: 'o-ch1-4-q4',
       src: 'ch1-4-q4',
       point: ['第1章 函数与极限', '极限运算与重要极限'],
-      type: 'fill',
+      type: 'choice',
       score: 2,
       q: String.raw`$\lim\limits_{x\to\infty}\dfrac{2x+1}{x}=$______。`,
-      ans: String.raw`$2$`,
+      opts: [String.raw`$0$`, String.raw`$1$`, String.raw`$-1$`, String.raw`$2$`],
+      ans: 'D',
       exp: String.raw`(1) 拆成常数与无穷小之和；(2) 先约去公因式 $1-x$，再代入。`,
       rubric: []
     },
