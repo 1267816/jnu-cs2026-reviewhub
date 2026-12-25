@@ -1,0 +1,3979 @@
+[
+ {
+  "difficulty": "入门",
+  "tags": [
+   "顺序结构",
+   "printf"
+  ],
+  "input": "无输入。",
+  "output": "按样例原样输出5行，中间两行均为空行。",
+  "sampleIn": "",
+  "hint": "",
+  "points": [],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-001",
+  "exp": 1,
+  "title": "输出Very good!图案",
+  "source": "实验1 实验内容（1）",
+  "description": "编写C程序，输出星号行、空行、Very good!行、空行、星号行，共5行。",
+  "code": "#include <stdio.h>\nint main(){\n\tprintf(\"*****************************\\n\");\n\tprintf(\"\\n\");\n\tprintf(\"         Very good!\\n\");\n\tprintf(\"\\n\");\n\tprintf(\"*****************************\\n\");\n\treturn 0; \n}\t\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "*****************************\n\n         Very good!\n\n*****************************\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "*****************************\n\n         Very good!\n\n*****************************\n"
+   }
+  ],
+  "sampleOut": "*****************************\n\n         Very good!\n\n*****************************\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "*****************************\n\n         Very good!\n\n*****************************\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "条件判断",
+   "函数"
+  ],
+  "input": "一行三个整数$a$、$b$、$c$。",
+  "output": "一个整数，即三者最大值。",
+  "sampleIn": "1 5 3",
+  "hint": "可先定义求两数较大值的函数，再两次调用。",
+  "points": [
+   "关系运算",
+   "函数定义与调用"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-002",
+  "exp": 1,
+  "title": "三个整数求最大值",
+  "source": "实验1 实验内容（2）",
+  "description": "输入$a$、$b$、$c$三个整数，输出其中最大者$\\max(a,b,c)$。",
+  "code": "\n#include <stdio.h>\nint main(){\n\tint max(int x,int y);\n\tint a=0;\n\tint b=0;\n\tint c=0;\n\tint m=0;\n\tscanf(\"%d %d %d\",&a,&b,&c);\n\tm=max(a,max(b,c));\n\tprintf(\"%d\",m);\n\treturn 0;\n}\n\nint max(int x,int y){\n\tint z;\n\tif (x>=y) {\n\t\tz=x;\n\t} else {\n\t\tz=y;\n\t}\n\treturn(z);\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "1 5 3",
+    "output": "5"
+   },
+   {
+    "name": "边界测试",
+    "input": "-9 -2 -5",
+    "output": "-2"
+   },
+   {
+    "name": "测试点3",
+    "input": "0 0 0",
+    "output": "0"
+   },
+   {
+    "name": "测试点4",
+    "input": "7 -100 42",
+    "output": "42"
+   },
+   {
+    "name": "测试点5",
+    "input": "-479 287 -999\n",
+    "output": "287"
+   }
+  ],
+  "sampleOut": "5",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "1 5 3",
+    "output": "5"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|a|$、$|b|$、$|c| \\le 1000$"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "函数",
+   "值传递"
+  ],
+  "input": "一行两个整数$a$、$b$。",
+  "output": "一个整数，即两数中的较大者。",
+  "sampleIn": "3 8",
+  "hint": "主调函数读入实参，被调函数通过形返回值传递结果。",
+  "points": [
+   "主函数结构",
+   "实参和形参",
+   "值传递"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-003",
+  "exp": 1,
+  "title": "两个整数中的较大者",
+  "source": "实验1 实验内容3（教材例1.3）",
+  "description": "输入两个整数$a$、$b$，调用自定义函数求其中的较大者$\\max(a,b)$并输出。",
+  "code": "#include <stdio.h>\nint max2(int x, int y) {\n    return x > y ? x : y;\n}\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\", max2(a, b));\n    return 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3 8",
+    "output": "8"
+   },
+   {
+    "name": "边界测试",
+    "input": "0 0",
+    "output": "0"
+   },
+   {
+    "name": "测试点3",
+    "input": "-7 -2",
+    "output": "-2"
+   },
+   {
+    "name": "测试点4",
+    "input": "100 1",
+    "output": "100"
+   },
+   {
+    "name": "测试点5",
+    "input": "532 458\n",
+    "output": "532"
+   }
+  ],
+  "sampleOut": "8",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3 8",
+    "output": "8"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|a|$、$|b| \\le 1000$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "程序改错",
+   "数据类型",
+   "格式化输出"
+  ],
+  "input": "一个实数$r$。",
+  "output": "先输出提示语input r: （不换行），再按$c=%-7.2f,area=%-7.2f$格式输出周长与面积，均保留两位小数、左对齐占7列。",
+  "sampleIn": "2",
+  "hint": "注意double变量声明、scanf取地址、乘法运算符与语句末尾分号。",
+  "points": [
+   "double类型",
+   "scanf取地址",
+   "%-7.2f格式"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-004",
+  "exp": 2,
+  "title": "圆的周长与面积（程序改错）",
+  "source": "实验2 实验内容1",
+  "description": "输入圆的半径$r$（圆周率取$3.14$），计算并输出周长$c=2\\pi r$与面积$S=\\pi r^2$，结果保留两位小数，左对齐占7列。原题程序有语法与类型错误，请改正后完成。",
+  "code": "#include <stdio.h>\nint main()\n{\t\n\tdouble r,c,area; \n\tdouble p=3.14;\n\tprintf(\"input r: \");\n\tscanf(\"%lf\",&r);\n\tc=2*p*r;\n\tarea=p*r*r;\n\tprintf(\"c=%-7.2f,area=%-7.2f\",c,area); \n\treturn 0;\n}\n\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "2",
+    "output": "input r: c=12.56  ,area=12.56  "
+   },
+   {
+    "name": "边界测试",
+    "input": "0",
+    "output": "input r: c=0.00   ,area=0.00   "
+   },
+   {
+    "name": "测试点3",
+    "input": "3.5",
+    "output": "input r: c=21.98  ,area=38.47  "
+   },
+   {
+    "name": "测试点4",
+    "input": "10",
+    "output": "input r: c=62.80  ,area=314.00 "
+   },
+   {
+    "name": "测试点5",
+    "input": "16.73\n",
+    "output": "input r: c=105.06 ,area=878.86 "
+   },
+   {
+    "name": "测试点6",
+    "input": "2.47\n",
+    "output": "input r: c=15.51  ,area=19.16  "
+   },
+   {
+    "name": "测试点7",
+    "input": "75.72\n",
+    "output": "input r: c=475.52 ,area=18003.25"
+   },
+   {
+    "name": "测试点8",
+    "input": "25.12\n",
+    "output": "input r: c=157.75 ,area=1981.39"
+   }
+  ],
+  "sampleOut": "input r: c=12.56  ,area=12.56  ",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "2",
+    "output": "input r: c=12.56  ,area=12.56  "
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$0 < r \\le 100$，圆周率取$3.14$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "数学函数",
+   "实数运算"
+  ],
+  "input": "一行三个正实数$a$、$b$、$c$，保证可构成三角形。",
+  "output": "一个实数，即三角形面积，保留两位小数。",
+  "sampleIn": "3 4 5",
+  "hint": "令$S=\\frac{a+b+c}{2}$，面积$A=\\sqrt{S(S-a)(S-b)(S-c)}$，注意用$0.5$避免整数除法。",
+  "points": [
+   "sqrt函数",
+   "实数运算",
+   "%.2f"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-005",
+  "exp": 2,
+  "title": "三角形面积",
+  "source": "实验2 实验内容2",
+  "description": "输入三角形三边长$a$、$b$、$c$，用海伦公式$$S=\\frac{a+b+c}{2},\\quad A=\\sqrt{S(S-a)(S-b)(S-c)}$$求面积，保留两位小数输出。",
+  "code": "#include <stdio.h>\n#include <math.h>\nint main(){\n\tdouble a,b,c;\n\tdouble s,S,t;\n\t\n\tscanf(\"%lf %lf %lf\",&a,&b,&c);\n\t\n\ts=0.5*(a+b+c);\n\tS=sqrt(s*(s-a)*(s-b)*(s-c));\n\t\n\tprintf(\"%.2f\",S);\n\t\n\treturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3 4 5",
+    "output": "6.00"
+   },
+   {
+    "name": "边界测试",
+    "input": "1 1 1",
+    "output": "0.43"
+   },
+   {
+    "name": "测试点3",
+    "input": "5 5 6",
+    "output": "12.00"
+   },
+   {
+    "name": "测试点4",
+    "input": "10 10 10",
+    "output": "43.30"
+   },
+   {
+    "name": "测试点5",
+    "input": "28.54 37.46 34.85\n",
+    "output": "472.06"
+   },
+   {
+    "name": "测试点6",
+    "input": "43.90 3.80 42.65\n",
+    "output": "77.57"
+   },
+   {
+    "name": "测试点7",
+    "input": "35.01 11.56 36.48\n",
+    "output": "202.23"
+   },
+   {
+    "name": "测试点8",
+    "input": "43.49 41.07 30.94\n",
+    "output": "606.85"
+   }
+  ],
+  "sampleOut": "6.00",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3 4 5",
+    "output": "6.00"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$1 \\le a,b,c \\le 50$，保证可构成三角形"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "字符常量",
+   "转义字符"
+  ],
+  "input": "无输入。",
+  "output": "按样例格式输出两行字符，含制表符与退格符的效果。",
+  "sampleIn": "",
+  "hint": "\\101为八进制转义字符A，\\116为N，\\b使光标回退一格。",
+  "points": [
+   "字符常量",
+   "八进制转义",
+   "制表符与退格符"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-006",
+  "exp": 2,
+  "title": "字符与转义字符输出",
+  "source": "实验2 实验内容3",
+  "description": "分析给定程序的运行结果，编写C程序输出与该程序完全相同的文本。",
+  "code": "#include <stdio.h>\nvoid main(){  \nchar c1='a',c2='b',c3='c',c4='\\101',c5='\\116';\n       printf(\"a%c b%c\\tc%c\\tabc\\n\",c1,c2,c3);\n       printf(\"\\t\\b%c %c\",c4,c5);\n}\n\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "aa bb\tcc\tabc\n\t\bA N"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "aa bb\tcc\tabc\n\t\bA N"
+   }
+  ],
+  "sampleOut": "aa bb\tcc\tabc\n\t\bA N",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "aa bb\tcc\tabc\n\t\bA N"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "字符运算",
+   "ASCII码"
+  ],
+  "input": "无输入。",
+  "output": "逗号分隔的五个字符。",
+  "sampleIn": "",
+  "hint": "字符可先转为整数做加减，再按%c输出。",
+  "points": [
+   "字符与整数转换",
+   "ASCII码"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-007",
+  "exp": 2,
+  "title": "向后第4个字母译码（china→glmre）",
+  "source": "实验2 实验内容4（1）",
+  "description": "用赋初值方式令c1至c5分别为c、h、i、n、a，每个字母用其后第4个字母代替，逗号分隔输出五个字符。",
+  "code": "#include <stdio.h>\nint main(){\n\tchar c1='c',c2='h',c3='i',c4='n',c5='a';\n\tint n1,n2,n3,n4,n5;\n\tn1=c1;\n\tn2=c2;\n\tn3=c3;\n\tn4=c4;\n\tn5=c5;\n\tn1+=4;\n\tn2+=4;\n\tn3+=4;\n\tn4+=4;\n\tn5+=4;\n\tprintf(\"%c,%c,%c,%c,%c\",n1,n2,n3,n4,n5);\n\treturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "g,l,m,r,e"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "g,l,m,r,e"
+   }
+  ],
+  "sampleOut": "g,l,m,r,e",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "g,l,m,r,e"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "字符运算",
+   "循环回绕"
+  ],
+  "input": "无输入。",
+  "output": "逗号分隔的五个字符。",
+  "sampleIn": "",
+  "hint": "减去4后若低于a则需加26回绕到z。",
+  "points": [
+   "字符回绕",
+   "条件判断"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-008",
+  "exp": 2,
+  "title": "向前第4个字母译码",
+  "source": "实验2 实验内容4（2）",
+  "description": "将上题译码规律改为向前第4个字母代替，例如E用A代替、D用Z代替。对初值c、h、i、n、a译码并逗号分隔输出。",
+  "code": "#include <stdio.h>\nint main(){\n\tchar c1='c',c2='h',c3='i',c4='n',c5='a';\n\tint n1,n2,n3,n4,n5;\n\tn1=c1;\n\tn2=c2;\n\tn3=c3;\n\tn4=c4;\n\tn5=c5;\n\tn1-=4;\n\tn2-=4;\n\tn3-=4;\n\tn4-=4;\n\tn5-=4;\n\tif (n1<=96) {\n\t\tn1+=26;\n\t}\n\tif (n2<=96) {\n\t\tn2+=26;\n\t}\n\tif (n3<=96) {\n\t\tn3+=26;\n\t}\n\tif (n4<=96) {\n\t\tn4+=26;\n\t}\n\tif (n5<=96) {\n\t\tn5+=26;\n\t}\n\tprintf(\"%c,%c,%c,%c,%c\",n1,n2,n3,n4,n5);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "y,d,e,j,w"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "y,d,e,j,w"
+   }
+  ],
+  "sampleOut": "y,d,e,j,w",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "y,d,e,j,w"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "字符输入输出",
+   "getchar",
+   "putchar"
+  ],
+  "input": "两个字符，中间隔一个任意分隔符，如A B。",
+  "output": "先按样例用printf输出两字符及===分隔行，再用putchar输出两字符。",
+  "sampleIn": "A B\n",
+  "hint": "getchar会读入分隔符，需多调用一次getchar将其跳过。",
+  "points": [
+   "getchar",
+   "putchar",
+   "printf字符格式"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-009",
+  "exp": 3,
+  "title": "getchar与putchar输出字符",
+  "source": "实验3 实验内容1",
+  "description": "用getchar读入两个字符给c1、c2（两字符之间以一个分隔符隔开），先分别用printf输出两字符，再用putchar输出两字符。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tchar c1;\n\tchar c2;\n\tc1=((char)getchar());\n\tgetchar();\n\tc2=((char)getchar());\n\tprintf(\"%c\\n\",c1);\n\tprintf(\"%c\\n\",c2);\n\tprintf(\"===\\n\");\n\tputchar((int)c1);\n\tputchar('\\n');\n\tputchar((int)c2);\n\tputchar('\\n');\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "A B\n",
+    "output": "A\nB\n===\nA\nB\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "x,y\n",
+    "output": "x\ny\n===\nx\ny\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "9 0\n",
+    "output": "9\n0\n===\n9\n0\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "a\tf\n",
+    "output": "a\nf\n===\na\nf\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "a\te\n",
+    "output": "a\ne\n===\na\ne\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "1-Z\n",
+    "output": "1\nZ\n===\n1\nZ\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "b\ta\n",
+    "output": "b\na\n===\nb\na\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "0\t0\n",
+    "output": "0\n0\n===\n0\n0\n"
+   }
+  ],
+  "sampleOut": "A\nB\n===\nA\nB\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "A B\n",
+    "output": "A\nB\n===\nA\nB\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "字符为英文字母或数字"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "if语句",
+   "程序阅读"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行。",
+  "sampleIn": "",
+  "hint": "x初值为3，判断x==0不成立，走else分支输出x+1。",
+  "points": [
+   "if-else",
+   "相等比较"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-010",
+  "exp": 3,
+  "title": "if分支程序输出",
+  "source": "实验3 实验内容2（1）",
+  "description": "分析给定if程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint x=3;\n\tif (x==0)\n\t{\n\t\tprintf(\"x=%d\\n\",x);\n\t}\n\telse\n\t{\n\t\tprintf(\"x=%d\\n\",x+1);\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "x=4\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "x=4\n"
+   }
+  ],
+  "sampleOut": "x=4\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "x=4\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "if语句",
+   "奇偶判断"
+  ],
+  "input": "一个整数$a$。",
+  "output": "$a$为奇数时输出$b=a^2$，偶数时无输出。",
+  "sampleIn": "5",
+  "hint": "用$a \\bmod 2 \\ne 0$判断奇数。",
+  "points": [
+   "取余运算",
+   "单分支if"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-011",
+  "exp": 3,
+  "title": "奇数求平方",
+  "source": "实验3 实验内容2（2）",
+  "description": "输入整数$a$，若$a$为奇数则计算$b=a^2$并输出b=%d；若为偶数则不输出。",
+  "code": "#include <stdio.h>\nint main() {\n\tint a,b;\n\tscanf(\"%d\",&a);\n\tif (a%2!=0) {\n\t\tb=a*a;\n\t\tprintf(\"b=%d\\n\",b);\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "5",
+    "output": "b=25\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "4",
+    "output": ""
+   },
+   {
+    "name": "测试点3",
+    "input": "0",
+    "output": ""
+   },
+   {
+    "name": "测试点4",
+    "input": "-3",
+    "output": "b=9\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "-882\n",
+    "output": ""
+   }
+  ],
+  "sampleOut": "b=25\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "5",
+    "output": "b=25\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|a| \\le 1000$，$b=a^2$"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "字符判断",
+   "if-else"
+  ],
+  "input": "一个字符。",
+  "output": "先输出Please input a letter:，再输出The lower letter is:与转换后的小写字母，各占一行。",
+  "sampleIn": "G",
+  "hint": "大写字母范围为$A$至$Z$，转换可用$x+32$。",
+  "points": [
+   "字符范围判断",
+   "大小写转换"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-012",
+  "exp": 3,
+  "title": "英文字母转小写",
+  "source": "实验3 实验内容3",
+  "description": "输入任意一个英文字母，若是大写字母则转为小写输出，否则原样输出。",
+  "code": "#include <stdio.h>\nint main() {\n\tchar x,y;\n\tprintf(\"Please input a letter:\\n\");\n\tscanf(\"%c\",&x);\n\tif('A'<=x&&x<='Z')  /*表达式功能：判断输入的数据是否是大写字母*/\n    {    \n\t\tx=x-'A'+'a';\n\t\ty=x;   /*语句功能：将输入的大写字母转换成小写，赋值给y*/\n    } else \n\t{\n\t\ty=x;\n\t} \n\tprintf(\"The lower letter is:%c\\n\",y);\n\treturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "G",
+    "output": "Please input a letter:\nThe lower letter is:g\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "z",
+    "output": "Please input a letter:\nThe lower letter is:z\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "5",
+    "output": "Please input a letter:\nThe lower letter is:5\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "2\n",
+    "output": "Please input a letter:\nThe lower letter is:2\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "s\n",
+    "output": "Please input a letter:\nThe lower letter is:s\n"
+   }
+  ],
+  "sampleOut": "Please input a letter:\nThe lower letter is:g\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "G",
+    "output": "Please input a letter:\nThe lower letter is:g\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "英文字母A至Z或a至z"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "if-else if",
+   "多分支"
+  ],
+  "input": "一个整数成绩。",
+  "output": "一个字符等级。",
+  "sampleIn": "85",
+  "hint": "从高到低依次判断分数下界。",
+  "points": [
+   "多分支if",
+   "边界值90/80/70/60"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-013",
+  "exp": 3,
+  "title": "百分制成绩转等级（if实现）",
+  "source": "实验3 实验内容4（1）if",
+  "description": "输入百分制成绩，用if语句输出等级：$90$分及以上为$A$，$80$至$89$为$B$，$70$至$79$为$C$，$60$至$69$为$D$，$60$分以下为$E$。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tif (score>=90) {\n\t\tprintf(\"A\");\n\t} else if (score>=80) {\n\t\tprintf(\"B\");\n\t} else if (score>=70) {\n\t\tprintf(\"C\");\n\t} else if (score>=60) {\n\t\tprintf(\"D\");\n\t} else {\n\t\tprintf(\"E\");\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "85",
+    "output": "B"
+   },
+   {
+    "name": "边界测试",
+    "input": "100",
+    "output": "A"
+   },
+   {
+    "name": "测试点3",
+    "input": "90",
+    "output": "A"
+   },
+   {
+    "name": "测试点4",
+    "input": "60",
+    "output": "D"
+   },
+   {
+    "name": "测试点5",
+    "input": "0",
+    "output": "E"
+   },
+   {
+    "name": "测试点6",
+    "input": "1000\n",
+    "output": "A"
+   },
+   {
+    "name": "测试点7",
+    "input": "57\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点8",
+    "input": "100\n",
+    "output": "A"
+   }
+  ],
+  "sampleOut": "B",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "85",
+    "output": "B"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$0 \\le score \\le 100$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "switch",
+   "多分支"
+  ],
+  "input": "一个整数成绩。",
+  "output": "一个字符等级。",
+  "sampleIn": "85",
+  "hint": "score/10得到十位数字，100对应10需与9合并。",
+  "points": [
+   "switch-case",
+   "break",
+   "整数除法"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-014",
+  "exp": 3,
+  "title": "百分制成绩转等级（switch实现）",
+  "source": "实验3 实验内容4（1）switch",
+  "description": "输入百分制成绩，用switch语句输出成绩等级A、B、C、D、E，分段规则同上题。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tscore/=10;\n\tswitch (score) {\n\t\tcase 10:\n\t\tcase 9:\n\t\t\tprintf(\"A\");\n\t\t\tbreak;\n\t\tcase 8:\n\t\t\tprintf(\"B\");\n\t\t\tbreak;\n\t\tcase 7:\n\t\t\tprintf(\"C\");\n\t\t\tbreak;\n\t\tcase 6:\n\t\t\tprintf(\"D\");\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tprintf(\"E\");\n\t\t\tbreak;\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "85",
+    "output": "B"
+   },
+   {
+    "name": "边界测试",
+    "input": "100",
+    "output": "A"
+   },
+   {
+    "name": "测试点3",
+    "input": "90",
+    "output": "A"
+   },
+   {
+    "name": "测试点4",
+    "input": "60",
+    "output": "D"
+   },
+   {
+    "name": "测试点5",
+    "input": "0",
+    "output": "E"
+   },
+   {
+    "name": "测试点6",
+    "input": "20\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点7",
+    "input": "-100\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点8",
+    "input": "79\n",
+    "output": "C"
+   }
+  ],
+  "sampleOut": "B",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "85",
+    "output": "B"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$0 \\le score \\le 100$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "if-else if",
+   "输入校验"
+  ],
+  "input": "一个整数成绩。",
+  "output": "合法时输出等级字符，非法时输出输入数据错。",
+  "sampleIn": "-70",
+  "hint": "先用score<0||score>100拦截非法输入。",
+  "points": [
+   "逻辑或",
+   "输入合法性",
+   "边界0与100"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-015",
+  "exp": 3,
+  "title": "成绩等级与输入校验（if实现）",
+  "source": "实验3 实验内容4（3）if",
+  "description": "输入成绩，先判断是否在$0$至$100$之间，越界输出输入数据错；否则按$90/80/70/60$分段输出$A$至$E$。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tif (score<0||score>100) {\n\t\tprintf(\"输入数据错\");\n\t} else if (score>=90) {\n\t\tprintf(\"A\");\n\t} else if (score>=80) {\n\t\tprintf(\"B\");\n\t} else if (score>=70) {\n\t\tprintf(\"C\");\n\t} else if (score>=60) {\n\t\tprintf(\"D\");\n\t} else if (score>=0){\n\t\tprintf(\"E\");\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "-70",
+    "output": "输入数据错"
+   },
+   {
+    "name": "边界测试",
+    "input": "101",
+    "output": "输入数据错"
+   },
+   {
+    "name": "测试点3",
+    "input": "100",
+    "output": "A"
+   },
+   {
+    "name": "测试点4",
+    "input": "0",
+    "output": "E"
+   },
+   {
+    "name": "测试点5",
+    "input": "75",
+    "output": "C"
+   },
+   {
+    "name": "测试点6",
+    "input": "56\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点7",
+    "input": "1\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点8",
+    "input": "94\n",
+    "output": "A"
+   }
+  ],
+  "sampleOut": "输入数据错",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "-70",
+    "output": "输入数据错"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$-100 \\le score \\le 120$，越界输出输入数据错"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "switch",
+   "嵌套switch",
+   "输入校验"
+  ],
+  "input": "一个整数成绩。",
+  "output": "合法时输出等级字符，非法时输出输入数据错。",
+  "sampleIn": "-70",
+  "hint": "case 10需区分100与其它三位数，case 0至5需区分负数。",
+  "points": [
+   "switch嵌套",
+   "default分支",
+   "边界处理"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-016",
+  "exp": 3,
+  "title": "成绩等级与输入校验（switch实现）",
+  "source": "实验3 实验内容4（3）switch",
+  "description": "输入成绩，用switch语句实现输入校验与等级划分，越界输出输入数据错。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint score;\n\tscanf(\"%d\",&score);\n\t\n\tint tens=score/10;\n\tswitch (tens) {\n\t\tcase 10:\n\t\t\tswitch (score==100) {\n\t\t\t\tcase 1:\n\t\t\t\t\tprintf(\"A\");\n\t\t\t\t\tbreak;\n\t\t\t\tcase 0:\n\t\t\t\t\tprintf(\"输入数据错\");\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 9:\n\t\t\tprintf(\"A\");\n\t\t\tbreak;\n\t\tcase 8:\n\t\t\tprintf(\"B\");\n\t\t\tbreak;\n\t\tcase 7:\n\t\t\tprintf(\"C\");\n\t\t\tbreak;\n\t\tcase 6:\n\t\t\tprintf(\"D\");\n\t\t\tbreak;\n\t\tcase 5:\n\t\tcase 4:\n\t\tcase 3:\n\t\tcase 2:\n\t\tcase 1:\n\t\tcase 0:\n\t\t\tswitch (score>=0) {\n\t\t\t\tcase 1:\n\t\t\t\t\tprintf(\"E\");\n\t\t\t\t\tbreak;\n\t\t\t\tcase 0:\n\t\t\t\t\tprintf(\"输入数据错\");\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tprintf(\"输入数据错\");\n\t\t\tbreak;\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "-70",
+    "output": "输入数据错"
+   },
+   {
+    "name": "边界测试",
+    "input": "101",
+    "output": "输入数据错"
+   },
+   {
+    "name": "测试点3",
+    "input": "100",
+    "output": "A"
+   },
+   {
+    "name": "测试点4",
+    "input": "0",
+    "output": "E"
+   },
+   {
+    "name": "测试点5",
+    "input": "75",
+    "output": "C"
+   },
+   {
+    "name": "测试点6",
+    "input": "-7\n",
+    "output": "输入数据错"
+   },
+   {
+    "name": "测试点7",
+    "input": "83\n",
+    "output": "B"
+   },
+   {
+    "name": "测试点8",
+    "input": "87\n",
+    "output": "B"
+   },
+   {
+    "name": "测试点9",
+    "input": "69\n",
+    "output": "D"
+   },
+   {
+    "name": "测试点10",
+    "input": "76\n",
+    "output": "C"
+   },
+   {
+    "name": "测试点11",
+    "input": "45\n",
+    "output": "E"
+   },
+   {
+    "name": "测试点12",
+    "input": "18\n",
+    "output": "E"
+   }
+  ],
+  "sampleOut": "输入数据错",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "-70",
+    "output": "输入数据错"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$-100 \\le score \\le 120$，越界输出输入数据错"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "do-while",
+   "程序阅读"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出。",
+  "sampleIn": "",
+  "hint": "$x=-1$执行$x=x^2$后变为$1$，循环条件$!x$为假，循环结束。",
+  "points": [
+   "do-while至少执行一次",
+   "逻辑非"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-017",
+  "exp": 4,
+  "title": "do-while循环程序输出",
+  "source": "实验4 实验内容1（1）",
+  "description": "分析给定do-while程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\nint main() {\n\tint x=-1;\n\tdo\n\t{\n\t\tx=x*x;\n\t} while (!x);\n\tprintf(\"%=%d\\n\",x);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "=1\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "=1\n"
+   }
+  ],
+  "sampleOut": "=1\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "=1\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "for循环",
+   "break",
+   "continue"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一个整数。",
+  "sampleIn": "",
+  "hint": "跟踪$a$与$b$的变化，注意$b\\ge20$时break、$b\\bmod 3=1$时continue。",
+  "points": [
+   "break与continue",
+   "循环跟踪"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-018",
+  "exp": 4,
+  "title": "for与break/continue程序输出",
+  "source": "实验4 实验内容1（2）",
+  "description": "分析给定for循环程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\nint main()\n{\n\tint a,b;\n\tfor (a=1,b=1;a<=100;a++) {\n\t\tif (b>=20) {\n\t\t\tbreak;\n\t\t}\n\t\tif (b%3==1) {\n\t\t\tb+=3;\n\t\t\tcontinue;\n\t\t}\n\t\tb-=5;\n\t}\n\tprintf(\"%d\\n\",a);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "8\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "8\n"
+   }
+  ],
+  "sampleOut": "8\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "8\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "while循环",
+   "极值统计",
+   "程序填空"
+  ],
+  "input": "若干个非负实数，最后一个为负数作为结束标志。",
+  "output": "两行，分别为amax=%f与amin=%f。",
+  "sampleIn": "78.5 90 65.2 -1",
+  "hint": "while(x>=0)循环，遇到负数停止且该负数不计入极值。",
+  "points": [
+   "哨兵循环",
+   "极值更新",
+   "%f格式"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-019",
+  "exp": 4,
+  "title": "输入成绩求最高与最低",
+  "source": "实验4 实验内容2（程序填空）",
+  "description": "从键盘依次输入若干个非负学生成绩，当输入负数时结束，输出最高成绩amax与最低成绩amin。",
+  "code": "#include <stdio.h>\nint main()\n{\n\tdouble x,amax,amin;\n\tscanf(\"%lf\",&x);\n\tamax=x;\n\tamin=x;\n\twhile (x>=0) {\n\t\tif (x>amax) {\n\t\t\tamax=x;\n\t\t}\n\t\tif (x<amin) {\n\t\t\tamin=x;\n\t\t}\n\t\tscanf(\"%lf\",&x);\n\t}\n\tprintf(\"amax=%f\\namin=%f\\n\",amax,amin);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "78.5 90 65.2 -1",
+    "output": "amax=90.000000\namin=65.200000\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "0 -1",
+    "output": "amax=0.000000\namin=0.000000\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "3 3 3 -1",
+    "output": "amax=3.000000\namin=3.000000\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-5",
+    "output": "amax=-5.000000\namin=-5.000000\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "4.32 -1\n",
+    "output": "amax=4.320000\namin=4.320000\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "20.78 63.10 19.12 -1\n",
+    "output": "amax=63.100000\namin=19.120000\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "1.68 81.94 23.08 93.69 35.33 42.97 -1\n",
+    "output": "amax=93.690000\namin=1.680000\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "15.01 54.28 -1\n",
+    "output": "amax=54.280000\namin=15.010000\n"
+   }
+  ],
+  "sampleOut": "amax=90.000000\namin=65.200000\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "78.5 90 65.2 -1",
+    "output": "amax=90.000000\namin=65.200000\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "成绩满足$0 \\le x \\le 100$，结束标志$-1$不计入统计"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "while循环",
+   "累加"
+  ],
+  "input": "无输入。",
+  "output": "一个整数，即累加和。",
+  "sampleIn": "",
+  "hint": "sum初值0，x从1循环到100。",
+  "points": [
+   "while循环",
+   "累加器"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-020",
+  "exp": 4,
+  "title": "while求1加到100",
+  "source": "实验4 实验内容3（while）",
+  "description": "用while循环编写程序求$1+2+3+\\cdots+100$并输出结果。",
+  "code": "#include <stdio.h>\nint main() {\n\tint x=1;\n\tint sum=0;\n\twhile (x<=100) {\n\t\tsum+=x;\n\t\tx++;\n\t}\n\tprintf(\"%d\",sum);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "5050"
+   }
+  ],
+  "sampleOut": "5050",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "do-while",
+   "累加"
+  ],
+  "input": "无输入。",
+  "output": "一个整数，即累加和。",
+  "sampleIn": "",
+  "hint": "注意循环条件中++x<=100的时机。",
+  "points": [
+   "do-while",
+   "自增运算"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-021",
+  "exp": 4,
+  "title": "do-while求1加到100",
+  "source": "实验4 实验内容3（do-while）",
+  "description": "用do-while循环编写程序求$1+2+3+\\cdots+100$并输出结果。",
+  "code": "#include <stdio.h>\nint main() {\n\tint x=1;\n\tint sum=0;\n\tdo\n\t{\n\t\tsum+=x;\n\t} while (++x<=100);\n\tprintf(\"%d\",sum);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "5050"
+   }
+  ],
+  "sampleOut": "5050",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "for循环",
+   "累加"
+  ],
+  "input": "无输入。",
+  "output": "一个整数，即累加和。",
+  "sampleIn": "",
+  "hint": "for(i=1;i<=100;i++)累加。",
+  "points": [
+   "for循环",
+   "累加器"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-022",
+  "exp": 4,
+  "title": "for求1加到100",
+  "source": "实验4 实验内容3（for）",
+  "description": "用for循环编写程序求$1+2+3+\\cdots+100$并输出结果。",
+  "code": "#include <stdio.h>\nint main() {\n\tint sum=0;\n\tfor (int i=1;i<=100;i++) {\n\t\tsum+=i;\n\t}\n\tprintf(\"%d\",sum);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "5050"
+   }
+  ],
+  "sampleOut": "5050",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5050"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "getchar",
+   "字符统计"
+  ],
+  "input": "一行字符。",
+  "output": "一个整数，即m或M出现的次数。",
+  "sampleIn": "Mm123m\n",
+  "hint": "循环条件为(ch=getchar())!=EOF&&ch!=\\n，同时判断大小写。",
+  "points": [
+   "字符输入",
+   "大小写判断",
+   "计数"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-023",
+  "exp": 4,
+  "title": "统计字符m出现次数",
+  "source": "实验4 实验内容4",
+  "description": "输入一行字符，以回车结束，统计其中字母m或M出现的次数并输出。",
+  "code": "#include <stdio.h>\nint main() {\n\tchar ch;\n\tint cnt=0;\n\twhile ((ch=getchar())!=EOF&&ch!='\\n') {\n\t\tif (ch=='m'||ch=='M') {\n\t\t\tcnt++;\n\t\t}\n\t}\n\tprintf(\"%d\",cnt);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "Mm123m\n",
+    "output": "3"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "0"
+   },
+   {
+    "name": "测试点3",
+    "input": "abcdef\n",
+    "output": "0"
+   },
+   {
+    "name": "测试点4",
+    "input": "mmmmmmmm\n",
+    "output": "8"
+   },
+   {
+    "name": "测试点5",
+    "input": "Zc#@b0@1Za!@0cc  a1@b !M1 !@c9Z\n",
+    "output": "1"
+   },
+   {
+    "name": "测试点6",
+    "input": "Zac#aaM!@Z@b@ aZa!9c90911@\n",
+    "output": "1"
+   },
+   {
+    "name": "测试点7",
+    "input": "b1a m9@@#a99M\n",
+    "output": "2"
+   },
+   {
+    "name": "测试点8",
+    "input": "01ca91#b Zb\n",
+    "output": "0"
+   }
+  ],
+  "sampleOut": "3",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "Mm123m\n",
+    "output": "3"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 40$，只统计$m$与$M$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "枚举",
+   "循环嵌套"
+  ],
+  "input": "无输入。",
+  "output": "每行一个水仙花数，按从小到大排列。",
+  "sampleIn": "",
+  "hint": "用$a$、$b$、$c$三位分别枚举$0$至$9$，注意$a$从$1$开始。",
+  "points": [
+   "枚举法",
+   "数位拆分",
+   "立方计算"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-024",
+  "exp": 4,
+  "title": "水仙花数（三重循环思路）",
+  "source": "实验4 实验内容5（思路一）",
+  "description": "输出所有三位水仙花数，即三位数$abc$满足$$abc=a^3+b^3+c^3$$每个数占一行。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint a=1;\n\tint b=0;\n\tint c=0;\n\t\n\twhile (a<=9) {\n\t\tint a3=a;\n\t\tint b3=b;\n\t\tint c3=c;\n\t\tfor (int i=0;i<2;i++) {\n\t\t\ta3*=a;\n\t\t\tb3*=b;\n\t\t\tc3*=c;\n\t\t}\n\t\tif ((a*100+b*10+c)==(a3+b3+c3)) {\n\t\t\tprintf(\"%d%d%d\\n\",a,b,c);\n\t\t}\n\t\tc++;\n\t\tif (c==10) {\n\t\t\tc=0;\n\t\t\tb++;\n\t\t}\n\t\tif (b==10) {\n\t\t\tb=0;\n\t\t\ta++;\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "153\n370\n371\n407\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "153\n370\n371\n407\n"
+   }
+  ],
+  "sampleOut": "153\n370\n371\n407\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "153\n370\n371\n407\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "枚举",
+   "数位拆分"
+  ],
+  "input": "无输入。",
+  "output": "每行一个水仙花数，按从小到大排列。",
+  "sampleIn": "",
+  "hint": "直接遍历100至999，用除10与取余拆分三位。",
+  "points": [
+   "数位拆分",
+   "for循环"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-025",
+  "exp": 4,
+  "title": "水仙花数（遍历三位数思路）",
+  "source": "实验4 实验内容5（思路二）",
+  "description": "用另一种思路输出所有三位水仙花数（满足$abc=a^3+b^3+c^3$），每个数占一行。",
+  "code": "#include <stdio.h>\nint main() {\n\tfor (int i=100;i<1000;i++) {\n\t\tint a;\n\t\tint b;\n\t\tint c;\n\t\tint temp=i;\n\t\tc=temp%10;\n\t\ttemp/=10;\n\t\tb=temp%10;\n\t\ttemp/=10;\n\t\ta=temp;\n\t\tint a3=a*a*a;\n\t\tint b3=b*b*b;\n\t\tint c3=c*c*c;\n\t\tif (i==a3+b3+c3) {\n\t\t\tprintf(\"%d\\n\",i);\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "153\n370\n371\n407\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "153\n370\n371\n407\n"
+   }
+  ],
+  "sampleOut": "153\n370\n371\n407\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "153\n370\n371\n407\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "continue",
+   "循环"
+  ],
+  "input": "无输入。",
+  "output": "每行一个满足条件的整数，按升序输出。",
+  "sampleIn": "",
+  "hint": "能被3整除时用continue跳过输出。",
+  "points": [
+   "continue",
+   "取余判断"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-026",
+  "exp": 4,
+  "title": "输出100至200之间不能被3整除的数",
+  "source": "实验4 实验内容6（教材例5.5）",
+  "description": "使用continue语句编写程序，逐个输出100至200之间不能被3整除的数，每行一个。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tfor (int i=100;i<201;i++) {\n\t\tif (i%3==0) {\n\t\t\tcontinue;\n\t\t}\n\t\tprintf(\"%d\\n\",i);\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "100\n101\n103\n104\n106\n107\n109\n110\n112\n113\n115\n116\n118\n119\n121\n122\n124\n125\n127\n128\n130\n131\n133\n134\n136\n137\n139\n140\n142\n143\n145\n146\n148\n149\n151\n152\n154\n155\n157\n158\n160\n161\n163\n164\n166\n167\n169\n170\n172\n173\n175\n176\n178\n179\n181\n182\n184\n185\n187\n188\n190\n191\n193\n194\n196\n197\n199\n200\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "100\n101\n103\n104\n106\n107\n109\n110\n112\n113\n115\n116\n118\n119\n121\n122\n124\n125\n127\n128\n130\n131\n133\n134\n136\n137\n139\n140\n142\n143\n145\n146\n148\n149\n151\n152\n154\n155\n157\n158\n160\n161\n163\n164\n166\n167\n169\n170\n172\n173\n175\n176\n178\n179\n181\n182\n184\n185\n187\n188\n190\n191\n193\n194\n196\n197\n199\n200\n"
+   }
+  ],
+  "sampleOut": "100\n101\n103\n104\n106\n107\n109\n110\n112\n113\n115\n116\n118\n119\n121\n122\n124\n125\n127\n128\n130\n131\n133\n134\n136\n137\n139\n140\n142\n143\n145\n146\n148\n149\n151\n152\n154\n155\n157\n158\n160\n161\n163\n164\n166\n167\n169\n170\n172\n173\n175\n176\n178\n179\n181\n182\n184\n185\n187\n188\n190\n191\n193\n194\n196\n197\n199\n200\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "100\n101\n103\n104\n106\n107\n109\n110\n112\n113\n115\n116\n118\n119\n121\n122\n124\n125\n127\n128\n130\n131\n133\n134\n136\n137\n139\n140\n142\n143\n145\n146\n148\n149\n151\n152\n154\n155\n157\n158\n160\n161\n163\n164\n166\n167\n169\n170\n172\n173\n175\n176\n178\n179\n181\n182\n184\n185\n187\n188\n190\n191\n193\n194\n196\n197\n199\n200\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "break",
+   "素数判断"
+  ],
+  "input": "无输入。",
+  "output": "每行一个素数，按升序输出。",
+  "sampleIn": "",
+  "hint": "内层循环用j*j<=i，发现因子即break。",
+  "points": [
+   "素数判定",
+   "break",
+   "循环嵌套"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-027",
+  "exp": 4,
+  "title": "输出100至200之间的全部素数",
+  "source": "实验4 实验内容7（教材例5.10）",
+  "description": "使用break语句编写程序，输出100至200之间的全部素数，每行一个。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tfor (int i=100;i<=200;i++) {\n\t\tint isprime=1;\n\t\tfor (int j=2;j*j<=i;j++) {\n\t\t\tif (i%j==0) {\n\t\t\t\tisprime=0;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t\tif (isprime==1) {\n\t\t\tprintf(\"%d\\n\",i);\n\t\t}\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n"
+   }
+  ],
+  "sampleOut": "101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "递推",
+   "长整型"
+  ],
+  "input": "无输入。",
+  "output": "一个整数，即阶乘累加和。",
+  "sampleIn": "",
+  "hint": "用long long保存累乘product与累加sum，每轮product*=i。",
+  "points": [
+   "long long",
+   "阶乘递推",
+   "溢出处理"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-028",
+  "exp": 4,
+  "title": "求1!加2!一直加到20!",
+  "source": "实验4 实验内容8",
+  "description": "编写程序求$$1!+2!+3!+\\cdots+20!$$并输出，注意结果超出int范围。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tlong long product=1;\n\tlong long sum=0;\n\tfor (int i=1;i<=20;i++) {\n\t\tproduct*=i;\n\t\tsum+=product;\n\t}\n\tprintf(\"%lld\",sum);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "2561327494111820313"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "2561327494111820313"
+   }
+  ],
+  "sampleOut": "2561327494111820313",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "2561327494111820313"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "字符分类",
+   "getchar"
+  ],
+  "input": "一行字符。",
+  "output": "四行，依次为english、space、number、other的计数。",
+  "sampleIn": "Hello 123!\n",
+  "hint": "逐字符判断ASCII范围，空格仅指字符空格。",
+  "points": [
+   "字符分类",
+   "分支判断",
+   "计数"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-029",
+  "exp": 4,
+  "title": "统计英文字母、空格、数字和其他字符",
+  "source": "实验4 实验内容9（1）",
+  "description": "输入一行字符，以回车结束，分别统计英文字母、空格、数字和其他字符个数，按指定格式输出。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint ch;\n\tint englishcnt=0;\n\tint spacecnt=0;\n\tint numbercnt=0;\n\tint othercnt=0;\n\twhile ((ch=getchar())!=EOF&&ch!='\\n') {\n\t\tif (('a'<=ch&&ch<='z')||('A'<=ch&&ch<='Z')) {\n\t\t\tenglishcnt++;\n\t\t} else if (ch==' ') {\n\t\t\tspacecnt++;\n\t\t} else if ('0'<=ch&&ch<='9') {\n\t\t\tnumbercnt++;\n\t\t} else {\n\t\t\tothercnt++;\n\t\t}\n\t}\n\t\n\tprintf(\"english=%d\\n\",englishcnt);\n\tprintf(\"space=%d\\n\",spacecnt);\n\tprintf(\"number=%d\\n\",numbercnt);\n\tprintf(\"other=%d\\n\",othercnt);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "Hello 123!\n",
+    "output": "english=5\nspace=1\nnumber=3\nother=1\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "english=0\nspace=0\nnumber=0\nother=0\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "   \n",
+    "output": "english=0\nspace=3\nnumber=0\nother=0\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "aB0 @#\n",
+    "output": "english=2\nspace=1\nnumber=1\nother=2\n"
+   },
+   {
+    "name": "测试点5",
+    "input": " @bb#c m9caa\n",
+    "output": "english=7\nspace=2\nnumber=1\nother=2\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "Z!Z0Ma!c! 1#m@MZ#@M!a @c aa\n",
+    "output": "english=13\nspace=3\nnumber=2\nother=9\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "Z1M0m0M! !bM1M@Z90#\n",
+    "output": "english=8\nspace=1\nnumber=6\nother=4\n"
+   },
+   {
+    "name": "测试点8",
+    "input": " #990bZ@aa @@1!M@0\n",
+    "output": "english=5\nspace=2\nnumber=5\nother=6\n"
+   }
+  ],
+  "sampleOut": "english=5\nspace=1\nnumber=3\nother=1\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "Hello 123!\n",
+    "output": "english=5\nspace=1\nnumber=3\nother=1\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 40$，空格仅指字符空格"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "字符分类",
+   "大小写区分"
+  ],
+  "input": "一行字符。",
+  "output": "五行，依次为upper、lower、space、number、other的计数。",
+  "sampleIn": "Hello 123!\n",
+  "hint": "先判断A至Z与a至z，再判断空格、数字，其余归为其他字符。",
+  "points": [
+   "字符分类",
+   "大小写区分"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-030",
+  "exp": 4,
+  "title": "区分大小写统计字符",
+  "source": "实验4 实验内容9（2）",
+  "description": "修改上题程序，分别统计大写字母、小写字母、空格、数字和其他字符的个数并输出。",
+  "code": "#include <stdio.h>\nint main(void) {\n    int upper=0, lower=0, space=0, number=0, other=0, ch;\n    while ((ch=getchar())!=EOF && ch!='\\n') {\n        if (ch>='A' && ch<='Z') upper++;\n        else if (ch>='a' && ch<='z') lower++;\n        else if (ch==' ') space++;\n        else if (ch>='0' && ch<='9') number++;\n        else other++;\n    }\n    printf(\"upper=%d\\nlower=%d\\nspace=%d\\nnumber=%d\\nother=%d\\n\",upper,lower,space,number,other);\n    return 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "Hello 123!\n",
+    "output": "upper=1\nlower=4\nspace=1\nnumber=3\nother=1\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "upper=0\nlower=0\nspace=0\nnumber=0\nother=0\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "ABCDEF\n",
+    "output": "upper=6\nlower=0\nspace=0\nnumber=0\nother=0\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "aB0 @#\n",
+    "output": "upper=1\nlower=1\nspace=1\nnumber=1\nother=2\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "1#cac0#c9@m @ Z c#a 0M@1MabM1bmZ@Z#1 cM1\n",
+    "output": "upper=7\nlower=12\nspace=5\nnumber=8\nother=8\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "0@m00#0c\n",
+    "output": "upper=0\nlower=2\nspace=0\nnumber=4\nother=2\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "09bb0c1MZama! @Mb#m9a0Z0\n",
+    "output": "upper=4\nlower=9\nspace=1\nnumber=7\nother=3\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "#1M@9m9bm\n",
+    "output": "upper=1\nlower=3\nspace=0\nnumber=3\nother=2\n"
+   }
+  ],
+  "sampleOut": "upper=1\nlower=4\nspace=1\nnumber=3\nother=1\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "Hello 123!\n",
+    "output": "upper=1\nlower=4\nspace=1\nnumber=3\nother=1\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 40$"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "二维数组",
+   "程序填空"
+  ],
+  "input": "无输入。",
+  "output": "先按%5d格式输出3行矩阵，再输出主对角线元素之和。",
+  "sampleIn": "",
+  "hint": "主对角线元素满足行下标等于列下标，即a[i][i]。",
+  "points": [
+   "二维数组初始化",
+   "主对角线",
+   "循环条件"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-031",
+  "exp": 5,
+  "title": "3乘3矩阵主对角线求和",
+  "source": "实验5 实验内容1（1）程序填空",
+  "description": "补全程序：输出给定3乘3矩阵并求主对角线元素之和，按样例格式输出。",
+  "code": "#include <stdio.h>\nint main()\n{\n\tint a[3][3]={{1,3,6},{7,9,11},{14,15,17}},i,j,sum=0;\n\tfor(i=0;i<3;i++) {\n\t\tfor(j=0;j<3;j++) {\n\t\t\tprintf(\"%5d\",a[i][j]);\n\t\t\t}\n\t\tprintf(\"\\n\");\n\t}\n\tfor(i=0;i<3;i++) {\n\t\tsum=sum+a[i][i];\n\t}\n\tprintf(\"主对角线元素之和为%d\\n\",sum);//结果是27\n\treturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "    1    3    6\n    7    9   11\n   14   15   17\n主对角线元素之和为27\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "    1    3    6\n    7    9   11\n   14   15   17\n主对角线元素之和为27\n"
+   }
+  ],
+  "sampleOut": "    1    3    6\n    7    9   11\n   14   15   17\n主对角线元素之和为27\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "    1    3    6\n    7    9   11\n   14   15   17\n主对角线元素之和为27\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "一维数组",
+   "递推",
+   "程序填空"
+  ],
+  "input": "无输入。",
+  "output": "12个整数，每行4个，用制表符分隔。",
+  "sampleIn": "",
+  "hint": "用递推式$f_i=f_{i-1}+f_{i-2}$计算，每输出4个换行。",
+  "points": [
+   "数组递推",
+   "输出格式控制"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-032",
+  "exp": 5,
+  "title": "Fibonacci前12个数",
+  "source": "实验5 实验内容1（2）程序填空",
+  "description": "补全程序，用数组计算Fibonacci前12个数并按每行4个数、制表符分隔的格式输出。",
+  "code": "#include <stdio.h>\nint main()\n{\n\tint i;\n\tint fib[12] = {1, 1}; /* 数组初始化*/\n\tfor ( i = 2; i < 12; i++ )\n\t{\n\t\tfib[i] = fib[i - 1] +fib[i-2];\n\t}\n\tfor ( i = 0;i<12; i++ )\n\t{\n\t\tprintf ( \"%d\\t\", fib[i] );\n\t\tif ((i+1)%4 == 0 )       /* 4个数换行*/\n\t\t{\n\t\t\tprintf(\"\\n\");\n\t\t}\n\t}\n\treturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "1\t1\t2\t3\t\n5\t8\t13\t21\t\n34\t55\t89\t144\t\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "1\t1\t2\t3\t\n5\t8\t13\t21\t\n34\t55\t89\t144\t\n"
+   }
+  ],
+  "sampleOut": "1\t1\t2\t3\t\n5\t8\t13\t21\t\n34\t55\t89\t144\t\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "1\t1\t2\t3\t\n5\t8\t13\t21\t\n34\t55\t89\t144\t\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "二维数组",
+   "最小值",
+   "交换"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出原矩阵与变换后矩阵。",
+  "sampleIn": "",
+  "hint": "逐行扫描记录最小元素列下标k，再交换a[i][0]与a[i][k]。",
+  "points": [
+   "二维数组遍历",
+   "行最小值",
+   "交换"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-033",
+  "exp": 5,
+  "title": "矩阵每行最小元素交换到第一列",
+  "source": "实验5 实验内容2",
+  "description": "对给定3乘4矩阵，找出每行最小元素并与该行第一列元素交换，输出原矩阵和变换后矩阵。",
+  "code": "#include <stdio.h>\n\nvoid swap(int *pa,int *pb) {\n\tint t;\n\tt=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tint a[3][4]={\n\t\t{5,2,8,9},\n\t\t{4,1,7,3},\n\t\t{6,0,2,1}\n\t};\n\tint i,j;\n\tprintf(\"原矩阵：\\n\");\n\tfor (i=0;i<3;i++) {\n\t\tfor (j=0;j<4;j++) {\n\t\t\tprintf(\"%-4d\",a[i][j]);\n\t\t}\n\t\tprintf(\"\\n\");\n\t}\n\tfor (i=0;i<3;i++) {\n\t\tint k=0;\n\t\tfor (j=0;j<4;j++) {\n\t\t\tif (a[i][j]<a[i][k]) {\n\t\t\t\tk=j;\n\t\t\t}\n\t\t}\n\t\tswap(&a[i][0],&a[i][k]);\n\t}\n\tprintf(\"变换后矩阵：\\n\");\n\tfor (i=0;i<3;i++) {\n\t\tfor (j=0;j<4;j++) {\n\t\t\tprintf(\"%-4d\",a[i][j]);\n\t\t}\n\t\tprintf(\"\\n\");\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "原矩阵：\n5   2   8   9   \n4   1   7   3   \n6   0   2   1   \n变换后矩阵：\n2   5   8   9   \n1   4   7   3   \n0   6   2   1   \n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "原矩阵：\n5   2   8   9   \n4   1   7   3   \n6   0   2   1   \n变换后矩阵：\n2   5   8   9   \n1   4   7   3   \n0   6   2   1   \n"
+   }
+  ],
+  "sampleOut": "原矩阵：\n5   2   8   9   \n4   1   7   3   \n6   0   2   1   \n变换后矩阵：\n2   5   8   9   \n1   4   7   3   \n0   6   2   1   \n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "原矩阵：\n5   2   8   9   \n4   1   7   3   \n6   0   2   1   \n变换后矩阵：\n2   5   8   9   \n1   4   7   3   \n0   6   2   1   \n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "选择排序",
+   "一维数组"
+  ],
+  "input": "一行10个整数。",
+  "output": "一行10个排好序的整数，格式为%-4d。",
+  "sampleIn": "45 12 89 5 33 77 21 60 8 99",
+  "hint": "每轮在未排序区间找最大值，与区间末尾交换。",
+  "points": [
+   "选择排序",
+   "数组下标",
+   "%-4d格式"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-034",
+  "exp": 5,
+  "title": "选择法对10个整数排序",
+  "source": "实验5 实验内容3",
+  "description": "输入10个整数，用选择法按升序排序后输出，每个数占4列左对齐。",
+  "code": "#include <stdio.h>\n\nvoid swap(int *pa,int *pb) {\n\tint t;\n\tt=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tint a[10];\n\tint i;\n\tfor (i=0;i<10;i++) {\n\t\tscanf(\"%d\",&a[i]);\n\t}\n\t\n\tfor (i=0;i<10;i++) {\n\t\tint max=a[0];\n\t\tint k=0;\n\t\tfor (int j=0;j<10-i;j++) {\n\t\t\tif (a[j]>max) {\n\t\t\t\tmax=a[j];\n\t\t\t\tk=j;\n\t\t\t}\n\t\t}\n\t\tswap(&a[k],&a[9-i]);\n\t}\n\t\n\tfor (i=0;i<10;i++) {\n\t\tprintf(\"%-4d\",a[i]);\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "45 12 89 5 33 77 21 60 8 99",
+    "output": "5   8   12  21  33  45  60  77  89  99  "
+   },
+   {
+    "name": "边界测试",
+    "input": "1 1 1 1 1 1 1 1 1 1",
+    "output": "1   1   1   1   1   1   1   1   1   1   "
+   },
+   {
+    "name": "测试点3",
+    "input": "-5 0 9 -3 8 2 2 7 -1 4",
+    "output": "-5  -3  -1  0   2   2   4   7   8   9   "
+   },
+   {
+    "name": "测试点4",
+    "input": "-326 -490 661 -883 629 986 -562 -271 -646 -444\n",
+    "output": "-883-646-562-490-444-326-271629 661 986 "
+   },
+   {
+    "name": "测试点5",
+    "input": "664 -908 -661 -204 -785 -49 954 664 70 -611\n",
+    "output": "-908-785-661-611-204-49 70  664 664 954 "
+   },
+   {
+    "name": "测试点6",
+    "input": "-198 -564 789 -76 124 506 -850 -761 -595 -106\n",
+    "output": "-850-761-595-564-198-106-76 124 506 789 "
+   },
+   {
+    "name": "测试点7",
+    "input": "355 -182 504 74 -402 -985 418 -409 772 -256\n",
+    "output": "-985-409-402-256-18274  355 418 504 772 "
+   },
+   {
+    "name": "测试点8",
+    "input": "-667 717 333 -953 696 610 -196 -343 276 961\n",
+    "output": "-953-667-343-196276 333 610 696 717 961 "
+   }
+  ],
+  "sampleOut": "5   8   12  21  33  45  60  77  89  99  ",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "45 12 89 5 33 77 21 60 8 99",
+    "output": "5   8   12  21  33  45  60  77  89  99  "
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|x| \\le 1000$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "折半查找",
+   "一维数组"
+  ],
+  "input": "一个整数n。",
+  "output": "找到时输出位置序号，未找到输出不在表中。",
+  "sampleIn": "14",
+  "hint": "left与right分别指向区间两端，$mid=(left+right)/2$。",
+  "points": [
+   "二分查找",
+   "边界下标",
+   "查找失败处理"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-035",
+  "exp": 5,
+  "title": "有序数组折半查找",
+  "source": "实验5 实验内容4",
+  "description": "在升序数组1,3,5,7,9,10,12,14,16,18,21,23,25,27,29中用折半查找法查找输入整数，找到输出其序号（从1开始），否则输出不在表中。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint a[15]={1,3,5,7,9,10,12,14,16,18,21,23,25,27,29};\n\tint n;\n\tscanf(\"%d\",&n);\n\t\n\tint left=0;\n\tint right=14;\n\tint isfound=0;\n\tint result;\n\t\n\twhile (left<right+1) {\n\t\tint mid=(left+right)/2;\n\t\tif (n==a[mid]) {\n\t\t\tisfound=1;\n\t\t\tresult=mid+1;\n\t\t\tbreak;\n\t\t} else if (n>a[mid]) {\n\t\t\tleft=mid+1;\n\t\t} else {\n\t\t\tright=mid-1;\n\t\t}\n\t}\n\t\n\tif (isfound) {\n\t\tprintf(\"%d\",result);\n\t} else {\n\t\tprintf(\"不在表中\");\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "14",
+    "output": "8"
+   },
+   {
+    "name": "边界测试",
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "name": "测试点3",
+    "input": "29",
+    "output": "15"
+   },
+   {
+    "name": "测试点4",
+    "input": "2",
+    "output": "不在表中"
+   },
+   {
+    "name": "测试点5",
+    "input": "0",
+    "output": "不在表中"
+   },
+   {
+    "name": "测试点6",
+    "input": "100",
+    "output": "不在表中"
+   },
+   {
+    "name": "测试点7",
+    "input": "28\n",
+    "output": "不在表中"
+   },
+   {
+    "name": "测试点8",
+    "input": "12\n",
+    "output": "7"
+   }
+  ],
+  "sampleOut": "8",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "14",
+    "output": "8"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|n| \\le 100$，数组固定$15$个元素"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "排序",
+   "数组插入"
+  ],
+  "input": "一个整数n，即待插入的数。",
+  "output": "第一行输出排序后的10个数，第二行输出插入后的11个数，空格分隔。",
+  "sampleIn": "50",
+  "hint": "可把新数放到末尾后再对11个数重新排序。",
+  "points": [
+   "冒泡排序",
+   "数组插入",
+   "有序性维护"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-036",
+  "exp": 5,
+  "title": "有序数组中插入一个整数",
+  "source": "实验5 实验内容5",
+  "description": "整型数组$a$初始为$45$、$12$、$89$、$5$、$33$、$77$、$21$、$60$、$8$、$99$。先将这$10$个数按升序排序并输出，再输入一个整数$n$插入数组，使新数组仍升序，输出插入后的$11$个数。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint a[10]={45,12,89,5,33,77,21,60,8,99};\n\tint b[11];\n\tint i,j;\n\t\n\tfor (i=0;i<10;i++) {\n\t\tfor (j=0;j<9-i;j++) {\n\t\t\tif (a[j]>a[j+1]) {\n\t\t\t\tint t=a[j];\n\t\t\t\ta[j]=a[j+1];\n\t\t\t\ta[j+1]=t;\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<10;i++) {\n\t\tprintf(\"%d\",a[i]);\n\t\tif (i==9) {\n\t\t\tprintf(\"\\n\");\n\t\t} else {\n\t\t\tprintf(\" \");\n\t\t}\n\t}\n\t\n\tint n;\n\tscanf(\"%d\",&n);\n\tfor (i=0;i<10;i++) {\n\t\tb[i]=a[i];\n\t}\n\tb[10]=n;\n\t\n\tfor (i=0;i<11;i++) {\n\t\tfor (j=0;j<10-i;j++) {\n\t\t\tif (b[j]>b[j+1]) {\n\t\t\t\tint t=b[j];\n\t\t\t\tb[j]=b[j+1];\n\t\t\t\tb[j+1]=t;\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<11;i++) {\n\t\tprintf(\"%d\",b[i]);\n\t\tif (i==10) {\n\t\t\tprintf(\"\\n\");\n\t\t} else {\n\t\t\tprintf(\" \");\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "50",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 45 50 60 77 89 99\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "1",
+    "output": "5 8 12 21 33 45 60 77 89 99\n1 5 8 12 21 33 45 60 77 89 99\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "200",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 45 60 77 89 99 200\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "8",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 8 12 21 33 45 60 77 89 99\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "-5",
+    "output": "5 8 12 21 33 45 60 77 89 99\n-5 5 8 12 21 33 45 60 77 89 99\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "34\n",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 34 45 60 77 89 99\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "16\n",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 16 21 33 45 60 77 89 99\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "53\n",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 45 53 60 77 89 99\n"
+   }
+  ],
+  "sampleOut": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 45 50 60 77 89 99\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "50",
+    "output": "5 8 12 21 33 45 60 77 89 99\n5 8 12 21 33 45 50 60 77 89 99\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$-100 \\le n \\le 200$，初始数组固定$10$个元素"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "程序改错",
+   "函数",
+   "实数除法"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出The result is 0.536389。",
+  "sampleIn": "",
+  "hint": "形参需声明类型，$\\frac{1}{i*i}$为整数除法应写成$1.0/(i*i)$，循环到$i\\le m$，函数应返回$y$。",
+  "points": [
+   "函数形参",
+   "整数除法陷阱",
+   " double返回值"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-037",
+  "exp": 6,
+  "title": "函数公式计算（程序改错）",
+  "source": "实验6 实验内容1（1）",
+  "description": "改正给定fun函数中的错误，使$fun(m)$计算$$1-\\frac{1}{2^2}-\\frac{1}{3^2}-\\cdots-\\frac{1}{m^2}$$（$m=5$时输出$0.536389$），按样例格式输出。",
+  "code": "#include <stdio.h>\n\ndouble fun(int m) {\n\tdouble y=1.0;\n\tint i;\n\tfor (i=2;i<=m;i++) {\n\t\ty-=1.0/(i*i);\n\t}\n\treturn y;\n}\n\nint main() {\n\tint n=5;\n\tprintf(\"\\nThe result is %lf\\n\",fun(n));\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "\nThe result is 0.536389\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "\nThe result is 0.536389\n"
+   }
+  ],
+  "sampleOut": "\nThe result is 0.536389\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "\nThe result is 0.536389\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "函数调用",
+   "程序阅读"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行，两个整数以英文逗号和空格分隔。",
+  "sampleIn": "",
+  "hint": "$s=f(2)$得$5$，$f(s)$得$8$，注意输出格式中的分隔符。",
+  "points": [
+   "函数值传递",
+   "printf求值顺序"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-038",
+  "exp": 6,
+  "title": "函数调用顺序程序输出",
+  "source": "实验6 实验内容1（2）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint f(int m) {\n\tint k=2;\n\tk++;\n\treturn k+m;\n}\n\nint main() {\n\tint s;\n\ts=f(2);\n\tprintf(\"%d, %d\\n\", s, f(s));\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5, 8\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "5, 8\n"
+   }
+  ],
+  "sampleOut": "5, 8\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "5, 8\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "static变量",
+   "局部变量的生命周期"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行。",
+  "sampleIn": "",
+  "hint": "static int c只在首次调用时初始化为3，之后在三次调用间保持累加。",
+  "points": [
+   "static局部变量",
+   "自动变量b",
+   "多次调用"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-039",
+  "exp": 6,
+  "title": "static局部变量程序输出",
+  "source": "实验6 实验内容1（3）",
+  "description": "分析含static局部变量的程序运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint f(int a) {\n\tint b=0;\n\tstatic int c=3;\n\tb=b+1;\n\tc=c+1;\n\treturn (a+b+c);\n}\n\nint main() {\n\tint a=2,i;\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%d  \",f(a));\n\t}\n\tprintf(\"\\n\");\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "7  8  9  \n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "7  8  9  \n"
+   }
+  ],
+  "sampleOut": "7  8  9  \n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "7  8  9  \n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "函数实参",
+   "程序阅读"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行。",
+  "sampleIn": "",
+  "hint": "$a+b=3$，$b+c=5$，$c+a=4$，代入$M(x,y,z)=x \\times y+z$。",
+  "points": [
+   "表达式作实参",
+   "函数调用"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-040",
+  "exp": 6,
+  "title": "函数实参求值程序输出",
+  "source": "实验6 实验内容1（4）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint M(int x,int y,int z)\n{\n\tint p;\n\tp=x*y+z;\n\treturn (p);\n}\n\nint main() {\n\tint a=1,b=2,c=3;\n\tprintf(\"%d\\n\",M(a+b,b+c,c+a));\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "19\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "19\n"
+   }
+  ],
+  "sampleOut": "19\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "19\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "函数",
+   "素数判断"
+  ],
+  "input": "一个整数x。",
+  "output": "是素数输出yes，否则输出no。",
+  "sampleIn": "7",
+  "hint": "1及非正数不是素数，循环判断到i*i<=x。",
+  "points": [
+   "函数封装",
+   "素数判定",
+   "特殊值1"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-041",
+  "exp": 6,
+  "title": "函数判素数",
+  "source": "实验6 实验内容2",
+  "description": "编写函数判断整数是否为素数，主函数输入一个整数，是素数输出yes，否则输出no。",
+  "code": "#include <stdio.h>\n\nint isPrime(int x) {\n\tint ret=1;\n\tfor (int i=2;i*i<=x;i++) {\n\t\tif (x%i==0) {\n\t\t\tret=0;\n\t\t\tbreak;\n\t\t}\n\t}\n\tif (x==1) {\n\t\tret=0;\n\t}\n\treturn ret;\n}\n\nint main(void) {\n\tint x;\n\tscanf(\"%d\",&x);\n\t\n\tif (isPrime(x)==1) {\n\t\tprintf(\"yes\\n\");\n\t} else {\n\t\tprintf(\"no\\n\");\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "7",
+    "output": "yes\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "1",
+    "output": "no\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "2",
+    "output": "yes\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "0",
+    "output": "yes\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "-7",
+    "output": "yes\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "97",
+    "output": "yes\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "101\n",
+    "output": "yes\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "11\n",
+    "output": "yes\n"
+   }
+  ],
+  "sampleOut": "yes\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "7",
+    "output": "yes\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|x| \\le 1000$，$1$与非正数不是素数"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "函数",
+   "字符串",
+   "字符分类"
+  ],
+  "input": "一行字符。",
+  "output": "四行，依次为letter、num、space、other的计数。",
+  "sampleIn": "ab 12!@\n",
+  "hint": "函数通过指针参数回传四个计数结果，或用结构体返回。",
+  "points": [
+   "字符串遍历",
+   "指针作输出参数",
+   "字符分类"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-042",
+  "exp": 6,
+  "title": "函数统计字符串字符类别",
+  "source": "实验6 实验内容3",
+  "description": "由实参传入一个字符串，编写函数统计其中字母、数字、空格和其他字符个数，按指定格式输出。",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid f(char* a,int length,int *pletter,int *pnum,int *pspace,int *pother) {\n\tint i=0;\n\tfor (i=0;i<length;i++) {\n\t\tint x=a[i];\n\t\tif ((x>='a'&&x<='z')||(x>='A'&&x<='Z')) {\n\t\t\t(*pletter)++;\n\t\t} else if (x>='0'&&x<='9') {\n\t\t\t(*pnum)++;\n\t\t} else if (x==' ') {\n\t\t\t(*pspace)++;\n\t\t} else {\n\t\t\t(*pother)++;\n\t\t}\n\t}\n}\n\nint main() {\n\tchar a[101]={0};\n\tint i=0;\n\tchar ch;\n\twhile ((ch=getchar())!='\\n'&&ch!=EOF) {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\t\n\tint length=strlen(a);\n\tint letter=0,num=0,space=0,other=0;\n\tf(a,length,&letter,&num,&space,&other);\n\tprintf(\"letter=%d\\n\",letter);\n\tprintf(\"num=%d\\n\",num);\n\tprintf(\"space=%d\\n\",space);\n\tprintf(\"other=%d\\n\",other);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "ab 12!@\n",
+    "output": "letter=2\nnum=2\nspace=1\nother=2\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "letter=0\nnum=0\nspace=0\nother=0\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "   \n",
+    "output": "letter=0\nnum=0\nspace=3\nother=0\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "123456\n",
+    "output": "letter=0\nnum=6\nspace=0\nother=0\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "Zc@cZ# # @c99##19Z0Z9mm! acMZm1m @\n",
+    "output": "letter=15\nnum=7\nspace=4\nother=8\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "a09ZZm #@9cZab9cM@0@90@@b\n",
+    "output": "letter=11\nnum=7\nspace=1\nother=6\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "!#mZ1#c!a1b99 9 9\n",
+    "output": "letter=5\nnum=6\nspace=2\nother=4\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "0mb@m!!bM@aab9!!!ZMc!#m@9\n",
+    "output": "letter=12\nnum=3\nspace=0\nother=10\n"
+   }
+  ],
+  "sampleOut": "letter=2\nnum=2\nspace=1\nother=2\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "ab 12!@\n",
+    "output": "letter=2\nnum=2\nspace=1\nother=2\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 40$"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "二维数组",
+   "函数",
+   "平均分"
+  ],
+  "input": "50个整数，按行依次为10个学生各5门课成绩。",
+  "output": "先输出10行学生平均分，再输出5行课程平均分，最后输出最高分对应学生和课程序号。",
+  "sampleIn": "90 85 88 92 90 50 60 40 70 80 85 85 85 85 85 95 92 88 90 95 70 70 70 70 70 60 60 60 60 60 80 80 80 80 80 100 100 100 100 100 55 55 55 55 55 75 75 75 75 75\n",
+  "hint": "定义avg、max等函数，注意输出格式中中文标签与序号从1开始。",
+  "points": [
+   "二维数组作参数",
+   "函数分工",
+   "二维最值"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-043",
+  "exp": 6,
+  "title": "10名学生5门课成绩统计",
+  "source": "实验6 实验内容4",
+  "description": "输入10个学生各5门课的成绩，分别用函数求每个学生平均分（保留两位小数）、每门课平均分（保留两位小数），以及最高分对应的学生序号和课程序号。",
+  "code": "#include <stdio.h>\n\ndouble avg(int b[],int length) {\n\tdouble ret=0;\n\tfor (int i=0;i<length;i++) {\n\t\tif (b[i]!=-1) {\n\t\t\tret+=b[i];\n\t\t} else {\n\t\t\tbreak;\n\t\t}\n\t}\n\tret/=length;\n\treturn ret;\n}\n\nvoid reset(int b[],int length) {\n\tfor (int i=0;i<length;i++) {\n\t\tb[i]=-1;\n\t}\n}\n\nvoid max(int a[10][5],int *pmaxstudent,int *pmaxclass) {\n\t*pmaxstudent=0;\n\t*pmaxclass=0;\n\tfor (int i=0;i<10;i++) {\n\t\tfor (int j=0;j<5;j++) {\n\t\t\tif (a[i][j]>a[*pmaxstudent][*pmaxclass]) {\n\t\t\t\t*pmaxstudent=i;\n\t\t\t\t*pmaxclass=j;\n\t\t\t}\n\t\t}\n\t}\n}\n\nint main(void) {\n\tint a[10][5];\n\tint i,j;\n\tfor (i=0;i<10;i++) {\n\t\tfor (j=0;j<5;j++) {\n\t\t\tscanf(\"%d\",&a[i][j]);\n\t\t}\n\t}\n\tint b[10];\n\tint length=5;\n\tfor (i=0;i<10;i++) {\n\t\treset(b,length);\n\t\tfor (j=0;j<5;j++) {\n\t\t\tb[j]=a[i][j];\n\t\t}\n\t\tprintf(\"第%d个学生的平均分为%.2f\\n\",i+1,avg(b,length));\n\t}\n\t\n\tlength=10;\n\tfor (i=0;i<5;i++) {\n\t\treset(b,length);\n\t\tfor (j=0;j<10;j++) {\n\t\t\tb[j]=a[j][i];\n\t\t}\n\t\tprintf(\"第%d门课的平均分为%.2f\\n\",i+1,avg(b,length));\n\t}\n\t\n\tint maxstudent,maxclass;\n\tmax(a,&maxstudent,&maxclass);\n\tprintf(\"最高分数对应学生和课程分别为%d %d\",maxstudent+1,maxclass+1);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "90 85 88 92 90 50 60 40 70 80 85 85 85 85 85 95 92 88 90 95 70 70 70 70 70 60 60 60 60 60 80 80 80 80 80 100 100 100 100 100 55 55 55 55 55 75 75 75 75 75\n",
+    "output": "第1个学生的平均分为89.00\n第2个学生的平均分为60.00\n第3个学生的平均分为85.00\n第4个学生的平均分为92.00\n第5个学生的平均分为70.00\n第6个学生的平均分为60.00\n第7个学生的平均分为80.00\n第8个学生的平均分为100.00\n第9个学生的平均分为55.00\n第10个学生的平均分为75.00\n第1门课的平均分为76.00\n第2门课的平均分为76.20\n第3门课的平均分为74.10\n第4门课的平均分为77.70\n第5门课的平均分为79.00\n最高分数对应学生和课程分别为8 1"
+   },
+   {
+    "name": "边界测试",
+    "input": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 \n",
+    "output": "第1个学生的平均分为100.00\n第2个学生的平均分为100.00\n第3个学生的平均分为100.00\n第4个学生的平均分为100.00\n第5个学生的平均分为100.00\n第6个学生的平均分为100.00\n第7个学生的平均分为100.00\n第8个学生的平均分为100.00\n第9个学生的平均分为100.00\n第10个学生的平均分为100.00\n第1门课的平均分为100.00\n第2门课的平均分为100.00\n第3门课的平均分为100.00\n第4门课的平均分为100.00\n第5门课的平均分为100.00\n最高分数对应学生和课程分别为1 1"
+   },
+   {
+    "name": "测试点3",
+    "input": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 \n",
+    "output": "第1个学生的平均分为0.00\n第2个学生的平均分为0.00\n第3个学生的平均分为0.00\n第4个学生的平均分为0.00\n第5个学生的平均分为0.00\n第6个学生的平均分为0.00\n第7个学生的平均分为0.00\n第8个学生的平均分为0.00\n第9个学生的平均分为0.00\n第10个学生的平均分为0.00\n第1门课的平均分为0.00\n第2门课的平均分为0.00\n第3门课的平均分为0.00\n第4门课的平均分为0.00\n第5门课的平均分为0.00\n最高分数对应学生和课程分别为1 1"
+   },
+   {
+    "name": "测试点4",
+    "input": "76 38 85 73 32 27 9 100 60 83 89 65 53 33 73 100 21 55 99 20 79 45 97 74 99 10 97 74 46 91 69 55 63 84 6 85 48 20 91 40 32 74 73 1 49 41 12 64 76 52\n",
+    "output": "第1个学生的平均分为60.80\n第2个学生的平均分为55.80\n第3个学生的平均分为62.60\n第4个学生的平均分为59.00\n第5个学生的平均分为78.80\n第6个学生的平均分为63.60\n第7个学生的平均分为55.40\n第8个学生的平均分为56.80\n第9个学生的平均分为45.80\n第10个学生的平均分为49.00\n第1门课的平均分为60.80\n第2门课的平均分为46.40\n第3门课的平均分为68.40\n第4门课的平均分为63.70\n第5门课的平均分为54.50\n最高分数对应学生和课程分别为2 3"
+   },
+   {
+    "name": "测试点5",
+    "input": "60 29 62 50 79 90 62 37 74 43 70 87 64 78 95 86 93 39 9 42 68 44 75 38 96 52 88 43 71 7 49 8 45 31 27 57 2 81 26 90 96 1 13 73 0 78 23 100 65 11\n",
+    "output": "第1个学生的平均分为56.00\n第2个学生的平均分为61.20\n第3个学生的平均分为78.80\n第4个学生的平均分为53.80\n第5个学生的平均分为64.20\n第6个学生的平均分为52.20\n第7个学生的平均分为32.00\n第8个学生的平均分为51.20\n第9个学生的平均分为36.60\n第10个学生的平均分为55.40\n第1门课的平均分为70.60\n第2门课的平均分为43.70\n第3门课的平均分为55.90\n第4门课的平均分为51.50\n第5门课的平均分为49.00\n最高分数对应学生和课程分别为10 3"
+   },
+   {
+    "name": "测试点6",
+    "input": "99 62 12 38 14 33 51 1 78 76 38 24 29 59 20 46 53 11 76 18 100 11 71 62 20 78 74 61 40 69 40 6 55 67 13 75 35 7 89 92 88 38 71 86 62 63 97 31 46 90\n",
+    "output": "第1个学生的平均分为45.00\n第2个学生的平均分为47.80\n第3个学生的平均分为34.00\n第4个学生的平均分为40.80\n第5个学生的平均分为52.80\n第6个学生的平均分为64.40\n第7个学生的平均分为36.20\n第8个学生的平均分为59.60\n第9个学生的平均分为69.00\n第10个学生的平均分为65.40\n第1门课的平均分为66.00\n第2门课的平均分为45.10\n第3门课的平均分为34.90\n第4门课的平均分为64.10\n第5门课的平均分为47.40\n最高分数对应学生和课程分别为5 1"
+   },
+   {
+    "name": "测试点7",
+    "input": "9 67 0 7 56 63 19 52 4 96 24 61 62 25 95 22 77 78 60 42 57 33 84 78 4 18 25 32 5 16 45 8 65 49 64 56 46 57 92 43 83 10 12 43 26 64 40 49 86 58\n",
+    "output": "第1个学生的平均分为27.80\n第2个学生的平均分为46.80\n第3个学生的平均分为53.40\n第4个学生的平均分为55.80\n第5个学生的平均分为51.20\n第6个学生的平均分为19.20\n第7个学生的平均分为46.20\n第8个学生的平均分为58.80\n第9个学生的平均分为34.80\n第10个学生的平均分为59.40\n第1门课的平均分为44.10\n第2门课的平均分为38.60\n第3门课的平均分为49.10\n第4门课的平均分为44.90\n第5门课的平均分为50.00\n最高分数对应学生和课程分别为2 5"
+   },
+   {
+    "name": "测试点8",
+    "input": "79 19 57 30 15 71 26 57 85 58 23 75 95 55 12 44 85 4 34 85 9 30 12 55 24 40 9 42 47 12 29 50 9 81 64 73 10 37 23 11 86 69 7 23 25 88 42 84 19 36\n",
+    "output": "第1个学生的平均分为40.00\n第2个学生的平均分为59.40\n第3个学生的平均分为52.00\n第4个学生的平均分为50.40\n第5个学生的平均分为26.00\n第6个学生的平均分为30.00\n第7个学生的平均分为46.60\n第8个学生的平均分为30.80\n第9个学生的平均分为42.00\n第10个学生的平均分为53.80\n第1门课的平均分为54.20\n第2门课的平均分为41.50\n第3门课的平均分为40.40\n第4门课的平均分为45.20\n第5门课的平均分为34.20\n最高分数对应学生和课程分别为3 3"
+   },
+   {
+    "name": "测试点9",
+    "input": "23 86 39 0 61 39 73 26 11 87 35 45 54 53 3 24 64 9 5 27 33 32 14 56 78 41 4 43 25 55 34 54 26 64 33 30 59 50 58 52 3 74 56 0 16 89 53 23 13 64\n",
+    "output": "第1个学生的平均分为41.80\n第2个学生的平均分为47.20\n第3个学生的平均分为38.00\n第4个学生的平均分为25.80\n第5个学生的平均分为42.60\n第6个学生的平均分为33.60\n第7个学生的平均分为42.20\n第8个学生的平均分为49.80\n第9个学生的平均分为29.80\n第10个学生的平均分为48.40\n第1门课的平均分为35.10\n第2门课的平均分为54.40\n第3门课的平均分为34.00\n第4门课的平均分为28.50\n第5门课的平均分为47.60\n最高分数对应学生和课程分别为10 1"
+   },
+   {
+    "name": "测试点10",
+    "input": "10 9 21 49 86 26 39 59 19 82 36 69 21 21 98 65 56 43 37 55 15 35 13 19 26 85 87 41 95 40 76 2 11 7 37 55 25 21 31 43 22 21 1 34 34 95 1 50 35 51\n",
+    "output": "第1个学生的平均分为35.00\n第2个学生的平均分为45.00\n第3个学生的平均分为49.00\n第4个学生的平均分为51.20\n第5个学生的平均分为21.60\n第6个学生的平均分为69.60\n第7个学生的平均分为26.60\n第8个学生的平均分为35.00\n第9个学生的平均分为22.40\n第10个学生的平均分为46.40\n第1门课的平均分为48.50\n第2门课的平均分为34.40\n第3门课的平均分为28.10\n第4门课的平均分为34.70\n第5门课的平均分为55.20\n最高分数对应学生和课程分别为3 5"
+   },
+   {
+    "name": "测试点11",
+    "input": "88 8 87 41 94 34 46 46 61 97 51 78 64 57 83 54 66 27 63 6 30 84 57 10 6 41 55 14 40 97 24 24 10 92 5 96 46 5 56 87 39 72 99 23 41 21 7 80 72 15\n",
+    "output": "第1个学生的平均分为63.60\n第2个学生的平均分为56.80\n第3个学生的平均分为66.60\n第4个学生的平均分为43.20\n第5个学生的平均分为37.40\n第6个学生的平均分为49.40\n第7个学生的平均分为31.00\n第8个学生的平均分为58.00\n第9个学生的平均分为54.80\n第10个学生的平均分为39.00\n第1门课的平均分为47.80\n第2门课的平均分为48.60\n第3门课的平均分为48.90\n第4门课的平均分为51.50\n第5门课的平均分为53.10\n最高分数对应学生和课程分别为9 3"
+   },
+   {
+    "name": "测试点12",
+    "input": "62 19 75 76 93 31 73 60 16 12 25 27 45 13 54 21 72 34 4 73 70 34 68 65 5 100 8 31 12 3 33 44 76 51 80 23 30 43 24 45 62 8 40 89 97 33 73 47 92 13\n",
+    "output": "第1个学生的平均分为65.00\n第2个学生的平均分为38.40\n第3个学生的平均分为32.80\n第4个学生的平均分为40.80\n第5个学生的平均分为48.40\n第6个学生的平均分为30.80\n第7个学生的平均分为56.80\n第8个学生的平均分为33.00\n第9个学生的平均分为59.20\n第10个学生的平均分为51.60\n第1门课的平均分为46.00\n第2门课的平均分为38.80\n第3门课的平均分为51.90\n第4门课的平均分为44.20\n第5门课的平均分为47.50\n最高分数对应学生和课程分别为6 1"
+   }
+  ],
+  "sampleOut": "第1个学生的平均分为89.00\n第2个学生的平均分为60.00\n第3个学生的平均分为85.00\n第4个学生的平均分为92.00\n第5个学生的平均分为70.00\n第6个学生的平均分为60.00\n第7个学生的平均分为80.00\n第8个学生的平均分为100.00\n第9个学生的平均分为55.00\n第10个学生的平均分为75.00\n第1门课的平均分为76.00\n第2门课的平均分为76.20\n第3门课的平均分为74.10\n第4门课的平均分为77.70\n第5门课的平均分为79.00\n最高分数对应学生和课程分别为8 1",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "90 85 88 92 90 50 60 40 70 80 85 85 85 85 85 95 92 88 90 95 70 70 70 70 70 60 60 60 60 60 80 80 80 80 80 100 100 100 100 100 55 55 55 55 55 75 75 75 75 75\n",
+    "output": "第1个学生的平均分为89.00\n第2个学生的平均分为60.00\n第3个学生的平均分为85.00\n第4个学生的平均分为92.00\n第5个学生的平均分为70.00\n第6个学生的平均分为60.00\n第7个学生的平均分为80.00\n第8个学生的平均分为100.00\n第9个学生的平均分为55.00\n第10个学生的平均分为75.00\n第1门课的平均分为76.00\n第2门课的平均分为76.20\n第3门课的平均分为74.10\n第4门课的平均分为77.70\n第5门课的平均分为79.00\n最高分数对应学生和课程分别为8 1"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$0 \\le score \\le 100$，平均分保留两位小数，序号从$1$开始"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "宏定义",
+   "值交换"
+  ],
+  "input": "一行两个整数a、b。",
+  "output": "两行，分别为交换前与交换后的a、b值。",
+  "sampleIn": "3 7",
+  "hint": "宏体用花括号包裹多条语句，避免展开后破坏if结构。",
+  "points": [
+   "#define带参宏",
+   "宏展开",
+   "交换算法"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-044",
+  "exp": 6,
+  "title": "带参数宏交换两数",
+  "source": "实验6 实验内容5",
+  "description": "定义带参数的宏实现两个变量值互换，输入两个整数，输出交换前与交换后的值。",
+  "code": "#include <stdio.h>\n\n#define SWAP(x,y) {int temp=x;x=y;y=temp;}\n\nint main(void) {\n\tint a,b;\n\tscanf(\"%d %d\",&a,&b);\n\tprintf(\"a=%d b=%d\\n\",a,b);\n\tSWAP(a,b);\n\tprintf(\"a=%d b=%d\\n\",a,b);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3 7",
+    "output": "a=3 b=7\na=7 b=3\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "-5 0",
+    "output": "a=-5 b=0\na=0 b=-5\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "9 9",
+    "output": "a=9 b=9\na=9 b=9\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-506 -318\n",
+    "output": "a=-506 b=-318\na=-318 b=-506\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "322 570\n",
+    "output": "a=322 b=570\na=570 b=322\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "-442 842\n",
+    "output": "a=-442 b=842\na=842 b=-442\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "309 325\n",
+    "output": "a=309 b=325\na=325 b=309\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "-568 -574\n",
+    "output": "a=-568 b=-574\na=-574 b=-568\n"
+   }
+  ],
+  "sampleOut": "a=3 b=7\na=7 b=3\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3 7",
+    "output": "a=3 b=7\na=7 b=3\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|a|$、$|b| \\le 1000$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "程序改错",
+   "指针",
+   "scanf"
+  ],
+  "input": "两个整数，以英文逗号分隔，如3,4。",
+  "output": "三行：提示语与输入内容同一行，随后两行分别输出a,b与*p,*q。",
+  "sampleIn": "3,4",
+  "hint": "应写p=&a、q=&b，输出指针所指值用*p、*q而不是p、q。",
+  "points": [
+   "指针赋值",
+   "解引用",
+   "scanf格式逗号"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-045",
+  "exp": 7,
+  "title": "指针输入输出（程序改错）",
+  "source": "实验7 实验1（1）",
+  "description": "改正给定指针程序中的错误，用指针变量p、q分别指向a、b，输入形如3,4的两个整数（逗号分隔），按样例格式输出a、b与*p、*q。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint a,b;\n\tint *p,*q;\n\tp=&a;\n\tq=&b;\n\tprintf(\"请输入两个整数:\");\n\tscanf(\"%d,%d\",p,q);\n\tprintf(\"%d,%d\\n\",a,b);\n\tprintf(\"%d,%d\\n\",*p,*q);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3,4",
+    "output": "请输入两个整数:3,4\n3,4\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "-1,0",
+    "output": "请输入两个整数:-1,0\n-1,0\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "100,200",
+    "output": "请输入两个整数:100,200\n100,200\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-667,-119\n",
+    "output": "请输入两个整数:-667,-119\n-667,-119\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "493,-791\n",
+    "output": "请输入两个整数:493,-791\n493,-791\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "479,258\n",
+    "output": "请输入两个整数:479,258\n479,258\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "555,-973\n",
+    "output": "请输入两个整数:555,-973\n555,-973\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "-992,-340\n",
+    "output": "请输入两个整数:-992,-340\n-992,-340\n"
+   }
+  ],
+  "sampleOut": "请输入两个整数:3,4\n3,4\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3,4",
+    "output": "请输入两个整数:3,4\n3,4\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|a|$、$|b| \\le 1000$"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "指针",
+   "程序阅读"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行。",
+  "sampleIn": "",
+  "hint": "p=&a后a=*p+b即a=a+b=20，*p随a一同变化。",
+  "points": [
+   "指针与变量关联",
+   "解引用"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-046",
+  "exp": 7,
+  "title": "指针指向变量运算程序输出",
+  "source": "实验7 实验1（2）",
+  "description": "分析给定指针程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint *p,a=15,b=5;\n\tp=&a;\n\ta=*p+b;\n\tprintf(\"a=%d,%d\\n\",a,*p);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "a=20,20\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "a=20,20\n"
+   }
+  ],
+  "sampleOut": "a=20,20\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "a=20,20\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "指针参数",
+   "static变量"
+  ],
+  "input": "无输入。",
+  "output": "按样例逐行输出k的值。",
+  "sampleIn": "",
+  "hint": "主循环i从0到4，每次把&i传入sub，static t累加*p。",
+  "points": [
+   "指针形参",
+   "static局部变量的持续性"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-047",
+  "exp": 7,
+  "title": "函数内static与指针参数程序输出",
+  "source": "实验7 实验1（3）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint sub(int *p);\n\nint main(void) {\n\tint i,k;\n\tfor (i=0;i<5;i++) {\n\t\tk=sub(&i);\n\t\tprintf(\"k=%d\\n\",k);\n\t}\n\t\n\treturn 0;\n}\n\nint sub(int *p) {\n\tstatic int t=0;\n\tt=*p+t;\n\treturn t;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "k=0\nk=1\nk=3\nk=6\nk=10\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "k=0\nk=1\nk=3\nk=6\nk=10\n"
+   }
+  ],
+  "sampleOut": "k=0\nk=1\nk=3\nk=6\nk=10\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "k=0\nk=1\nk=3\nk=6\nk=10\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "数组指针",
+   "指针偏移"
+  ],
+  "input": "无输入。",
+  "output": "按样例输出一行。",
+  "sampleIn": "",
+  "hint": "*(p+4)+=3修改a[4]，输出*p即a[0]，*(p+3)即a[3]。",
+  "points": [
+   "指针偏移",
+   "数组元素访问"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-048",
+  "exp": 7,
+  "title": "数组指针偏移修改程序输出",
+  "source": "实验7 实验1（4）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint a[]={1,2,3,4,5,6};\n\tint *p;\n\tp=a;\n\t*(p+4)+=3;\n\tprintf(\"n1=%d,n2=%d\\n\",*p,*(p+3));\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "n1=1,n2=4\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "n1=1,n2=4\n"
+   }
+  ],
+  "sampleOut": "n1=1,n2=4\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "n1=1,n2=4\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "指针自增",
+   "前后缀运算符"
+  ],
+  "input": "无输入。",
+  "output": "按样例逐行输出4个整数。",
+  "sampleIn": "",
+  "hint": "区分*p++、*++p与(*++p)++的求值顺序。",
+  "points": [
+   "前缀与后缀自增",
+   "运算符优先级"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-049",
+  "exp": 7,
+  "title": "指针自增与后缀自增程序输出",
+  "source": "实验7 实验1（5）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include <stdio.h>\n\nint main() {\n\tint a[]={2,4,6,8,10};\n\tint *p=a;\n\tprintf(\"%d\\n\",(*p++));\n\tprintf(\"%d\\n\",(*++p));\n\tprintf(\"%d\\n\",(*++p)++);\n\tprintf(\"%d\\n\",*p);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "2\n6\n8\n9\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "2\n6\n8\n9\n"
+   }
+  ],
+  "sampleOut": "2\n6\n8\n9\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "2\n6\n8\n9\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "字符指针",
+   "strcpy",
+   "strlen"
+  ],
+  "input": "无输入。",
+  "output": "按样例逐行输出字符串与最后的长度。",
+  "sampleIn": "",
+  "hint": "pb从b1+4向前移动，依次复制从ef、cdef到abcdef的子串。",
+  "points": [
+   "字符数组与指针",
+   "strcpy",
+   "puts",
+   "strlen"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-050",
+  "exp": 7,
+  "title": "字符指针与strcpy程序输出",
+  "source": "实验7 实验1（6）",
+  "description": "分析给定程序的运行结果，编写C程序输出相同内容。",
+  "code": "#include  <stdio.h>\n#include  <string.h>\nint main()  \n{  \nchar  b1[8]=\"abcdef\",b2[8],*pb=b1+4;\nwhile (--pb>=b1){\n   strcpy(b2,pb);puts(b2);\n}\nprintf(\"%d\\n\",strlen(b2)); \nreturn 0;\n}\n",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "def\ncdef\nbcdef\nabcdef\n6\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "def\ncdef\nbcdef\nabcdef\n6\n"
+   }
+  ],
+  "sampleOut": "def\ncdef\nbcdef\nabcdef\n6\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "def\ncdef\nbcdef\nabcdef\n6\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "指针",
+   "交换",
+   "函数"
+  ],
+  "input": "一行三个整数x、y、z。",
+  "output": "两行，第一行为原x、y、z，第二行为变换后的x、y、z，均以空格分隔。",
+  "sampleIn": "1 2 3",
+  "hint": "可借助交换函数swap(int*,int*)完成两次交换。",
+  "points": [
+   "指针作函数参数",
+   "三次轮换",
+   "值交换"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-051",
+  "exp": 7,
+  "title": "用指针循环交换三个整数",
+  "source": "实验7 实验2",
+  "description": "输入三个整数x、y、z，设置三个指针变量p1、p2、p3分别指向它们，通过指针使原来x的值给y、y的值给z、z的值给x，输出变换前后的x、y、z。",
+  "code": "#include <stdio.h>\n\nint swap(int *pa,int *pb) {\n\tint t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main() {\n\tint x,y,z;\n\tint *p1=&x;\n\tint *p2=&y;\n\tint *p3=&z;\n\tscanf(\"%d %d %d\",p1,p2,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\tswap(p1,p2);\n\tswap(p1,p3);\n\tprintf(\"%d %d %d\\n\",x,y,z);\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "1 2 3",
+    "output": "1 2 3\n3 1 2\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "-1 -2 -3",
+    "output": "-1 -2 -3\n-3 -1 -2\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "5 5 5",
+    "output": "5 5 5\n5 5 5\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-830 512 -697\n",
+    "output": "-830 512 -697\n-697 -830 512\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "647 -892 234\n",
+    "output": "647 -892 234\n234 647 -892\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "-451 201 106\n",
+    "output": "-451 201 106\n106 -451 201\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "-371 -350 449\n",
+    "output": "-371 -350 449\n449 -371 -350\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "558 549 298\n",
+    "output": "558 549 298\n298 558 549\n"
+   }
+  ],
+  "sampleOut": "1 2 3\n3 1 2\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "1 2 3",
+    "output": "1 2 3\n3 1 2\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|x|$、$|y|$、$|z| \\le 1000$"
+ },
+ {
+  "difficulty": "入门",
+  "tags": [
+   "指针",
+   "排序"
+  ],
+  "input": "一行三个整数。",
+  "output": "升序排列的三个整数，空格分隔。",
+  "sampleIn": "3 1 2",
+  "hint": "可用指针交换两数完成冒泡比较。",
+  "points": [
+   "比较交换",
+   "指针参数"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-052",
+  "exp": 7,
+  "title": "三个整数升序输出",
+  "source": "实验7 实验内容3（整数）",
+  "description": "输入3个整数，按由小到大的顺序输出，空格分隔，末尾换行。",
+  "code": "#include <stdio.h>\n\nvoid swap(int *pa, int *pb) {\n\tint t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tint a[3];\n\tint i,j;\n\tfor (i=0;i<3;i++) {\n\t\tscanf(\"%d\",&a[i]);\n\t}\n\tfor (i=0;i<2;i++) {\n\t\tfor (j=i+1;j<3;j++) {\n\t\t\tif (a[i]>a[j]) {\n\t\t\t\tswap(&a[i],&a[j]);\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%d\",a[i]);\n\t\tif (i==2) {\n\t\t\tprintf(\"\\n\");\n\t\t} else {\n\t\t\tprintf(\" \");\n\t\t}\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3 1 2",
+    "output": "1 2 3\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "-5 0 5",
+    "output": "-5 0 5\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "7 7 7",
+    "output": "7 7 7\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-988 512 -985\n",
+    "output": "-988 -985 512\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "-419 761 416\n",
+    "output": "-419 416 761\n"
+   }
+  ],
+  "sampleOut": "1 2 3\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3 1 2",
+    "output": "1 2 3\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|x| \\le 1000$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "字符串指针",
+   "strcmp"
+  ],
+  "input": "一行三个不含空格的字符串。",
+  "output": "三行，按字典序升序排列。",
+  "sampleIn": "banana apple cherry\n",
+  "hint": "用strcmp比较字符串，交换字符指针变量。",
+  "points": [
+   "strcmp",
+   "指针数组",
+   "字符串排序"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-053",
+  "exp": 7,
+  "title": "三个字符串升序输出",
+  "source": "实验7 实验内容3（字符串）",
+  "description": "输入3个不含空格的字符串，按字典序升序输出，每行一个。",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid swap(char **pa,char **pb) {\n\tchar *t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nint main(void) {\n\tchar s[3][101];\n\tchar *str[3];\n\tint i,j;\n\tfor (i=0;i<3;i++) {\n\t\tstr[i]=s[i];\n\t\tscanf(\"%s\",str[i]);\n\t}\n\tfor (i=0;i<2;i++) {\n\t\tfor (j=i+1;j<3;j++) {\n\t\t\tif (strcmp(str[i],str[j])>0) {\n\t\t\t\tswap(&str[i],&str[j]);\n\t\t\t}\n\t\t}\n\t}\n\t\n\tfor (i=0;i<3;i++) {\n\t\tprintf(\"%s\\n\",str[i]);\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "banana apple cherry\n",
+    "output": "apple\nbanana\ncherry\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "z a m\n",
+    "output": "a\nm\nz\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "cat car dog\n",
+    "output": "car\ncat\ndog\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "zoo cat cherry\n",
+    "output": "cat\ncherry\nzoo\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "dog ABD apple\n",
+    "output": "ABD\napple\ndog\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "banana cat zoo\n",
+    "output": "banana\ncat\nzoo\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "cherry cherry apple\n",
+    "output": "apple\ncherry\ncherry\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "Bear Bear xyz\n",
+    "output": "Bear\nBear\nxyz\n"
+   }
+  ],
+  "sampleOut": "apple\nbanana\ncherry\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "banana apple cherry\n",
+    "output": "apple\nbanana\ncherry\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 10$，按字典序比较"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "二维数组",
+   "指针",
+   "矩阵转置"
+  ],
+  "input": "9个整数，按行输入3乘3矩阵。",
+  "output": "3行，每行3个整数，空格分隔。",
+  "sampleIn": "1 2 3 4 5 6 7 8 9",
+  "hint": "以数组名作函数实参，只交换主对角线一侧的元素。",
+  "points": [
+   "数组名作参数",
+   "矩阵转置",
+   "下标交换"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-054",
+  "exp": 7,
+  "title": "3乘3矩阵转置",
+  "source": "实验7 实验内容4",
+  "description": "输入3乘3矩阵的9个整数，用函数实现矩阵转置，在主函数中输出转置后的矩阵，每行三个整数空格分隔。",
+  "code": "#include <stdio.h>\n\nvoid swap(int *pa,int *pb) {\n\tint t=*pa;\n\t*pa=*pb;\n\t*pb=t;\n}\n\nvoid transpose(int m[][3],int xlength) {\n\tfor (int i=0;i<xlength;i++) {\n\t\tfor (int j=0;j<i;j++) {\n\t\t\tswap(&m[i][j],&m[j][i]);\n\t\t}\n\t}\n}\n\nint main() {\n\tint m[3][3];\n\tint i,j;\n\tfor (i=0;i<3;i++) {\n\t\tfor (j=0;j<3;j++) {\n\t\t\tscanf(\"%d\",&m[i][j]);\n\t\t}\n\t}\n\ttranspose(m,3);\n\tfor (i=0;i<3;i++) {\n\t\tfor (j=0;j<3;j++) {\n\t\t\tprintf(\"%d\",m[i][j]);\n\t\t\tif (j==2) {\n\t\t\t\tprintf(\"\\n\");\n\t\t\t} else {\n\t\t\t\tprintf(\" \");\n\t\t\t}\n\t\t}\n\t}\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "1 2 3 4 5 6 7 8 9",
+    "output": "1 4 7\n2 5 8\n3 6 9\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "0 0 0 0 0 0 0 0 0",
+    "output": "0 0 0\n0 0 0\n0 0 0\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "-1 -2 -3 4 5 6 7 8 9",
+    "output": "-1 4 7\n-2 5 8\n-3 6 9\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "-19 -92 1 -31 37 24 68 -8 20\n",
+    "output": "-19 -31 68\n-92 37 -8\n1 24 20\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "-98 72 -24 -16 19 36 -72 -45 -50\n",
+    "output": "-98 -16 -72\n72 19 -45\n-24 36 -50\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "2 6 82 92 45 89 69 -6 80\n",
+    "output": "2 92 69\n6 45 -6\n82 89 80\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "-96 -39 -10 64 -29 92 45 32 -93\n",
+    "output": "-96 64 45\n-39 -29 32\n-10 92 -93\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "-63 -91 34 71 12 -93 20 47 78\n",
+    "output": "-63 71 20\n-91 12 47\n34 -93 78\n"
+   }
+  ],
+  "sampleOut": "1 4 7\n2 5 8\n3 6 9\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "1 2 3 4 5 6 7 8 9",
+    "output": "1 4 7\n2 5 8\n3 6 9\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$|x| \\le 100$，空格分隔"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "函数",
+   "二维数组",
+   "指针"
+  ],
+  "input": "无输入。",
+  "output": "按样例格式输出第一门课平均分、不及格学生与优秀学生信息。",
+  "sampleIn": "",
+  "hint": "用指针处理二维数组，平均分保留一位小数。",
+  "points": [
+   "多函数分工",
+   "平均分计算",
+   "条件筛选"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-055",
+  "exp": 7,
+  "title": "4名学生5门课成绩分析",
+  "source": "实验7 实验内容5",
+  "description": "4个学生各5门课成绩已知（见样例）。分别用3个函数完成：①求第一门课平均分；②找出不及格（成绩$<60$）课程数超过$2$门的学生，输出其学号、全部成绩与平均分；③找出平均分$\\ge90$或全部$5$门课程成绩$>85$的学生，输出其学号。",
+  "code": "#include <stdio.h>\n\ndouble firstavg(int stu[4][6]){\n\tdouble ret=0;\n\tfor (int i=0;i<4;i++) {\n\t\tret+=stu[i][1];\n\t}\n\tret/=4;\n\treturn ret;\n}\n\ndouble stuavg(int stu[4][6],int student) {\n\tdouble ret=0;\n\tfor (int i=1;i<6;i++) {\n\t\tret+=stu[student][i];\n\t}\n\tret/=5;\n\treturn ret;\n}\n\nvoid printstu(int stu[4][6],int i) {\n\tprintf(\"学号：%d，成绩：%d %d %d %d %d，平均分：%.1f\\n\",stu[i][0],\n\tstu[i][1],stu[i][2],stu[i][3],stu[i][4],stu[i][5],stuavg(stu,i));\n}\n\nvoid findtwoF(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tint cnt=0;\n\t\tfor (j=1;j<6;j++) {\n\t\t\tif (stu[i][j]<60) {\n\t\t\t\tcnt++;\n\t\t\t}\n\t\t}\n\t\tif (cnt>2) {\n\t\t\tprintstu(stu,i);\n\t\t}\n\t}\n}\n\nvoid findexcellent(int stu[4][6]) {\n\tint i,j;\n\tfor (i=0;i<4;i++) {\n\t\tif (stuavg(stu,i)>=90) {\n\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\tcontinue;\n\t\t} else {\n\t\t\tint flag=1;\n\t\t\tfor (j=1;j<6;j++) {\n\t\t\t\tif (stu[i][j]<=85) {\n\t\t\t\t\tflag=0;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (flag) {\n\t\t\t\tprintf(\"学生：%d\\n\",stu[i][0]);\n\t\t\t}\n\t\t}\n\t}\n}\n\nint main() {\n\tint stu[4][6]={{1,90,85,88,92,90},\n\t{2,50,60,40,70,80},{3,85,85,85,85,85},\n\t{4,95,92,88,90,95}};\n\t\n\tprintf(\"第一门课平均分为：%.1f\\n\",firstavg(stu));\n\tprintf(\"大于2门课程不及格的学生：\\n\");\n\tfindtwoF(stu);\n\tprintf(\"平均分大于90或全部成绩大于85的学生：\\n\");\n\tfindexcellent(stu);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "\n",
+    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+   }
+  ],
+  "sampleOut": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "第一门课平均分为：80.0\n大于2门课程不及格的学生：\n平均分大于90或全部成绩大于85的学生：\n学生：4\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "固定输出，不涉及外部数据范围"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "结构体",
+   "结构体数组",
+   "函数"
+  ],
+  "input": "5组数据，每组依次为学号、姓名及3门课成绩。",
+  "output": "按样例格式输出每位学生数据、总平均分与最高分学生数据。",
+  "sampleIn": "1 zhang 80 90 70 2 li 95 95 95 3 wang 60 70 65 4 zhao 88 92 90 5 sun 75 80 85\n",
+  "hint": "结构体数组中保存三科成绩，遍历累加求总成绩与总平均分。",
+  "points": [
+   "结构体类型定义",
+   "结构体数组",
+   "函数传参"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-056",
+  "exp": 8,
+  "title": "5名学生成绩结构体统计",
+  "source": "实验8 实验内容1",
+  "description": "有5个学生，每人含学号、姓名、三门课成绩。用input、average、max等函数输入并计算每人总成绩、平均成绩、三门课总平均分，并输出总成绩最高的学生数据。",
+  "code": "#include <stdio.h>\n\n#define STUNUM 5\n#define SUBJECTNUM 3\n\ntypedef struct {\n\tint id;\n\tchar name[20];\n\tint score[SUBJECTNUM];\n} Student;\n\nvoid input(Student arr[]) {\n\tint i,j;\n\tfor (i=0;i<STUNUM;i++) {\n\t\tprintf(\"请输入第%d名学生的学号、姓名和%d门课成绩：\",i+1,SUBJECTNUM);\n\t\tscanf(\"%d\",&arr[i].id);\n\t\tscanf(\"%19s\",arr[i].name);\n\t\tfor (j=0;j<SUBJECTNUM;j++) {\n \t\t\tscanf(\"%d\",&arr[i].score[j]);\n\t\t}\t\n\t}\n}\n\nvoid average(Student arr[],double avg[]) {\n\tint i,j;\n\tfor (i=0;i<STUNUM;i++) {\n\t\tfor (j=0;j<SUBJECTNUM;j++) {\n\t\t\tavg[i]+=arr[i].score[j];\n\t\t}\n\t}\n\tfor (i=0;i<STUNUM;i++) {\n\t\tavg[i]/=SUBJECTNUM;\n\t}\n}\n\nint max(int totalscore[]) {\n\tint i;\n\tint ret=0;\n\tfor (i=1;i<STUNUM;i++) {\n\t\tif (totalscore[i]>totalscore[ret]) {\n\t\t\tret=i;\n\t\t}\n\t}\n\treturn ret;\n}\n\nint main(void) {\n\tStudent arr[STUNUM];\n\tdouble avg[STUNUM];\n\tint totalscore[STUNUM];\n\tint i,j;\n\t\n\tinput(arr);\n\t\n\tfor (i=0;i<STUNUM;i++) {\n\t\tavg[i]=0;\n\t}\n\t\n\tfor (i=0;i<STUNUM;i++) {\n\t\ttotalscore[i]=0;\n\t\tfor (j=0;j<SUBJECTNUM;j++) {\n\t\t\ttotalscore[i]+=arr[i].score[j];\n\t\t}\n\t}\n\t\n\taverage(arr,avg);\n\t\n\tint maxstudent=max(totalscore);\n\t\n\tdouble alltotalavg=0;\n\tfor (i=0;i<STUNUM;i++) {\n\t\talltotalavg+=totalscore[i];\n\t}\n\talltotalavg/=(STUNUM*SUBJECTNUM);\n\t\n\tfor (i=0;i<STUNUM;i++) {\n\t\tprintf(\"第%d名学生的数据：\\n\",i+1);\n\t\tprintf(\"学号：%d\\n\",arr[i].id);\n\t\tprintf(\"姓名：%s\\n\",arr[i].name);\n\t\tfor (j=0;j<SUBJECTNUM;j++) {\n\t\t\tprintf(\"第%d门课成绩：%d\\n\",j+1,arr[i].score[j]);\n\t\t}\n\t\tprintf(\"总成绩：%d\\n\",totalscore[i]);\n\t\tprintf(\"平均成绩：%.2f\\n\",avg[i]);\n\t\tprintf(\"------\\n\");\n\t}\n\t\n\tprintf(\"总平均分：%.2f\\n\",alltotalavg);\n\t\n\tprintf(\"最高分学生%d的数据：\\n\",maxstudent+1);\n\ti=maxstudent;\n\tprintf(\"第%d名学生的数据：\\n\",i+1);\n\tprintf(\"学号：%d\\n\",arr[i].id);\n\tprintf(\"姓名：%s\\n\",arr[i].name);\n\tfor (j=0;j<SUBJECTNUM;j++) {\n\t\tprintf(\"第%d门课成绩：%d\\n\",j+1,arr[i].score[j]);\n\t}\n\tprintf(\"总成绩：%d\\n\",totalscore[i]);\n\tprintf(\"平均成绩：%f\\n\",avg[i]);\n\tprintf(\"------\\n\");\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "1 zhang 80 90 70 2 li 95 95 95 3 wang 60 70 65 4 zhao 88 92 90 5 sun 75 80 85\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1\n姓名：zhang\n第1门课成绩：80\n第2门课成绩：90\n第3门课成绩：70\n总成绩：240\n平均成绩：80.00\n------\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.00\n------\n第3名学生的数据：\n学号：3\n姓名：wang\n第1门课成绩：60\n第2门课成绩：70\n第3门课成绩：65\n总成绩：195\n平均成绩：65.00\n------\n第4名学生的数据：\n学号：4\n姓名：zhao\n第1门课成绩：88\n第2门课成绩：92\n第3门课成绩：90\n总成绩：270\n平均成绩：90.00\n------\n第5名学生的数据：\n学号：5\n姓名：sun\n第1门课成绩：75\n第2门课成绩：80\n第3门课成绩：85\n总成绩：240\n平均成绩：80.00\n------\n总平均分：82.00\n最高分学生2的数据：\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.000000\n------\n"
+   },
+   {
+    "name": "边界测试",
+    "input": "1 A 100 100 100 2 B 100 100 100 3 C 100 100 100 4 D 100 100 100 5 E 100 100 100\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1\n姓名：A\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.00\n------\n第2名学生的数据：\n学号：2\n姓名：B\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.00\n------\n第3名学生的数据：\n学号：3\n姓名：C\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.00\n------\n第4名学生的数据：\n学号：4\n姓名：D\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.00\n------\n第5名学生的数据：\n学号：5\n姓名：E\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.00\n------\n总平均分：100.00\n最高分学生1的数据：\n第1名学生的数据：\n学号：1\n姓名：A\n第1门课成绩：100\n第2门课成绩：100\n第3门课成绩：100\n总成绩：300\n平均成绩：100.000000\n------\n"
+   },
+   {
+    "name": "测试点3",
+    "input": "1 A 0 0 0 2 B 1 2 3 3 C 10 20 30 4 D 40 50 60 5 E 70 80 90\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1\n姓名：A\n第1门课成绩：0\n第2门课成绩：0\n第3门课成绩：0\n总成绩：0\n平均成绩：0.00\n------\n第2名学生的数据：\n学号：2\n姓名：B\n第1门课成绩：1\n第2门课成绩：2\n第3门课成绩：3\n总成绩：6\n平均成绩：2.00\n------\n第3名学生的数据：\n学号：3\n姓名：C\n第1门课成绩：10\n第2门课成绩：20\n第3门课成绩：30\n总成绩：60\n平均成绩：20.00\n------\n第4名学生的数据：\n学号：4\n姓名：D\n第1门课成绩：40\n第2门课成绩：50\n第3门课成绩：60\n总成绩：150\n平均成绩：50.00\n------\n第5名学生的数据：\n学号：5\n姓名：E\n第1门课成绩：70\n第2门课成绩：80\n第3门课成绩：90\n总成绩：240\n平均成绩：80.00\n------\n总平均分：30.40\n最高分学生5的数据：\n第5名学生的数据：\n学号：5\n姓名：E\n第1门课成绩：70\n第2门课成绩：80\n第3门课成绩：90\n总成绩：240\n平均成绩：80.000000\n------\n"
+   },
+   {
+    "name": "测试点4",
+    "input": "299 wang 36 24 50\n7104 li 16 63 77\n601 wu 21 83 84\n4219 sun 36 2 41\n1392 zhang 65 69 24\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：299\n姓名：wang\n第1门课成绩：36\n第2门课成绩：24\n第3门课成绩：50\n总成绩：110\n平均成绩：36.67\n------\n第2名学生的数据：\n学号：7104\n姓名：li\n第1门课成绩：16\n第2门课成绩：63\n第3门课成绩：77\n总成绩：156\n平均成绩：52.00\n------\n第3名学生的数据：\n学号：601\n姓名：wu\n第1门课成绩：21\n第2门课成绩：83\n第3门课成绩：84\n总成绩：188\n平均成绩：62.67\n------\n第4名学生的数据：\n学号：4219\n姓名：sun\n第1门课成绩：36\n第2门课成绩：2\n第3门课成绩：41\n总成绩：79\n平均成绩：26.33\n------\n第5名学生的数据：\n学号：1392\n姓名：zhang\n第1门课成绩：65\n第2门课成绩：69\n第3门课成绩：24\n总成绩：158\n平均成绩：52.67\n------\n总平均分：46.07\n最高分学生3的数据：\n第3名学生的数据：\n学号：601\n姓名：wu\n第1门课成绩：21\n第2门课成绩：83\n第3门课成绩：84\n总成绩：188\n平均成绩：62.666667\n------\n"
+   },
+   {
+    "name": "测试点5",
+    "input": "89 sun 16 48 0\n3432 zhao 85 88 2\n8233 chen 84 54 56\n877 wu 70 41 9\n4388 liu 100 16 62\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：89\n姓名：sun\n第1门课成绩：16\n第2门课成绩：48\n第3门课成绩：0\n总成绩：64\n平均成绩：21.33\n------\n第2名学生的数据：\n学号：3432\n姓名：zhao\n第1门课成绩：85\n第2门课成绩：88\n第3门课成绩：2\n总成绩：175\n平均成绩：58.33\n------\n第3名学生的数据：\n学号：8233\n姓名：chen\n第1门课成绩：84\n第2门课成绩：54\n第3门课成绩：56\n总成绩：194\n平均成绩：64.67\n------\n第4名学生的数据：\n学号：877\n姓名：wu\n第1门课成绩：70\n第2门课成绩：41\n第3门课成绩：9\n总成绩：120\n平均成绩：40.00\n------\n第5名学生的数据：\n学号：4388\n姓名：liu\n第1门课成绩：100\n第2门课成绩：16\n第3门课成绩：62\n总成绩：178\n平均成绩：59.33\n------\n总平均分：48.73\n最高分学生3的数据：\n第3名学生的数据：\n学号：8233\n姓名：chen\n第1门课成绩：84\n第2门课成绩：54\n第3门课成绩：56\n总成绩：194\n平均成绩：64.666667\n------\n"
+   },
+   {
+    "name": "测试点6",
+    "input": "1109 wang 17 53 46\n7171 zhao 10 85 87\n1563 li 50 31 66\n2861 wu 64 6 78\n5021 wu 60 40 33\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1109\n姓名：wang\n第1门课成绩：17\n第2门课成绩：53\n第3门课成绩：46\n总成绩：116\n平均成绩：38.67\n------\n第2名学生的数据：\n学号：7171\n姓名：zhao\n第1门课成绩：10\n第2门课成绩：85\n第3门课成绩：87\n总成绩：182\n平均成绩：60.67\n------\n第3名学生的数据：\n学号：1563\n姓名：li\n第1门课成绩：50\n第2门课成绩：31\n第3门课成绩：66\n总成绩：147\n平均成绩：49.00\n------\n第4名学生的数据：\n学号：2861\n姓名：wu\n第1门课成绩：64\n第2门课成绩：6\n第3门课成绩：78\n总成绩：148\n平均成绩：49.33\n------\n第5名学生的数据：\n学号：5021\n姓名：wu\n第1门课成绩：60\n第2门课成绩：40\n第3门课成绩：33\n总成绩：133\n平均成绩：44.33\n------\n总平均分：48.40\n最高分学生2的数据：\n第2名学生的数据：\n学号：7171\n姓名：zhao\n第1门课成绩：10\n第2门课成绩：85\n第3门课成绩：87\n总成绩：182\n平均成绩：60.666667\n------\n"
+   },
+   {
+    "name": "测试点7",
+    "input": "3542 zhao 52 33 47\n1872 liu 74 18 34\n7210 zhang 2 91 6\n7307 chen 81 83 41\n1124 liu 1 98 30\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：3542\n姓名：zhao\n第1门课成绩：52\n第2门课成绩：33\n第3门课成绩：47\n总成绩：132\n平均成绩：44.00\n------\n第2名学生的数据：\n学号：1872\n姓名：liu\n第1门课成绩：74\n第2门课成绩：18\n第3门课成绩：34\n总成绩：126\n平均成绩：42.00\n------\n第3名学生的数据：\n学号：7210\n姓名：zhang\n第1门课成绩：2\n第2门课成绩：91\n第3门课成绩：6\n总成绩：99\n平均成绩：33.00\n------\n第4名学生的数据：\n学号：7307\n姓名：chen\n第1门课成绩：81\n第2门课成绩：83\n第3门课成绩：41\n总成绩：205\n平均成绩：68.33\n------\n第5名学生的数据：\n学号：1124\n姓名：liu\n第1门课成绩：1\n第2门课成绩：98\n第3门课成绩：30\n总成绩：129\n平均成绩：43.00\n------\n总平均分：46.07\n最高分学生4的数据：\n第4名学生的数据：\n学号：7307\n姓名：chen\n第1门课成绩：81\n第2门课成绩：83\n第3门课成绩：41\n总成绩：205\n平均成绩：68.333333\n------\n"
+   },
+   {
+    "name": "测试点8",
+    "input": "6852 zhao 86 69 81\n2797 sun 30 86 69\n157 chen 26 59 36\n1223 sun 44 25 46\n2569 zhang 23 78 75\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：6852\n姓名：zhao\n第1门课成绩：86\n第2门课成绩：69\n第3门课成绩：81\n总成绩：236\n平均成绩：78.67\n------\n第2名学生的数据：\n学号：2797\n姓名：sun\n第1门课成绩：30\n第2门课成绩：86\n第3门课成绩：69\n总成绩：185\n平均成绩：61.67\n------\n第3名学生的数据：\n学号：157\n姓名：chen\n第1门课成绩：26\n第2门课成绩：59\n第3门课成绩：36\n总成绩：121\n平均成绩：40.33\n------\n第4名学生的数据：\n学号：1223\n姓名：sun\n第1门课成绩：44\n第2门课成绩：25\n第3门课成绩：46\n总成绩：115\n平均成绩：38.33\n------\n第5名学生的数据：\n学号：2569\n姓名：zhang\n第1门课成绩：23\n第2门课成绩：78\n第3门课成绩：75\n总成绩：176\n平均成绩：58.67\n------\n总平均分：55.53\n最高分学生1的数据：\n第1名学生的数据：\n学号：6852\n姓名：zhao\n第1门课成绩：86\n第2门课成绩：69\n第3门课成绩：81\n总成绩：236\n平均成绩：78.666667\n------\n"
+   },
+   {
+    "name": "测试点9",
+    "input": "5240 wu 76 52 61\n8856 wu 90 71 28\n8498 wang 16 91 54\n2306 chen 7 43 78\n6270 liu 14 94 88\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：5240\n姓名：wu\n第1门课成绩：76\n第2门课成绩：52\n第3门课成绩：61\n总成绩：189\n平均成绩：63.00\n------\n第2名学生的数据：\n学号：8856\n姓名：wu\n第1门课成绩：90\n第2门课成绩：71\n第3门课成绩：28\n总成绩：189\n平均成绩：63.00\n------\n第3名学生的数据：\n学号：8498\n姓名：wang\n第1门课成绩：16\n第2门课成绩：91\n第3门课成绩：54\n总成绩：161\n平均成绩：53.67\n------\n第4名学生的数据：\n学号：2306\n姓名：chen\n第1门课成绩：7\n第2门课成绩：43\n第3门课成绩：78\n总成绩：128\n平均成绩：42.67\n------\n第5名学生的数据：\n学号：6270\n姓名：liu\n第1门课成绩：14\n第2门课成绩：94\n第3门课成绩：88\n总成绩：196\n平均成绩：65.33\n------\n总平均分：57.53\n最高分学生5的数据：\n第5名学生的数据：\n学号：6270\n姓名：liu\n第1门课成绩：14\n第2门课成绩：94\n第3门课成绩：88\n总成绩：196\n平均成绩：65.333333\n------\n"
+   },
+   {
+    "name": "测试点10",
+    "input": "5297 zhang 35 47 72\n9780 li 99 10 77\n6644 chen 20 20 95\n4473 sun 0 71 24\n3789 sun 65 55 94\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：5297\n姓名：zhang\n第1门课成绩：35\n第2门课成绩：47\n第3门课成绩：72\n总成绩：154\n平均成绩：51.33\n------\n第2名学生的数据：\n学号：9780\n姓名：li\n第1门课成绩：99\n第2门课成绩：10\n第3门课成绩：77\n总成绩：186\n平均成绩：62.00\n------\n第3名学生的数据：\n学号：6644\n姓名：chen\n第1门课成绩：20\n第2门课成绩：20\n第3门课成绩：95\n总成绩：135\n平均成绩：45.00\n------\n第4名学生的数据：\n学号：4473\n姓名：sun\n第1门课成绩：0\n第2门课成绩：71\n第3门课成绩：24\n总成绩：95\n平均成绩：31.67\n------\n第5名学生的数据：\n学号：3789\n姓名：sun\n第1门课成绩：65\n第2门课成绩：55\n第3门课成绩：94\n总成绩：214\n平均成绩：71.33\n------\n总平均分：52.27\n最高分学生5的数据：\n第5名学生的数据：\n学号：3789\n姓名：sun\n第1门课成绩：65\n第2门课成绩：55\n第3门课成绩：94\n总成绩：214\n平均成绩：71.333333\n------\n"
+   },
+   {
+    "name": "测试点11",
+    "input": "6074 zhao 97 73 56\n5994 sun 28 36 34\n4809 zhang 64 72 29\n4298 zhang 95 56 18\n8379 sun 69 47 39\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：6074\n姓名：zhao\n第1门课成绩：97\n第2门课成绩：73\n第3门课成绩：56\n总成绩：226\n平均成绩：75.33\n------\n第2名学生的数据：\n学号：5994\n姓名：sun\n第1门课成绩：28\n第2门课成绩：36\n第3门课成绩：34\n总成绩：98\n平均成绩：32.67\n------\n第3名学生的数据：\n学号：4809\n姓名：zhang\n第1门课成绩：64\n第2门课成绩：72\n第3门课成绩：29\n总成绩：165\n平均成绩：55.00\n------\n第4名学生的数据：\n学号：4298\n姓名：zhang\n第1门课成绩：95\n第2门课成绩：56\n第3门课成绩：18\n总成绩：169\n平均成绩：56.33\n------\n第5名学生的数据：\n学号：8379\n姓名：sun\n第1门课成绩：69\n第2门课成绩：47\n第3门课成绩：39\n总成绩：155\n平均成绩：51.67\n------\n总平均分：54.20\n最高分学生1的数据：\n第1名学生的数据：\n学号：6074\n姓名：zhao\n第1门课成绩：97\n第2门课成绩：73\n第3门课成绩：56\n总成绩：226\n平均成绩：75.333333\n------\n"
+   },
+   {
+    "name": "测试点12",
+    "input": "6462 wang 88 36 60\n1655 liu 63 63 23\n3284 zhang 2 79 6\n3045 zhao 12 90 45\n4899 liu 66 25 56\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：6462\n姓名：wang\n第1门课成绩：88\n第2门课成绩：36\n第3门课成绩：60\n总成绩：184\n平均成绩：61.33\n------\n第2名学生的数据：\n学号：1655\n姓名：liu\n第1门课成绩：63\n第2门课成绩：63\n第3门课成绩：23\n总成绩：149\n平均成绩：49.67\n------\n第3名学生的数据：\n学号：3284\n姓名：zhang\n第1门课成绩：2\n第2门课成绩：79\n第3门课成绩：6\n总成绩：87\n平均成绩：29.00\n------\n第4名学生的数据：\n学号：3045\n姓名：zhao\n第1门课成绩：12\n第2门课成绩：90\n第3门课成绩：45\n总成绩：147\n平均成绩：49.00\n------\n第5名学生的数据：\n学号：4899\n姓名：liu\n第1门课成绩：66\n第2门课成绩：25\n第3门课成绩：56\n总成绩：147\n平均成绩：49.00\n------\n总平均分：47.60\n最高分学生1的数据：\n第1名学生的数据：\n学号：6462\n姓名：wang\n第1门课成绩：88\n第2门课成绩：36\n第3门课成绩：60\n总成绩：184\n平均成绩：61.333333\n------\n"
+   }
+  ],
+  "sampleOut": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1\n姓名：zhang\n第1门课成绩：80\n第2门课成绩：90\n第3门课成绩：70\n总成绩：240\n平均成绩：80.00\n------\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.00\n------\n第3名学生的数据：\n学号：3\n姓名：wang\n第1门课成绩：60\n第2门课成绩：70\n第3门课成绩：65\n总成绩：195\n平均成绩：65.00\n------\n第4名学生的数据：\n学号：4\n姓名：zhao\n第1门课成绩：88\n第2门课成绩：92\n第3门课成绩：90\n总成绩：270\n平均成绩：90.00\n------\n第5名学生的数据：\n学号：5\n姓名：sun\n第1门课成绩：75\n第2门课成绩：80\n第3门课成绩：85\n总成绩：240\n平均成绩：80.00\n------\n总平均分：82.00\n最高分学生2的数据：\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.000000\n------\n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "1 zhang 80 90 70 2 li 95 95 95 3 wang 60 70 65 4 zhao 88 92 90 5 sun 75 80 85\n",
+    "output": "请输入第1名学生的学号、姓名和3门课成绩：请输入第2名学生的学号、姓名和3门课成绩：请输入第3名学生的学号、姓名和3门课成绩：请输入第4名学生的学号、姓名和3门课成绩：请输入第5名学生的学号、姓名和3门课成绩：第1名学生的数据：\n学号：1\n姓名：zhang\n第1门课成绩：80\n第2门课成绩：90\n第3门课成绩：70\n总成绩：240\n平均成绩：80.00\n------\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.00\n------\n第3名学生的数据：\n学号：3\n姓名：wang\n第1门课成绩：60\n第2门课成绩：70\n第3门课成绩：65\n总成绩：195\n平均成绩：65.00\n------\n第4名学生的数据：\n学号：4\n姓名：zhao\n第1门课成绩：88\n第2门课成绩：92\n第3门课成绩：90\n总成绩：270\n平均成绩：90.00\n------\n第5名学生的数据：\n学号：5\n姓名：sun\n第1门课成绩：75\n第2门课成绩：80\n第3门课成绩：85\n总成绩：240\n平均成绩：80.00\n------\n总平均分：82.00\n最高分学生2的数据：\n第2名学生的数据：\n学号：2\n姓名：li\n第1门课成绩：95\n第2门课成绩：95\n第3门课成绩：95\n总成绩：285\n平均成绩：95.000000\n------\n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "姓名不含空格，成绩满足$0 \\le x \\le 100$"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "链表",
+   "动态内存",
+   "结构体"
+  ],
+  "input": "第一行学生人数n，随后n行依次为学号、姓名、性别、年龄，最后一行一个待删除年龄。",
+  "output": "按样例格式输出删除前后的链表。",
+  "sampleIn": "3\n1001 zhang M 18\n1002 li F 20\n1003 wang M 20\n20\n",
+  "hint": "用malloc建结点，删除时注意头结点与中间结点的不同处理并free释放。",
+  "points": [
+   "链表建立",
+   "指定值删除",
+   "malloc与free"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-057",
+  "exp": 8,
+  "title": "链表按年龄删除结点",
+  "source": "实验8 实验内容2",
+  "description": "建立学生链表，每个结点含学号、姓名、性别、年龄。先输入学生人数与各结点数据，再输入要删除的年龄，删除链表中所有年龄等于该值的结点并输出删除前后链表。",
+  "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Student {\n\tchar id[20];\n\tchar name[20];\n\tchar sex[20];\n\tint age;\n\tstruct Student *next;\n} Student;\n\nStudent *createnode(char id[],char name[],char sex[],int age) {\n\tStudent *node=(Student*)malloc(sizeof(Student));\n\tif (node==NULL) {\n\t\tprintf(\"内存申请失败！\\n\");\n\t\texit(1);\n\t}\n\tstrcpy(node->id,id);\n\tstrcpy(node->name,name);\n\tstrcpy(node->sex,sex);\n\tnode->age=age;\n\tnode->next=NULL;\n\treturn node;\n}\n\nStudent *insertnode(Student *head,char id[],char name[],char sex[],int age) {\n\tStudent *node=createnode(id,name,sex,age);\n\tif (head==NULL) {\n\t\treturn node;\n\t} else {\n\t\tStudent *p=head;\n\t\twhile ((p->next)!=NULL) {\n\t\t\tp=p->next;\n\t\t}\n\t\tp->next=node;\n\t}\n\treturn head;\n}\n\nvoid printnode(Student *head) {\n\tStudent *p=head;\n\tprintf(\"%-10s%-10s%-10s%-10s\\n\",\"学号\",\"姓名\",\"性别\",\"年龄\");\n\twhile (p!=NULL) {\n\t\tprintf(\"%-10s%-10s%-10s%-10d\\n\",p->id,p->name,p->sex,p->age);\n\t\tp=p->next;\n\t}\n}\n\nStudent *deletenode(Student *head,int deleteage) {\n\tStudent *prev=NULL;\n\tStudent *cur=head;\n\t\n\twhile (cur!=NULL) {\n\t\tif (cur->age==deleteage) {\n\t\t\tif (prev==NULL) {\n\t\t\t\thead=cur->next;\n\t\t\t\tfree(cur);\n\t\t\t\tcur=head;\n\t\t\t} else {\n\t\t\t\tprev->next=cur->next;\n\t\t\t\tfree(cur);\n\t\t\t\tcur=prev->next;\n\t\t\t}\n\t\t} else {\n\t\t\tprev=cur;\n\t\t\tcur=cur->next;\n\t\t}\n\t}\n\t\n\treturn head;\n}\n\nvoid freenode(Student *head) {\n\tStudent *p=head;\n\tStudent *temp=NULL;\n\twhile (p!=NULL) {\n\t\ttemp=p->next;\n\t\tfree(p);\n\t\tp=temp;\n\t}\n}\n\nint main(void) {\n\tStudent *head=NULL;\n\tint n;\n\tint deleteage;\n\tprintf(\"请输入学生人数：\");\n\tscanf(\"%d\",&n);\n\t\n\tStudent temp;\n\t\n\tfor (int i=0;i<n;i++) {\n\t\tprintf(\"请输入第%d名学生的数据：\",i+1);\n\t\tprintf(\"\\n学号：\");\n\t\tscanf(\"%19s\",temp.id);\n\t\tprintf(\"\\n姓名：\");\n\t\tscanf(\"%19s\",temp.name);\n\t\tprintf(\"\\n性别：\");\n\t\tscanf(\"%19s\",temp.sex);\n\t\tprintf(\"\\n年龄：\");\n\t\tscanf(\"%d\",&temp.age);\n\t\thead=insertnode(head,temp.id,temp.name,temp.sex,temp.age);\n\t}\n\t\n\tprintnode(head);\n\t\n\tprintf(\"请输入需要删除的年龄：\");\n\tscanf(\"%d\",&deleteage);\n\t\n\thead=deletenode(head,deleteage);\n\t\n\tprintf(\"删除后的链表：\\n\");\n\tprintnode(head);\n\t\n\tfreenode(head);\n\thead=NULL;\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "3\n1001 zhang M 18\n1002 li F 20\n1003 wang M 20\n20\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1001      zhang     M         18        \n1002      li        F         20        \n1003      wang      M         20        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n1001      zhang     M         18        \n"
+   },
+   {
+    "name": "边界测试",
+    "input": "1\n1001 zhang M 18\n18\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1001      zhang     M         18        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n"
+   },
+   {
+    "name": "测试点3",
+    "input": "2\n1001 zhang M 18\n1002 li F 19\n25\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1001      zhang     M         18        \n1002      li        F         19        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n1001      zhang     M         18        \n1002      li        F         19        \n"
+   },
+   {
+    "name": "测试点4",
+    "input": "1\n2111 zhang M 18\n21\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n2111      zhang     M         18        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n2111      zhang     M         18        \n"
+   },
+   {
+    "name": "测试点5",
+    "input": "4\n8216 zhang F 23\n1960 li F 23\n6466 wang F 21\n2870 zhao F 17\n34\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第4名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n8216      zhang     F         23        \n1960      li        F         23        \n6466      wang      F         21        \n2870      zhao      F         17        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n8216      zhang     F         23        \n1960      li        F         23        \n6466      wang      F         21        \n2870      zhao      F         17        \n"
+   },
+   {
+    "name": "测试点6",
+    "input": "5\n4333 zhang F 18\n9105 zhao F 16\n3125 zhao M 18\n7931 sun F 18\n7015 zhao M 19\n17\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第4名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第5名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n4333      zhang     F         18        \n9105      zhao      F         16        \n3125      zhao      M         18        \n7931      sun       F         18        \n7015      zhao      M         19        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n4333      zhang     F         18        \n9105      zhao      F         16        \n3125      zhao      M         18        \n7931      sun       F         18        \n7015      zhao      M         19        \n"
+   },
+   {
+    "name": "测试点7",
+    "input": "5\n1234 wang M 24\n6498 sun F 22\n2290 li M 16\n7135 zhang M 20\n3507 li F 16\n21\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第4名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第5名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1234      wang      M         24        \n6498      sun       F         22        \n2290      li        M         16        \n7135      zhang     M         20        \n3507      li        F         16        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n1234      wang      M         24        \n6498      sun       F         22        \n2290      li        M         16        \n7135      zhang     M         20        \n3507      li        F         16        \n"
+   },
+   {
+    "name": "测试点8",
+    "input": "5\n9034 zhang F 21\n2313 li F 22\n4186 zhang M 19\n7553 sun M 23\n1984 sun M 24\n31\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第4名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第5名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n9034      zhang     F         21        \n2313      li        F         22        \n4186      zhang     M         19        \n7553      sun       M         23        \n1984      sun       M         24        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n9034      zhang     F         21        \n2313      li        F         22        \n4186      zhang     M         19        \n7553      sun       M         23        \n1984      sun       M         24        \n"
+   },
+   {
+    "name": "测试点9",
+    "input": "1\n8567 zhang F 25\n38\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n8567      zhang     F         25        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n8567      zhang     F         25        \n"
+   },
+   {
+    "name": "测试点10",
+    "input": "3\n8530 li F 22\n3666 sun M 17\n2128 zhao M 22\n39\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n8530      li        F         22        \n3666      sun       M         17        \n2128      zhao      M         22        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n8530      li        F         22        \n3666      sun       M         17        \n2128      zhao      M         22        \n"
+   },
+   {
+    "name": "测试点11",
+    "input": "3\n2219 zhao F 17\n2358 zhang M 24\n4892 li F 23\n21\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n2219      zhao      F         17        \n2358      zhang     M         24        \n4892      li        F         23        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n2219      zhao      F         17        \n2358      zhang     M         24        \n4892      li        F         23        \n"
+   },
+   {
+    "name": "测试点12",
+    "input": "3\n2998 sun M 16\n8492 li M 24\n2444 zhang M 22\n30\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n2998      sun       M         16        \n8492      li        M         24        \n2444      zhang     M         22        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n2998      sun       M         16        \n8492      li        M         24        \n2444      zhang     M         22        \n"
+   }
+  ],
+  "sampleOut": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1001      zhang     M         18        \n1002      li        F         20        \n1003      wang      M         20        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n1001      zhang     M         18        \n",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "3\n1001 zhang M 18\n1002 li F 20\n1003 wang M 20\n20\n",
+    "output": "请输入学生人数：请输入第1名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第2名学生的数据：\n学号：\n姓名：\n性别：\n年龄：请输入第3名学生的数据：\n学号：\n姓名：\n性别：\n年龄：学号    姓名    性别    年龄    \n1001      zhang     M         18        \n1002      li        F         20        \n1003      wang      M         20        \n请输入需要删除的年龄：删除后的链表：\n学号    姓名    性别    年龄    \n1001      zhang     M         18        \n"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$1 \\le n \\le 5$，字段不含空格，年龄满足$16 \\le age \\le 40$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "位运算",
+   "移位",
+   "按位与"
+  ],
+  "input": "一个非负整数b。",
+  "output": "一个整数，即所取出的三位二进制值。",
+  "sampleIn": "120",
+  "hint": "先右移$3$位，再与$7$（二进制$111$）按位与。",
+  "points": [
+   "右移运算",
+   "按位与",
+   "位掩码7"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-058",
+  "exp": 9,
+  "title": "取整数的第4至6位",
+  "source": "实验9 实验内容1",
+  "description": "输入一个整数$b$，用位运算取出从右端第$4$位到第$6$位（右端第$1$位为最低位），以十进制输出。",
+  "code": "#include <stdio.h>\n\nint main(void) {\n\tint b;\n\tscanf(\"%d\",&b);\n\t\n\tb=b>>3;\n\tint result=b&7;\n\t\n\tprintf(\"%d\",result);\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "120",
+    "output": "7"
+   },
+   {
+    "name": "边界测试",
+    "input": "0",
+    "output": "0"
+   },
+   {
+    "name": "测试点3",
+    "input": "7",
+    "output": "0"
+   },
+   {
+    "name": "测试点4",
+    "input": "255",
+    "output": "7"
+   },
+   {
+    "name": "测试点5",
+    "input": "4096\n",
+    "output": "0"
+   },
+   {
+    "name": "测试点6",
+    "input": "82456\n",
+    "output": "3"
+   },
+   {
+    "name": "测试点7",
+    "input": "4096\n",
+    "output": "0"
+   },
+   {
+    "name": "测试点8",
+    "input": "89934\n",
+    "output": "1"
+   }
+  ],
+  "sampleOut": "7",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "120",
+    "output": "7"
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "$0 \\le b \\le 100000$"
+ },
+ {
+  "difficulty": "基础",
+  "tags": [
+   "文件读写",
+   "字符转换"
+  ],
+  "input": "以!结尾的字符串。",
+  "output": "无标准输出，评测检查文件test的内容。",
+  "sampleIn": "hello world!",
+  "hint": "用fopen(\"test\",\"w+\")写文件，逐字符转换小写字母。",
+  "points": [
+   "文件打开与关闭",
+   "fprintf写文件",
+   "大小写转换"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": {
+   "test": "HELLO WORLD!"
+  },
+  "id": "OJ-059",
+  "exp": 9,
+  "title": "小写转大写写入文件test",
+  "source": "实验9 实验内容2",
+  "description": "从键盘输入一个以英文感叹号!结束的字符串，将其中的小写字母全部转为大写，连同结束符!一起写入磁盘文件test。",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n\tchar a[205];\n\tchar ch;\n\tint i=0;\n\twhile ((ch=getchar())!=EOF&&ch!='!') {\n\t\ta[i]=ch;\n\t\ti++;\n\t}\n\ta[i]='!';\n\ta[i+1]='\\0';\n\t\n\tint len=strlen(a);\n\tfor (i=0;i<len;i++) {\n\t\tif (a[i]>='a'&&a[i]<='z') {\n\t\t\ta[i]+=('A'-'a');\n\t\t}\n\t}\n\t\n\tFILE* fp=fopen(\"test\",\"w+\");\n\tif (fp) {\n\t\tfprintf(fp,\"%s\",a);\n\t\tfclose(fp);\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "hello world!",
+    "output": "",
+    "expectedFiles": {
+     "test": "HELLO WORLD!"
+    }
+   },
+   {
+    "name": "边界测试",
+    "input": "!",
+    "output": "",
+    "expectedFiles": {
+     "test": "!"
+    }
+   },
+   {
+    "name": "测试点3",
+    "input": "abc123!",
+    "output": "",
+    "expectedFiles": {
+     "test": "ABC123!"
+    }
+   },
+   {
+    "name": "测试点4",
+    "input": "31ccZ3#b!\n",
+    "output": "",
+    "expectedFiles": {
+     "test": "31CCZ3#B!"
+    }
+   },
+   {
+    "name": "测试点5",
+    "input": "3!\n",
+    "output": "",
+    "expectedFiles": {
+     "test": "3!"
+    }
+   },
+   {
+    "name": "测试点6",
+    "input": "aZ#Ya1aZa!\n",
+    "output": "",
+    "expectedFiles": {
+     "test": "AZ#YA1AZA!"
+    }
+   },
+   {
+    "name": "测试点7",
+    "input": " !\n",
+    "output": "",
+    "expectedFiles": {
+     "test": " !"
+    }
+   },
+   {
+    "name": "测试点8",
+    "input": "cb2cZaY bZX3b#3Xb3X@XZ!\n",
+    "output": "",
+    "expectedFiles": {
+     "test": "CB2CZAY BZX3B#3XB3X@XZ!"
+    }
+   }
+  ],
+  "sampleOut": "",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "hello world!",
+    "output": "",
+    "expectedFiles": {
+     "test": "HELLO WORLD!"
+    }
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "长度$\\le 60$"
+ },
+ {
+  "difficulty": "进阶",
+  "tags": [
+   "文件读写",
+   "字符串排序"
+  ],
+  "input": "无标准输入，评测自动提供文件A与B。",
+  "output": "无标准输出，评测检查文件C的内容。",
+  "sampleIn": "",
+  "hint": "用fopen读A与B，strcat合并后排序，再写入文件C。",
+  "points": [
+   "多文件读写",
+   "字符串拼接",
+   "选择排序"
+  ],
+  "supplemented": true,
+  "setupFiles": null,
+  "expectedFiles": null,
+  "id": "OJ-060",
+  "exp": 9,
+  "title": "合并文件A与B并按字母排序写入C",
+  "source": "实验9 实验内容3",
+  "description": "磁盘文件A和B各存放一行小写英文字母，读取两文件内容后合并并按字母升序排列，写入新文件C。",
+  "code": "#include <stdio.h>\n#include <string.h>\n\nvoid swap(char *pa,char *pb) {\n\tchar temp=*pa;\n\t*pa=*pb;\n\t*pb=temp;\n}\n\nint main(void) {\n\tchar a[205];\n\tchar b[205];\n\t\n\tFILE* fpa=fopen(\"A\",\"r\");\n\tFILE* fpb=fopen(\"B\",\"r\");\n\tif (fpa) {\n\t\tfscanf(fpa,\"%s\",a);\n\t\tfclose(fpa);\n\t}\n\tif (fpb) {\n\t\tfscanf(fpb,\"%s\",b);\n\t\tfclose(fpb);\n\t}\n\t\n\tstrcat(a,b);\n\tint len=strlen(a);\n\t\n\tint i,j;\n\tfor (i=0;i<len;i++) {\n\t\tfor (j=i+1;j<len;j++) {\n\t\t\tif (a[i]>a[j]) {\n\t\t\t\tswap(&a[i],&a[j]);\n\t\t\t}\n\t\t}\n\t}\n\t\n\tFILE* fpc=fopen(\"C\",\"w+\");\n\t\n\tif (fpc) {\n\t\tfprintf(fpc,\"%s\",a);\n\t\tfclose(fpc);\n\t}\n\t\n\treturn 0;\n}",
+  "tests": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "dbca",
+     "B": "feb"
+    },
+    "expectedFiles": {
+     "C": "abbcdef"
+    }
+   },
+   {
+    "name": "边界测试",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "a",
+     "B": "b"
+    },
+    "expectedFiles": {
+     "C": "ab"
+    }
+   },
+   {
+    "name": "测试点3",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "zyx",
+     "B": "wvu"
+    },
+    "expectedFiles": {
+     "C": "uvwxyz"
+    }
+   },
+   {
+    "name": "测试点4",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "tgggefcrdfpxcgvccrymnxzsycsbmwc",
+     "B": "tbelxnydhzqyeedbutlimucjcuglpgrwbsmvq"
+    },
+    "expectedFiles": {
+     "C": "bbbbccccccccdddeeeeffgggggghijlllmmmmnnppqqrrrssstttuuuvvwwxxxyyyyzz"
+    }
+   },
+   {
+    "name": "测试点5",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "hlvviictvnnsklnrrnmpa",
+     "B": "mixyczdlbtikcbbczgsynylds"
+    },
+    "expectedFiles": {
+     "C": "abbbccccddghiiiikkllllmmnnnnnprrsssttvvvxyyyzz"
+    }
+   },
+   {
+    "name": "测试点6",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "onueuvvkybpianxxnqdzsvfwoj",
+     "B": "yvrkxcj"
+    },
+    "expectedFiles": {
+     "C": "abcdefijjkknnnoopqrsuuvvvvwxxxyyz"
+    }
+   },
+   {
+    "name": "测试点7",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "radceekiwtrgajwsdldddqze",
+     "B": "pwqmmmajojswsb"
+    },
+    "expectedFiles": {
+     "C": "aaabcdddddeeegijjjklmmmopqqrrssstwwwwz"
+    }
+   },
+   {
+    "name": "测试点8",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "jqtwrx",
+     "B": "rljth"
+    },
+    "expectedFiles": {
+     "C": "hjjlqrrttwx"
+    }
+   },
+   {
+    "name": "测试点9",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "vhtigvyywj",
+     "B": "wbildcpdjhkjjbpliexowmlevvyn"
+    },
+    "expectedFiles": {
+     "C": "bbcddeeghhiiijjjjklllmnopptvvvvwwwxyyy"
+    }
+   },
+   {
+    "name": "测试点10",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "hpu",
+     "B": "zgdxblszguhqdyjz"
+    },
+    "expectedFiles": {
+     "C": "bddgghhjlpqsuuxyzzz"
+    }
+   },
+   {
+    "name": "测试点11",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "keydnrtilalimidg",
+     "B": "pgnuzgzpzdompfdqckldw"
+    },
+    "expectedFiles": {
+     "C": "acdddddefgggiiikklllmmnnopppqrtuwyzzz"
+    }
+   },
+   {
+    "name": "测试点12",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "yebqtmjgejfyzojaycgvzyb",
+     "B": "qzjzsupfae"
+    },
+    "expectedFiles": {
+     "C": "aabbceeeffggjjjjmopqqstuvyyyyzzzz"
+    }
+   }
+  ],
+  "sampleOut": "",
+  "samples": [
+   {
+    "name": "样例",
+    "input": "",
+    "output": "",
+    "setupFiles": {
+     "A": "dbca",
+     "B": "feb"
+    },
+    "expectedFiles": {
+     "C": "abbcdef"
+    }
+   }
+  ],
+  "timeLimit": 2,
+  "memoryLimit": 128,
+  "range": "两文件各含不超过$40$个小写英文字母"
+ }
+]

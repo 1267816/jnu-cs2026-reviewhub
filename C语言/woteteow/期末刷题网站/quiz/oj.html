@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上机模拟OJ - C语言期末冲刺</title>
+<meta name="description" content="高级语言程序设计上机模拟OJ：实验1至9共60道题，样例自测与隐藏测试点评测。">
+<link rel="icon" href="data:,">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('reviewhub.nav.theme'); } catch(e){}
+  if (t !== 'light' && t !== 'dark') {
+    try {
+      var raw = localStorage.getItem('cquiz.v1');
+      if (raw && JSON.parse(raw).theme === 'light') t = 'light';
+    } catch(e){}
+  }
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="oj/vendor/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="oj/vendor/codemirror/addon/hint/show-hint.css">
+<link rel="stylesheet" href="assets/css/views-oj.css?v=6">
+<link rel="stylesheet" href="oj/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/overlays.css">
+<link rel="stylesheet" href="assets/css/page-turn.css">
+<link rel="stylesheet" href="../../../../skins/site-theme/site-theme.css">
+<script src="../../../../skins/site-theme/site-theme.js" data-site="quiz"></script>
+<link rel="stylesheet" href="../../../../skins/site-tutorial/tutorial.css">
+<script src="../../../../skins/site-tutorial/tutorial.js" data-site="quiz" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div>C 语言期末冲刺</div>
+    </div>
+    <nav class="nav" id="nav">
+      <a class="nav-oj" href="./index.html">理论题库</a>
+      <button class="icon-btn" data-act="theme" aria-label="切换主题" title="切换主题" style="margin-left:8px">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+<a class="page-turn-tab left" href="./index.html"><span class="cn">理论题库</span><span class="arw">‹</span></a>
+<script src="oj/vendor/katex/katex.min.js"></script>
+<script src="oj/vendor/codemirror/lib/codemirror.js"></script>
+<script src="oj/vendor/codemirror/mode/clike/clike.js"></script>
+<script src="oj/vendor/codemirror/addon/edit/closebrackets.js"></script>
+<script src="oj/vendor/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="oj/vendor/codemirror/addon/selection/active-line.js"></script>
+<script src="oj/vendor/codemirror/addon/comment/comment.js"></script>
+<script src="oj/vendor/codemirror/addon/hint/show-hint.js"></script>
+<script type="module" src="assets/js/oj/entry.js"></script>
+</body>
+</html>

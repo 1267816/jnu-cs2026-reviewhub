@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C语言期末冲刺题库</title>
-<meta name="description" content="高级语言程序设计期末刷题站：150 道课程练习题，三套整卷、按题型专项、模拟考试与错题本，纯静态、免登录。">
+<meta name="description" content="高级语言程序设计期末复习：150道理论练习题与60道上机实验题，三套整卷、按题型专项、模拟考试、错题本与本地gcc评测，纯静态页面免登录。">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%}
@@ -16,7 +16,7 @@
       radial-gradient(760px 520px at 50% 116%, rgba(62,233,255,.10), transparent 72%),
       #07090d;
     color:#e8eef7;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
     display:flex;
@@ -71,6 +71,9 @@
   }
   .cta:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 20px 56px -14px rgba(120,200,255,.85), inset 0 1px 0 rgba(255,255,255,.5)}
   .cta:active{transform:translateY(0)}
+  .cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .cta.alt{color:#cfe9ff;background:rgba(143,233,255,.08);border:1px solid rgba(143,233,255,.35);box-shadow:none}
+  .cta.alt:hover{background:rgba(143,233,255,.14);box-shadow:0 12px 32px -16px rgba(90,190,255,.5)}
   .cta .arw{transition:transform .18s ease}
   .cta:hover .arw{transform:translateX(4px)}
 
@@ -118,11 +121,11 @@
 
   /* 入场动效 */
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .badge,h1,.lead,.cta,.stats,.chips,.note,footer{animation:rise .62s cubic-bezier(.22,.68,.3,1) both}
+  .badge,h1,.lead,.cta-row,.stats,.chips,.note,footer{animation:rise .62s cubic-bezier(.22,.68,.3,1) both}
   .badge{animation-delay:.02s}
   h1{animation-delay:.08s}
   .lead{animation-delay:.14s}
-  .cta{animation-delay:.2s}
+  .cta-row{animation-delay:.2s}
   .stats{animation-delay:.26s}
   .chips{animation-delay:.32s}
   .note{animation-delay:.38s}
@@ -148,19 +151,24 @@
   <h1>把 150 道题<br><span class="grad">练成肌肉记忆</span></h1>
 
   <p class="lead">
-    高级语言程序设计期末复习。三套整卷、<b>五种题型</b>、边练边看解析，
+    高级语言程序设计期末复习。三套整卷、<b>五种题型</b>，另有<b>60道上机实验题</b>可编译评测，
     进度只存在你自己的浏览器里。
   </p>
 
-  <a class="cta" href="./quiz/">开始刷题<span class="arw">→</span></a>
+  <div class="cta-row">
+    <a class="cta" href="./quiz/">开始刷题<span class="arw">→</span></a>
+    <a class="cta alt" href="./quiz/oj.html">上机OJ<span class="arw">→</span></a>
+  </div>
 
   <div class="stats">
-    <div><b>150</b><span>道题目</span></div>
+    <div><b>150</b><span>道理论题</span></div>
+    <div><b>60</b><span>道上机题</span></div>
     <div><b>3</b><span>套整卷</span></div>
     <div><b>5</b><span>种题型</span></div>
   </div>
 
   <div class="chips">
+    <span class="chip">上机OJ评测</span>
     <span class="chip">按题型专项</span>
     <span class="chip">随机 20 题</span>
     <span class="chip">模拟考试 110 分钟</span>
@@ -180,7 +188,7 @@
       <a href="./quiz/">直接进题库</a>
     </div>
     <div class="copy">题目为课程练习题整理，非历年真题、非试卷原件 · 原创内容 CC BY-NC-SA 4.0</div>
-    <div class="credit">当前网站主要创作者为 woteteow，配合室友与 AI 共建所成</div>
+    <div class="credit">当前网站主要创作者为 woteteow，贡献者1267816，配合室友与 AI 共建所成</div>
   </footer>
 </main>
 </body>

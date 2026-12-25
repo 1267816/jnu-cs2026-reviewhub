@@ -10,7 +10,7 @@
 .hero p.lead{color:var(--txt-2);font-size:15px;margin-top:16px;max-width:520px}
 .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
 .hero-meta{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
-.hero-meta b{color:var(--txt);font-family:var(--mono);font-weight:600}
+.hero-meta b{color:var(--txt);font-family:var(--sans);font-weight:600}
 
 .hero-stats{padding:26px;position:relative;overflow:hidden}
 .hero-stats::after{content:"";position:absolute;inset:auto -40% -60% auto;width:240px;height:240px;background:radial-gradient(circle,rgba(160,140,255,.35),transparent 70%);pointer-events:none}
@@ -20,13 +20,13 @@
 .ring .track{stroke:var(--line);fill:none}
 .ring .bar{fill:none;stroke:url(#gradRing);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.2,1)}
 .ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring-txt b{font-family:var(--mono);font-size:26px;line-height:1}
+.ring-txt b{font-family:var(--sans);font-size:26px;line-height:1}
 .ring-txt small{font-size:11px;color:var(--dim);letter-spacing:1px}
 .ring-info h3{font-size:15px;margin-bottom:6px}
 .ring-info p{font-size:12.5px;color:var(--dim)}
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .mini{padding:12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);text-align:center}
-.mini b{display:block;font-family:var(--mono);font-size:18px}
+.mini b{display:block;font-family:var(--sans);font-size:18px}
 .mini span{font-size:11px;color:var(--dim)}
 
 /* ============ 套卷卡片 ============ */
@@ -77,7 +77,7 @@
 .set-card{padding:22px;transition:.28s cubic-bezier(.4,.1,.2,1);cursor:pointer;position:relative;overflow:hidden}
 .set-card:hover{transform:translateY(-5px);border-color:rgba(62,233,255,.4);box-shadow:0 30px 60px -34px rgba(62,233,255,.5)}
 .set-card .no{
-  position:absolute;right:14px;top:6px;font-family:var(--mono);font-size:64px;font-weight:700;
+  position:absolute;right:14px;top:6px;font-family:var(--sans);font-size:64px;font-weight:700;
   color:var(--panel-2);line-height:1;pointer-events:none;
 }
 .set-card h3{font-size:17px;display:flex;align-items:center;gap:9px}
@@ -91,10 +91,10 @@
 .type-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .type-card{padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.24s;position:relative;overflow:hidden}
 .type-card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--panel-2)}
-.type-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:12px}
+.type-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--sans);font-size:13px;font-weight:600;margin-bottom:12px}
 .type-card h4{font-size:14px}
-.type-card .n{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:3px}
-.type-card .acc{position:absolute;right:14px;top:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.type-card .n{font-family:var(--sans);font-size:12px;color:var(--dim);margin-top:3px}
+.type-card .acc{position:absolute;right:14px;top:16px;font-family:var(--sans);font-size:11px;color:var(--dim)}
 
 /* ============ 我的 ============ */
 .mine-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -103,7 +103,7 @@
 .mine .big-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
 .mine h4{font-size:15px;display:flex;align-items:center;gap:8px}
 .mine p{font-size:12.5px;color:var(--dim)}
-.mine .count{margin-left:auto;font-family:var(--mono);font-size:24px;font-weight:600}
+.mine .count{margin-left:auto;font-family:var(--sans);font-size:24px;font-weight:600}
 footer{padding:56px 0 40px;text-align:center;color:var(--dim);font-size:12px}
 footer .kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px}
 footer .credit{margin-top:10px}

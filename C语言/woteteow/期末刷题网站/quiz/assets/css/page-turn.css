@@ -1,0 +1,41 @@
+/* 顶部导航链接：沿用主题原生按钮样式，不加色块。 */
+#nav .nav-oj{
+  font:inherit;font-size:13.5px;color:var(--txt-2);background:none;border:none;
+  padding:8px 13px;border-radius:9px;text-decoration:none;transition:.18s;
+}
+#nav .nav-oj:hover{color:var(--txt);background:var(--panel)}
+
+/* 分页入口：右侧全高、由页面背景向略深同色系过渡，无边框无阴影无切换特效。 */
+.page-turn-tab{
+  position:fixed;right:0;top:0;bottom:0;width:28px;z-index:80;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;
+  color:var(--txt-2);text-decoration:none;cursor:pointer;
+  transition:color .24s ease;
+}
+.page-turn-tab::before{
+  content:"";position:fixed;right:0;top:0;bottom:0;width:28px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.42) 100%);
+}
+html[data-theme="light"] .page-turn-tab::before{
+  background:linear-gradient(90deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.09) 100%);
+}
+.page-turn-tab:hover{color:var(--txt)}
+.page-turn-tab .cn,.page-turn-tab .en,.page-turn-tab .arw{
+  position:relative;z-index:1;transition:transform .24s cubic-bezier(.22,.68,.3,1);
+}
+.page-turn-tab:hover .cn,.page-turn-tab:hover .en,.page-turn-tab:hover .arw{transform:translateX(-3px)}
+.page-turn-tab .cn{writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:600;line-height:1.45}
+.page-turn-tab .en{font-size:12px;font-weight:700;letter-spacing:0;line-height:1.1}
+.page-turn-tab .arw{font-size:13px;color:var(--dim);line-height:1}
+.page-turn-tab:hover .arw{color:var(--txt-2)}
+
+.page-turn-tab.left{left:0;right:auto}
+.page-turn-tab.left::before{
+  right:auto;left:0;
+  background:linear-gradient(270deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.42) 100%);
+}
+html[data-theme="light"] .page-turn-tab.left::before{
+  background:linear-gradient(270deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.09) 100%);
+}
+.page-turn-tab.left:hover .cn,.page-turn-tab.left:hover .en,.page-turn-tab.left:hover .arw{transform:translateX(3px)}

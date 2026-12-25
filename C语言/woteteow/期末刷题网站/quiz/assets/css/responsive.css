@@ -12,7 +12,7 @@
     background:var(--bg-soft);color:var(--txt);font-family:inherit;font-size:13px;cursor:pointer;
     box-shadow:var(--shadow);
   }
-  .sheet-fab b{font-family:var(--mono);color:var(--cyan);font-weight:600}
+  .sheet-fab b{font-family:var(--sans);color:var(--cyan);font-weight:600}
 }
 @media(max-width:760px){
   .wrap{padding:0 16px}
