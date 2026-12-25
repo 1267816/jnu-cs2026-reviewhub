@@ -834,11 +834,30 @@ void main() {
     const resolveColors = s => {
       const key = `${s.glowColor}|${s.lineColor}|${s.secondaryColor}|${s.lightMode}`;
       if (key === state.colorKey) return;
+      const first = !state.colorKey;
       state.colorKey = key;
-      state.glow = toRgb(s.glowColor, [0.55, 0.36, 0.96]);
-      state.secondary = s.secondaryColor ? toRgb(s.secondaryColor, state.glow) : state.glow.map(c => c * 0.8);
-      if (s.lineColor) state.line = toRgb(s.lineColor, state.glow);
-      else state.line = s.lightMode ? state.glow : state.glow.map(c => c + (1 - c) * 0.72);
+      const glow = toRgb(s.glowColor, [0.55, 0.36, 0.96]);
+      const secondary = s.secondaryColor ? toRgb(s.secondaryColor, glow) : glow.map(c => c * 0.8);
+      const line = s.lineColor ? toRgb(s.lineColor, glow) : (s.lightMode ? glow : glow.map(c => c + (1 - c) * 0.72));
+      if (first) {
+        state.glow = glow; state.secondary = secondary; state.line = line;
+        state.colorFrom = null; state.colorStart = 0;
+        return;
+      }
+      state.colorFrom = { glow: state.glow.slice(), secondary: state.secondary.slice(), line: state.line.slice() };
+      state.colorTo = { glow, secondary, line };
+      state.colorStart = performance.now();
+    };
+
+    const stepColors = () => {
+      if (!state.colorStart) return;
+      const t = Math.min(1, (performance.now() - state.colorStart) / 320);
+      const k = t * t * (3 - 2 * t);
+      const mix = (a, b) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+      state.glow = mix(state.colorFrom.glow, state.colorTo.glow);
+      state.secondary = mix(state.colorFrom.secondary, state.colorTo.secondary);
+      state.line = mix(state.colorFrom.line, state.colorTo.line);
+      if (t >= 1) state.colorStart = 0;
     };
 
     const centerLocal = (s, t, ribbon, waves) => {
@@ -921,6 +940,7 @@ void main() {
     const render = () => {
       const s = settingsRef.current;
       resolveColors(s);
+      stepColors();
       const camera = cameraFor(s);
       state.camera = camera;
       const ratio = canvas.height / Math.max(state.height, 1);

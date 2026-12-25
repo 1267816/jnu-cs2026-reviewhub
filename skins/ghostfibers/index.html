@@ -36,5 +36,42 @@
   setTimeout(ensureTop, 800);
 })();
 </script>
+<style>
+/* 深浅切换：沿用「小花园」的平滑颜色过渡，点击即刻渐变、无遮罩 */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --topbar-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.42)}
+@property --navbtn-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.25)}
+@property --btn-outline-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.3)}
+@property --btn-ghost-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
+@property --card-bg-top{syntax:'<color>';inherits:true;initial-value:rgba(16,16,22,.58)}
+@property --card-bg-bottom{syntax:'<color>';inherits:true;initial-value:rgba(8,8,12,.48)}
+@property --card-bg-hover-top{syntax:'<color>';inherits:true;initial-value:rgba(24,24,32,.66)}
+@property --card-bg-hover-bottom{syntax:'<color>';inherits:true;initial-value:rgba(12,12,18,.56)}
+@property --footer-bg{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
+@property --shade-radial{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.30)}
+@property --shade-top{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.28)}
+@property --shade-mid{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.04)}
+@property --shade-bottom{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,.24)}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.10)}
+@property --topbar-line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.07)}
+html{
+  transition:--bg .32s ease,--topbar-bg .32s ease,--navbtn-bg .32s ease,
+    --btn-outline-bg .32s ease,--btn-ghost-bg .32s ease,
+    --card-bg-top .32s ease,--card-bg-bottom .32s ease,
+    --card-bg-hover-top .32s ease,--card-bg-hover-bottom .32s ease,
+    --footer-bg .32s ease,--shade-radial .32s ease,--shade-top .32s ease,
+    --shade-mid .32s ease,--shade-bottom .32s ease,--line .32s ease,--topbar-line .32s ease;
+}
+html,body,.page-shade,.topbar,.course-card,.btn,.nav-btn,.theme-toggle,.skin-toggle,.tag,footer,#ghost-back-top,
+.mark svg,.hero-title,.hero-lead,.foot-links a,.course-card::before,
+.target-cursor__corner,.target-cursor__dot,.target-cursor__label{
+  transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease,opacity .32s ease;
+}
+.course-card{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .32s ease,box-shadow .32s ease,opacity .32s ease}
+.btn{transition:background-color .32s ease,border-color .32s ease,color .32s ease,transform .18s}
+@media(prefers-reduced-motion:reduce){
+  html,html *{transition:none!important}
+}
+</style>
 </body>
 </html>

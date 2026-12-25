@@ -330,3 +330,53 @@ html[data-site-skin="ghostfibers"][data-theme="light"] #rh-site-theme-btn{
 html[data-site-skin="ghostfibers"][data-theme="light"] #rh-site-theme-btn:hover{
   color:#111318;border-color:rgba(37,99,235,.45);background:#ffffff;
 }
+
+/* ---------- 深浅切换：沿用「小花园」的平滑颜色过渡，点击即刻渐变、无遮罩 ---------- */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#000000}
+@property --bg-soft{syntax:'<color>';inherits:true;initial-value:#0c0d14}
+@property --panel{syntax:'<color>';inherits:true;initial-value:rgba(16,18,26,.58)}
+@property --panel-2{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.045)}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.09)}
+@property --line-strong{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.16)}
+@property --txt{syntax:'<color>';inherits:true;initial-value:#f2f3f5}
+@property --txt-2{syntax:'<color>';inherits:true;initial-value:#b4b7c2}
+@property --dim{syntax:'<color>';inherits:true;initial-value:#7e828f}
+@property --cyan{syntax:'<color>';inherits:true;initial-value:#7aa7ff}
+@property --violet{syntax:'<color>';inherits:true;initial-value:#a78bfa}
+@property --green{syntax:'<color>';inherits:true;initial-value:#34d399}
+@property --red{syntax:'<color>';inherits:true;initial-value:#fb7185}
+@property --amber{syntax:'<color>';inherits:true;initial-value:#fbbf24}
+@property --pink{syntax:'<color>';inherits:true;initial-value:#f472b6}
+html[data-site-theme="on"]{
+  transition:background-color .32s ease,--bg .32s ease,--bg-soft .32s ease,--panel .32s ease,--panel-2 .32s ease,
+    --line .32s ease,--line-strong .32s ease,--txt .32s ease,--txt-2 .32s ease,--dim .32s ease,
+    --cyan .32s ease,--violet .32s ease,--green .32s ease,--red .32s ease,--amber .32s ease,--pink .32s ease;
+}
+html[data-site-theme="on"] body,
+html[data-site-theme="on"] .topbar,
+html[data-site-theme="on"] .topbar-in,
+html[data-site-theme="on"] .panel,
+html[data-site-theme="on"] .item,
+html[data-site-theme="on"] .opt,
+html[data-site-theme="on"] .pill,
+html[data-site-theme="on"] .btn,
+html[data-site-theme="on"] button,
+html[data-site-theme="on"] a,
+html[data-site-theme="on"] input,
+html[data-site-theme="on"] textarea,
+html[data-site-theme="on"] select,
+html[data-site-theme="on"] .card,
+html[data-site-theme="on"] .note-box,
+html[data-site-theme="on"] .empty,
+html[data-site-theme="on"] footer,
+html[data-site-theme="on"] #rh-site-theme-btn{
+  transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+html[data-site-theme="on"] .course-card::before{
+  transition:transform .34s cubic-bezier(.16,1,.3,1),background-color .32s ease;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-site-theme="on"] body,
+  html[data-site-theme="on"] button,
+  html[data-site-theme="on"] a{transition:none}
+}
