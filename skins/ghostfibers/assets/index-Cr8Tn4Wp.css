@@ -19,3 +19,6 @@ html[data-theme="light"] #ghost-back-top:hover{background:#fff}
 @media(max-width:600px){#ghost-back-top{right:14px;bottom:14px;height:36px;padding:0 12px;font-size:12.5px}}
 
 .target-cursor__label{max-width:calc(100vw - 12px);overflow:hidden;text-overflow:ellipsis}
+
+html[data-theme="dark"] .nav-btn-solid:hover,html[data-theme="dark"] .btn-go:hover{color:var(--on-solid)}
+.target-cursor__dot{transition:opacity .12s linear}
