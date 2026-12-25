@@ -1,7 +1,6 @@
 /* ============================================================
    四站共享主题模块：顶栏「主题」按钮 + 主题面板 + 「光丝」皮肤
-   - 原版外观（classic）完全沿用各站现有样式，本文件不改动它
-   - 「光丝」皮肤只在 html[data-site-skin="ghostfibers"] 下生效
+   - 仅保留「光丝」皮肤：html[data-site-skin="ghostfibers"]（默认）
    - 主题面板结构与主导航主题中心一致（rh-* 类名）
    ============================================================ */
 
@@ -19,7 +18,7 @@
 html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color:rgba(37,99,235,.4)}
 #rh-site-theme-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media(max-width:760px){
-  /* 窄屏顶栏两行：品牌独占一行，导航（含主题按钮与原有切换按钮）另起一行，原版按钮样式不变 */
+  /* 窄屏顶栏两行：品牌独占一行，导航（含主题按钮与原有切换按钮）另起一行 */
   html[data-site-theme="on"] .topbar-in{
     height:auto;min-height:58px;flex-wrap:wrap;row-gap:4px;
     padding:9px 16px;gap:4px;
@@ -57,7 +56,6 @@ html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color
   --rh-badge-line:rgba(255,255,255,.14);--rh-close-bg:rgba(255,255,255,.07);
   --win-bar:#14161d;--win-line:rgba(255,255,255,.08);--win-dot:rgba(255,255,255,.2);--win-url:rgba(255,255,255,.07);
   --stage-ghost:radial-gradient(120% 140% at 50% 0%,#1b2338 0%,#0c0f17 55%,#08090e 100%);
-  --stage-classic:linear-gradient(160deg,#2a303d 0%,#171a22 100%);
   --win-shadow:0 28px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);
   --rh-tick-shadow:0 4px 12px rgba(0,0,0,.35);
 }
@@ -69,7 +67,6 @@ html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color
   --rh-badge-line:rgba(15,23,42,.1);--rh-close-bg:rgba(15,23,42,.06);
   --win-bar:#f3f4f7;--win-line:rgba(15,23,42,.09);--win-dot:rgba(15,23,42,.18);--win-url:rgba(15,23,42,.06);
   --stage-ghost:radial-gradient(120% 140% at 50% 0%,#e9eeff 0%,#eef1f8 55%,#e2e6ef 100%);
-  --stage-classic:linear-gradient(160deg,#edf0f6 0%,#dde2ec 100%);
   --win-shadow:0 24px 50px -18px rgba(15,23,42,.32),0 0 0 1px rgba(15,23,42,.06);
   --rh-tick-shadow:0 4px 12px rgba(15,23,42,.2);
   color-scheme:light;
@@ -104,9 +101,8 @@ html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color
 .rh-close:hover{background:var(--rh-active);transform:scale(1.06)}
 .rh-close svg{width:16px;height:16px}
 .rh-stage{margin-top:28px;position:relative;height:284px;border-radius:14px;border:1px solid var(--rh-line);
-  overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--stage-classic);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--stage-ghost);
   transition:background .35s,border-color .25s}
-#rh-skin-overlay[data-skin="ghostfibers"] .rh-stage{background:var(--stage-ghost)}
 .rh-badge{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;
   padding:5px 11px;border-radius:999px;border:1px solid var(--rh-badge-line);background:var(--rh-badge-bg);
   color:var(--rh-badge-t);font-size:12.5px;font-weight:500;
@@ -119,24 +115,30 @@ html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color
 .rh-wdots{display:inline-flex;gap:5px}
 .rh-wdots i{width:7px;height:7px;border-radius:50%;background:var(--win-dot)}
 .rh-wurl{position:absolute;left:50%;transform:translateX(-50%);width:38%;height:11px;border-radius:6px;background:var(--win-url)}
-.rh-winbody{background:var(--win-bar);transition:background .25s}
-.rh-winbody .rh-sm{display:none;width:100%;height:auto}
-#rh-skin-overlay[data-skin="ghostfibers"] .rh-winbody .rh-sm--silk{display:block}
-#rh-skin-overlay[data-skin="classic"] .rh-winbody .rh-sm--classic{display:block}
+.rh-winbody{background:var(--stage-ghost);overflow:hidden}
+
+/* 真实渲染预览窗口 */
+.rh-live{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--stage-ghost)}
+.rh-live::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.08) 50%,transparent 80%);
+  background-size:220% 100%;animation:rhShimmer 1.2s linear infinite;transition:opacity .25s}
+.rh-live.is-ready::after{opacity:0;animation:none}
+@keyframes rhShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.rh-live iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;display:block;
+  transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .25s}
+.rh-live.is-ready iframe{opacity:1}
 
 /* 主题网格 */
 .rh-sec{margin:20px 2px 12px;font-size:18px;font-weight:700;letter-spacing:-.01em}
-.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,260px));justify-content:start;gap:16px}
 .rh-card{display:flex;flex-direction:column;gap:9px;padding:0;border:0;background:transparent;color:var(--rh-text);
   font:inherit;text-align:center;cursor:pointer}
 .rh-thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--rh-line2);
   background:var(--rh-card);transition:border-color .18s,transform .18s}
 .rh-thumb::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;
   border:2px solid transparent;transition:border-color .18s}
-.rh-card .rh-sm{display:block;width:100%;height:auto;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .rh-card:hover .rh-thumb{transform:translateY(-2px)}
 .rh-card:hover .rh-thumb::after{border-color:var(--rh-line2)}
-.rh-card:hover .rh-thumb .rh-sm{transform:scale(1.035)}
 .rh-card.is-active .rh-thumb::after{border-color:var(--rh-strong)}
 .rh-tick{position:absolute;right:9px;bottom:9px;z-index:2;width:24px;height:24px;border-radius:50%;
   display:grid;place-items:center;background:var(--rh-strong);color:var(--rh-bg);box-shadow:var(--rh-tick-shadow);
@@ -165,104 +167,10 @@ html[data-theme="light"] #rh-site-theme-btn:hover{color:var(--cyan);border-color
   .rh-sec{font-size:16px;margin:16px 2px 10px}
 }
 
-/* ---------- 3. 子站缩略图配色（面板内，自适应当前深浅） ---------- */
-.rh-sm text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-  user-select:none}
-.rh-sm--silk{
-  --sm-bg:#06070b;--sm-top:#0b0c12;--sm-line:#1b1e28;--sm-grid:#141823;
-  --sm-txt:#f2f3f5;--sm-txt2:#9da1ad;--sm-mute:#6f7380;
-  --sm-card:#12141c;--sm-cstroke:#272b36;
-  --sm-accent:#a9c2ff;--sm-accent2:#c4b5fd;
-  --sm-primary:#f2f3f5;--sm-primary-t:#09090b;
-  --sm-btn:#15171e;--sm-btn-stroke:#2d313c;--sm-btn-t:#d7dae2;
-  --sm-bar:#1c2029;--sm-bar-fill:#60a5fa;--sm-bar-fill2:#8b5cf6;
-  --sm-chip:#172032;--sm-chip-t:#a9c6ff;
-  --sm-glow1:#3b82f6;--sm-glow2:#8b5cf6;--sm-dot:#93c5fd;
-  --sm-f1:#3b82f6;--sm-f2:#8b5cf6;--sm-f3:#22d3ee;--sm-f4:#60a5fa;
-  --sm-pill:#14161d;--sm-pstroke:#2c303b;--sm-pillt:#c9cede;
-  --sm-a1:#3b82f6;--sm-a2:#e879f9;--sm-a3:#fb8a72;
-}
-#rh-skin-overlay[data-mode="light"] .rh-sm--silk{
-  --sm-bg:#eef1f7;--sm-top:#f7f8fb;--sm-line:#dde2ec;--sm-grid:#e3e8f1;
-  --sm-txt:#11131a;--sm-txt2:#4d5566;--sm-mute:#6b7385;
-  --sm-card:#ffffff;--sm-cstroke:#d8dee9;
-  --sm-accent:#2563eb;--sm-accent2:#6d28d9;
-  --sm-primary:#14161c;--sm-primary-t:#ffffff;
-  --sm-btn:#ffffff;--sm-btn-stroke:#cdd5e1;--sm-btn-t:#222838;
-  --sm-bar:#e5eaf2;--sm-bar-fill:#2563eb;--sm-bar-fill2:#6d28d9;
-  --sm-chip:#e8efff;--sm-chip-t:#1d4ed8;
-  --sm-glow1:#93b4ff;--sm-glow2:#c4b5fd;--sm-dot:#60a5fa;
-  --sm-f1:#2563eb;--sm-f2:#7c3aed;--sm-f3:#0891b2;--sm-f4:#60a5fa;
-  --sm-pill:#ffffff;--sm-pstroke:#c9d2e0;--sm-pillt:#333c50;
-  --sm-a1:#2563eb;--sm-a2:#c026d3;--sm-a3:#ea580c;
-}
-.rh-sm--classic{
-  --sm-bg:#070a12;--sm-top:#0c1220;--sm-line:#1d2638;--sm-grid:#111a2a;
-  --sm-txt:#e9eef9;--sm-txt2:#b7c2d6;--sm-mute:#7e8ca6;
-  --sm-card:#101725;--sm-cstroke:#222c40;
-  --sm-accent:#3ee9ff;--sm-accent2:#a08cff;
-  --sm-primary:#3ee9ff;--sm-primary-t:#04121a;
-  --sm-btn:#121a2a;--sm-btn-stroke:#2a3852;--sm-btn-t:#d4deee;
-  --sm-bar:#18202f;--sm-bar-fill:#3ee9ff;--sm-bar-fill2:#a08cff;
-  --sm-chip:#122033;--sm-chip-t:#7fdcff;
-  --sm-glow1:#3ee9ff;--sm-glow2:#a08cff;--sm-dot:#9fe9ff;
-  --sm-pill:#111a2b;--sm-pstroke:#2a3a56;--sm-pillt:#c4d2e2;
-  --sm-a1:#3ee9ff;--sm-a2:#a08cff;--sm-a3:#3fe0a0;
-}
-#rh-skin-overlay[data-mode="light"] .rh-sm--classic{
-  --sm-bg:#f2f5fb;--sm-top:#ffffff;--sm-line:#e0e7f1;--sm-grid:#e8eef7;
-  --sm-txt:#0e1729;--sm-txt2:#37455f;--sm-mute:#6b7a93;
-  --sm-card:#ffffff;--sm-cstroke:#dfe7f2;
-  --sm-accent:#0a93b8;--sm-accent2:#6c55e0;
-  --sm-primary:#2a92e8;--sm-primary-t:#ffffff;
-  --sm-btn:#ffffff;--sm-btn-stroke:#cfdaea;--sm-btn-t:#1b2942;
-  --sm-bar:#e8eef7;--sm-bar-fill:#12b5d8;--sm-bar-fill2:#8064e8;
-  --sm-chip:#e3f4fb;--sm-chip-t:#087a96;
-  --sm-glow1:#7dd3fc;--sm-glow2:#c4b5fd;--sm-dot:#0a93b8;
-  --sm-pill:#ffffff;--sm-pstroke:#cfdaea;--sm-pillt:#333f55;
-  --sm-a1:#0a93b8;--sm-a2:#6c55e0;--sm-a3:#0e9b6c;
-}
-
-/* 缩略图元素着色 */
-.rh-sm .bg{fill:var(--sm-bg)}
-.rh-sm .gl{fill:var(--sm-glow1);filter:blur(22px)}
-.rh-sm .gl2{fill:var(--sm-glow2);filter:blur(22px)}
-.rh-sm .gr{fill:none;stroke:var(--sm-grid);stroke-width:.7}
-.rh-sm .top{fill:var(--sm-top)}
-.rh-sm .ln{fill:var(--sm-line)}
-.rh-sm .tx{fill:var(--sm-txt)}
-.rh-sm .tx2{fill:var(--sm-txt2)}
-.rh-sm .mu{fill:var(--sm-mute)}
-.rh-sm .ac{fill:var(--sm-accent)}
-.rh-sm .cd{fill:var(--sm-card);stroke:var(--sm-cstroke);stroke-width:.85}
-.rh-sm .cdn{fill:var(--sm-txt);fill-opacity:.07}
-.rh-sm .bar{fill:var(--sm-bar)}
-.rh-sm .barf{fill:var(--sm-bar-fill)}
-.rh-sm .barf2{fill:var(--sm-bar-fill2)}
-.rh-sm .pb{fill:var(--sm-primary)}
-.rh-sm .pt{fill:var(--sm-primary-t)}
-.rh-sm .bb{fill:var(--sm-btn);stroke:var(--sm-btn-stroke);stroke-width:.8}
-.rh-sm .bt{fill:var(--sm-btn-t)}
-.rh-sm .cp{fill:var(--sm-chip)}
-.rh-sm .cpt{fill:var(--sm-chip-t)}
-.rh-sm .pl{fill:var(--sm-pill);stroke:var(--sm-pstroke);stroke-width:.8}
-.rh-sm .plt{fill:var(--sm-pillt)}
-.rh-sm .a1{fill:var(--sm-a1)}
-.rh-sm .a2{fill:var(--sm-a2)}
-.rh-sm .a3{fill:var(--sm-a3)}
-.rh-sm .ringt{fill:none;stroke:var(--sm-bar);stroke-width:4}
-.rh-sm .ringf{fill:none;stroke:var(--sm-bar-fill);stroke-width:4;stroke-linecap:round}
-.rh-sm .dot{fill:var(--sm-dot)}
-.rh-sm .fb{fill:none;stroke-width:1.15;stroke-linecap:round}
-.rh-sm .fb1{stroke:var(--sm-f1);opacity:.5}
-.rh-sm .fb2{stroke:var(--sm-f2);opacity:.42}
-.rh-sm .fb3{stroke:var(--sm-f3);opacity:.32}
-.rh-sm .fb4{stroke:var(--sm-f4);opacity:.34}
-.rh-sm .fb5{stroke:var(--sm-f2);opacity:.22}
-.rh-sm--classic .silk-only{display:none}
-.rh-sm--silk .classic-only{display:none}
-
-/* ---------- 4. 「光丝」皮肤（四站共用覆写） ---------- */
+/* ---------- 3. 「光丝」皮肤（四站共用覆写） ---------- */
+/* 实时预览（?preview=1）中不需要主题按钮与兜底动画 */
+html[data-site-preview="on"] #rh-site-theme-btn{display:none!important}
+html[data-site-preview="on"]:not([data-site-fibers="on"]) body::after{animation:none}
 html[data-site-skin="ghostfibers"],
 html[data-site-skin="ghostfibers"][data-theme="dark"]{
   --bg:#000000;--bg-soft:#0c0d14;--panel:rgba(16,18,26,.58);--panel-2:rgba(255,255,255,.045);

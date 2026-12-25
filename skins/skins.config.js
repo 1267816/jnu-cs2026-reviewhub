@@ -11,10 +11,6 @@ window.REVIEWHUB_SKINS = {
     ghostfibers: {
       name: '光丝',
       entry: './skins/ghostfibers/index.html'
-    },
-    classic: {
-      name: '原版',
-      entry: ''
     }
   }
 };

@@ -1,8 +1,9 @@
 /* ============================================================
- * 皮肤加载器：原站代码一字不改，本脚本只追加「主题」按钮与皮肤面板
- * 原理：带 entry 的皮肤在独立目录中自包含，用同源 iframe 隔离加载；
- *       entry 为空的皮肤视为原站主题（直接显示原 DOM）。
- *       切换只改 data-skin、iframe 显隐与 localStorage，不覆盖文件。
+ * 皮肤加载器：追加「主题」按钮与皮肤面板，默认且仅提供「光丝」皮肤
+ * 原理：皮肤在独立目录中自包含，用同源 iframe 隔离加载；
+ *       面板内的预览图直接嵌入真实皮肤页面的实时渲染（?preview=1 轻量档），
+ *       打开面板时暂停首屏背景动画，避免两套 WebGL 同时运行。
+ *       只改 data-skin、iframe 与 localStorage，不改动原有页面文件。
  * ============================================================ */
 (function () {
   var cfg = window.REVIEWHUB_SKINS || {
@@ -10,8 +11,7 @@
     storageKey: 'reviewhub.nav.skin',
     buttonLabel: '主题',
     list: {
-      ghostfibers: { name: '光丝', entry: './skins/ghostfibers/index.html' },
-      classic: { name: '原版', entry: '' }
+      ghostfibers: { name: '光丝', entry: './skins/ghostfibers/index.html' }
     }
   };
 
@@ -30,10 +30,15 @@
     ? qSkin
     : (valid(savedSkin) ? savedSkin : cfg.defaultSkin);
   if (!valid(active)) active = keys[0];
+  /* 旧版本保存过「原版」的浏览器自动迁移到「光丝」 */
+  if (savedSkin && !valid(savedSkin)) {
+    try { localStorage.setItem(cfg.storageKey, active); } catch (e) {}
+  }
 
   var frame = null;
   var skinBtn = null;
   var overlay = null;
+  var liveObserver = null;
 
   /* ---------- 图标 ---------- */
   var ICONS = {
@@ -41,100 +46,9 @@
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
     sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7 1.7-5Z"/><path d="M18.6 15.4l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>',
-    classic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
-
-  /* ---------- 迷你站点预览（纯 SVG，随面板深浅模式自动换色） ---------- */
-  function silkSvg() {
-    function card(x, title, ac) {
-      return '<g transform="translate(' + x + ',148)">' +
-        '<rect class="sf-card" width="140" height="92" rx="9"/>' +
-        '<rect class="sf-accent ' + ac + '" x="11" y="0" width="24" height="2" rx="1"/>' +
-        '<text class="sf-ct" x="11" y="21">' + title + '</text>' +
-        '<rect class="sf-tag ' + ac + '" x="11" y="28" width="36" height="10" rx="5"/>' +
-        '<text class="sf-tagt ' + ac + '" x="29" y="35.3" text-anchor="middle">在线刷题</text>' +
-        '<rect class="sf-tag ' + ac + '" x="51" y="28" width="27" height="10" rx="5"/>' +
-        '<text class="sf-tagt ' + ac + '" x="64.5" y="35.3" text-anchor="middle">自测</text>' +
-        '<rect class="sf-bar" x="11" y="46" width="116" height="3" rx="1.5"/>' +
-        '<rect class="sf-bar" x="11" y="53" width="82" height="3" rx="1.5"/>' +
-        '<rect class="sf-meta" x="11" y="61" width="44" height="2.6" rx="1.3"/>' +
-        '<rect class="sf-btn ' + ac + '" x="11" y="72" width="42" height="14" rx="4"/>' +
-        '<text class="sf-btnt" x="32" y="81.3" text-anchor="middle">进入网站</text>' +
-        '<rect class="sf-btn2" x="58" y="72" width="54" height="14" rx="4"/>' +
-        '<text class="sf-btnt2" x="85" y="81.3" text-anchor="middle">GitHub目录</text>' +
-        '</g>';
-    }
-    return '<svg class="rh-mini rh-mini--silk" viewBox="0 0 480 260" role="img" aria-label="光丝主题预览">' +
-      '<rect class="sf-bg" width="480" height="260"/>' +
-      '<g class="sf-fibers">' +
-        '<path class="sf-fiber f1" d="M-20 192 C 80 120 150 242 250 170 S 400 78 500 140"/>' +
-        '<path class="sf-fiber f2" d="M-20 122 C 100 40 200 202 320 120 S 452 28 500 72"/>' +
-        '<path class="sf-fiber f3" d="M-20 232 C 90 182 180 120 280 192 S 430 232 500 180"/>' +
-        '<path class="sf-fiber f4" d="M-20 60 C 120 130 220 28 340 90 S 462 160 500 118"/>' +
-        '<path class="sf-fiber f5" d="M60 -10 C 120 80 60 180 140 270"/>' +
-        '<path class="sf-fiber f6" d="M362 -10 C 300 90 420 170 350 270"/>' +
-        '<path class="sf-fiber f7" d="M220 -10 C 260 80 180 190 240 270"/>' +
-      '</g>' +
-      '<rect class="sf-top" width="480" height="26"/>' +
-      '<text class="sf-brand" x="18" y="17">复习资料导航</text>' +
-      '<rect class="sf-pill" x="404" y="7" width="32" height="12" rx="6"/>' +
-      '<text class="sf-pillt" x="420" y="15.4" text-anchor="middle">主题</text>' +
-      '<rect class="sf-pill" x="442" y="7" width="22" height="12" rx="6"/>' +
-      '<circle class="sf-pilldot" cx="453" cy="13" r="2"/>' +
-      '<text class="sf-h1" x="240" y="86" text-anchor="middle">复习资料导航</text>' +
-      '<text class="sf-lead" x="240" y="105" text-anchor="middle">学生自发维护的复习网站入口</text>' +
-      '<g class="sf-btns">' +
-        '<rect class="sf-b1" x="160" y="116" width="44" height="15" rx="4"/>' +
-        '<text class="sf-b1t" x="182" y="126" text-anchor="middle">进入网站</text>' +
-        '<rect class="sf-b2" x="212" y="116" width="38" height="15" rx="4"/>' +
-        '<text class="sf-b2t" x="231" y="126" text-anchor="middle">联系</text>' +
-        '<rect class="sf-b3" x="258" y="116" width="62" height="15" rx="4"/>' +
-        '<text class="sf-b3t" x="289" y="126" text-anchor="middle">投稿与收录规则</text>' +
-      '</g>' +
-      card(20, 'C语言期末刷题网站', 'ca') +
-      card(170, '高等数学（上）习题集', 'cb') +
-      card(320, '线性代数习题集', 'cc') +
-      '</svg>';
-  }
-
-  function classicSvg() {
-    function card(x, title) {
-      return '<g transform="translate(' + x + ',136)">' +
-        '<rect class="cl-card" width="128" height="98" rx="10"/>' +
-        '<rect class="cl-tag" x="10" y="10" width="34" height="10" rx="5"/>' +
-        '<text class="cl-tagt" x="27" y="17.2" text-anchor="middle">在线刷题</text>' +
-        '<text class="cl-ct" x="10" y="34">' + title + '</text>' +
-        '<rect class="cl-bar" x="10" y="42" width="106" height="3" rx="1.5"/>' +
-        '<rect class="cl-bar" x="10" y="49" width="74" height="3" rx="1.5"/>' +
-        '<rect class="cl-meta" x="10" y="58" width="40" height="2.6" rx="1.3"/>' +
-        '<rect class="cl-btn" x="10" y="72" width="38" height="14" rx="4.5"/>' +
-        '<text class="cl-btnt" x="29" y="81.3" text-anchor="middle">进入网站</text>' +
-        '<rect class="cl-btn2" x="53" y="72" width="54" height="14" rx="4.5"/>' +
-        '<text class="cl-btnt2" x="80" y="81.3" text-anchor="middle">GitHub目录</text>' +
-        '</g>';
-    }
-    return '<svg class="rh-mini rh-mini--classic" viewBox="0 0 480 260" role="img" aria-label="原版主题预览">' +
-      '<rect class="cl-bg" width="480" height="260"/>' +
-      '<rect class="cl-top" width="480" height="26"/>' +
-      '<line class="cl-line" x1="0" y1="26" x2="480" y2="26"/>' +
-      '<text class="cl-brand" x="18" y="17">复习资料导航</text>' +
-      '<rect class="cl-tbtn" x="412" y="7" width="50" height="12" rx="5"/>' +
-      '<text class="cl-tbtnt" x="437" y="15.4" text-anchor="middle">切换主题</text>' +
-      '<text class="cl-h1" x="40" y="76">复习资料导航</text>' +
-      '<text class="cl-lead" x="40" y="93">学生自发维护的复习网站入口，非官方页面，不代表相关课程教师立场。</text>' +
-      '<text class="cl-gh" x="40" y="121">课程</text>' +
-      '<text class="cl-ghs" x="70" y="121">3个站点</text>' +
-      card(40, 'C语言期末刷题网站') +
-      card(178, '高等数学（上）习题集') +
-      card(316, '线性代数习题集') +
-      '</svg>';
-  }
-
-  function cardMini(key) {
-    return (key === 'classic' || key === 'aurora') ? classicSvg() : silkSvg();
-  }
 
   /* ---------- 样式 ---------- */
   function injectStyle() {
@@ -169,7 +83,6 @@
       '--rh-badge-line:rgba(255,255,255,.14);--rh-close-bg:rgba(255,255,255,.07);',
       '--win-bar:#14161d;--win-line:rgba(255,255,255,.08);--win-dot:rgba(255,255,255,.2);--win-url:rgba(255,255,255,.07);',
       '--stage-ghost:radial-gradient(120% 140% at 50% 0%,#1b2338 0%,#0c0f17 55%,#08090e 100%);',
-      '--stage-classic:linear-gradient(160deg,#2a303d 0%,#171a22 100%);',
       '--win-shadow:0 28px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);',
       '--rh-tick-shadow:0 4px 12px rgba(0,0,0,.35)}',
       '#rh-skin-overlay.is-open .rh-modal{transform:none}',
@@ -180,7 +93,6 @@
       '--rh-badge-line:rgba(15,23,42,.1);--rh-close-bg:rgba(15,23,42,.06);',
       '--win-bar:#f3f4f7;--win-line:rgba(15,23,42,.09);--win-dot:rgba(15,23,42,.18);--win-url:rgba(15,23,42,.06);',
       '--stage-ghost:radial-gradient(120% 140% at 50% 0%,#e9eeff 0%,#eef1f8 55%,#e2e6ef 100%);',
-      '--stage-classic:linear-gradient(160deg,#edf0f6 0%,#dde2ec 100%);',
       '--win-shadow:0 24px 50px -18px rgba(15,23,42,.32),0 0 0 1px rgba(15,23,42,.06);',
       '--rh-tick-shadow:0 4px 12px rgba(15,23,42,.2)}',
 
@@ -213,9 +125,8 @@
       '.rh-close:hover{background:var(--rh-active);transform:scale(1.06)}',
       '.rh-close svg{width:16px;height:16px}',
       '.rh-stage{margin-top:28px;position:relative;height:284px;border-radius:14px;border:1px solid var(--rh-line);',
-      'overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--stage-classic);',
+      'overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--stage-ghost);',
       'transition:background .35s,border-color .25s}',
-      '#rh-skin-overlay[data-skin="ghostfibers"] .rh-stage{background:var(--stage-ghost)}',
       '.rh-badge{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;',
       'padding:5px 11px;border-radius:999px;border:1px solid var(--rh-badge-line);background:var(--rh-badge-bg);',
       'color:var(--rh-badge-t);font-size:12.5px;font-weight:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
@@ -227,24 +138,30 @@
       '.rh-wdots{display:inline-flex;gap:5px}',
       '.rh-wdots i{width:7px;height:7px;border-radius:50%;background:var(--win-dot)}',
       '.rh-wurl{position:absolute;left:50%;transform:translateX(-50%);width:38%;height:11px;border-radius:6px;background:var(--win-url)}',
-      '.rh-winbody{background:var(--win-bar);transition:background .25s}',
-      '.rh-winbody .rh-mini{display:none;width:100%;height:auto}',
-      '#rh-skin-overlay[data-skin="ghostfibers"] .rh-winbody .rh-mini--silk{display:block}',
-      '#rh-skin-overlay[data-skin="classic"] .rh-winbody .rh-mini--classic{display:block}',
+      '.rh-winbody{background:var(--stage-ghost);overflow:hidden}',
+
+      /* 真实渲染预览窗口 */
+      '.rh-live{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--stage-ghost)}',
+      '.rh-live::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;',
+      'background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.08) 50%,transparent 80%);',
+      'background-size:220% 100%;animation:rhShimmer 1.2s linear infinite;transition:opacity .25s}',
+      '.rh-live.is-ready::after{opacity:0;animation:none}',
+      '@keyframes rhShimmer{from{background-position:120% 0}to{background-position:-120% 0}}',
+      '.rh-live iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;display:block;',
+      'transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .25s}',
+      '.rh-live.is-ready iframe{opacity:1}',
 
       /* 主题网格 */
       '.rh-sec{margin:20px 2px 12px;font-size:18px;font-weight:700;letter-spacing:-.01em}',
-      '.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}',
+      '.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,260px));justify-content:start;gap:16px}',
       '.rh-card{display:flex;flex-direction:column;gap:9px;padding:0;border:0;background:transparent;color:var(--rh-text);',
       'font:inherit;text-align:center;cursor:pointer}',
       '.rh-thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--rh-line2);',
       'background:var(--rh-card);transition:border-color .18s,transform .18s}',
       '.rh-thumb::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;',
       'border:2px solid transparent;transition:border-color .18s}',
-      '.rh-thumb .rh-mini{display:block;width:100%;height:auto;transition:transform .35s cubic-bezier(.2,.7,.2,1)}',
       '.rh-card:hover .rh-thumb{transform:translateY(-2px)}',
       '.rh-card:hover .rh-thumb::after{border-color:var(--rh-line2)}',
-      '.rh-card:hover .rh-thumb .rh-mini{transform:scale(1.035)}',
       '.rh-card.is-active .rh-thumb::after{border-color:var(--rh-strong)}',
       '.rh-tick{position:absolute;right:9px;bottom:9px;z-index:2;width:24px;height:24px;border-radius:50%;',
       'display:grid;place-items:center;background:var(--rh-strong);color:var(--rh-bg);box-shadow:var(--rh-tick-shadow);',
@@ -256,128 +173,6 @@
       '.rh-card:hover .rh-meta,.rh-card.is-active .rh-meta{color:var(--rh-text);font-weight:600}',
       '.rh-def{font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:999px;border:1px solid var(--rh-line2);',
       'color:var(--rh-muted)}',
-
-      /* 迷你预览基础 */
-      '.rh-mini text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;user-select:none}',
-
-      /* 光丝（深色） */
-      '.rh-mini--silk .sf-bg{fill:#05070c}',
-      '.rh-mini--silk .sf-top{fill:rgba(0,0,0,.34)}',
-      '.rh-mini--silk .sf-brand{fill:#d9dde5;font-size:8px;font-weight:600}',
-      '.rh-mini--silk .sf-pill{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.16);stroke-width:.7}',
-      '.rh-mini--silk .sf-pillt{fill:#c3c9d4;font-size:6px;font-weight:500}',
-      '.rh-mini--silk .sf-pilldot{fill:#9aa3b2}',
-      '.rh-mini--silk .sf-h1{fill:#ffffff;font-size:23px;font-weight:700;letter-spacing:-.6px}',
-      '.rh-mini--silk .sf-lead{fill:#8f96a3;font-size:6.8px}',
-      '.rh-mini--silk .sf-fiber{fill:none;stroke-linecap:round}',
-      '.rh-mini--silk .sf-fiber.f1{stroke:#3b82f6;stroke-width:1.7;opacity:.85;filter:drop-shadow(0 0 3px rgba(59,130,246,.9))}',
-      '.rh-mini--silk .sf-fiber.f2{stroke:#8b5cf6;stroke-width:1.4;opacity:.7;filter:drop-shadow(0 0 3px rgba(139,92,246,.85))}',
-      '.rh-mini--silk .sf-fiber.f3{stroke:#22d3ee;stroke-width:1.1;opacity:.5}',
-      '.rh-mini--silk .sf-fiber.f4{stroke:#60a5fa;stroke-width:1;opacity:.45}',
-      '.rh-mini--silk .sf-fiber.f5{stroke:#a78bfa;stroke-width:.9;opacity:.42}',
-      '.rh-mini--silk .sf-fiber.f6{stroke:#38bdf8;stroke-width:.8;opacity:.35}',
-      '.rh-mini--silk .sf-fiber.f7{stroke:#818cf8;stroke-width:.8;opacity:.3}',
-      '.rh-mini--silk .sf-b1{fill:#eef1f6}',
-      '.rh-mini--silk .sf-b1t{fill:#0b0d12;font-size:6.2px;font-weight:600}',
-      '.rh-mini--silk .sf-b2{fill:rgba(0,0,0,.28);stroke:rgba(255,255,255,.34);stroke-width:.7}',
-      '.rh-mini--silk .sf-b2t{fill:#e8ebf1;font-size:6.2px;font-weight:500}',
-      '.rh-mini--silk .sf-b3{fill:rgba(0,0,0,.2);stroke:rgba(255,255,255,.14);stroke-width:.7}',
-      '.rh-mini--silk .sf-b3t{fill:#9aa1ad;font-size:6.2px;font-weight:500}',
-      '.rh-mini--silk .sf-card{fill:rgba(17,19,27,.66);stroke:rgba(255,255,255,.12);stroke-width:.8}',
-      '.rh-mini--silk .sf-ct{fill:#eef1f6;font-size:8.4px;font-weight:600}',
-      '.rh-mini--silk .sf-accent.ca{fill:#3b82f6}',
-      '.rh-mini--silk .sf-accent.cb{fill:#e879f9}',
-      '.rh-mini--silk .sf-accent.cc{fill:#fb8a72}',
-      '.rh-mini--silk .sf-tag.ca{fill:rgba(59,130,246,.18)}',
-      '.rh-mini--silk .sf-tag.cb{fill:rgba(232,121,249,.16)}',
-      '.rh-mini--silk .sf-tag.cc{fill:rgba(251,138,114,.16)}',
-      '.rh-mini--silk .sf-tagt.ca{fill:#7fb0ff}',
-      '.rh-mini--silk .sf-tagt.cb{fill:#f0a8ff}',
-      '.rh-mini--silk .sf-tagt.cc{fill:#ffb3a1}',
-      '.rh-mini--silk .sf-tagt{font-size:5px;font-weight:500}',
-      '.rh-mini--silk .sf-bar{fill:rgba(255,255,255,.13)}',
-      '.rh-mini--silk .sf-meta{fill:rgba(255,255,255,.09)}',
-      '.rh-mini--silk .sf-btn.ca{fill:#3b82f6}',
-      '.rh-mini--silk .sf-btn.cb{fill:#d946ef}',
-      '.rh-mini--silk .sf-btn.cc{fill:#f0644a}',
-      '.rh-mini--silk .sf-btnt{fill:#ffffff;font-size:5.8px;font-weight:600}',
-      '.rh-mini--silk .sf-btn2{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.14);stroke-width:.7}',
-      '.rh-mini--silk .sf-btnt2{fill:#aeb5c2;font-size:5.6px;font-weight:500}',
-
-      /* 光丝（浅色） */
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-bg{fill:#eef2fa}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-top{fill:rgba(255,255,255,.6)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-brand{fill:#1b2330}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-pill{fill:rgba(255,255,255,.55);stroke:rgba(15,23,42,.16)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-pillt{fill:#333d4f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-pilldot{fill:#5b6677}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-h1{fill:#0e1320}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-lead{fill:#5f6a7c}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-fiber.f1{stroke:#2563eb;opacity:.75}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-fiber.f2{stroke:#7c3aed;opacity:.6}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-fiber.f3{stroke:#0891b2;opacity:.42}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b1{fill:#141a24}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b1t{fill:#ffffff}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b2{fill:rgba(255,255,255,.55);stroke:rgba(15,23,42,.28)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b2t{fill:#1b2330}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b3{fill:rgba(255,255,255,.35);stroke:rgba(15,23,42,.12)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-b3t{fill:#4c5668}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-card{fill:rgba(255,255,255,.74);stroke:rgba(15,23,42,.12)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-ct{fill:#10151f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-bar{fill:rgba(15,23,42,.11)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-meta{fill:rgba(15,23,42,.08)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tag.ca{fill:rgba(37,99,235,.13)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tagt.ca{fill:#1d4ed8}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tag.cb{fill:rgba(192,38,211,.12)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tagt.cb{fill:#a21caf}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tag.cc{fill:rgba(234,88,12,.12)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-tagt.cc{fill:#c2410c}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-btn2{fill:rgba(15,23,42,.04);stroke:rgba(15,23,42,.14)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--silk .sf-btnt2{fill:#475569}',
-
-      /* 原版（深色） */
-      '.rh-mini--classic .cl-bg{fill:#0b1016}',
-      '.rh-mini--classic .cl-top{fill:#111821}',
-      '.rh-mini--classic .cl-line{stroke:#22303f;stroke-width:1}',
-      '.rh-mini--classic .cl-brand{fill:#e7eef7;font-size:7.6px;font-weight:600}',
-      '.rh-mini--classic .cl-tbtn{fill:#111821;stroke:#2a3a4c;stroke-width:.7}',
-      '.rh-mini--classic .cl-tbtnt{fill:#c4d2e2;font-size:5.8px}',
-      '.rh-mini--classic .cl-h1{fill:#e7eef7;font-size:20px;font-weight:700;letter-spacing:-.3px}',
-      '.rh-mini--classic .cl-lead{fill:#93a3b5;font-size:6.6px}',
-      '.rh-mini--classic .cl-gh{fill:#e7eef7;font-size:8.6px;font-weight:700}',
-      '.rh-mini--classic .cl-ghs{fill:#93a3b5;font-size:6px}',
-      '.rh-mini--classic .cl-card{fill:#111821;stroke:#22303f;stroke-width:.9}',
-      '.rh-mini--classic .cl-tag{fill:rgba(90,169,255,.14)}',
-      '.rh-mini--classic .cl-tagt{fill:#7bb9ff;font-size:5px;font-weight:500}',
-      '.rh-mini--classic .cl-ct{fill:#e7eef7;font-size:8px;font-weight:600}',
-      '.rh-mini--classic .cl-bar{fill:rgba(147,163,181,.22)}',
-      '.rh-mini--classic .cl-meta{fill:rgba(147,163,181,.16)}',
-      '.rh-mini--classic .cl-btn{fill:#5aa9ff}',
-      '.rh-mini--classic .cl-btnt{fill:#08111b;font-size:5.8px;font-weight:600}',
-      '.rh-mini--classic .cl-btn2{fill:#0e151d;stroke:#2a3a4c;stroke-width:.7}',
-      '.rh-mini--classic .cl-btnt2{fill:#c4d2e2;font-size:5.6px}',
-
-      /* 原版（浅色） */
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-bg{fill:#f5f7fa}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-top{fill:#ffffff}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-line{stroke:#dfe6ee}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-brand{fill:#17212f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-tbtn{fill:#ffffff;stroke:#dfe6ee}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-tbtnt{fill:#3d4d61}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-h1{fill:#17212f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-lead{fill:#5b6b7f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-gh{fill:#17212f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-ghs{fill:#5b6b7f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-card{fill:#ffffff;stroke:#dfe6ee}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-tag{fill:rgba(31,111,235,.1)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-tagt{fill:#1f6feb}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-ct{fill:#17212f}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-bar{fill:rgba(91,107,127,.22)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-meta{fill:rgba(91,107,127,.16)}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-btn{fill:#1f6feb}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-btnt{fill:#ffffff}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-btn2{fill:#f8fafc;stroke:#dfe6ee}',
-      '#rh-skin-overlay[data-mode="light"] .rh-mini--classic .cl-btnt2{fill:#3d4d61}',
 
       /* 窄屏 */
       '@media(max-width:760px){',
@@ -430,13 +225,62 @@
     return skinBtn;
   }
 
+  /* ---------- 真实渲染预览 ---------- */
+  var LIVE_W = 1440;
+  var LIVE_H = 810;
+
+  function previewSrc() {
+    return cfg.list[active].entry + '?theme=' + currentMode() + '&preview=1';
+  }
+
+  function sendFrame(type) {
+    if (frame && frame.contentWindow && frame.style.display !== 'none') {
+      try { frame.contentWindow.postMessage({ type: type }, '*'); } catch (e) {}
+    }
+  }
+
+  function sizeLive(box) {
+    var scale = Math.min(box.clientWidth / LIVE_W, box.clientHeight / LIVE_H);
+    var f = box.querySelector('iframe');
+    if (f && scale > 0) f.style.transform = 'scale(' + scale + ')';
+  }
+
+  function mountLivePreviews() {
+    if (!overlay) return;
+    if (liveObserver) { liveObserver.disconnect(); liveObserver = null; }
+    var src = previewSrc();
+    overlay.querySelectorAll('.rh-live').forEach(function (box) {
+      box.classList.remove('is-ready');
+      var old = box.querySelector('iframe');
+      if (old) old.remove();
+      var f = document.createElement('iframe');
+      f.title = skinName(active) + '主题实时预览';
+      f.setAttribute('aria-hidden', 'true');
+      f.tabIndex = -1;
+      f.loading = 'eager';
+      f.src = src;
+      f.addEventListener('load', function () {
+        if (f.parentNode === box) box.classList.add('is-ready');
+      });
+      box.appendChild(f);
+      sizeLive(box);
+    });
+    if (window.ResizeObserver) {
+      liveObserver = new ResizeObserver(function () {
+        overlay && overlay.querySelectorAll('.rh-live').forEach(sizeLive);
+      });
+      overlay.querySelectorAll('.rh-live').forEach(function (box) { liveObserver.observe(box); });
+    }
+  }
+
   /* ---------- 主题面板 ---------- */
   function buildPanel() {
     var cards = keys.map(function (key) {
       var checked = key === active;
       return '<button type="button" class="rh-card' + (checked ? ' is-active' : '') + '" data-skin="' + key + '"' +
         ' role="radio" aria-checked="' + (checked ? 'true' : 'false') + '">' +
-        '<div class="rh-thumb">' + cardMini(key) + '<span class="rh-tick" aria-hidden="true">' + ICONS.check + '</span></div>' +
+        '<div class="rh-thumb"><div class="rh-live"></div>' +
+        '<span class="rh-tick" aria-hidden="true">' + ICONS.check + '</span></div>' +
         '<div class="rh-meta"><span class="rh-name">' + skinName(key) + '</span>' +
         (key === cfg.defaultSkin ? '<span class="rh-def">默认</span>' : '') + '</div>' +
         '</button>';
@@ -444,9 +288,8 @@
 
     var skinNav = keys.map(function (key) {
       var on = key === active;
-      var icon = (key === 'classic' || key === 'aurora') ? ICONS.classic : ICONS.sparkle;
       return '<button type="button" class="rh-nav rh-skin' + (on ? ' is-active' : '') + '" data-skin="' + key + '"' +
-        (on ? ' aria-current="true"' : '') + '>' + icon + '<span>' + skinName(key) + '</span></button>';
+        (on ? ' aria-current="true"' : '') + '>' + ICONS.sparkle + '<span>' + skinName(key) + '</span></button>';
     }).join('');
 
     var modal = document.createElement('div');
@@ -469,7 +312,7 @@
           '<span class="rh-badge">当前使用</span>' +
           '<div class="rh-win">' +
             '<div class="rh-winbar"><span class="rh-wdots"><i></i><i></i><i></i></span><span class="rh-wurl"></span></div>' +
-            '<div class="rh-winbody">' + silkSvg() + classicSvg() + '</div>' +
+            '<div class="rh-winbody"><div class="rh-live"></div></div>' +
           '</div>' +
         '</div>' +
         '<h2 class="rh-sec">全部主题</h2>' +
@@ -502,6 +345,7 @@
   function refreshPanel() {
     if (!overlay) return;
     var mode = currentMode();
+    var changedMode = overlay.dataset.mode !== mode;
     overlay.dataset.mode = mode;
     overlay.dataset.skin = active;
     var curName = overlay.querySelector('#rh-cur-name');
@@ -522,6 +366,7 @@
       item.classList.toggle('is-on', on);
       item.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (changedMode && overlay.querySelector('.rh-live iframe')) mountLivePreviews();
   }
 
   function onKeyDown(e) {
@@ -534,6 +379,8 @@
   function openPanel() {
     if (overlay) return;
     injectStyle();
+    /* 面板打开时暂停首屏光丝，避免与实时预览同时渲染 */
+    sendFrame('reviewhub:fibers-pause');
     overlay = document.createElement('div');
     overlay.id = 'rh-skin-overlay';
     overlay.appendChild(buildPanel());
@@ -545,6 +392,7 @@
     overlay._prevOverflow = prevOverflow;
     root.style.overflow = 'hidden';
     refreshPanel();
+    mountLivePreviews();
     if (skinBtn) skinBtn.setAttribute('aria-expanded', 'true');
     document.addEventListener('keydown', onKeyDown);
     requestAnimationFrame(function () {
@@ -556,12 +404,20 @@
 
   function closePanel() {
     if (!overlay) return;
+    if (liveObserver) { liveObserver.disconnect(); liveObserver = null; }
     root.style.overflow = overlay._prevOverflow || '';
     overlay.remove();
     overlay = null;
+    sendFrame('reviewhub:fibers-resume');
     if (skinBtn) {
       skinBtn.setAttribute('aria-expanded', 'false');
-      skinBtn.focus();
+      /* 光丝皮肤覆盖原 DOM 时，父页按钮不可见，改把焦点还给皮肤内的主题按钮 */
+      if (skinBtn.offsetParent === null && frame && frame.contentDocument) {
+        var inner = frame.contentDocument.querySelector('[aria-label="打开主题选择"]');
+        if (inner) { try { inner.focus(); } catch (e) {} }
+      } else {
+        skinBtn.focus();
+      }
     }
     document.removeEventListener('keydown', onKeyDown);
   }
@@ -631,6 +487,7 @@
         try { localStorage.setItem(cfg.storageKey, skin); } catch (e) {}
       }
     }
+    if (overlay) mountLivePreviews();
     refreshPanel();
   }
 
@@ -654,6 +511,13 @@
   window.addEventListener('message', function (event) {
     var data = event.data;
     if (!data || typeof data !== 'object') return;
+    /* 实时预览 iframe 只负责渲染，不回传任何状态 */
+    if (overlay && event.source) {
+      var isPreview = Array.prototype.some.call(overlay.querySelectorAll('.rh-live iframe'), function (f) {
+        return f.contentWindow === event.source;
+      });
+      if (isPreview) return;
+    }
     if (data.type === 'reviewhub:skin' && valid(data.skin)) {
       apply(data.skin, true);
     } else if (data.type === 'reviewhub:open-skins') {

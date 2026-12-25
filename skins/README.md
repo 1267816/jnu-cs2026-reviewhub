@@ -1,8 +1,8 @@
-# 双皮肤套用说明（内置「主题」按钮）
+# 单皮肤套用说明（内置「主题」按钮）
 
-主导航内置一个「主题」按钮，点开是主题面板：左侧切换外观模式与皮肤，右侧展示当前主题大预览和「全部主题」卡片。默认皮肤为 **「光丝」**（新 UI），第二个是 **「原版」**（原站主题）。原站主题完整保留，切换只在运行时进行，不覆盖、不删改任何原有主题代码。
+主导航内置一个「主题」按钮，点开是主题面板：左侧切换外观模式与皮肤，右侧展示当前主题大预览和「全部主题」卡片。当前**只保留「光丝」主题并设为默认**，原版皮肤已从主题面板中移除；旧浏览器保存过「原版」会自动迁移到「光丝」。面板内的大预览与主题卡片都是**主题页面的实时渲染**（`?preview=1` 轻量档），不是自绘示意图；打开面板时首屏光丝动画暂停，关闭后恢复，避免两套 WebGL 同时运行。
 
-主导航下的**四个站点**也都接入了同款主题面板：默认保留各自的原版主题，可切换「光丝」皮肤（四站共享选择，同一套 GhostFibers WebGL2 动态光丝背景），详见 `skins/site-theme/README.md`。
+主导航下的**四个站点**也都接入了同款主题面板并默认使用「光丝」（四站共享选择，同一套 GhostFibers WebGL2 动态光丝背景），详见 `skins/site-theme/README.md`。
 
 ## 目录结构
 
@@ -13,11 +13,11 @@
     ├── README.md                 本说明
     ├── skins.config.js           皮肤清单与默认皮肤（按钮文案也在这里）
     ├── skin-loader.js            「主题」按钮、主题面板、记忆与深浅同步
-    ├── site-theme/               四站共用主题模块（原版 + 光丝）
+    ├── site-theme/               四站共用主题模块（仅光丝）
     │   ├── README.md             四站主题接入与说明
     │   ├── THIRD_PARTY_NOTICES.md  GhostFibers 移植的许可声明
     │   ├── site-theme.css        四站主题按钮 / 面板 / 光丝皮肤覆写
-    │   ├── site-theme.js         四站皮肤解析、面板、缩略图、按需加载光丝
+    │   ├── site-theme.js         四站主题面板、实时预览、按需加载光丝
     │   ├── ghost-fibers.js       WebGL2 动态光丝渲染器（与主导航同套着色器）
     │   ├── silk-lines-dark.svg   加载中 / 无 WebGL2 时的静态兜底（深色）
     │   └── silk-lines-light.svg  加载中 / 无 WebGL2 时的静态兜底（浅色）
@@ -39,40 +39,43 @@
 
 ## 切换方式
 
-1. **「主题」按钮**：
-   - 光丝皮肤（默认）：光丝顶栏有一个「主题」按钮，点开主题面板。
-   - 原版皮肤：原顶栏「切换浅色/深色」左侧出现「主题」按钮，点开同一个面板。
-   - 面板内点「全部主题」卡片或左侧皮肤即可切换，当前项带边框与勾选标记；左侧「外观模式」可切换深色/浅色；点右上角 ×、面板外遮罩或按 Esc 关闭。选择记入 `localStorage['reviewhub.nav.skin']`，刷新保持。
-2. **URL 临时预览**：`?skin=classic` 打开原版，`?skin=ghostfibers` 打开光丝，不改变已保存的选择。
+1. **「主题」按钮**：光丝顶栏有一个「主题」按钮，点开主题面板。左侧「外观模式」可切换深色 / 浅色，主题皮肤仅「光丝」一项且标记为默认；点右上角 ×、面板外遮罩或按 Esc 关闭。深浅选择记入 `localStorage['reviewhub.nav.theme']`，刷新保持。
+2. **URL 参数**：`?skin=ghostfibers` 为默认光丝；旧的 `?skin=classic` 已失效，会自动回落到光丝。
 
-## 改默认皮肤或按钮文案
+## 皮肤配置与按钮文案
 
 编辑 `skins/skins.config.js`：
 
 ```js
 window.REVIEWHUB_SKINS = {
-  defaultSkin: 'ghostfibers', // 默认「光丝」，改 'classic' 即默认原版
+  defaultSkin: 'ghostfibers',
+  storageKey: 'reviewhub.nav.skin',
   buttonLabel: '主题',        // 顶栏按钮文字
   list: {
-    ghostfibers: { name: '光丝', entry: './skins/ghostfibers/index.html' },
-    classic:     { name: '原版', entry: '' }
+    ghostfibers: { name: '光丝', entry: './skins/ghostfibers/index.html' }
   }
 };
 ```
 
-`list` 的书写顺序就是面板中「全部主题」的排列顺序；`entry` 为空表示直接显示原站页面，非空则用隔离 iframe 加载对应皮肤目录。
+`list` 的书写顺序就是面板中「全部主题」的排列顺序；`entry` 指向皮肤目录的入口页面，由隔离 iframe 加载。`skin-loader.js` 会在旧偏好不在 `list` 中时自动迁移为 `defaultSkin`。
 
 ## 深浅模式
 
-两套皮肤共享同一个明暗记忆键 `localStorage['reviewhub.nav.theme']`。在原主题切明暗、或在光丝主题点太阳/月亮图标，两边都会保持一致的明暗。
+主导航与四个子站共享同一个明暗记忆键 `localStorage['reviewhub.nav.theme']`，在任一页切换深 / 浅色，其余页面都会保持一致。
 
 ## 四个子站的主题（skins/site-theme/）
 
-- 四个站点顶栏原主题切换按钮的左侧都有一个「主题」按钮，点开是同一个主题面板：**原版**（默认，各站现在的主题）+ **光丝**（可选）。
+- 四个站点顶栏原主题切换按钮的左侧都有一个「主题」按钮，点开是和主导航同款的主题面板：**光丝**（默认且唯一主题皮肤）；旧选项「原版」已移除。
 - 光丝皮肤使用与主导航同一套 **GhostFibers WebGL2 动态光丝**（同着色器、同深浅参数），固定全屏 canvas 位于内容下方，带暗罩、视差、鼠标聚焦与点击脉冲；`prefers-reduced-motion` 下只画一帧静止画面，无 WebGL2 / 加载中时退回静态 SVG 兜底。
 - 选择记入 `localStorage['reviewhub.site.skin']`（四站共用，和主导航的 `reviewhub.nav.skin` 互相独立）；深浅仍用 `reviewhub.nav.theme`。
-- 也支持 `?skin=ghostfibers` / `?skin=classic` 临时预览；窄屏下顶栏改为品牌一行、导航一行。
-- 接入方式、缩略图配置与光丝参数都在 `skins/site-theme/README.md`。
+- 面板中的大预览与「光丝」卡片都是当前站点在 `?preview=1&theme=...` 下的**真实实时渲染**，随深浅模式同步刷新；打开面板时暂停首屏光丝动画，关闭后恢复。
+- 窄屏下顶栏改为品牌一行、导航一行。接入方式与光丝参数都在 `skins/site-theme/README.md`。
+
+## 性能说明
+
+- **图片 / 视频**：仓库无视频；四个在用站点共 26 张 PNG（约 0.79 MB），题目配图已 `loading="lazy"` 按需加载。
+- **WebGL 动态背景**：主导航与四站共用 GhostFibers WebGL2，DPR 上限 1.25、长边上限 1600px、帧率上限 60fps；`?preview=1` 的面板预览使用 DPR 1、长边 960px、2 级泛光、30fps、48 条点丝、关闭鼠标交互；标签页隐藏或不可见时自动停帧。
+- **滚动监听 / GSAP / 锁屏加载**：无 GSAP、无锁屏加载；唯一滚动监听为主导航 TargetCursor 的 passive 滚动回调，预览模式不挂载 TargetCursor，四站无滚动监听。
 
 ## 光丝内部换肤
 

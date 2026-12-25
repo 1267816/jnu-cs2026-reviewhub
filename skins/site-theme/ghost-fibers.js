@@ -16,8 +16,22 @@
 (function () {
   'use strict';
 
-  const MAX_RENDER_DIM = 2400;
+  /* 性能上限：光丝是柔光背景，1.25 DPR / 1600px 长边已足够细腻，
+     相比 2 DPR / 2400px 减少约 55% 像素填充与泛光开销 */
+  const MAX_RENDER_DIM = 1600;
+  const MAX_DPR = 1.25;
   const BLOOM_LEVELS = 5;
+  const PREVIEW_OPTIONS = {
+    dpr: 1,
+    maxDim: 960,
+    bloomLevels: 2,
+    maxFps: 30,
+    threads: 48,
+    mouseInteraction: false,
+    pulseOnClick: false,
+    intro: false,
+    grain: 0.02
+  };
   const INTRO_SECONDS = 2.6;
   const CAMERA = 7.5;
   const FOV = 0.56;
@@ -73,7 +87,11 @@
     intro: true,
     lightMode: false,
     paused: false,
-    dpr: undefined
+    dpr: undefined,
+    maxDim: MAX_RENDER_DIM,
+    maxDpr: MAX_DPR,
+    bloomLevels: BLOOM_LEVELS,
+    maxFps: 60
   };
 
   const MODES = {
@@ -673,10 +691,23 @@ void main() {
     intro: props.intro,
     lightMode: props.lightMode,
     paused: props.paused,
-    dpr: props.dpr
+    dpr: props.dpr,
+    maxDim: props.maxDim,
+    maxDpr: props.maxDpr,
+    bloomLevels: clamp(Math.round(props.bloomLevels), 1, BLOOM_LEVELS),
+    maxFps: Math.max(0, props.maxFps)
   });
 
-  const settingsForMode = mode => toSettings(Object.assign({}, DEFAULTS, mode === 'light' ? MODES.light : MODES.dark));
+  const settingsForMode = (mode, options) => {
+    const base = Object.assign({}, DEFAULTS, mode === 'light' ? MODES.light : MODES.dark);
+    if (options && options.preview) Object.assign(base, PREVIEW_OPTIONS);
+    if (options) {
+      ['maxDim', 'maxDpr', 'bloomLevels', 'maxFps', 'threads', 'dpr', 'mouseInteraction', 'pulseOnClick', 'intro'].forEach(k => {
+        if (options[k] !== undefined) base[k] = options[k];
+      });
+    }
+    return toSettings(base);
+  };
 
   function mount(parent, options) {
     const host = parent || document.body;
@@ -723,6 +754,8 @@ void main() {
     }
 
     const format = floatTargets ? gl.RGBA16F : gl.RGBA8;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const settingsRef = { current: settingsForMode(mode, options) };
     const makeTarget = () => ({ texture: null, framebuffer: gl.createFramebuffer(), width: 0, height: 0 });
     const allocate = (target, width, height) => {
       if (target.texture && target.width === width && target.height === height) return;
@@ -741,15 +774,13 @@ void main() {
       target.height = height;
     };
     const scene = makeTarget();
-    const chain = Array.from({ length: BLOOM_LEVELS }, makeTarget);
+    const chain = Array.from({ length: settingsRef.current.bloomLevels }, makeTarget);
     const vao = gl.createVertexArray();
 
     const probe = document.createElement('canvas');
     probe.width = 1;
     probe.height = 1;
     const probeContext = probe.getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const settingsRef = { current: settingsForMode(mode) };
     const state = {
       time: 0,
       roll: 0,
@@ -771,9 +802,11 @@ void main() {
       camera: null
     };
     let raf = 0;
+    let fpsTimer = 0;
     let last = 0;
     let visible = true;
     let alive = true;
+    let pausedByHost = false;
 
     const toRgb = (value, fallback) => {
       if (!probeContext || !value) return fallback;
@@ -846,9 +879,10 @@ void main() {
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, s.maxDpr || MAX_DPR);
+      const maxDim = s.maxDim || MAX_RENDER_DIM;
       const longest = Math.max(width, height) * baseDpr;
-      const ratio = longest > MAX_RENDER_DIM ? (baseDpr * MAX_RENDER_DIM) / longest : baseDpr;
+      const ratio = longest > maxDim ? (baseDpr * maxDim) / longest : baseDpr;
       const pixelWidth = Math.max(1, Math.round(width * ratio));
       const pixelHeight = Math.max(1, Math.round(height * ratio));
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -980,12 +1014,12 @@ void main() {
           );
         });
         drawPass(bright, chain[0], scene, [0.5 / scene.width, 0.5 / scene.height]);
-        for (let index = 1; index < BLOOM_LEVELS; index += 1) {
+        for (let index = 1; index < chain.length; index += 1) {
           drawPass(down, chain[index], chain[index - 1], [1 / chain[index - 1].width, 1 / chain[index - 1].height]);
         }
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE);
-        for (let index = BLOOM_LEVELS - 1; index > 0; index -= 1) {
+        for (let index = chain.length - 1; index > 0; index -= 1) {
           drawPass(up, chain[index - 1], chain[index], [0.5 / chain[index].width, 0.5 / chain[index].height]);
         }
         gl.disable(gl.BLEND);
@@ -1021,8 +1055,15 @@ void main() {
 
     const frame = now => {
       raf = 0;
-      if (!alive || !visible || document.hidden) return;
+      if (!alive || !visible || document.hidden || pausedByHost) return;
       const s = settingsRef.current;
+      if (s.maxFps > 0 && last && now - last < 1000 / s.maxFps - 1) {
+        fpsTimer = window.setTimeout(function () {
+          fpsTimer = 0;
+          if (alive && visible && !document.hidden && !pausedByHost) raf = requestAnimationFrame(frame);
+        }, Math.max(1, Math.ceil(1000 / s.maxFps - (now - last))));
+        return;
+      }
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);
       last = now;
@@ -1078,7 +1119,7 @@ void main() {
     };
 
     const wake = () => {
-      if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && alive && visible && !document.hidden && !pausedByHost) raf = requestAnimationFrame(frame);
     };
 
     const onPointerMove = event => {
@@ -1140,7 +1181,23 @@ void main() {
       canvas,
       setMode(nextMode) {
         if (!alive) return;
-        settingsRef.current = settingsForMode(nextMode === 'light' ? 'light' : 'dark');
+        settingsRef.current = settingsForMode(nextMode === 'light' ? 'light' : 'dark', options);
+        last = 0;
+        /* 暂停期间也刷新一帧，保证主题面板关闭后底色与外观模式一致 */
+        if (pausedByHost) render();
+        else wake();
+      },
+      /* 主题面板打开时暂停首屏光丝动画（保留最后一帧，不销毁 GL 上下文） */
+      pause() {
+        pausedByHost = true;
+        clearTimeout(fpsTimer);
+        fpsTimer = 0;
+        cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+      },
+      resume() {
+        pausedByHost = false;
         last = 0;
         wake();
       },
@@ -1148,6 +1205,8 @@ void main() {
       destroy() {
         if (!alive) return;
         alive = false;
+        clearTimeout(fpsTimer);
+        fpsTimer = 0;
         cancelAnimationFrame(raf);
         raf = 0;
         resizeObserver.disconnect();
