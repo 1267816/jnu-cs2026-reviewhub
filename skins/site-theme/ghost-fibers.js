@@ -706,6 +706,18 @@ void main() {
         if (options[k] !== undefined) base[k] = options[k];
       });
     }
+    /* hdmEco：低功耗设备自动降低分辨率、线程数与帧率，避免首屏掉帧 */
+    try {
+      const hw = navigator.hardwareConcurrency || 0;
+      const mem = navigator.deviceMemory || 0;
+      const eco = (hw > 0 && hw <= 4) || (mem > 0 && mem <= 4) || window.matchMedia('(max-width: 820px)').matches;
+      if (eco) {
+        if (!options || options.maxFps === undefined) base.maxFps = Math.min(base.maxFps, 30);
+        if (!options || options.threads === undefined) base.threads = Math.min(base.threads, 48);
+        if (!options || options.maxDim === undefined) base.maxDim = Math.min(base.maxDim, 1280);
+        if (!options || options.maxDpr === undefined) base.maxDpr = Math.min(base.maxDpr, 1);
+      }
+    } catch (e) {}
     return toSettings(base);
   };
 

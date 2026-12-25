@@ -391,11 +391,22 @@
     else loadFibers();
   }
 
+  /* 延迟到首屏渲染后空闲时再启动光丝背景，避免阻塞打开速度 */
+  function queueFibers() {
+    var run = function () { syncFibers(); };
+    var idle = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 1000 });
+      else setTimeout(run, 60);
+    };
+    if (document.readyState === 'complete') setTimeout(idle, 30);
+    else window.addEventListener('load', function () { setTimeout(idle, 30); }, { once: true });
+  }
+
   /* ---------- 启动 ---------- */
   function start() {
     /* 实时预览 iframe 只渲染主题，不注入按钮/面板，也不回写任何偏好 */
     if (IS_PREVIEW) {
-      syncFibers();
+      queueFibers();
       return;
     }
 
@@ -429,7 +440,7 @@
       }
     });
 
-    syncFibers();
+    queueFibers();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -10,5 +10,31 @@
 </head>
 <body>
   <div id="root"></div>
+<script>
+(function(){
+  function ensureTop(){
+    if (document.getElementById('ghost-back-top')) return;
+    var b = document.createElement('button');
+    b.id = 'ghost-back-top';
+    b.type = 'button';
+    b.setAttribute('aria-label', '回到顶部');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>回到顶部</span>';
+    b.addEventListener('click', function(){
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    document.body.appendChild(b);
+    function upd(){
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      b.classList.toggle('show', y > 240);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureTop);
+  else ensureTop();
+  setTimeout(ensureTop, 800);
+})();
+</script>
 </body>
 </html>

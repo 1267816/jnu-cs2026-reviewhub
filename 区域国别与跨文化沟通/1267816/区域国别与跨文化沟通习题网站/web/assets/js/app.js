@@ -16,6 +16,7 @@ const EXAM_UNITS = META.examUnits;
 const S_UNITS = STUDY.units;
 const S_UMAP = Object.fromEntries(S_UNITS.map(u => [u.id, u]));
 const S_TOTAL = S_UNITS.reduce((n, u) => n + u.cards.length, 0);
+const S_COMMON = STUDY.commonGlossary;
 
 const KEY = 'quyu.v1';
 const DEF = { wrong: {}, fav: {}, answers: {}, caseAnswers: {}, caseScores: {}, passageSize: 17, cardState: {} };
@@ -38,6 +39,8 @@ let passageOpen = true;
 let caseReveal = false;
 let studyCardFilter = 'all';
 const openCards = {};
+let tocPinned = false;
+let tocLockUntil = 0;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pClass = p => ({ '必背': 'must', '重点': 'key', '冲高分': 'stretch', '了解': 'aware' }[p] || 'aware');
@@ -209,9 +212,9 @@ function homeHTML() {
 
 function unitCard(u) {
   const ch = byUnit(CHOICES, u.id), tf = byUnit(TFS, u.id), rd = byUnit(RQS, u.id), cs = byUnit(CASES, u.id);
-  const note = !u.hasQuestbank ? (u.exam ? '学习通题库待补' : '本学期不学，学习通暂无题库') : '';
+  const note = !u.hasQuestbank ? (u.exam ? '学习通题库待补' : '学习通题库暂无') : '';
   return `<button class="card unit-card" data-act="unit" data-u="${u.id}" style="text-align:left">
-    <h3>Unit${u.id} ${u.exam ? '' : '<span class="chip">本学期不学</span>'}</h3>
+    <h3>Unit${u.id}</h3>
     <div class="u-title">${esc(u.title)}</div>
     <div class="counts"><span class="chip">选择${ch.length}</span><span class="chip">判断${tf.length}</span><span class="chip">阅读${rd.length}</span><span class="chip">案例${cs.length}</span></div>
     ${note ? `<div class="note">${note}</div>` : ''}
@@ -228,10 +231,10 @@ function unitHTML(uId) {
   const ch = byUnit(CHOICES, uId), tf = byUnit(TFS, uId), rd = byUnit(RQS, uId), cs = byUnit(CASES, uId);
   const mustCh = ch.filter(q => q.origin === '学习通题库').length, mustTf = tf.filter(q => q.origin === '学习通题库').length;
   const readings = READINGS.filter(r => r.unit === uId);
-  const note = !u.hasQuestbank ? (u.exam ? '本单元学习通题库待补，当前仅上线原创模拟题、阅读与案例。' : '本单元本学期不学，学习通暂无题库；仅保留阅读题与案例分析供浏览。') : '';
+  const note = !u.hasQuestbank ? (u.exam ? '本单元学习通题库待补，当前仅上线原创模拟题、阅读与案例。' : '本单元学习通题库暂无，仅保留阅读题与案例分析供浏览。') : '';
   return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="units">← 返回章节</button></div>
   <section class="card hero" style="padding:22px">
-    <h1 style="font-size:24px">Unit${u.id}${u.exam ? '' : ' <span class="chip">本学期不学</span>'}</h1>
+    <h1 style="font-size:24px">Unit${u.id}</h1>
     <p>${esc(u.title)}</p>
     ${note ? `<p style="color:var(--amber);margin-top:8px">${note}</p>` : ''}
     <div class="legend">
@@ -324,11 +327,11 @@ function renderBlocks(blocks) {
   }).join('');
 }
 
-function renderGroupCards(sec) {
+function renderGroupCards(sec, prefix) {
   let h = '';
   if (sec.lead && sec.lead.length) h += `<div class="card study-content">${renderBlocks(sec.lead)}</div>`;
   if (sec.groups && sec.groups.length) {
-    h += `<div class="study-groups">` + sec.groups.map(g => `<section class="card study-group"><h3 class="study-group-title">${inlineMd(g.title)}</h3>${renderBlocks(g.blocks)}</section>`).join('') + `</div>`;
+    h += `<div class="study-groups">` + sec.groups.map((g, i) => `<section class="card study-group"${prefix ? ` id="${prefix}-${i}"` : ''}><h3 class="study-group-title">${inlineMd(g.title)}</h3>${renderBlocks(g.blocks)}</section>`).join('') + `</div>`;
   }
   return h;
 }
@@ -347,11 +350,35 @@ function studyUnitCard(u) {
   </button>`;
 }
 
+function readingBlockHTML(b) {
+  if (b.k === 'h') return `<h4 class="read-h"><span class="read-h-en">${esc(b.en)}</span><span class="read-h-zh">${esc(b.zh)}</span></h4>`;
+  if (b.k === 'by' || b.k === 'sub') return `<p class="read-by"><span>${esc(b.en)}</span><span>${esc(b.zh)}</span></p>`;
+  if (b.k === 'note') return `<p class="read-note"><span>${esc(b.en)}</span><span>${esc(b.zh)}</span></p>`;
+  return `<div class="read-p"><div class="read-en" lang="en">${esc(b.en)}</div><div class="read-zh">${esc(b.zh)}</div></div>`;
+}
+
+function readingHTML(u) {
+  return `<div class="study-groups">` + (u.reading || []).map(t => `<section class="card study-group read-text" id="st-read-${t.key}">
+    <div class="read-head"><span class="chip">Text ${t.key}</span><h3 class="study-group-title">${esc(t.title)}</h3></div>
+    <p class="read-title-zh">${esc(t.titleZh)}</p>
+    <div class="read-body">${t.blocks.map(readingBlockHTML).join('')}</div>
+  </section>`).join('') + `</div>`;
+}
+
+function commonGlossaryHTML() {
+  const g = S_COMMON;
+  if (!g || !g.rows || !g.rows.length) return '';
+  return `<section class="section study-sec" id="st-common">
+    <div class="sec-head"><h2>全书通用概念附表</h2><span class="chip">${g.rows.length}条</span></div>
+    <div class="card study-group">${renderTable({ head: g.head, rows: g.rows })}</div>
+  </section>`;
+}
+
 function studyHTML() {
   const tot = allStudyCounts();
   return `<section class="card hero study-hero">
     <h1>学习必背</h1>
-    <p>Unit1至Unit9单元框架、学习通必背、课文精要、案例理论必背、自测卡片与专有名词附表。</p>
+    <p>Unit1至Unit9单元框架、学习通必背、课文原文、课文精要、案例理论必背、自测卡片与专有名词附表。</p>
     <div class="grid g4" style="margin-top:16px">
       <div class="card stat"><b>${S_UNITS.length}</b><span>单元</span></div>
       <div class="card stat"><b>${tot.total}</b><span>自测卡片</span></div>
@@ -363,7 +390,8 @@ function studyHTML() {
   <div class="section">
     <div class="sec-head"><h2>Unit1至Unit9</h2></div>
     <div class="grid g3">${S_UNITS.map(studyUnitCard).join('')}</div>
-  </div>`;
+  </div>
+  ${commonGlossaryHTML()}`;
 }
 
 function flashCardHTML(u, i, card, st) {
@@ -395,7 +423,6 @@ function studyUnitHTML(uid) {
   const c = studyCounts(u);
   const list = u.cards.map((card, i) => ({ card, i, st: cardState(u.id, i) }))
     .filter(x => studyCardFilter === 'all' || x.st === 'unknown');
-  const jump = [['st-framework', '单元框架'], ['st-questbank', '学习通必背'], ['st-texts', '课文精要'], ['st-cases', '案例理论必背'], ['st-cards', '自测卡片'], ['st-glossary', '专有名词附表']];
   return `<div class="toolbar">
       <button class="btn sm ghost" data-act="go" data-v="study">← 返回学习</button>
       <span class="chip">Unit${u.id}</span>
@@ -406,7 +433,6 @@ function studyUnitHTML(uid) {
     <section class="card hero study-hero">
       <h1 style="font-size:24px">Unit${u.id} ${esc(u.title)}</h1>
       <p class="study-source">${esc(u.source)}</p>
-      <div class="study-jump">${jump.map(([id, label]) => `<button class="pill" data-act="study-jump" data-target="${id}">${label}</button>`).join('')}</div>
     </section>
     <section class="section study-sec" id="st-framework">
       <div class="sec-head"><h2>单元框架</h2></div>
@@ -416,13 +442,17 @@ function studyUnitHTML(uid) {
       <div class="sec-head"><h2>学习通必背</h2><span class="chip">${u.questCount}条</span></div>
       ${renderGroupCards(u.questbank)}
     </section>
+    <section class="section study-sec" id="st-reading">
+      <div class="sec-head"><h2>课文原文</h2></div>
+      ${readingHTML(u)}
+    </section>
     <section class="section study-sec" id="st-texts">
       <div class="sec-head"><h2>课文精要</h2></div>
-      ${renderGroupCards(u.texts)}
+      ${renderGroupCards(u.texts, 'st-text')}
     </section>
     <section class="section study-sec" id="st-cases">
       <div class="sec-head"><h2>案例理论必背</h2></div>
-      ${renderGroupCards(u.cases)}
+      ${renderGroupCards(u.cases, 'st-case')}
     </section>
     <section class="section study-sec" id="st-cards">
       <div class="sec-head"><h2>自测卡片</h2><span class="chip">${c.total}张</span></div>
@@ -434,9 +464,50 @@ function studyUnitHTML(uid) {
       ${list.length ? `<div class="flash-grid">${list.map(x => flashCardHTML(u, x.i, x.card, x.st)).join('')}</div>` : `<div class="card empty">暂无没记住的卡片</div>`}
     </section>
     <section class="section study-sec" id="st-glossary">
-      <div class="sec-head"><h2>专有名词附表</h2></div>
+      <div class="sec-head"><h2>专有名词附表</h2><button class="btn sm ghost" data-act="study-common">全书通用概念附表</button></div>
       ${studyGlossaryHTML(u)}
     </section>`;
+}
+
+function studyTocHTML(u) {
+  const items = [
+    ['st-framework', '单元框架', 0], ['st-questbank', '学习通必背', 0],
+    ['st-reading', '课文原文', 0], ['st-read-A', 'Text A', 1], ['st-read-B', 'Text B', 1],
+    ['st-texts', '课文精要', 0], ['st-text-0', 'Text A', 1], ['st-text-1', 'Text B', 1],
+    ['st-cases', '案例理论必背', 0], ['st-cards', '自测卡片', 0], ['st-glossary', '专有名词附表', 0],
+  ];
+  return `<aside class="study-toc${tocPinned ? ' open' : ''}" id="study-toc" aria-label="单元目录">
+    <button type="button" class="toc-tab" data-act="toc-toggle" aria-expanded="${tocPinned}">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>目录</span>
+    </button>
+    <nav class="toc-panel">
+      <div class="toc-head"><span>目录</span><button type="button" class="toc-close" data-act="toc-toggle" aria-label="收起目录">×</button></div>
+      <div class="toc-unit">Unit${u.id} ${esc(u.title)}</div>
+      ${items.map(([id, label, sub]) => `<button type="button" class="toc-link${sub ? ' sub' : ''}" data-act="study-jump" data-target="${id}">${label}</button>`).join('')}
+    </nav>
+  </aside>`;
+}
+
+function setTocActive(id) {
+  document.querySelectorAll('#study-toc .toc-link').forEach(b => b.classList.toggle('on', b.dataset.target === id));
+}
+
+function updateTocActive() {
+  if (Date.now() < tocLockUntil) return;
+  const links = document.querySelectorAll('#study-toc .toc-link');
+  if (!links.length) return;
+  let cur = links[0].dataset.target;
+  links.forEach(b => {
+    const el = document.getElementById(b.dataset.target);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top <= 140) cur = b.dataset.target;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    const mains = [...links].filter(b => !b.classList.contains('sub'));
+    if (mains.length) cur = mains[mains.length - 1].dataset.target;
+  }
+  setTocActive(cur);
 }
 
 function studyReviewHTML() {
@@ -870,7 +941,8 @@ function render() {
   else if (view === 'fav') html = listViewHTML('收藏', buildList('fav', '', 'all'), '暂无收藏。练习题右上角可收藏题目。');
   else if (view === 'search') html = searchHTML();
   else html = homeHTML();
-  app.innerHTML = `<main class="wrap">${html}</main>`;
+  app.innerHTML = `<main class="wrap">${html}</main>${view === 'study-unit' && S_UMAP[Number(viewArg)] ? studyTocHTML(S_UMAP[Number(viewArg)]) : ''}`;
+  if (view === 'study-unit') updateTocActive();
 }
 
 /* ---------------- Events ---------------- */
@@ -911,8 +983,31 @@ document.addEventListener('click', e => {
     startSession([q], `学习通必背，Unit${q.unit}`, back);
     return;
   }
+  if (act === 'toc-toggle') {
+    tocPinned = !tocPinned;
+    const toc = document.getElementById('study-toc');
+    if (toc) {
+      toc.classList.toggle('open', tocPinned);
+      const tab = toc.querySelector('.toc-tab');
+      if (tab) tab.setAttribute('aria-expanded', String(tocPinned));
+    }
+    return;
+  }
   if (act === 'study-jump') {
-    const el = document.getElementById(btn.dataset.target);
+    const id = btn.dataset.target;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    tocLockUntil = Date.now() + 900;
+    setTocActive(id);
+    tocPinned = false;
+    const toc = document.getElementById('study-toc');
+    if (toc) toc.classList.remove('open');
+    return;
+  }
+  if (act === 'study-common') {
+    view = 'study'; viewArg = null; tocPinned = false;
+    render();
+    const el = document.getElementById('st-common');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
@@ -1069,3 +1164,5 @@ document.addEventListener('keydown', e => {
 });
 
 render();
+
+window.addEventListener('scroll', () => { if (view === 'study-unit') updateTocActive(); }, { passive: true });
