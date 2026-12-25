@@ -1,4 +1,5 @@
 import { BANK } from './data.js';
+import { STUDY } from './study.js';
 
 const META = BANK.meta;
 const UNITS = BANK.units;
@@ -12,10 +13,14 @@ const CASES = BANK.cases;
 const ALL = [...CHOICES, ...TFS, ...RQS, ...CASES];
 const QMAP = Object.fromEntries(ALL.map(q => [q.id, q]));
 const EXAM_UNITS = META.examUnits;
+const S_UNITS = STUDY.units;
+const S_UMAP = Object.fromEntries(S_UNITS.map(u => [u.id, u]));
+const S_TOTAL = S_UNITS.reduce((n, u) => n + u.cards.length, 0);
 
 const KEY = 'quyu.v1';
-const DEF = { wrong: {}, fav: {}, answers: {}, caseAnswers: {}, caseScores: {}, passageSize: 17 };
+const DEF = { wrong: {}, fav: {}, answers: {}, caseAnswers: {}, caseScores: {}, passageSize: 17, cardState: {} };
 let store = Object.assign({}, DEF, loadStore());
+if (!store.cardState || typeof store.cardState !== 'object' || Array.isArray(store.cardState)) store.cardState = {};
 function loadStore() {
   try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
 }
@@ -31,10 +36,12 @@ let exam = null;
 let timerId = null;
 let passageOpen = true;
 let caseReveal = false;
+let studyCardFilter = 'all';
+const openCards = {};
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pClass = p => ({ '必背': 'must', '重点': 'key', '冲高分': 'stretch', '了解': 'aware' }[p] || 'aware');
-const unitName = u => `Unit ${u}`;
+const unitName = u => `Unit${u}`;
 const typeLabel = q => q.type === 'choice' ? '单选' : q.type === 'multi' ? '多选' : q.type === 'tf' ? '判断' : q.type === 'read' ? '阅读' : '案例';
 
 function badges(q, showPriority = true) {
@@ -110,9 +117,9 @@ function buildList(scope, val, filter) {
   return list;
 }
 
-function startSession(list, title) {
+function startSession(list, title, returnTo = null) {
   if (!list.length) { toast('当前筛选下没有题目'); return; }
-  session = { list: list.map(q => q.id), idx: 0, sel: {}, submitted: {}, title, done: false };
+  session = { list: list.map(q => q.id), idx: 0, sel: {}, submitted: {}, title, done: false, returnTo };
   passageOpen = true; caseReveal = false;
   stopTimer();
   view = 'practice'; render();
@@ -163,9 +170,9 @@ function renderPassage(rid) {
 
 /* ---------------- Views ---------------- */
 function renderNav() {
-  const items = [['home', '首页'], ['units', '章节'], ['types', '题型'], ['exam', '模拟考试'], ['wrong', '错题本'], ['fav', '收藏'], ['search', '搜索']];
+  const items = [['home', '首页'], ['study', '学习'], ['units', '章节'], ['types', '题型'], ['exam', '模拟考试'], ['wrong', '错题本'], ['fav', '收藏'], ['search', '搜索']];
   document.getElementById('nav').innerHTML = items.map(([k, label]) =>
-    `<button data-act="go" data-v="${k}" class="${view === k || (k === 'units' && view === 'unit') ? 'on' : ''}">${label}${k === 'wrong' && wrongCount() ? `(${wrongCount()})` : ''}${k === 'fav' && favCount() ? `(${favCount()})` : ''}</button>`
+    `<button data-act="go" data-v="${k}" class="${view === k || (k === 'units' && view === 'unit') || (k === 'study' && (view === 'study-unit' || view === 'study-review')) ? 'on' : ''}">${label}${k === 'wrong' && wrongCount() ? `(${wrongCount()})` : ''}${k === 'fav' && favCount() ? `(${favCount()})` : ''}</button>`
   ).join('') + `<button class="icon-btn" id="themeBtn" data-act="theme" title="切换主题">${document.documentElement.dataset.theme === 'dark' ? '◐' : '◑'}</button>`;
 }
 
@@ -187,10 +194,11 @@ function homeHTML() {
       <div class="card stat"><b>${RQS.length}</b><span>阅读理解</span></div>
       <div class="card stat"><b>${CASES.length}</b><span>案例分析</span></div>
     </div>
-    <div class="grid g3" style="margin-top:14px">
-      <button class="card entry" data-act="go" data-v="units"><h3>章节专项</h3><p>按Unit 1–9练习选择、判断、阅读与案例。</p></button>
+    <div class="grid g4" style="margin-top:14px">
+      <button class="card entry" data-act="go" data-v="units"><h3>章节专项</h3><p>按Unit1至Unit9练习选择、判断、阅读与案例。</p></button>
       <button class="card entry" data-act="go" data-v="types"><h3>题型专项</h3><p>按选择、判断、阅读、案例分题型练习。</p></button>
       <button class="card entry" data-act="go" data-v="exam"><h3>期末模拟考试</h3><p>选择30+判断10+阅读15+案例2选1</p></button>
+      <button class="card entry" data-act="go" data-v="study"><h3>学习必背</h3><p>Unit1至Unit9单元框架、学习通必背、课文精要、自测卡片与专有名词附表。</p></button>
     </div>
   </section>
   <div class="section">
@@ -203,7 +211,7 @@ function unitCard(u) {
   const ch = byUnit(CHOICES, u.id), tf = byUnit(TFS, u.id), rd = byUnit(RQS, u.id), cs = byUnit(CASES, u.id);
   const note = !u.hasQuestbank ? (u.exam ? '学习通题库待补' : '本学期不学，学习通暂无题库') : '';
   return `<button class="card unit-card" data-act="unit" data-u="${u.id}" style="text-align:left">
-    <h3>Unit ${u.id} ${u.exam ? '' : '<span class="chip">本学期不学</span>'}</h3>
+    <h3>Unit${u.id} ${u.exam ? '' : '<span class="chip">本学期不学</span>'}</h3>
     <div class="u-title">${esc(u.title)}</div>
     <div class="counts"><span class="chip">选择${ch.length}</span><span class="chip">判断${tf.length}</span><span class="chip">阅读${rd.length}</span><span class="chip">案例${cs.length}</span></div>
     ${note ? `<div class="note">${note}</div>` : ''}
@@ -223,7 +231,7 @@ function unitHTML(uId) {
   const note = !u.hasQuestbank ? (u.exam ? '本单元学习通题库待补，当前仅上线原创模拟题、阅读与案例。' : '本单元本学期不学，学习通暂无题库；仅保留阅读题与案例分析供浏览。') : '';
   return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="units">← 返回章节</button></div>
   <section class="card hero" style="padding:22px">
-    <h1 style="font-size:24px">Unit ${u.id}${u.exam ? '' : ' <span class="chip">本学期不学</span>'}</h1>
+    <h1 style="font-size:24px">Unit${u.id}${u.exam ? '' : ' <span class="chip">本学期不学</span>'}</h1>
     <p>${esc(u.title)}</p>
     ${note ? `<p style="color:var(--amber);margin-top:8px">${note}</p>` : ''}
     <div class="legend">
@@ -263,6 +271,188 @@ function readingCard(r) {
   </div>`;
 }
 
+/* ---------------- Study (学习必背) ---------------- */
+function cardKey(u, i) { return `u${u}-c${i}`; }
+function cardState(u, i) { return store.cardState[cardKey(u, i)] || ''; }
+function studyCounts(u) {
+  let known = 0, unknown = 0;
+  u.cards.forEach((c, i) => {
+    const st = cardState(u.id, i);
+    if (st === 'known') known++;
+    else if (st === 'unknown') unknown++;
+  });
+  return { known, unknown, total: u.cards.length };
+}
+function allStudyCounts() {
+  return S_UNITS.reduce((acc, u) => {
+    const c = studyCounts(u);
+    acc.known += c.known; acc.unknown += c.unknown; acc.total += c.total;
+    return acc;
+  }, { known: 0, unknown: 0, total: 0 });
+}
+
+function inlineMd(s) {
+  const str = String(s == null ? '' : s);
+  const re = /\[([^\]]+)\]\(\.\.\/(?:选择题|判断题)\.md#([^)]+)\)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(str))) {
+    out += esc(str.slice(last, m.index));
+    const id = m[2];
+    out += QMAP[id]
+      ? `<button type="button" class="qref" data-act="study-q" data-id="${esc(id)}" title="打开题目">${esc(m[1])}</button>`
+      : esc(m[1]);
+    last = m.index + m[0].length;
+  }
+  out += esc(str.slice(last));
+  return out;
+}
+
+function renderTable(t) {
+  const head = t.head || [], rows = t.rows || [];
+  return `<div class="table-wrap"><table class="study-table"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(head[i] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderBlocks(blocks) {
+  return (blocks || []).map(b => {
+    if (b.t === 'h') return `<h3 class="study-h">${inlineMd(b.s)}</h3>`;
+    if (b.t === 'label') return `<div class="study-label">${inlineMd(b.s)}</div>`;
+    if (b.t === 'p') return /^本单元学习通/.test(b.s) ? `<div class="study-note">${inlineMd(b.s)}</div>` : `<p class="study-p">${inlineMd(b.s)}</p>`;
+    if (b.t === 'ul') return `<ul class="study-list">${b.items.map(x => `<li>${inlineMd(x)}</li>`).join('')}</ul>`;
+    if (b.t === 'ol') return `<ol class="study-list study-ol">${b.items.map(x => `<li>${inlineMd(x)}</li>`).join('')}</ol>`;
+    if (b.t === 'table') return renderTable(b);
+    return '';
+  }).join('');
+}
+
+function renderGroupCards(sec) {
+  let h = '';
+  if (sec.lead && sec.lead.length) h += `<div class="card study-content">${renderBlocks(sec.lead)}</div>`;
+  if (sec.groups && sec.groups.length) {
+    h += `<div class="study-groups">` + sec.groups.map(g => `<section class="card study-group"><h3 class="study-group-title">${inlineMd(g.title)}</h3>${renderBlocks(g.blocks)}</section>`).join('') + `</div>`;
+  }
+  return h;
+}
+
+function studyUnitCard(u) {
+  const c = studyCounts(u);
+  const qtag = u.questStatus === 'none'
+    ? '<span class="badge study-missing">学习通题库暂无</span>'
+    : u.questStatus === 'pending'
+      ? '<span class="badge study-missing">学习通题库待补</span>'
+      : '';
+  return `<button class="card unit-card study-card" data-act="study-unit" data-u="${u.id}" style="text-align:left">
+    <div class="study-card-head"><h3>Unit${u.id}</h3>${qtag}</div>
+    <div class="u-title">${esc(u.title)}</div>
+    <div class="counts"><span class="chip">必背${u.questCount}条</span><span class="chip">自测${c.total}张</span><span class="chip">已记住${c.known}</span>${c.unknown ? `<span class="chip">没记住${c.unknown}</span>` : ''}</div>
+  </button>`;
+}
+
+function studyHTML() {
+  const tot = allStudyCounts();
+  return `<section class="card hero study-hero">
+    <h1>学习必背</h1>
+    <p>Unit1至Unit9单元框架、学习通必背、课文精要、案例理论必背、自测卡片与专有名词附表。</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card stat"><b>${S_UNITS.length}</b><span>单元</span></div>
+      <div class="card stat"><b>${tot.total}</b><span>自测卡片</span></div>
+      <div class="card stat"><b>${tot.known}</b><span>已记住</span></div>
+      <div class="card stat"><b>${tot.unknown}</b><span>没记住</span></div>
+    </div>
+    <div class="q-actions"><button class="btn primary" data-act="study-review">复习没记住卡片（${tot.unknown}）</button></div>
+  </section>
+  <div class="section">
+    <div class="sec-head"><h2>Unit1至Unit9</h2></div>
+    <div class="grid g3">${S_UNITS.map(studyUnitCard).join('')}</div>
+  </div>`;
+}
+
+function flashCardHTML(u, i, card, st) {
+  const key = `${u.id}-${i}`;
+  const open = !!openCards[key];
+  const badge = st === 'known' ? '<span class="badge ok">已记住</span>' : st === 'unknown' ? '<span class="badge bad">没记住</span>' : '<span class="badge origin">未自测</span>';
+  return `<article class="study-flash${st ? ' is-' + st : ''}">
+    <div class="flash-head"><span class="chip">${i + 1}</span>${badge}</div>
+    <div class="flash-q">${esc(card.q)}</div>
+    ${open ? `<div class="flash-a">${esc(card.a)}</div>` : ''}
+    <div class="q-actions">
+      <button class="btn sm ghost" data-act="card-reveal" data-u="${u.id}" data-i="${i}">${open ? '收起答案' : '显示答案'}</button>
+      <button class="btn sm mark-known${st === 'known' ? ' on' : ''}" data-act="card-mark" data-u="${u.id}" data-i="${i}" data-mark="known">记住了</button>
+      <button class="btn sm mark-unknown${st === 'unknown' ? ' on' : ''}" data-act="card-mark" data-u="${u.id}" data-i="${i}" data-mark="unknown">没记住</button>
+    </div>
+  </article>`;
+}
+
+function studyGlossaryHTML(u) {
+  return `<div class="study-groups">` + u.glossary.map(g => `<section class="card study-group">
+    <h3 class="study-group-title">${esc(g.title)}</h3>
+    ${renderTable({ head: g.head, rows: g.rows })}
+  </section>`).join('') + `</div>`;
+}
+
+function studyUnitHTML(uid) {
+  const u = S_UMAP[uid];
+  if (!u) return studyHTML();
+  const c = studyCounts(u);
+  const list = u.cards.map((card, i) => ({ card, i, st: cardState(u.id, i) }))
+    .filter(x => studyCardFilter === 'all' || x.st === 'unknown');
+  const jump = [['st-framework', '单元框架'], ['st-questbank', '学习通必背'], ['st-texts', '课文精要'], ['st-cases', '案例理论必背'], ['st-cards', '自测卡片'], ['st-glossary', '专有名词附表']];
+  return `<div class="toolbar">
+      <button class="btn sm ghost" data-act="go" data-v="study">← 返回学习</button>
+      <span class="chip">Unit${u.id}</span>
+      <span class="chip">自测${c.total}张</span>
+      <span class="chip">已记住${c.known}</span>
+      <span class="chip">没记住${c.unknown}</span>
+    </div>
+    <section class="card hero study-hero">
+      <h1 style="font-size:24px">Unit${u.id} ${esc(u.title)}</h1>
+      <p class="study-source">${esc(u.source)}</p>
+      <div class="study-jump">${jump.map(([id, label]) => `<button class="pill" data-act="study-jump" data-target="${id}">${label}</button>`).join('')}</div>
+    </section>
+    <section class="section study-sec" id="st-framework">
+      <div class="sec-head"><h2>单元框架</h2></div>
+      <div class="card study-content">${renderBlocks(u.framework)}</div>
+    </section>
+    <section class="section study-sec" id="st-questbank">
+      <div class="sec-head"><h2>学习通必背</h2><span class="chip">${u.questCount}条</span></div>
+      ${renderGroupCards(u.questbank)}
+    </section>
+    <section class="section study-sec" id="st-texts">
+      <div class="sec-head"><h2>课文精要</h2></div>
+      ${renderGroupCards(u.texts)}
+    </section>
+    <section class="section study-sec" id="st-cases">
+      <div class="sec-head"><h2>案例理论必背</h2></div>
+      ${renderGroupCards(u.cases)}
+    </section>
+    <section class="section study-sec" id="st-cards">
+      <div class="sec-head"><h2>自测卡片</h2><span class="chip">${c.total}张</span></div>
+      <div class="toolbar">
+        <button class="pill${studyCardFilter === 'all' ? ' on' : ''}" data-act="card-filter" data-f="all">全部（${c.total}）</button>
+        <button class="pill${studyCardFilter === 'unknown' ? ' on' : ''}" data-act="card-filter" data-f="unknown">没记住（${c.unknown}）</button>
+        <button class="btn sm ghost" data-act="study-review">集中复习没记住</button>
+      </div>
+      ${list.length ? `<div class="flash-grid">${list.map(x => flashCardHTML(u, x.i, x.card, x.st)).join('')}</div>` : `<div class="card empty">暂无没记住的卡片</div>`}
+    </section>
+    <section class="section study-sec" id="st-glossary">
+      <div class="sec-head"><h2>专有名词附表</h2></div>
+      ${studyGlossaryHTML(u)}
+    </section>`;
+}
+
+function studyReviewHTML() {
+  const groups = S_UNITS.map(u => ({
+    u,
+    items: u.cards.map((card, i) => ({ card, i, st: cardState(u.id, i) })).filter(x => x.st === 'unknown')
+  })).filter(g => g.items.length);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="study">← 返回学习</button><span class="chip">${total}张</span></div>
+    <div class="sec-head"><h2>没记住卡片</h2></div>
+    ${total ? groups.map(g => `<section class="section study-review-group">
+      <div class="sec-head"><h2 style="font-size:17px">Unit${g.u.id} ${esc(g.u.title)}</h2><button class="btn sm ghost" data-act="study-unit" data-u="${g.u.id}">打开单元</button></div>
+      <div class="flash-grid">${g.items.map(x => flashCardHTML(g.u, x.i, x.card, x.st)).join('')}</div>
+    </section>`).join('') : `<div class="card empty">暂无没记住的卡片</div>`}`;
+}
+
 function typesHTML() {
   return `<div class="sec-head"><h2>题型专项</h2></div>
   <div class="grid g2">
@@ -299,7 +489,7 @@ function practiceHTML() {
     });
     return `<section class="card q-card"><h2 style="font-size:20px">练习完成</h2><p style="color:var(--dim);margin-top:6px">${esc(session.title)}</p>
       <div class="grid g3" style="margin-top:16px"><div class="card stat"><b>${total}</b><span>题目</span></div><div class="card stat"><b>${answered}</b><span>已作答</span></div><div class="card stat"><b>${right}</b><span>客观题答对</span></div></div>
-      <div class="q-actions"><button class="btn primary" data-act="go" data-v="home">回首页</button><button class="btn" data-act="restart-session">再练一遍</button></div></section>`;
+      <div class="q-actions"><button class="btn primary" data-act="go" data-v="home">回首页</button><button class="btn" data-act="restart-session">再练一遍</button>${session.returnTo ? `<button class="btn" data-act="exit-practice">返回学习</button>` : ''}</div></section>`;
   }
   const q = curQ();
   const total = session.list.length;
@@ -322,7 +512,10 @@ function practiceHTML() {
       body += `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? '回答正确' : '回答错误'}，正确答案：${esc(q.ans)}</b><div class="exp">${esc(q.exp)}</div><div class="exp">来源：${esc(q.source)}${q.paragraph ? '，定位：' + esc(q.paragraph) : ''}</div></div>`;
     }
   }
-  return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="home">← 退出练习</button><span class="chip">${esc(session.title)}</span>${q.type !== 'case' ? `<button class="btn sm ghost" data-act="toggle-fav">${store.fav[q.id] ? '★ 已收藏' : '☆ 收藏'}</button>` : ''}</div>
+  const backBtn = session.returnTo
+    ? `<button class="btn sm ghost" data-act="exit-practice">← 返回学习</button>`
+    : `<button class="btn sm ghost" data-act="go" data-v="home">← 退出练习</button>`;
+  return `<div class="toolbar">${backBtn}<span class="chip">${esc(session.title)}</span>${q.type !== 'case' ? `<button class="btn sm ghost" data-act="toggle-fav">${store.fav[q.id] ? '★ 已收藏' : '☆ 收藏'}</button>` : ''}</div>
     <div class="progress"><i style="width:${pct}%"></i></div>
     <section class="card q-card">${body}
       <div class="q-actions">
@@ -393,8 +586,8 @@ function examSetupHTML() {
     </div>
     <div class="case-block"><h4>阅读抽题</h4>
       <div class="toolbar" style="margin-top:4px">
-        <button class="btn primary" data-act="start-exam" data-mode="A">默认：只抽 Text A</button>
-        <button class="btn" data-act="start-exam" data-mode="B">只抽 Text B</button>
+        <button class="btn primary" data-act="start-exam" data-mode="A">默认：只抽Text A</button>
+        <button class="btn" data-act="start-exam" data-mode="B">只抽Text B</button>
         <button class="btn" data-act="start-exam" data-mode="mix">混合：1篇A+1篇B</button>
       </div>
     </div>
@@ -638,7 +831,7 @@ function pointHTML(p) {
   const units = Array.from(new Set(list.map(q => q.unit))).sort((a, b) => a - b);
   return `<div class="toolbar"><button class="btn sm ghost" data-act="go" data-v="units">← 返回章节</button><span class="chip">考点：${esc(p)}</span><span class="chip">${list.length}题</span></div>
   <div class="sec-head"><h2>${esc(p)}</h2></div>
-  <div class="toolbar"><button class="btn primary sm" data-act="start" data-scope="point" data-val="${esc(p)}" data-filter="all">练该考点（${list.length}）</button>${units.map(u => `<button class="btn sm ghost" data-act="unit" data-u="${u}">Unit ${u}</button>`).join('')}</div>
+  <div class="toolbar"><button class="btn primary sm" data-act="start" data-scope="point" data-val="${esc(p)}" data-filter="all">练该考点（${list.length}）</button>${units.map(u => `<button class="btn sm ghost" data-act="unit" data-u="${u}">Unit${u}</button>`).join('')}</div>
   ${list.map(q => `<div class="card list-item"><div class="q-meta">${badges(q)}</div>
     <div class="q-stem">${esc(q.type === 'case' ? q.title : q.q)}</div>
     ${q.type === 'case' ? `<div class="text-c" style="font-size:13.5px;color:var(--txt-2)">${esc(q.requirements)}</div>` : `<div class="text-c" style="font-size:13.5px;color:var(--txt-2)">答案：${esc(q.ans)}，${esc(q.source)}</div>`}
@@ -663,6 +856,9 @@ function render() {
   renderNav();
   let html = '';
   if (view === 'home') html = homeHTML();
+  else if (view === 'study') html = studyHTML();
+  else if (view === 'study-unit') html = studyUnitHTML(Number(viewArg));
+  else if (view === 'study-review') html = studyReviewHTML();
   else if (view === 'units') html = unitsHTML();
   else if (view === 'unit') html = unitHTML(Number(viewArg));
   else if (view === 'point') html = pointHTML(viewArg);
@@ -694,6 +890,50 @@ document.addEventListener('click', e => {
     render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
   }
   if (act === 'theme') { toggleTheme(); return; }
+  if (act === 'study-unit' || act === 'study-review' || act === 'study-q') {
+    if (view === 'exam' && exam && !exam.result) {
+      if (!confirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return;
+      exam = null; stopTimer();
+    }
+    if (act === 'study-unit') {
+      view = 'study-unit'; viewArg = Number(btn.dataset.u); studyCardFilter = 'all';
+      render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+    }
+    if (act === 'study-review') {
+      view = 'study-review'; viewArg = null;
+      render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+    }
+    const q = QMAP[btn.dataset.id];
+    if (!q) { toast('题目未找到'); return; }
+    const back = view === 'study-unit' ? { view: 'study-unit', arg: viewArg }
+      : view === 'study-review' ? { view: 'study-review', arg: null }
+      : { view: 'study', arg: null };
+    startSession([q], `学习通必背，Unit${q.unit}`, back);
+    return;
+  }
+  if (act === 'study-jump') {
+    const el = document.getElementById(btn.dataset.target);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (act === 'card-reveal') {
+    const key = `${btn.dataset.u}-${btn.dataset.i}`;
+    openCards[key] = !openCards[key];
+    render(); return;
+  }
+  if (act === 'card-mark') {
+    store.cardState[cardKey(btn.dataset.u, btn.dataset.i)] = btn.dataset.mark;
+    save(); render(); return;
+  }
+  if (act === 'card-filter') {
+    studyCardFilter = btn.dataset.f || 'all';
+    render(); return;
+  }
+  if (act === 'exit-practice') {
+    const rt = session && session.returnTo;
+    view = rt ? rt.view : 'study'; viewArg = rt ? rt.arg : null;
+    render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
   if (act === 'unit' || act === 'point') {
     if (view === 'exam' && exam && !exam.result) {
       if (!confirm('模拟考试尚未交卷，离开将结束本次考试，确定离开吗？')) return;
@@ -708,7 +948,7 @@ document.addEventListener('click', e => {
     const list = buildList(scope, val, filter);
     if (!list.length) { toast('当前筛选下没有题目'); return; }
     let title = '练习';
-    if (scope === 'unit') title = `Unit ${val}，${filter === 'all' ? '全部' : filter === 'must' ? '学习通必背' : filter === 'choice' ? '选择题' : filter === 'tf' ? '判断题' : filter === 'read' ? '阅读理解' : filter === 'case' ? '案例分析' : filter === 'mock' ? '模拟题' : filter === 'textbook' ? '阅读课文题' : '阅读模拟题'}`;
+    if (scope === 'unit') title = `Unit${val}，${filter === 'all' ? '全部' : filter === 'must' ? '学习通必背' : filter === 'choice' ? '选择题' : filter === 'tf' ? '判断题' : filter === 'read' ? '阅读理解' : filter === 'case' ? '案例分析' : filter === 'mock' ? '模拟题' : filter === 'textbook' ? '阅读课文题' : '阅读模拟题'}`;
     else if (scope === 'type') title = `${val === 'choice' ? '选择题' : val === 'tf' ? '判断题' : val === 'read' ? '阅读理解' : '案例分析'}，${filter === 'learning' ? '学习通必背' : filter === 'mock' ? '模拟题' : filter === 'single' ? '单选' : filter === 'multi' ? '多选' : '全部'}`;
     else if (scope === 'reading') title = RMAP[val].label + ' ' + RMAP[val].title;
     else if (scope === 'point') title = `考点：${val}`;

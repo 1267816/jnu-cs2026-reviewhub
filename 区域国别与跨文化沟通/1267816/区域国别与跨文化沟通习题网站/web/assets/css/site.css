@@ -9,7 +9,7 @@
 html{color-scheme:dark}
 html[data-theme="light"]{color-scheme:light;
   --bg:#f2f5fb;--bg-soft:#fff;--panel:#fff;--panel-2:#f7f9fe;--line:rgba(15,23,42,.1);--line-strong:rgba(15,23,42,.2);
-  --txt:#0e1729;--txt-2:#37455f;--dim:#6b7a93;--cyan:#0a93b8;--violet:#6c55e0;--green:#0e9b6c;--red:#d93a55;--amber:#b87a12;--pink:#c7458c;
+  --txt:#0e1729;--txt-2:#37455f;--dim:#5f6e85;--cyan:#06738f;--violet:#6c55e0;--green:#0b7a55;--red:#c22a46;--amber:#8a5a05;--pink:#b03877;
   --shadow:0 20px 50px -32px rgba(20,35,70,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -180,4 +180,74 @@ textarea:focus{outline:none;border-color:rgba(62,233,255,.5)}
   .g4{grid-template-columns:1fr}
   .stat{padding:14px}
   .stat b{font-size:23px}
+}
+
+/* ---------------- Study (学习必背) ---------------- */
+.study-hero .study-source{font-size:13.5px;color:var(--txt-2);margin-top:2px}
+.study-jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.study-jump .pill{font-family:inherit}
+.study-card{width:100%;font-family:inherit;color:var(--txt);cursor:pointer;text-align:left;transition:.18s}
+.study-card:hover{border-color:color-mix(in srgb,var(--cyan) 45%,var(--line));transform:translateY(-2px)}
+.study-card .u-title{color:var(--txt-2)}
+.study-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.study-missing{color:var(--txt);background:color-mix(in srgb,var(--amber) 13%,transparent);border-color:color-mix(in srgb,var(--amber) 52%,transparent)}
+.study-sec{scroll-margin-top:84px}
+.study-content{padding:20px 22px}
+.study-groups{display:flex;flex-direction:column;gap:14px}
+.study-group{padding:20px 22px;min-width:0}
+.study-group-title{font-size:16px;line-height:1.45;margin-bottom:8px;overflow-wrap:anywhere;color:var(--txt)}
+.study-h{font-size:14.5px;margin:14px 0 6px;color:var(--txt)}
+.study-label{font-weight:700;font-size:14px;color:var(--txt);border-left:3px solid var(--cyan);padding-left:8px;margin:16px 0 6px}
+.study-p{font-size:14.5px;line-height:1.78;color:var(--txt-2);margin:8px 0;overflow-wrap:anywhere}
+.study-note{font-size:14px;line-height:1.7;color:var(--txt);background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 48%,var(--line));border-radius:10px;padding:9px 12px;margin:4px 0 8px;overflow-wrap:anywhere}
+.study-list{margin:6px 0 10px;padding-left:1.35em;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.75;color:var(--txt-2)}
+.study-list li{overflow-wrap:anywhere}
+.study-list li::marker{color:var(--cyan);font-weight:600}
+.qref{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:1px 7px;margin:0 1px;border-radius:6px;border:1px solid color-mix(in srgb,var(--cyan) 52%,var(--line));background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--txt);cursor:pointer}
+.qref:hover{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 18%,transparent)}
+.table-wrap{width:100%;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel-2)}
+.study-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}
+.study-table th{text-align:left;font-size:13px;color:var(--txt-2);font-weight:600;padding:9px 12px;background:color-mix(in srgb,var(--txt) 5%,transparent);border-bottom:1px solid var(--line)}
+.study-table td{padding:8px 12px;color:var(--txt);border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;line-height:1.65}
+.study-table tr:last-child td{border-bottom:none}
+.flash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.study-flash{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-width:0}
+.study-flash.is-known{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.study-flash.is-unknown{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.flash-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flash-q{font-size:14.5px;font-weight:600;line-height:1.65;color:var(--txt);overflow-wrap:anywhere}
+.flash-a{font-size:14px;line-height:1.7;color:var(--txt-2);padding:9px 11px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);overflow-wrap:anywhere}
+.study-flash .q-actions{margin-top:auto;padding-top:4px;gap:6px}
+.study-flash .btn.sm{padding:5px 9px;font-size:12.5px}
+.btn.mark-known.on{color:var(--txt);border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.btn.mark-unknown.on{color:var(--txt);border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+html[data-theme="light"] .badge.ok{color:#0a6647;background:rgba(14,155,108,.12);border-color:rgba(14,155,108,.45)}
+html[data-theme="light"] .badge.bad{color:#9f1d35;background:rgba(217,58,85,.1);border-color:rgba(217,58,85,.4)}
+html[data-theme="light"] .btn.primary{color:#04121a;background:linear-gradient(135deg,#22c7e6,#5a8df5 45%,#8c74f2)}
+html[data-theme="light"] .btn.primary:hover{background:linear-gradient(135deg,#3ad2ee,#6b9af8 45%,#9b86f5)}
+@media(max-width:720px){
+  .flash-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .study-content{padding:16px 14px}
+  .study-group{padding:16px 14px}
+  .study-table,.study-table tbody,.study-table tr,.study-table td{display:block;width:100%}
+  .study-table thead{display:none}
+  .study-table tr{padding:9px 12px;border-bottom:1px solid var(--line)}
+  .study-table tr:last-child{border-bottom:none}
+  .study-table td{border:none;padding:3px 0;display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;font-size:13.5px}
+  .study-table td::before{content:attr(data-label);color:var(--txt-2);font-weight:600;font-size:13px}
+}
+@media(max-width:620px){
+  html[data-site-theme="on"] .topbar .nav{flex-wrap:wrap;justify-content:flex-start;gap:4px 3px}
+  html[data-site-theme="on"] .topbar .nav button{padding:6px 6px;font-size:12px}
+  html[data-site-theme="on"] .topbar .nav .icon-btn{width:30px;height:30px;padding:0}
+  html[data-site-theme="on"] .topbar .nav #rh-site-theme-btn{height:30px;padding:0 9px;font-size:12px}
+}
+@media(max-width:380px){
+  .study-table td{grid-template-columns:74px minmax(0,1fr)}
+}
+
+@media(max-width:380px){
+  .study-hero .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

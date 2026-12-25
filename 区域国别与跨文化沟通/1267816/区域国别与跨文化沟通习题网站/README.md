@@ -9,8 +9,9 @@
 
 ## 资料说明
 
-- 内容类型：期末复习题库、模拟题、阅读理解、案例分析、模拟考试
+- 内容类型：学习必背、期末复习题库、模拟题、阅读理解、案例分析、模拟考试
 - 资料来源：
+  - 学习必背（Unit1至Unit9，共226张自测卡片），整理自`questionbank-final/学习必背/Unit1.md`至`Unit9.md`；每单元含单元框架、学习通必背、课文精要、案例理论必背、自测卡片与专有名词附表，学习通必背条目可跳转对应题目；Unit4、7、8无学习通题库，Unit9学习通题库待补。
   - 学习通题库（Unit1、2、3、5、6，共100道选择题、49道判断题），原题干、选项、正确答案与解析来自课程学习通作业。
   - 教材《区域国别与跨文化沟通教程》Unit1至Unit9的Regional Overview、Cultural Reading Text A、Blind Box Case Analysis、Intercultural Lens and Toolkit；Text B来自Sinolingua在线教材阅读器。
   - 原创模拟题、阅读理解模拟题与案例分析由AI依据教材内容编写，并做结构化自检。
@@ -18,7 +19,7 @@
 - 是否可直接照抄提交：否
 - 是否包含商业引流：否
 - AI使用情况：本目录题库由AI在用户需求约束下整理、改编与编写；学习通题保留原题干、选项、答案与解析，未改写；原创选择判断题依据教材与学习通知识点编写；阅读理解课文题取自教材A部分Reading Comprehension并配AI解析，模拟题为AI原创；案例分析背景改编自教材Blind Box情境，理论要点来自对应单元Intercultural Lens/Toolkit。网站前端由AI编写，沿用仓库既有静态站风格，未提交git。
-- 阶段情况：当前学习通题库Unit9尚未提供，站点已为Unit9保留入口并注明“学习通题库待补”；Unit4、7、8本学期不学且无学习通题库，仅保留教材阅读与案例浏览，并已注明。
+- 阶段情况：当前学习通题库Unit9尚未提供，站点已为Unit9保留入口并注明“学习通题库待补”；Unit4、7、8本学期不学且无学习通题库，仅保留教材阅读与案例浏览，并已注明。学习必背已覆盖Unit1至Unit9，自测卡片支持“记住了/没记住”标记、没记住卡片集中复习与本地进度保存。
 
 ## 题库规模与标签
 
@@ -52,6 +53,7 @@
    └─ assets/
       ├─ css/site.css
       └─ js/data.js   # 由questionbank-final/tools/build.py生成
+      └─ js/study.js  # 由questionbank-final/tools/build_study.py生成
       └─ js/app.js
 ```
 
@@ -60,8 +62,10 @@
 源文件在`school-learning/Area-studies-Intercultural-communication/questionbank-final/`：
 
 - `选择题.md`、`判断题.md`、`阅读理解.md`、`案例分析.md`
+- `学习必背/Unit1.md`至`Unit9.md`
 - `_src/`：结构化TSV底稿
 - `tools/build.py`：由学习通Markdown、教材原文与TSV生成上述4份Markdown和站点`data.js`
+- `tools/build_study.py`：由`学习必背/Unit1.md`至`Unit9.md`生成站点`study.js`
 
 ## 免责声明
 
