@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机导论期末冲刺</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="计算机导论期末冲刺：章节与题型练习、SQL专项、重点考点、整卷练习与110分钟模拟考试。">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('reviewhub.nav.theme'); } catch(e){}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="../../../../skins/site-theme/site-theme.css">
+<script src="../../../../skins/site-theme/site-theme.js" data-site="jidao"></script>
+<link rel="stylesheet" href="../../../../skins/site-tutorial/tutorial.css">
+<script src="../../../../skins/site-tutorial/tutorial.js" data-site="jidao" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">计算机导论</div>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</header>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="syncModal" class="modal-overlay" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-label="进度与同步码">
+    <div class="modal-head"><h3>进度与同步码</h3><button type="button" class="icon-btn" data-act="sync-close" aria-label="关闭">×</button></div>
+    <p class="hint">点“生成同步码”导出进度；粘贴同步码后点“导入同步码”，只增补不删除本机记录。</p>
+    <textarea id="syncBox" class="sync-box" rows="4" placeholder="生成同步码，或粘贴同步码后导入"></textarea>
+    <div class="q-actions">
+      <button type="button" class="btn primary sm" data-act="sync-export">生成同步码</button>
+      <button type="button" class="btn sm" data-act="sync-import">导入同步码</button>
+      <button type="button" class="btn sm ghost" data-act="sync-copy">复制</button>
+    </div>
+  </div>
+</div>
+<div id="askModal" class="modal-overlay" hidden>
+  <div class="modal card ask-modal" role="dialog" aria-modal="true" aria-labelledby="askText">
+    <p id="askText" class="ask-text"></p>
+    <div class="ask-actions">
+      <button type="button" class="btn" data-act="ask-cancel">取消</button>
+      <button type="button" class="btn primary" data-act="ask-ok">确定</button>
+    </div>
+  </div>
+</div>
+<script>
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('app').innerHTML =
+      '<div class="wrap" style="padding:70px 0;max-width:720px">' +
+      '<h2 style="margin-bottom:12px">请用本地服务器打开</h2>' +
+      '<p style="color:var(--dim);line-height:1.9">本页使用ES Module，双击打开会被浏览器安全策略拦截。<br>' +
+      '在本目录执行 <code style="font-family:var(--mono)">python -m http.server 8000</code>，' +
+      '然后访问 <code style="font-family:var(--mono)">http://localhost:8000/web/</code> 即可。</p></div>';
+  });
+}
+</script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
