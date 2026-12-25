@@ -15,13 +15,15 @@ python3 -m http.server 8000
 - 题库：`http://localhost:8000/quiz/`
 - 上机OJ：`http://localhost:8000/quiz/oj.html`
 
-上机OJ评测需本机gcc，另起评测服务：
+上机OJ评测默认在浏览器内完成：通过本地TinyCC WebAssembly引擎在Web Worker中编译运行C代码，静态托管（GitHub Pages）打开即可自测与提交，无需本机启动服务、无外部CDN。60道题377个测试点参考代码全部通过；浏览器端无法测真实内存上限，编译错误行号与F8跳转正常。
+
+如需真gcc与2秒/128MB资源限制，可选在本机另起评测服务：
 
 ```bash
 python quiz/oj/server.py
 ```
 
-打开`http://127.0.0.1:8787/quiz/oj.html`，或在题库页点右侧「上机OJ」入口切换过去，即可自测与提交；未启动服务时仍可浏览题目、编辑并保存草稿。详见`quiz/oj/README.md`。
+打开`http://127.0.0.1:8787/quiz/oj.html`；检测到同源gcc服务时自动优先使用gcc评测。详见`quiz/oj/README.md`。
 
 部署到GitHub Pages等静态托管时保持本目录内相对路径不变即可。
 

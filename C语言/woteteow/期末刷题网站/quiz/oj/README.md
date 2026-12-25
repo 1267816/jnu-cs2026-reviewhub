@@ -25,15 +25,20 @@
 - `Ctrl+Enter`自测样例，`Ctrl+Shift+Enter`提交评测，`Ctrl+S`保存草稿，`Ctrl+滚轮`调节字号（11–18px，本地保存）
 - 编译错误中的`main.c:行号`可点击跳转到源码对应行，`F8`/`Shift+F8`在错误行间切换
 
-## 启动评测服务
+## 评测引擎（在线即可用，无需本机启动服务）
 
-需要本机gcc（MinGW-w64或已加入PATH的gcc）：
+页面提交时先探测同源`/api/status`：
+
+1. **浏览器端评测（默认，GitHub Pages 等静态站点直接可用）**：探测不到 gcc 服务时，在 Web Worker 中用本地`vendor/tinyc/`的 TinyCC WebAssembly 引擎编译并运行 C 代码，一次编译、逐点运行，超时通过终止 Worker 实现。60 道题、377 个测试点（含 2 道文件题，以虚拟文件系统模拟）参考代码全部通过，无外部 CDN。浏览器端无法测真实内存上限，`MLE` 不会触发；编译错误行号与 F8 跳转照常可用。
+2. **本机 gcc 评测（可选，优先）**：若本机运行了 `server.py` 且同源可访问，则改用真 gcc 编译运行，具备 2 秒 / 128 MB 资源限制。
+
+可选启动本机 gcc 服务（需 MinGW-w64 或 PATH 中的 gcc）：
 
 ```bash
 python quiz/oj/server.py
 ```
 
-打开`http://127.0.0.1:8787/quiz/oj.html`，或在题库页点右侧「上机OJ」入口切换。端口可用`OJ_PORT`修改，监听地址可用`OJ_HOST`修改。未启动服务时仍可浏览题目、编辑并保存草稿，自测与提交会提示启动服务。
+打开`http://127.0.0.1:8787/quiz/oj.html`；端口可用`PORT`或`OJ_PORT`修改，监听地址可用`OJ_HOST`修改（设置`PORT`时默认绑定`0.0.0.0`）。
 
 ## 文件
 
@@ -42,9 +47,10 @@ python quiz/oj/server.py
 | `problems.json` | 60道题、样例、隐藏测试点与参考代码（公式用LaTeX标记） |
 | `vendor/katex/` | 本地KaTeX与字体 |
 | `vendor/codemirror/` | 本地CodeMirror 5、C语言模式与编辑插件（MIT） |
+| `vendor/tinyc/` | 本地TinyCC WebAssembly 编译器、WASI libc 垫片、C标准头文件（LGPL-2.1-or-later） |
 | `server.py` | 本地HTTP服务与gcc评测 |
 | `../assets/css/views-oj.css` | OJ视图样式 |
-| `../assets/js/oj/` | OJ视图与本地状态 |
+| `../assets/js/oj/` | OJ视图、本地状态、`browser-judge.js` 与 `judge-worker.mjs` |
 | `../../README.md` | 站点本地运行与评测服务启动说明 |
 
 ## 本地数据

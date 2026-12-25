@@ -6,6 +6,7 @@ import { rich } from './format.js';
 import { stopTimer } from '../domain/session.js';
 import { markNav } from '../ui/nav.js';
 import * as oj from './store.js';
+import { apiAvailable, browserJudge } from './browser-judge.js';
 
 const LABEL = {AC:'通过', WA:'答案错误', CE:'编译错误', RE:'运行错误', TLE:'超时', MLE:'内存超限', OLE:'输出超限'};
 const DIFF = ['入门','基础','进阶'];
@@ -189,8 +190,8 @@ function judgeResultHTML(r){
 function sampleResultHTML(){
   if(!lastResult) return '<div class="oj-empty">运行样例或提交评测后查看结果</div>';
   if(lastResult.offline){
-    return `<div class="oj-offline"><b>评测服务未启动</b>
-      <p>在网站目录执行 <code>python quiz/oj/server.py</code>，再打开 <code>http://127.0.0.1:8787/quiz/</code> 即可评测。当前仍可浏览题目与编辑代码。</p></div>`;
+    return `<div class="oj-offline"><b>评测引擎不可用</b>
+      <p>当前浏览器无法启动在线评测（需要支持 WebAssembly 与模块 Worker）。请更换现代浏览器，或在本地启动 <code>python quiz/oj/server.py</code> 后使用 gcc 评测。</p></div>`;
   }
   if(lastResult.loading) return '<div class="oj-empty">评测中…</div>';
   if(lastResult.error) return '<div class="oj-offline"><b>评测失败</b><p>'+esc(lastResult.error)+'</p></div>';
@@ -468,13 +469,21 @@ async function runJudge(mode){
   document.getElementById('ojResult').innerHTML = sampleResultHTML();
   document.querySelectorAll('[data-act="oj:test"],[data-act="oj:submit"],[data-act="oj:reset"]').forEach(b=>b.disabled = true);
   try{
-    const r = await fetch('/api/judge', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({problemId:p.id, code, mode: mode==='test' ? 'sample' : 'submit'})
-    });
-    if(!r.ok) throw new Error('offline');
-    const j = await r.json();
-    if(!j.ok) throw new Error(j.error || '评测服务异常');
+    const judgeMode = mode==='test' ? 'sample' : 'submit';
+    let j;
+    if(await apiAvailable()){
+      const r = await fetch('/api/judge', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({problemId:p.id, code, mode: judgeMode})
+      });
+      if(!r.ok) throw new Error('评测服务请求失败');
+      j = await r.json();
+      if(!j.ok) throw new Error(j.error || '评测服务异常');
+    }else{
+      j = await browserJudge({problemId:p.id, code, mode: judgeMode,
+        tests: judgeMode==='sample' ? p.samples : p.tests});
+      if(!j.ok) throw new Error(j.error || '浏览器评测失败');
+    }
     lastResult = {kind: mode==='test' ? 'sample' : 'submit', data:j};
     if(mode === 'submit'){
       oj.addSubmission({id:'R' + Date.now() + Math.floor(Math.random()*1000), pid:p.id,
