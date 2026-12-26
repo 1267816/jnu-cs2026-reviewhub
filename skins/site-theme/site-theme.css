@@ -298,7 +298,8 @@ html[data-site-skin="ghostfibers"] .progress i{
 html[data-site-skin="ghostfibers"] .set-card:hover,
 html[data-site-skin="ghostfibers"] .type-card:hover,
 html[data-site-skin="ghostfibers"] .entry:hover,
-html[data-site-skin="ghostfibers"] .mine:hover{
+html[data-site-skin="ghostfibers"] .mine:hover,
+html[data-site-skin="ghostfibers"] button.unit-card:hover{
   border-color:color-mix(in srgb,var(--cyan) 38%,transparent);
   box-shadow:0 30px 60px -34px color-mix(in srgb,var(--cyan) 45%,transparent);
 }

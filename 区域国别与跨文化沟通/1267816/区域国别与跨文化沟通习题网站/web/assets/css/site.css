@@ -76,6 +76,8 @@ main{padding:26px 0 70px}
 .entry p{font-size:13px;color:var(--txt-2)}
 .entry .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
 .unit-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+button.unit-card{cursor:pointer;font-family:inherit;color:var(--txt);text-align:left;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+button.unit-card:hover{transform:translateY(-5px);border-color:rgba(62,233,255,.4);box-shadow:0 30px 60px -34px rgba(62,233,255,.5)}
 .unit-card h3{font-size:15px}
 .unit-card .u-title{font-size:12.5px;color:var(--dim);min-height:34px}
 .unit-card .counts{display:flex;gap:6px;flex-wrap:wrap}
